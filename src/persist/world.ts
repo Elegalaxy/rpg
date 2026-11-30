@@ -278,7 +278,7 @@ export function recordProgress(save: SaveData): SaveData {
         defeated = add(defeated, def.id)
         discoveries = add(discoveries, defeatRecordId(def.id))
       }
-      if (def?.boss === true) account = reachMilestone(account, 'first-warden-defeat')
+      if (def?.echoRank === true) account = reachMilestone(account, 'first-warden-defeat')
     }
     if (indices.every((index) => won.has(index))) {
       cleared = add(cleared, node.id)
@@ -307,14 +307,14 @@ export function newlyDiscovered(before: readonly string[], after: readonly strin
   })
 }
 
-/** The boss enemy of the fight this history entry recorded, including a draw after the opening list. */
+/** The Echo boss (the Warden) of the fight this history entry recorded, including a draw after the opening list. Other bosses have no Echo ranks. */
 function bossOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
   const opened = expedition.opening[entry.index]
   const fight =
     opened !== undefined && opened.id === entry.encounterId
       ? opened
       : (expedition.draw.find((item) => item.id === entry.encounterId) ?? expedition.opening.find((item) => item.id === entry.encounterId))
-  return fight?.enemies.find((enemy) => enemies[enemy.defId]?.boss === true)
+  return fight?.enemies.find((enemy) => enemies[enemy.defId]?.echoRank === true)
 }
 
 /** The Echo rank of each boss fight the expedition won, in order. Empty when no boss fell. */
@@ -345,7 +345,7 @@ function rememberBossRanks(expedition: ExpeditionState): void {
 function stampFutureBossRank(expedition: ExpeditionState, rank: number): void {
   const stamp = (enemiesInFight: readonly { defId: string; rank?: number }[]): void => {
     for (const enemy of enemiesInFight) {
-      if (enemies[enemy.defId]?.boss === true && (enemy.rank ?? 0) < rank) enemy.rank = rank
+      if (enemies[enemy.defId]?.echoRank === true && (enemy.rank ?? 0) < rank) enemy.rank = rank
     }
   }
   for (const fight of expedition.draw) stamp(fight.enemies)

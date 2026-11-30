@@ -30,11 +30,11 @@ function durabilityBySlot(hero: SavedHero): { [slot: string]: number } {
   return out
 }
 
-/** A boss in the fight gets the hero's chosen Echo rank. Other enemies keep rank 0. */
+/** The Echo boss in the fight gets the hero's chosen rank. Other enemies, including other bosses, keep rank 0. */
 function withBossRank(encounter: ExpeditionEncounterDef, rank: number): ExpeditionEncounterDef {
   return {
     ...encounter,
-    enemies: encounter.enemies.map((enemy) => (enemies[enemy.defId]?.boss === true ? { ...enemy, rank } : enemy)),
+    enemies: encounter.enemies.map((enemy) => (enemies[enemy.defId]?.echoRank === true ? { ...enemy, rank } : enemy)),
   }
 }
 
