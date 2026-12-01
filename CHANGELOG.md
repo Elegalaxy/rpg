@@ -9,15 +9,12 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ---
 
-## Unreleased
-- Tech: design and plan for the Frontier capstone boss (Step 14.7).
-- Tech: the Sundered Sovereign enemy and its fight are defined, not yet on the map (Step 14.7).
-- Tech: a balance measurement for the Sundered Sovereign fight (Step 14.7).
-- Tech: the first tuning round for the Sundered Sovereign is recorded; the fight stays off the map until its balance is decided (Step 14.7).
-- Tech: the second tuning round for the Sundered Sovereign is recorded; one balance band still fails, so the fight stays off the map (Step 14.7).
-- Balance: the Sundered Sovereign has its final numbers: more HP and Power, heavy Armor, low Resistance, and it calls only a Blade Echo (Step 14.7).
-- New: the Frontier Breach lies past the Bloodthorn Barrens. Beat the Briar Matriarch this life to reach the Sundered Sovereign. Facing it counts for reincarnation, the first clear pays gold and a free upgrade, and the first defeat adds Legacy (Step 14.7).
-- Improved: the boss notice, Legacy page, outcome card, hints and Guide cover both bosses, and the Guide describes the Frontier Breach (Step 14.7).
+## 0.26.0 · 2026-12-01 · Frontier capstone
+- New: the Frontier Breach lies past the Bloodthorn Barrens. Beat the Briar Matriarch this life to open the way to the Sundered Sovereign, a three-phase level 40 boss that calls a Blade Echo and grows stronger near the end. [14.7]
+- New: facing the Sovereign, win or lose, counts for reincarnation. The first safe return after beating it pays gold and a free upgrade, and the first defeat of it adds Legacy at your next reincarnation. [14.7]
+- Balance: the Sovereign wears heavy Armor and low Resistance. Fights against it differ a lot by class: the Assassin and Cleric win most prepared fights, and the Mage and Warrior find it hard. [14.7]
+- Improved: the boss notice, Legacy page, outcome card, hints and Guide cover both bosses, and the Guide describes the Frontier Breach. [14.7]
+- Tech: the Sovereign fight has its own balance measurement; the spread between classes is a recorded exception. [14.7]
 
 ## 0.25.0 · 2026-11-28 · Elite uniques
 - Fixed: a curse kept from an earlier life no longer blocks Start before Cursebound is learned again.

@@ -1699,7 +1699,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-11-28: P7 done: plan closed, changelog lines moved under `## 0.25.0 · 2026-11-28 · Elite uniques`, HANDOFF rewritten.
 
 ### Step 14.7: Frontier capstone boss
-- Status: `in progress` (P1-P4 done; shipped numbers decided 2026-12-01 with band (d) as a recorded exception; P5-P7 open)
+- Status: `done` (2026-12-01; band (d) accepted as a recorded exception; follow-up: a Cleric and Assassin balance pass)
 - Depends on: 14.6
 - Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.8). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
 - Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
@@ -1714,6 +1714,8 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P5 done: node, leg, route and map position of The Frontier Breach, route id in `EXPEDITION_IDS`, a Sovereign win counts as the boss faced (read from this life's defeated enemies), +30 Legacy once, tests in `persist/capstone.test.ts`. No save version bump. Band (h): seeds 1 to 5 run cleanly, 0 of 5 reach the boss (the harness hero is level 20; they end at the first Barrens fight).
   - 2026-12-01: P5 landed as two commits: the first held only the new test file, the second the rest.
   - 2026-12-01: P6 done: moment kind `boss` (card "Boss faced"), reincarnation block, Legacy, hint, Echo help and the "You defeated a boss" line cover both bosses; Guide text and a Legacy fact for the Frontier Breach. The map node moved to {475, 200} with its name above it (the planned spot clipped the name). Browser-checked on the dev server of this worktree at 1280 and 375 wide (map and route info, outcome card, Legacy, Guide; no horizontal overflow, no console errors). The "Boss faced" notice card is unit-tested only.
+  - 2026-12-01: Guards: `--matrix reference`, `warden`, `barrens` and `elites` at seed 1 x 100 are identical to the pre-step run (the 7df4bd4 code; runs-per-second line left out).
+  - 2026-12-01: P7 done: plan closed, changelog lines moved under `## 0.26.0 · 2026-12-01 · Frontier capstone`, HANDOFF rewritten.
 
 ## 8. Risks, and what would reveal them early
 
