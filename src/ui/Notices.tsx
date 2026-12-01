@@ -11,6 +11,7 @@ export type NoticeTarget = { tab: 'heroes'; heroPart: 'overview' | 'legacy' | 'g
 const TITLES: Record<MomentKind, string> = {
   level: 'Level up',
   warden: 'The Fractured Warden',
+  boss: 'Boss faced',
   unique: 'Unique item',
   firstClear: 'First clear',
   contract: 'Contract complete',
@@ -25,7 +26,7 @@ function momentText(moment: Moment): string {
 
 function shortcut(moment: Moment): { label: string; to: NoticeTarget } | null {
   if (moment.kind === 'level') return moment.points > 0 ? { label: 'Spend points', to: { tab: 'heroes', heroPart: 'overview' } } : null
-  if (moment.kind === 'warden') return { label: 'Open Legacy', to: { tab: 'heroes', heroPart: 'legacy' } }
+  if (moment.kind === 'warden' || moment.kind === 'boss') return { label: 'Open Legacy', to: { tab: 'heroes', heroPart: 'legacy' } }
   if (moment.kind === 'unique') return { label: 'Open Equipment', to: { tab: 'heroes', heroPart: 'gear' } }
   if (moment.kind === 'firstClear') return { label: 'Spend the free upgrade', to: { tab: 'town', place: 'weaponsmith' } }
   if (moment.kind === 'contract') return { label: 'Go to the Contract Board', to: { tab: 'town', place: 'contract-board' } }

@@ -9,7 +9,7 @@ import { blueprintForHero, startExpedition } from './expeditionSetup.ts'
 import { bonusesDue, bossFaced, reincarnate, reincarnationBlock, SOVEREIGN_BONUS } from './reincarnation.ts'
 import { createHero } from './roster.ts'
 import { assertSaveData, newSave, parseSave, type SaveData, type SavedHero } from './save.ts'
-import { bossVictoryRanks, canStartRoute, nodeStatus, recordProgress, routeInfo, settleExpedition } from './world.ts'
+import { bossVictoryRanks, canStartRoute, nodeStatus, outcomeStats, outcomeSummary, recordProgress, routeInfo, settleExpedition } from './world.ts'
 
 const BREACH = 'frontier-breach'
 
@@ -85,6 +85,10 @@ describe('the Frontier Breach', () => {
     expect(bossFaced(hero(settleExpedition(without)))).toBeNull()
     const run = wonRun(save, ALL_FIGHTS)
     expect(bossVictoryRanks(run.expedition!)).toEqual([])
+    expect(outcomeStats(run.expedition!).bossWon).toBe(true)
+    expect(outcomeStats(without.expedition!).bossWon).toBe(false)
+    expect(outcomeSummary(run.expedition!).lines).toContain('You defeated a boss this life. You can now reincarnate.')
+    expect(outcomeSummary(run.expedition!).lines.join(' ')).not.toContain('Warden')
     const settled = settleExpedition(run)
     expect(hero(settled).defeatedEnemyIds).toContain('sundered-sovereign')
     expect(hero(settled)).toMatchObject({ echoRank: 0, fightRank: 0, bossLossThisLife: false })

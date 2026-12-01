@@ -307,14 +307,24 @@ export function newlyDiscovered(before: readonly string[], after: readonly strin
   })
 }
 
-/** The Echo boss (the Warden) of the fight this history entry recorded, including a draw after the opening list. Other bosses have no Echo ranks. */
-function bossOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
+/** The fight a history entry recorded, including a draw after the opening list. */
+function fightOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
   const opened = expedition.opening[entry.index]
-  const fight =
-    opened !== undefined && opened.id === entry.encounterId
-      ? opened
-      : (expedition.draw.find((item) => item.id === entry.encounterId) ?? expedition.opening.find((item) => item.id === entry.encounterId))
-  return fight?.enemies.find((enemy) => enemies[enemy.defId]?.echoRank === true)
+  return opened !== undefined && opened.id === entry.encounterId
+    ? opened
+    : (expedition.draw.find((item) => item.id === entry.encounterId) ?? expedition.opening.find((item) => item.id === entry.encounterId))
+}
+
+/** The Echo boss (the Warden) of the fight this history entry recorded. Other bosses have no Echo ranks. */
+function bossOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
+  return fightOfHistory(expedition, entry)?.enemies.find((enemy) => enemies[enemy.defId]?.echoRank === true)
+}
+
+/** Whether the run won a fight against any boss, with or without Echo ranks. */
+export function bossWon(expedition: ExpeditionState): boolean {
+  return expedition.history.some(
+    (entry) => entry.outcome === 'victory' && fightOfHistory(expedition, entry)?.enemies.some((enemy) => enemies[enemy.defId]?.boss === true) === true,
+  )
 }
 
 /** The Echo rank of each boss fight the expedition won, in order. Empty when no boss fell. */
@@ -647,6 +657,8 @@ export type OutcomeStats = {
   /** Every equipped piece, as it will be after the wear. */
   gear: GearWear[]
   bossRanks: number[]
+  /** A boss fell in this run: the Warden at any rank, or the Sundered Sovereign. */
+  bossWon: boolean
   bossLoss: boolean
 }
 
@@ -672,6 +684,7 @@ export function outcomeStats(expedition: ExpeditionState, hero: SavedHero | null
     gearWear: gearWearOf(expedition),
     gear: wornEquipment(expedition).map((entry) => ({ slot: entry.slot, durability: entry.durability, maxDurability: entry.maxDurability, disabled: entry.disabled })),
     bossRanks: bossVictoryRanks(expedition),
+    bossWon: bossWon(expedition),
     bossLoss: expedition.bossLossThisLife,
   }
 }
@@ -683,7 +696,7 @@ export function outcomeSummary(expedition: ExpeditionState, hero: SavedHero | nu
   const lines = [`Fights won: ${victories}.`]
   const bossRanks = bossVictoryRanks(expedition)
   for (const rank of bossRanks) lines.push(`The Fractured Warden fell at Echo rank ${rank}. Echo rank ${rank + 1} is unlocked.`)
-  if (bossRanks.length > 0) lines.push('You defeated a boss this life. You can now reincarnate.')
+  if (bossWon(expedition)) lines.push('You defeated a boss this life. You can now reincarnate.')
   const earned = expedition.xpEarned ?? 0
   if (earned > 0) {
     const gained = hero === null ? earned : recallXp(hero, earned)

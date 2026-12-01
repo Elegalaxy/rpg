@@ -71,10 +71,10 @@ function show(patch: Patch, planning = false): string {
 describe('Legacy screen', () => {
   it('shows which boss condition was met, and that a victory or a loss both unlock reincarnation', () => {
     const none = show({})
-    expect(none).toContain('Not yet: face the Fractured Warden.')
+    expect(none).toContain('Not yet: face the Fractured Warden or the Sundered Sovereign.')
     expect(none).toContain('data-testid="reincarnation-block"')
     const lost = show({ bossLoss: true })
-    expect(lost).toContain('lost to the Fractured Warden.')
+    expect(lost).toContain('lost to a boss.')
     expect(lost).not.toContain('data-testid="reincarnation-block"')
     expect(lost).toContain('Legacy if you reincarnate now')
     expect(lost).toContain('Level and XP')
@@ -84,9 +84,9 @@ describe('Legacy screen', () => {
     const won = show({ echoRank: 5, bossLoss: true })
     expect(won).toContain('Echo ranks 1–5 first unlocked')
     expect(won).toContain('+45') // ranks 3 and 5 are milestones: 5 + 5 + 15 + 5 + 15
-    expect(won).toContain('lost to and defeated the Fractured Warden.')
+    expect(won).toContain('lost to a boss and defeated one.')
     const victory = show({ echoRank: 1 })
-    expect(victory).toContain('Boss faced this life: defeated the Fractured Warden.')
+    expect(victory).toContain('Boss faced this life: defeated a boss.')
     expect(won).not.toContain('data-testid="reincarnation-block"')
   })
 

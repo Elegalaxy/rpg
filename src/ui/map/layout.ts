@@ -12,5 +12,8 @@ export const NODE_POSITIONS: { readonly [id: string]: { x: number; y: number } }
   'rift-hollows': { x: 360, y: 290 },
   'cinder-scar': { x: 500, y: 270 },
   'bloodthorn-barrens': { x: 430, y: 205 },
-  'frontier-breach': { x: 505, y: 180 },
+  'frontier-breach': { x: 475, y: 200 },
 }
+
+/** Nodes whose name is drawn above the circle, where a name below would run into a neighbour. */
+export const LABEL_ABOVE: ReadonlySet<string> = new Set(['frontier-breach'])

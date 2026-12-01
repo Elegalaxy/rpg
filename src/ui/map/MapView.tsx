@@ -20,7 +20,7 @@ import { MASTERY_HELP } from '../masteryHelp.ts'
 import { ContractTrack } from './ContractTrack.tsx'
 import { GoingIn } from './GoingIn.tsx'
 import type { GoTo } from './goingInLines.ts'
-import { MAP_HEIGHT, MAP_WIDTH, NODE_POSITIONS } from './layout.ts'
+import { LABEL_ABOVE, MAP_HEIGHT, MAP_WIDTH, NODE_POSITIONS } from './layout.ts'
 
 import './map.css'
 
@@ -100,7 +100,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               role="img"
             >
               <circle cx={position.x} cy={position.y} r={node.kind === 'town' ? 18 : 15} />
-              <text x={position.x} y={position.y + 32} textAnchor="middle">
+              <text x={position.x} y={position.y + (LABEL_ABOVE.has(node.id) ? -22 : 32)} textAnchor="middle">
                 {node.name}
               </text>
             </g>

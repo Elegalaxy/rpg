@@ -17,6 +17,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: the second tuning round for the Sundered Sovereign is recorded; one balance band still fails, so the fight stays off the map (Step 14.7).
 - Balance: the Sundered Sovereign has its final numbers: more HP and Power, heavy Armor, low Resistance, and it calls only a Blade Echo (Step 14.7).
 - New: the Frontier Breach lies past the Bloodthorn Barrens. Beat the Briar Matriarch this life to reach the Sundered Sovereign. Facing it counts for reincarnation, the first clear pays gold and a free upgrade, and the first defeat adds Legacy (Step 14.7).
+- Improved: the boss notice, Legacy page, outcome card, hints and Guide cover both bosses, and the Guide describes the Frontier Breach (Step 14.7).
 
 ## 0.25.0 · 2026-11-28 · Elite uniques
 - Fixed: a curse kept from an earlier life no longer blocks Start before Cursebound is learned again.

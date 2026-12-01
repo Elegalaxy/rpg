@@ -217,8 +217,8 @@ function slotLabel(item: ItemInstance): string {
 }
 
 function bossFacedText(faced: ReturnType<typeof bossFaced>): string {
-  if (faced === 'lost') return 'Boss faced this life: lost to the Fractured Warden.'
-  if (faced === 'won') return 'Boss faced this life: defeated the Fractured Warden.'
-  if (faced === 'both') return 'Boss faced this life: lost to and defeated the Fractured Warden.'
-  return 'Not yet: face the Fractured Warden. A loss or a victory both count.'
+  if (faced === 'lost') return 'Boss faced this life: lost to a boss.'
+  if (faced === 'won') return 'Boss faced this life: defeated a boss.'
+  if (faced === 'both') return 'Boss faced this life: lost to a boss and defeated one.'
+  return 'Not yet: face the Fractured Warden or the Sundered Sovereign. A loss or a victory both count.'
 }

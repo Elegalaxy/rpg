@@ -1291,7 +1291,7 @@ Shipped 2026-12-01 (user approved): the best candidate of the second tuning roun
 
 World:
 
-- Node The Frontier Breach (`frontier-breach`), kind fracture, levels 38-40, no resource node, one new leg from the Bloodthorn Barrens (same travel time as the other legs). The boss is revealed on arrival. Map position about {505, 180}.
+- Node The Frontier Breach (`frontier-breach`), kind fracture, levels 38-40, no resource node, one new leg from the Bloodthorn Barrens (same travel time as the other legs). The boss is revealed on arrival. Map position {475, 200} with the name above the node (planned about {505, 180}, where the name ran off the map).
 - Route `frontier-breach`: Greyhaven, Splintered Road, Bloodthorn Barrens, The Frontier Breach. The fixed fights of the earlier nodes (the Barrens ones, the Matriarch included) come first, as the Grove and Rootmaw fights do on a Warden route.
 - Gate: the Briar Matriarch defeated this life (a fracture gate reads this life only). The node is discovered through its leg once the Barrens are cleared.
 

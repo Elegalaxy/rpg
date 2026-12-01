@@ -12,6 +12,7 @@ import { newlyDiscovered } from './world.ts'
 export type Moment =
   | { kind: 'level'; level: number; points: number }
   | { kind: 'warden'; text: string }
+  | { kind: 'boss'; text: string }
   | { kind: 'unique'; text: string }
   | { kind: 'firstClear'; text: string }
   | { kind: 'contract'; text: string }
@@ -20,14 +21,14 @@ export type Moment =
 export type MomentKind = Moment['kind']
 
 /** The order moments are listed in when several arrive together. */
-export const MOMENT_ORDER: readonly MomentKind[] = ['level', 'warden', 'unique', 'firstClear', 'contract', 'discovery']
+export const MOMENT_ORDER: readonly MomentKind[] = ['level', 'warden', 'boss', 'unique', 'firstClear', 'contract', 'discovery']
 
 export function sortMoments(moments: readonly Moment[]): Moment[] {
   return [...moments].sort((a, b) => MOMENT_ORDER.indexOf(a.kind) - MOMENT_ORDER.indexOf(b.kind))
 }
 
 /**
- * The selected hero's moments between two saves: a new level, a Warden win or reincarnation unlocked, first
+ * The selected hero's moments between two saves: a new level, a Warden win, reincarnation unlocked by either boss, first
  * clears paid, contracts finished, and places discovered. Empty when the selected hero changed in between.
  */
 export function momentsBetween(before: SaveData, after: SaveData): Moment[] {
@@ -40,7 +41,7 @@ export function momentsBetween(before: SaveData, after: SaveData): Moment[] {
     moments.push({ kind: 'level', level: now.progress.level, points })
   }
   if (now.echoRank > was.echoRank) moments.push({ kind: 'warden', text: `The Fractured Warden fell. Echo rank ${now.echoRank} is unlocked.` })
-  if (bossFaced(was) === null && bossFaced(now) !== null) moments.push({ kind: 'warden', text: 'You faced a boss this life. You can now reincarnate.' })
+  if (bossFaced(was) === null && bossFaced(now) !== null) moments.push({ kind: 'boss', text: 'You faced a boss this life. You can now reincarnate.' })
   for (const def of uniquesGained(was, now)) moments.push({ kind: 'unique', text: `New unique item: ${def.name}, from the ${uniqueSourceName(def)}. It is in your archive.` })
   const paid = new Set(was.firstClearIds ?? [])
   for (const nodeId of now.firstClearIds ?? []) {

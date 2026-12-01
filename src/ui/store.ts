@@ -1281,7 +1281,7 @@ export function devLegacyTools(kind: 'bossLoss' | 'legacy'): void {
   commitSave({ ...saveStatus.save, heroes }, `dev ${kind}`)
 }
 
-/** What a settle by hand still pops up: the outcome card already lists first clears, the Warden and places found. */
+/** What a settle by hand still pops up: the outcome card already lists first clears, bosses and places found. */
 const HAND_SETTLE_KINDS: readonly MomentKind[] = ['level', 'contract']
 
 /** Close a finished expedition: loot to the account, the first return opens a slot. */

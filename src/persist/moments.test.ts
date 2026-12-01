@@ -33,7 +33,7 @@ describe('moments between two saves', () => {
     const after = withContract({ ...leveled, account: { ...leveled.account, discoveries: [...before.account.discoveries, unseen.discoveryId] } }, contract.count)
     const moments = momentsBetween(before, after)
     console.log('[persist]', 'moments', moments)
-    expect(moments.map((moment) => moment.kind)).toEqual(['level', 'warden', 'warden', 'firstClear', 'contract', 'discovery'])
+    expect(moments.map((moment) => moment.kind)).toEqual(['level', 'warden', 'boss', 'firstClear', 'contract', 'discovery'])
     expect(moments[0]).toEqual({ kind: 'level', level: 2, points: 4 })
     expect(moments[1]).toEqual({ kind: 'warden', text: 'The Fractured Warden fell. Echo rank 1 is unlocked.' })
     expect(moments[3]).toEqual({ kind: 'firstClear', text: 'Splintered Road: 210 g · 15 scrap · 1 free upgrade' })
@@ -51,9 +51,15 @@ describe('moments between two saves', () => {
     expect(momentsBetween(before, swapped)).toEqual([])
   })
 
+  it('names a Sovereign win as reincarnation unlocked, without the Warden', () => {
+    const before = heroSave()
+    const after = heroSave(() => ({ defeatedEnemyIds: ['sundered-sovereign'] }))
+    expect(momentsBetween(before, after)).toEqual([{ kind: 'boss', text: 'You faced a boss this life. You can now reincarnate.' }])
+  })
+
   it('names a boss loss as reincarnation unlocked', () => {
     const before = heroSave()
     const after = heroSave(() => ({ bossLossThisLife: true }))
-    expect(momentsBetween(before, after)).toEqual([{ kind: 'warden', text: 'You faced a boss this life. You can now reincarnate.' }])
+    expect(momentsBetween(before, after)).toEqual([{ kind: 'boss', text: 'You faced a boss this life. You can now reincarnate.' }])
   })
 })

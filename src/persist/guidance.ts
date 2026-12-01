@@ -39,7 +39,7 @@ export function nextHint(save: SaveData): Hint {
   }
   if (gearGaps(hero.equipment, itemBase).length > 0) return { tab: 'town', text: 'Buy or equip gear for every slot.' }
   const faced = bossFaced(hero)
-  if (faced === 'won') return { tab: 'heroes', text: 'You defeated the Fractured Warden. You can reincarnate on the Heroes tab, or keep climbing.' }
+  if (faced === 'won') return { tab: 'heroes', text: 'You defeated a boss. You can reincarnate on the Heroes tab, or keep going.' }
   if (faced !== null) return { tab: 'heroes', text: 'A boss beat you. You can reincarnate on the Heroes tab, or rebuild and try again.' }
   const next = nextRouteId(save)
   if (next === null) return { tab: 'town', text: 'Visit the Town to repair, take a contract, or craft.' }
