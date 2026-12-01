@@ -1357,6 +1357,77 @@ Picked HP 9x, Power 1.5x (two misses, tied with 8x / 1.3x; 8x / 1.3x misses (a) 
 
 Reading: the Mage and the Cleric are the two ends. The Mage falls from 74% to 0% across the grid while the Cleric stays at 70% or more everywhere and the Assassin at 73% or more, so HP and Power alone cannot give both a 35-65 median and a spread of 50 or less. The lever is something that treats them differently (for example the physical and magical mix of the kit, or the Ward Echo and the pressure separately).
 
+Second tuning round, decided 2026-12-01 (user approved, bounded; the bands and accepted misses are unchanged):
+
+- R1: the phase 2 summon is the Blade Echo only (no Ward Echo); phase 3 pressure stays every 3 s. Prepared rules, seed 1 x 100, a grid starting at HP {9, 10, 10.5, 11} x Power {1.5, 1.6, 1.7}, widened only within HP 8x-13x and Power 1.4x-1.9x and only the way the numbers point.
+- R2, only if no R1 point passes bands (a)-(d) with the accepted misses: at the best R1 point, change the physical/magical damage mix (the school of an existing skill or the filler, or the Armor and Resistance multipliers). At most three variants, each with an HP x Power grid of up to 9 points. No new sim mechanic and no new skill.
+- The chosen point is then measured at every tier and mode, seeds 1-3 x 100, against bands (a)-(g). A miss outside the accepted list stops the step.
+
+Measured 2026-12-01 (second round): band (d) fails at every point and variant that meets (a), and the step is stopped again for a user decision. The numbers in the table above and the summon (both Echoes) are unchanged, in this document and in code. All rows below are without the Ward Echo, prepared rules, seed 1 x 100, wins W/A/R/M/C, with the bands missed among (a) to (d).
+
+R1 (Armor and Resistance 1.5x):
+
+| HP, Power | Wins | Missed |
+| --- | --- | --- |
+| 9x, 1.5x | 98/100/97/9/97 | a, b, c, d |
+| 9x, 1.6x | 86/100/90/1/92 | a, b, c, d |
+| 9x, 1.7x | 50/100/71/0/69 | a, b, d |
+| 10x, 1.5x | 74/100/82/1/92 | a, b, d |
+| 10x, 1.6x | 43/99/66/0/75 | a, b, d |
+| 10x, 1.7x | 10/96/40/0/55 | b, d |
+| 10.5x, 1.5x | 43/100/83/0/89 | a, b, d |
+| 10.5x, 1.6x | 20/98/48/0/68 | b, d |
+| 10.5x, 1.7x | 7/94/35/0/37 | b |
+| 11x, 1.5x | 19/99/57/0/76 | b, d |
+| 11x, 1.6x | 9/96/33/0/47 | a, b |
+| 11x, 1.7x | 2/82/23/0/19 | a, b |
+| Widened 9x, 1.4x | 100/100/100/26/100 | a, c, d |
+| Widened 8x, 1.8x | 81/100/86/0/84 | a, b, d |
+| Widened 8x, 1.9x | 59/100/78/0/77 | a, b, d |
+| Widened 9x, 1.8x | 30/98/66/0/56 | b, d |
+| Widened 12x, 1.4x | 26/100/58/0/88 | b, d |
+| Widened 13x, 1.4x | 7/100/28/0/72 | a, b, d |
+
+No R1 point passes: the Mage reaches 15% only where the median is 85% or more. The point with the fewest missed bands is 10.5x, 1.7x. The Mage takes mostly Physical damage (about 86% of what hits it, Armor 81 against Resistance 226), so R2 moved the mix.
+
+R2 variants 1 and 2 (the filler Magical; Breaking Verdict Magical), each at HP {9.5, 10.5} x Power {1.5, 1.7}: the Mage stays at 0-11% (filler Magical: 47/100/96/9/98, 7/97/67/0/73, 17/100/83/2/89, 0/95/35/0/37; Breaking Verdict Magical: 40/100/96/11/98, 5/97/67/1/73, 11/100/83/1/89, 0/97/35/0/37, in the order 9.5x 1.5x, 9.5x 1.7x, 10.5x 1.5x, 10.5x 1.7x). Neither was taken further.
+
+R2 variant 3 (Armor 2x, Resistance 0.75x) raises the Mage:
+
+| HP, Power | Wins | Missed |
+| --- | --- | --- |
+| 8.5x, 1.5x | 96/100/97/75/100 | a, c |
+| 9x, 1.4x | 94/100/98/85/100 | a, c |
+| 9x, 1.5x | 79/100/88/51/99 | a, c |
+| 9x, 1.6x | 47/100/72/35/98 | a, d |
+| 9.5x, 1.5x | 46/98/71/30/100 | a, d |
+| 8x, 1.8x | 44/99/70/43/98 | a, d |
+| 8x, 1.9x | 24/96/48/16/91 | d |
+| 8.5x, 1.7x | 35/99/68/29/97 | a, d |
+| 9.25x, 1.6x | 34/99/57/26/99 | d |
+
+Best candidate: variant 3 without the Ward Echo at HP 9.25x, Power 1.6x. All tiers and modes, mean of seeds 1-3 x 100:
+
+| Cell | W | A | R | M | C |
+| --- | --- | --- | --- | --- | --- |
+| Just arrived | 1.7 | 64.7 | 10.7 | 0 | 91 |
+| Well prepared | 32 | 98.7 | 57 | 23 | 98.7 |
+| Prepared, blind | 9.3 | 97 | 1.7 | 2.3 | 99.3 |
+| Over-levelled | 95.7 | 100 | 98.7 | 83 | 100 |
+| Prepared median fight, seconds | 103 | 52 | 83 | 85 | 108 |
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| (a) median 35-65 | 57 | pass |
+| (b) every class at least 20 | lowest 23 (Mage) | pass |
+| (c) at most 2 at 85 or more | Assassin, Cleric | pass |
+| (d) spread of W, R, M, C at most 50 | 75.7 (Cleric 98.7, Mage 23) | fail |
+| (e) arrived at most 30 for 3, over at least 75 for 4 | 3 and 5 | pass |
+| (f) rules minus blind at least 5 for 2 | W +22.7, R +55.3, M +20.7 | pass |
+| (g) median fight 60-150 s (record) | Assassin 52, the rest 83-108 | record |
+
+Reading: the Cleric stays above 90% at every variant 3 point while the Mage and Warrior set the lower end, so (d) needs a lever that acts on the Cleric's sustain alone (for example anti-healing or a damage source its defences do not blunt), or an accepted miss for the Cleric in (c) and (d). `--expedition frontier-breach` (band (h)) was not run: the node does not exist.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
