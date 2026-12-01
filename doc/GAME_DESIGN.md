@@ -1318,7 +1318,7 @@ Rewards:
 
 Reincarnation: the Sovereign counts as a boss faced this life. A loss sets `bossLossThisLife`; a win is read from this life's defeated enemies. Remembered Paths and the elite list are unchanged. No save version bump.
 
-Measurement (`--matrix capstone`, rules unless noted; tiers Just arrived level 38, Well prepared level 40 with the Barrens prepared set but Nimble on hands and feet, 3 Healing Draughts and 1 Ward Charm, Over-levelled level 43 as prepared; 12 nodes and quality 124% everywhere; the arrived tier carries 3 Draughts). Pass bands, mean of seeds 1-3 x 100 runs:
+Measurement (`--matrix capstone`, rules unless noted; tiers Just arrived level 38, Well prepared level 40 with the Barrens prepared set but Nimble on hands and feet, 3 Healing Draughts and 1 Ward Charm, Over-levelled level 43 as prepared; 12 nodes and quality 124% everywhere; the arrived tier wears the Barrens prepared set, Staunch included, and carries 3 Draughts). Pass bands, mean of seeds 1-3 x 100 runs:
 
 - (a) The median of the five prepared win rates is 35-65%.
 - (b) Every class is at least 20% prepared.
