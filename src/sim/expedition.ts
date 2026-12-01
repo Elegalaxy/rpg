@@ -127,6 +127,7 @@ export const EXPEDITION_IDS = [
   'rift-hollows',
   'cinder-scar',
   'bloodthorn-barrens',
+  'frontier-breach',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 

@@ -12,4 +12,5 @@ export const NODE_POSITIONS: { readonly [id: string]: { x: number; y: number } }
   'rift-hollows': { x: 360, y: 290 },
   'cinder-scar': { x: 500, y: 270 },
   'bloodthorn-barrens': { x: 430, y: 205 },
+  'frontier-breach': { x: 505, y: 180 },
 }

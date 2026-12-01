@@ -127,7 +127,7 @@ describe('unlocking ranks and the loss flag', () => {
     const lost = { ...fresh, heroes: fresh.heroes.map((h) => ({ ...h, bossLossThisLife: true })) }
     expect(bossFaced(hero(lost))).toBe('lost')
     expect(reincarnationBlock(lost, hero(lost))).toBeNull()
-    expect(bossFaced({ bossLossThisLife: true, echoRank: 2 })).toBe('both')
+    expect(bossFaced({ bossLossThisLife: true, echoRank: 2, defeatedEnemyIds: [] })).toBe('both')
     expect(outcomeSummary(winWarden(fresh, 0).expedition!).lines).toContain('You defeated a boss this life. You can now reincarnate.')
   })
 

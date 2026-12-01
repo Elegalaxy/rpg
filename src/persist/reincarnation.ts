@@ -21,6 +21,8 @@ export const MASTERY_XP_PER_RANK = 0.02
 
 export const ELITE_BONUS = 3
 export const BOSS_BONUS = 20
+/** Legacy for the first defeat of the Sundered Sovereign, the Frontier capstone boss (Step 14.7). */
+export const SOVEREIGN_BONUS = 30
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
@@ -98,6 +100,7 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('emberwrought-tyrant')) add('elite:emberwrought-tyrant', 'First defeat of the Emberwrought Tyrant', ELITE_BONUS)
   if (reached('briar-matriarch')) add('elite:briar-matriarch', 'First defeat of the Briar Matriarch', ELITE_BONUS)
   if (reached('fractured-warden')) add('boss:fractured-warden', 'First defeat of the Fractured Warden', BOSS_BONUS)
+  if (reached('sundered-sovereign')) add('boss:sundered-sovereign', 'First defeat of the Sundered Sovereign', SOVEREIGN_BONUS)
   for (const nodeId of LEGACY_ZONES) {
     // Reads firstClearIds (paid on a safe return), not clearedNodeIds, so a defeated run cannot bank it early.
     if ((hero.firstClearIds ?? []).includes(nodeId)) add(`zone:${nodeId}`, `First clear of the ${nodes[nodeId]?.name ?? nodeId}`, ZONE_CLEAR_BONUS)
@@ -124,12 +127,13 @@ export function legacyPreview(hero: SavedHero): LegacyPreview {
 export type BossFaced = 'lost' | 'won' | 'both' | null
 
 /**
- * How the hero has faced a boss this life (Step 13.27). A loss sets `bossLossThisLife`. A Fractured Warden
- * victory raises `echoRank` above 0 (reincarnation resets both), so no extra saved field is needed.
+ * How the hero has faced a boss this life (Step 13.27, 14.7). A loss to either boss sets `bossLossThisLife`. A
+ * Fractured Warden victory raises `echoRank` above 0, and a Sundered Sovereign victory is in this life's defeated
+ * enemies (reincarnation resets all three), so no extra saved field is needed.
  */
-export function bossFaced(hero: Pick<SavedHero, 'bossLossThisLife' | 'echoRank'>): BossFaced {
+export function bossFaced(hero: Pick<SavedHero, 'bossLossThisLife' | 'echoRank' | 'defeatedEnemyIds'>): BossFaced {
   const lost = hero.bossLossThisLife
-  const won = hero.echoRank > 0
+  const won = hero.echoRank > 0 || hero.defeatedEnemyIds.includes('sundered-sovereign')
   return lost && won ? 'both' : lost ? 'lost' : won ? 'won' : null
 }
 

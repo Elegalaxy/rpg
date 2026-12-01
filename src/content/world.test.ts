@@ -18,11 +18,11 @@ import {
 
 describe('Fractured Frontier content', () => {
   it('has the nine decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'greyhaven', 'rift-hollows', 'splintered-road', 'withered-grove'])
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'greyhaven', 'rift-hollows', 'splintered-road', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(9)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(10)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {

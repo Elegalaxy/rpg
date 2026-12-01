@@ -66,6 +66,7 @@ export const DROWNED_CAUSEWAY_NODE = 'drowned-causeway'
 export const RIFT_HOLLOWS_NODE = 'rift-hollows'
 export const CINDER_SCAR_NODE = 'cinder-scar'
 export const BLOODTHORN_BARRENS_NODE = 'bloodthorn-barrens'
+export const FRONTIER_BREACH_NODE = 'frontier-breach'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -165,6 +166,16 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     bossRevealedOn: 'arrival',
     discoveryId: 'node:fracture-gate',
   },
+  [FRONTIER_BREACH_NODE]: {
+    id: FRONTIER_BREACH_NODE,
+    name: 'The Frontier Breach',
+    kind: 'fracture',
+    levels: { min: 38, max: 40 },
+    encounterIds: ['sundered-sovereign'],
+    gate: { defeatedEnemyIds: ['briar-matriarch'] },
+    bossRevealedOn: 'arrival',
+    discoveryId: 'node:frontier-breach',
+  },
 }
 
 export const legs: readonly Leg[] = [
@@ -177,6 +188,7 @@ export const legs: readonly Leg[] = [
   { from: SPLINTERED_ROAD_NODE, to: RIFT_HOLLOWS_NODE, travelMs: LEG_TRAVEL_MS },
   { from: SPLINTERED_ROAD_NODE, to: CINDER_SCAR_NODE, travelMs: LEG_TRAVEL_MS },
   { from: SPLINTERED_ROAD_NODE, to: BLOODTHORN_BARRENS_NODE, travelMs: LEG_TRAVEL_MS },
+  { from: BLOODTHORN_BARRENS_NODE, to: FRONTIER_BREACH_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -225,6 +237,11 @@ export const routes: { readonly [id: string]: Route } = {
     id: 'bloodthorn-barrens',
     name: 'Road to the Bloodthorn Barrens',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, BLOODTHORN_BARRENS_NODE],
+  },
+  'frontier-breach': {
+    id: 'frontier-breach',
+    name: 'Road to the Frontier Breach',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, BLOODTHORN_BARRENS_NODE, FRONTIER_BREACH_NODE],
   },
 }
 

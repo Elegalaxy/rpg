@@ -1431,6 +1431,8 @@ Best candidate: variant 3 without the Ward Echo at HP 9.25x, Power 1.6x. All tie
 
 Reading: the Cleric stays above 90% at every variant 3 point while the Mage and Warrior set the lower end, so (d) needs a lever that acts on the Cleric's sustain alone (for example anti-healing or a damage source its defences do not blunt), or an accepted miss for the Cleric in (c) and (d). `--expedition frontier-breach` (band (h)) was not run in this round: the node did not exist yet.
 
+Band (h), measured 2026-12-01 with the node in place: `--expedition frontier-breach` seeds 1 to 5 run cleanly and 0 of 5 reach the boss. All five end at the first Barrens fight (four retreats, one defeat), because the command's reference hero is capped at level 20; the fight itself is measured by `--matrix capstone`.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
