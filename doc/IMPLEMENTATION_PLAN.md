@@ -1706,6 +1706,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (reference, warden, barrens, elites at seed 1 x 100) byte-identical to origin/main.
 - Progress:
   - 2026-12-01: P1 done (docs).
+  - 2026-12-01: P2 done: Sovereign skills, `sunderedSovereign` and the `sundered-sovereign` encounter (not on the map), Echo definitions allow levels 20-40 (the summon level check needs it); tests in `content/capstone.test.ts`.
 
 ## 8. Risks, and what would reveal them early
 

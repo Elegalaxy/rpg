@@ -611,6 +611,9 @@ export const bladeEcho: EnemyDef = {
   id: 'blade-echo',
   name: 'Blade Echo',
   level: 20,
+  // The Sundered Sovereign summons it at level 40 (Step 14.7).
+  levelMin: 20,
+  levelMax: 40,
   archetype: 'standard',
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
@@ -667,6 +670,9 @@ export const wardEcho: EnemyDef = {
   id: 'ward-echo',
   name: 'Ward Echo',
   level: 20,
+  // The Sundered Sovereign summons it at level 40 (Step 14.7).
+  levelMin: 20,
+  levelMax: 40,
   archetype: 'standard',
   school: 'magical',
   filler: { school: 'magical', coefficient: 1 },
@@ -1318,6 +1324,145 @@ export const briarMatriarch: EnemyDef = {
   drop: { materialId: 'bloodstone', baseQuantity: 10 },
 }
 
+const breakingVerdict: EnemySkillDef = {
+  id: 'breaking-verdict',
+  name: 'Breaking Verdict',
+  coefficient: 2.2,
+  school: 'physical',
+  cooldownSeconds: 8,
+  telegraphMs: 2000,
+  tag: 'breaking-verdict',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+}
+
+const sunderedMantle: EnemySkillDef = {
+  id: 'sundered-mantle',
+  name: 'Sundered Mantle',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'sundered-mantle',
+  tags: ['defense'],
+  canCrit: false,
+  phases: [1],
+  effects: [{ kind: 'defenseBonus', multiplier: 1.5, durationSeconds: 4 }],
+}
+
+const breachLance: EnemySkillDef = {
+  id: 'breach-lance',
+  name: 'Breach Lance',
+  coefficient: 1.5,
+  school: 'magical',
+  cooldownSeconds: 7,
+  telegraphMs: 1500,
+  tag: 'breach-lance',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [2],
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 1.5 }],
+}
+
+const breachPulse: EnemySkillDef = {
+  id: 'breach-pulse',
+  name: 'Breach Pulse',
+  coefficient: 1.2,
+  school: 'magical',
+  cooldownSeconds: 6,
+  telegraphMs: 1500,
+  tag: 'breach-pulse',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [3],
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.2 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+}
+
+/** The Court of Echoes: the Warden's two Echoes at level 40, built from the Sovereign's stats with the Warden's fractions. */
+const summonSovereignCourt: EnemySkillDef = {
+  id: 'summon-sovereign-court',
+  name: 'Call the Court',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  tag: 'summon-court',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'phase',
+  phase: 2,
+  effects: [
+    {
+      kind: 'summon',
+      enemyId: 'blade-echo',
+      level: 40,
+      fromSummoner: {
+        hpFraction: 0.15,
+        armorFraction: 0.75,
+        resistanceFraction: 0.75,
+        powerFraction: 0.7,
+        actionTime: 1.65,
+      },
+    },
+    {
+      kind: 'summon',
+      enemyId: 'ward-echo',
+      level: 40,
+      fromSummoner: {
+        hpFraction: 0.15,
+        armorFraction: 0.75,
+        resistanceFraction: 0.75,
+        powerFraction: 0.5,
+        actionTime: 2.2,
+      },
+      anchorMaxHp: true,
+    },
+  ],
+}
+
+/**
+ * Level 40 Frontier capstone boss (Step 14.7), without Echo ranks. Sovereign Strike is the 100% Physical filler. Phase 3's
+ * pressure is its only enrage. Drops 12 bloodstone. Numbers in GAME_DESIGN "Frontier capstone".
+ */
+export const sunderedSovereign: EnemyDef = {
+  id: 'sundered-sovereign',
+  name: 'Sundered Sovereign',
+  level: 40,
+  archetype: 'standard',
+  boss: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 1 },
+  overrides: {
+    hpMultiplier: 9,
+    powerMultiplier: 1.4,
+    armorMultiplier: 1.5,
+    resistanceMultiplier: 1.5,
+    accuracy: 60,
+    evasion: 35,
+    consistency: 50,
+    actionTime: 2.2,
+  },
+  traitIds: [BOSS_PHASES_TRAIT],
+  phases: [
+    { phase: 1, name: 'Crowned' },
+    { phase: 2, name: 'Court of Echoes', atOrBelowHpFraction: 0.7 },
+    {
+      phase: 3,
+      name: 'Unbound',
+      atOrBelowHpFraction: 0.35,
+      pressureIntervalMs: 3000,
+      pressureMaxStacks: 10,
+      pressurePower: 1.1,
+      pressureDefense: 0.95,
+      pressureActionSpeed: 1.05,
+    },
+  ],
+  skills: [breakingVerdict, sunderedMantle, breachLance, breachPulse, summonSovereignCourt],
+  drop: { materialId: 'bloodstone', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -1350,4 +1495,5 @@ export const enemies: { [id: string]: EnemyDef } = {
   [venomhideCrawler.id]: venomhideCrawler,
   [thornwitch.id]: thornwitch,
   [briarMatriarch.id]: briarMatriarch,
+  [sunderedSovereign.id]: sunderedSovereign,
 }

@@ -310,6 +310,13 @@ export const matriarchEncounter: EncounterDef = {
   members: [{ enemyId: 'briar-matriarch', slot: 0, level: 38 }],
 }
 
+/** The Frontier capstone boss, level 40. */
+export const sovereignEncounter: EncounterDef = {
+  id: 'sundered-sovereign',
+  name: 'Sundered Sovereign',
+  members: [{ enemyId: 'sundered-sovereign', slot: 0, level: 40 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -342,6 +349,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [barrensMixed.id]: barrensMixed,
   [barrensDeep.id]: barrensDeep,
   [matriarchEncounter.id]: matriarchEncounter,
+  [sovereignEncounter.id]: sovereignEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

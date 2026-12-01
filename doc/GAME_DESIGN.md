@@ -1305,7 +1305,7 @@ Boss: Sundered Sovereign (`sundered-sovereign`), level 40. A boss without Echo r
 
 - Sovereign Strike fills ordinary action gaps: 100% Physical Power.
 - Phase 1, Crowned (100%-70% HP): Breaking Verdict (2.0 s telegraph, 220% Physical Power, can critically hit, 8 s cooldown, every phase) and Sundered Mantle (Armor and Resistance x1.5 for 4 s, 10 s cooldown, phase 1 only).
-- Phase 2, Court of Echoes (70%-35%): on entry it summons one Blade Echo and one Ward Echo at level 40 with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70% and 50%, action times 1.65 s and 2.2 s; the Ward Echo's barrier and heal use the Sovereign's maximum HP). Breach Lance (1.5 s telegraph, 150% Magical Power, 7 s cooldown, phase 2 only).
+- Phase 2, Court of Echoes (70%-35%): on entry it summons one Blade Echo and one Ward Echo at level 40 with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70% and 50%, action times 1.65 s and 2.2 s; the Ward Echo's barrier and heal use the Sovereign's maximum HP). No new enemy definitions: the two Echo definitions now allow levels 20-40. Breach Lance (1.5 s telegraph, 150% Magical Power, 7 s cooldown, phase 2 only).
 - Phase 3, Unbound (below 35%): pressure every 3 s up to 10 stacks with the Warden's per-stack numbers (this is the enrage; there is no time pressure). Breach Pulse (1.5 s telegraph, 120% Magical Power, one Chill, 6 s cooldown, phase 3 only). Breaking Verdict stays; surviving Echoes stay.
 - No Bleed or Poison.
 - Drops 12 bloodstone (range 10-15). Gold uses the boss rate (level x 3). Standard XP.
