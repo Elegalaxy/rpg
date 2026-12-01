@@ -1285,7 +1285,9 @@ Guards (final, 2026-11-24): against a fresh baseline taken on the tree before th
 
 ### Frontier capstone (Step 14.7)
 
-Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.8). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. All numbers are proposals; the measurement gates decide them.
+Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.8). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. The numbers below are the shipped ones; the measurement history follows them.
+
+Shipped 2026-12-01 (user approved): the best candidate of the second tuning round (no Ward Echo in the phase 2 summon, HP 9.25x, Power 1.6x, Armor 2x, Resistance 0.75x, phase 3 pressure every 3 s). Band (d) is accepted as a recorded exception: the mean of seeds 1-3 x 100 prepared is 32 / 98.7 / 57 / 23 / 98.7 (W/A/R/M/C), a spread of 75.7 against the bound of 50; every other band passes. A later Cleric and Assassin balance pass is a follow-up, outside Step 14.7. No further tuning in this step.
 
 World:
 
@@ -1295,18 +1297,19 @@ World:
 
 Boss: Sundered Sovereign (`sundered-sovereign`), level 40. A boss without Echo ranks, standard archetype.
 
-| Stat | Start value | Tuning range |
+| Stat | Shipped value | First proposal (tuning range) |
 | --- | --- | --- |
-| HP | 9x Standard (7,920) | 8x-10.5x |
-| Power | 1.4x (67) | 1.3x-1.5x |
-| Armor and Resistance | 1.5x (128) | fixed |
-| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed |
-| Base action time | 2.2 s | fixed |
+| HP | 9.25x Standard (8,140) | 9x (8x-10.5x) |
+| Power | 1.6x (77) | 1.4x (1.3x-1.5x) |
+| Armor | 2x (170) | 1.5x |
+| Resistance | 0.75x (64) | 1.5x |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | same |
+| Base action time | 2.2 s | same |
 
 - Sovereign Strike fills ordinary action gaps: 100% Physical Power.
 - Phase 1, Crowned (100%-70% HP): Breaking Verdict (2.0 s telegraph, 220% Physical Power, can critically hit, 8 s cooldown, every phase) and Sundered Mantle (Armor and Resistance x1.5 for 4 s, 10 s cooldown, phase 1 only).
-- Phase 2, Court of Echoes (70%-35%): on entry it summons one Blade Echo and one Ward Echo at level 40 with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70% and 50%, action times 1.65 s and 2.2 s; the Ward Echo's barrier and heal use the Sovereign's maximum HP). No new enemy definitions: the two Echo definitions now allow levels 20-40. Breach Lance (1.5 s telegraph, 150% Magical Power, 7 s cooldown, phase 2 only).
-- Phase 3, Unbound (below 35%): pressure every 3 s up to 10 stacks with the Warden's per-stack numbers (this is the enrage; there is no time pressure). Breach Pulse (1.5 s telegraph, 120% Magical Power, one Chill, 6 s cooldown, phase 3 only). Breaking Verdict stays; surviving Echoes stay.
+- Phase 2, Court of Echoes (70%-35%): on entry it summons one Blade Echo at level 40 with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70%, action time 1.65 s). No Ward Echo (it was in the first proposal and was removed in the second tuning round). No new enemy definition: the Blade Echo definition now allows levels 20-40. Breach Lance (1.5 s telegraph, 150% Magical Power, 7 s cooldown, phase 2 only).
+- Phase 3, Unbound (below 35%): pressure every 3 s up to 10 stacks with the Warden's per-stack numbers (this is the enrage; there is no time pressure). Breach Pulse (1.5 s telegraph, 120% Magical Power, one Chill, 6 s cooldown, phase 3 only). Breaking Verdict stays; a surviving Blade Echo stays.
 - No Bleed or Poison.
 - Drops 12 bloodstone (range 10-15). Gold uses the boss rate (level x 3). Standard XP.
 
@@ -1333,7 +1336,7 @@ Accepted misses (recorded, not a stall): the Assassin at 85% or more; one class 
 
 Tuning order if a band fails: seed 1 x 100 prepared rules over HP {8, 9, 10} x Power {1.3, 1.4, 1.5}, pick the fewest misses, then at most two fallbacks (phase 3 pressure every 4 s; then no Ward Echo in the summon), then seeds 1-3 once. A miss outside the accepted list after that stops the step; no band is loosened.
 
-Measured 2026-12-01 (Step 14.7 P4, seed 1 x 100): the gates fail and the step is stopped for a user decision. The numbers in the table above are unchanged, in this document and in code.
+Measured 2026-12-01 (Step 14.7 P4, seed 1 x 100, at the first proposal: HP 9x, Power 1.4x, Armor and Resistance 1.5x, both Echoes): the gates failed and the step stopped for a user decision.
 
 Proposed numbers (HP 9x, Power 1.4x), wins:
 
@@ -1363,7 +1366,7 @@ Second tuning round, decided 2026-12-01 (user approved, bounded; the bands and a
 - R2, only if no R1 point passes bands (a)-(d) with the accepted misses: at the best R1 point, change the physical/magical damage mix (the school of an existing skill or the filler, or the Armor and Resistance multipliers). At most three variants, each with an HP x Power grid of up to 9 points. No new sim mechanic and no new skill.
 - The chosen point is then measured at every tier and mode, seeds 1-3 x 100, against bands (a)-(g). A miss outside the accepted list stops the step.
 
-Measured 2026-12-01 (second round): band (d) fails at every point and variant that meets (a), and the step is stopped again for a user decision. The numbers in the table above and the summon (both Echoes) are unchanged, in this document and in code. All rows below are without the Ward Echo, prepared rules, seed 1 x 100, wins W/A/R/M/C, with the bands missed among (a) to (d).
+Measured 2026-12-01 (second round): band (d) fails at every point and variant that meets (a), and the step stopped again for a user decision (answered by the shipped numbers above). All rows below are without the Ward Echo, prepared rules, seed 1 x 100, wins W/A/R/M/C, with the bands missed among (a) to (d).
 
 R1 (Armor and Resistance 1.5x):
 
@@ -1426,7 +1429,7 @@ Best candidate: variant 3 without the Ward Echo at HP 9.25x, Power 1.6x. All tie
 | (f) rules minus blind at least 5 for 2 | W +22.7, R +55.3, M +20.7 | pass |
 | (g) median fight 60-150 s (record) | Assassin 52, the rest 83-108 | record |
 
-Reading: the Cleric stays above 90% at every variant 3 point while the Mage and Warrior set the lower end, so (d) needs a lever that acts on the Cleric's sustain alone (for example anti-healing or a damage source its defences do not blunt), or an accepted miss for the Cleric in (c) and (d). `--expedition frontier-breach` (band (h)) was not run: the node does not exist.
+Reading: the Cleric stays above 90% at every variant 3 point while the Mage and Warrior set the lower end, so (d) needs a lever that acts on the Cleric's sustain alone (for example anti-healing or a damage source its defences do not blunt), or an accepted miss for the Cleric in (c) and (d). `--expedition frontier-breach` (band (h)) was not run in this round: the node did not exist yet.
 
 ### Events
 

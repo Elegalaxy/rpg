@@ -670,9 +670,6 @@ export const wardEcho: EnemyDef = {
   id: 'ward-echo',
   name: 'Ward Echo',
   level: 20,
-  // The Sundered Sovereign summons it at level 40 (Step 14.7).
-  levelMin: 20,
-  levelMax: 40,
   archetype: 'standard',
   school: 'magical',
   filler: { school: 'magical', coefficient: 1 },
@@ -1381,7 +1378,7 @@ const breachPulse: EnemySkillDef = {
   ],
 }
 
-/** The Court of Echoes: the Warden's two Echoes at level 40, built from the Sovereign's stats with the Warden's fractions. */
+/** The Court of Echoes: one Blade Echo at level 40, built from the Sovereign's stats with the Warden's fractions. */
 const summonSovereignCourt: EnemySkillDef = {
   id: 'summon-sovereign-court',
   name: 'Call the Court',
@@ -1406,19 +1403,6 @@ const summonSovereignCourt: EnemySkillDef = {
         actionTime: 1.65,
       },
     },
-    {
-      kind: 'summon',
-      enemyId: 'ward-echo',
-      level: 40,
-      fromSummoner: {
-        hpFraction: 0.15,
-        armorFraction: 0.75,
-        resistanceFraction: 0.75,
-        powerFraction: 0.5,
-        actionTime: 2.2,
-      },
-      anchorMaxHp: true,
-    },
   ],
 }
 
@@ -1435,10 +1419,10 @@ export const sunderedSovereign: EnemyDef = {
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
   overrides: {
-    hpMultiplier: 9,
-    powerMultiplier: 1.4,
-    armorMultiplier: 1.5,
-    resistanceMultiplier: 1.5,
+    hpMultiplier: 9.25,
+    powerMultiplier: 1.6,
+    armorMultiplier: 2,
+    resistanceMultiplier: 0.75,
     accuracy: 60,
     evasion: 35,
     consistency: 50,

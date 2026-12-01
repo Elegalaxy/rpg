@@ -49,7 +49,7 @@ describe('Sundered Sovereign', () => {
   it('has the designed stats at level 40', () => {
     const stats = deriveEnemyStats({ level: 40, archetype: 'standard', overrides: sunderedSovereign.overrides })
     expect([stats.maxHp, stats.power, stats.armor, stats.resistance, stats.accuracy, stats.evasion, stats.consistency, stats.actionTime]).toEqual([
-      7920, 67, 128, 128, 60, 35, 50, 2.2,
+      8140, 77, 170, 64, 60, 35, 50, 2.2,
     ])
   })
 
@@ -73,20 +73,19 @@ describe('Sundered Sovereign', () => {
     ])
   })
 
-  it('summons a level-40 Blade Echo and Ward Echo built from its own stats at 70%', () => {
+  it('summons one level-40 Blade Echo, and no Ward Echo, built from its own stats at 70%', () => {
     const { state, defs } = open()
     dropTo(state, defs, 0.69)
     const boss = state.enemies[0]!
     expect(boss.bossPhase).toBe(2)
     const court = state.enemies.slice(1)
     expect(court.map((actor) => [actor.defId, actor.level, actor.maxHp, actor.armor, actor.resistance, actor.power, actor.actionTimeMs])).toEqual([
-      ['blade-echo', 40, 1188, 96, 96, 47, 1650],
-      ['ward-echo', 40, 1188, 96, 96, 34, 2200],
+      ['blade-echo', 40, 1221, 128, 48, 54, 1650],
     ])
     dropTo(state, defs, 0.34)
     expect(boss.bossPhase).toBe(3)
     expect(boss.pressureMaxStacks).toBe(10)
     expect(boss.pressureIntervalMs).toBe(3000)
-    expect(state.enemies).toHaveLength(3)
+    expect(state.enemies).toHaveLength(2)
   })
 })

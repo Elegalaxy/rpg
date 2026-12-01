@@ -1699,7 +1699,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-11-28: P7 done: plan closed, changelog lines moved under `## 0.25.0 · 2026-11-28 · Elite uniques`, HANDOFF rewritten.
 
 ### Step 14.7: Frontier capstone boss
-- Status: `blocked` (P1-P3 done; both P4 tuning rounds fail band (d); P5-P7 not started; needs a user decision)
+- Status: `in progress` (P1-P4 done; shipped numbers decided 2026-12-01 with band (d) as a recorded exception; P5-P7 open)
 - Depends on: 14.6
 - Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.8). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
 - Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
@@ -1710,6 +1710,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P3 done: `harness/capstone.ts` and `--matrix capstone` (filters `--classes`, `--tiers`, `--modes`). Just arrived wears the Barrens prepared set (the previous zone's kit, Staunch on hands and feet); the plan left its modifiers open.
   - 2026-12-01: P4 BLOCKED (stop and report): seed 1 x 100. Proposed numbers give prepared 84 / 98 / 66 / 5 / 97 (W/A/R/M/C). The HP x Power grid has no passing point; the best (9x, 1.5x: 56 / 97 / 46 / 1 / 95) misses (b) Mage and (d) spread 94; both fallbacks fail (details in GAME_DESIGN "Frontier capstone"). No number changed in code. The Warden guard (seed 1 x 100) is byte-identical to the pre-step run; reference, barrens and elites were captured before P2 and not rerun. The Sovereign is not on the map.
   - 2026-12-01: P4 second round BLOCKED (stop and report; rounds R1 and R2 as recorded in GAME_DESIGN "Frontier capstone"). R1 (no Ward Echo): no point passes (a)-(d), the Mage reaches 15% only where the median is 85% or more. R2: filler or Breaking Verdict Magical do not lift the Mage; Armor 2x with Resistance 0.75x does. Best candidate (that variant, no Ward Echo, HP 9.25x, Power 1.6x, seeds 1-3 x 100): prepared 32 / 98.7 / 57 / 23 / 98.7; bands (a), (b), (c), (e), (f) pass, (d) fails (spread 75.7 against 50, the Cleric at the top). No number changed in code.
+  - 2026-12-01: P4 closed by user decision: the best candidate ships (no Ward Echo, HP 9.25x, Power 1.6x, Armor 2x, Resistance 0.75x), band (d) accepted as a recorded exception; a Cleric and Assassin balance pass is a follow-up. Numbers applied in GAME_DESIGN and code; `--matrix capstone` seed 1 x 100 prepared rules reproduces 34 / 99 / 57 / 26 / 99.
 
 ## 8. Risks, and what would reveal them early
 
