@@ -13,6 +13,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: design and plan for the Frontier capstone boss (Step 14.7).
 - Tech: the Sundered Sovereign enemy and its fight are defined, not yet on the map (Step 14.7).
 - Tech: a balance measurement for the Sundered Sovereign fight (Step 14.7).
+- Tech: the first tuning round for the Sundered Sovereign is recorded; the fight stays off the map until its balance is decided (Step 14.7).
 
 ## 0.25.0 · 2026-11-28 · Elite uniques
 - Fixed: a curse kept from an earlier life no longer blocks Start before Cursebound is learned again.

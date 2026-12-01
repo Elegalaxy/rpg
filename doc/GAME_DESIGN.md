@@ -1333,6 +1333,30 @@ Accepted misses (recorded, not a stall): the Assassin at 85% or more; one class 
 
 Tuning order if a band fails: seed 1 x 100 prepared rules over HP {8, 9, 10} x Power {1.3, 1.4, 1.5}, pick the fewest misses, then at most two fallbacks (phase 3 pressure every 4 s; then no Ward Echo in the summon), then seeds 1-3 once. A miss outside the accepted list after that stops the step; no band is loosened.
 
+Measured 2026-12-01 (Step 14.7 P4, seed 1 x 100): the gates fail and the step is stopped for a user decision. The numbers in the table above are unchanged, in this document and in code.
+
+Proposed numbers (HP 9x, Power 1.4x), wins:
+
+| Cell | W | A | R | M | C |
+| --- | --- | --- | --- | --- | --- |
+| Just arrived | 32 | 63 | 14 | 0 | 95 |
+| Well prepared | 84 | 98 | 66 | 5 | 97 |
+| Prepared, blind | 50 | 97 | 1 | 0 | 100 |
+| Over-levelled | 100 | 100 | 98 | 66 | 100 |
+| Prepared median fight, seconds | 116 | 62 | 96 | 110 | 159 |
+
+Grid, prepared rules, wins W/A/R/M/C, with the bands missed among (a) to (d):
+
+| HP \ Power | 1.3x | 1.4x | 1.5x |
+| --- | --- | --- | --- |
+| 8x | 100/100/96/74/100 (a, c) | 99/100/89/46/100 (a, c, d) | 95/100/81/13/98 (a, b, c, d) |
+| 9x | 98/100/93/27/100 (a, c, d) | 84/98/66/5/97 (a, b, d) | 56/97/46/1/95 (b, d) |
+| 10x | 75/100/62/2/100 (a, b, d) | 32/96/33/0/95 (a, b, d) | 16/73/10/0/70 (a, b, d) |
+
+Picked HP 9x, Power 1.5x (two misses, tied with 8x / 1.3x; 8x / 1.3x misses (a) and (c), which the easing fallbacks could not repair). Fallbacks at that point: pressure every 4 s gives 88/98/54/5/99 (a, b, c, d); the same without the Ward Echo gives 99/100/97/58/100 (a, c). Neither passes. Seeds 2 and 3 were not run, since no candidate was near a pass.
+
+Reading: the Mage and the Cleric are the two ends. The Mage falls from 74% to 0% across the grid while the Cleric stays at 70% or more everywhere and the Assassin at 73% or more, so HP and Power alone cannot give both a 35-65 median and a spread of 50 or less. The lever is something that treats them differently (for example the physical and magical mix of the kit, or the Ward Echo and the pressure separately).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

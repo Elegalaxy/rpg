@@ -1699,7 +1699,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-11-28: P7 done: plan closed, changelog lines moved under `## 0.25.0 · 2026-11-28 · Elite uniques`, HANDOFF rewritten.
 
 ### Step 14.7: Frontier capstone boss
-- Status: `in progress`
+- Status: `blocked` (P1-P3 done; P4 tuning fails bands outside the accepted list; P5-P7 not started; needs a user decision)
 - Depends on: 14.6
 - Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.8). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
 - Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
@@ -1708,6 +1708,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P1 done (docs).
   - 2026-12-01: P2 done: Sovereign skills, `sunderedSovereign` and the `sundered-sovereign` encounter (not on the map), Echo definitions allow levels 20-40 (the summon level check needs it); tests in `content/capstone.test.ts`.
   - 2026-12-01: P3 done: `harness/capstone.ts` and `--matrix capstone` (filters `--classes`, `--tiers`, `--modes`). Just arrived wears the Barrens prepared set (the previous zone's kit, Staunch on hands and feet); the plan left its modifiers open.
+  - 2026-12-01: P4 BLOCKED (stop and report): seed 1 x 100. Proposed numbers give prepared 84 / 98 / 66 / 5 / 97 (W/A/R/M/C). The HP x Power grid has no passing point; the best (9x, 1.5x: 56 / 97 / 46 / 1 / 95) misses (b) Mage and (d) spread 94; both fallbacks fail (details in GAME_DESIGN "Frontier capstone"). No number changed in code. The Warden guard (seed 1 x 100) is byte-identical to the pre-step run; reference, barrens and elites were captured before P2 and not rerun. The Sovereign is not on the map.
 
 ## 8. Risks, and what would reveal them early
 
