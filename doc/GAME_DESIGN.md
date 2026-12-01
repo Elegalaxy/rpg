@@ -566,6 +566,8 @@ The chosen major keystone cannot change until reincarnation.
 
 ### First playable region: Fractured Frontier
 
+The Frontier ends at the Frontier Breach capstone (Step 14.7, below).
+
 Greyhaven is a strained but functional frontier outpost that is slowly being isolated by the spreading fracture.
 
 The three-zone route:
@@ -1281,6 +1283,56 @@ How the choice was made (seed-1 prepared rules, wins W/A/R/M/C): Poison and Blee
 
 Guards (final, 2026-11-24): against a fresh baseline taken on the tree before the Antidote and Matriarch changes, seed 1 x 100, stdout minus the timing line, `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `built`, `telegraph` and `late` are byte-identical, and `--matrix elites` differs only in the `matriarch` rows. `--expedition bloodthorn-barrens` seeds 1 to 5 run cleanly (checked earlier in the step).
 
+### Frontier capstone (Step 14.7)
+
+Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.8). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. All numbers are proposals; the measurement gates decide them.
+
+World:
+
+- Node The Frontier Breach (`frontier-breach`), kind fracture, levels 38-40, no resource node, one new leg from the Bloodthorn Barrens (same travel time as the other legs). The boss is revealed on arrival. Map position about {505, 180}.
+- Route `frontier-breach`: Greyhaven, Splintered Road, Bloodthorn Barrens, The Frontier Breach. The fixed fights of the earlier nodes (the Barrens ones, the Matriarch included) come first, as the Grove and Rootmaw fights do on a Warden route.
+- Gate: the Briar Matriarch defeated this life (a fracture gate reads this life only). The node is discovered through its leg once the Barrens are cleared.
+
+Boss: Sundered Sovereign (`sundered-sovereign`), level 40. A boss without Echo ranks, standard archetype.
+
+| Stat | Start value | Tuning range |
+| --- | --- | --- |
+| HP | 9x Standard (7,920) | 8x-10.5x |
+| Power | 1.4x (67) | 1.3x-1.5x |
+| Armor and Resistance | 1.5x (128) | fixed |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed |
+| Base action time | 2.2 s | fixed |
+
+- Sovereign Strike fills ordinary action gaps: 100% Physical Power.
+- Phase 1, Crowned (100%-70% HP): Breaking Verdict (2.0 s telegraph, 220% Physical Power, can critically hit, 8 s cooldown, every phase) and Sundered Mantle (Armor and Resistance x1.5 for 4 s, 10 s cooldown, phase 1 only).
+- Phase 2, Court of Echoes (70%-35%): on entry it summons one Blade Echo and one Ward Echo at level 40 with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70% and 50%, action times 1.65 s and 2.2 s; the Ward Echo's barrier and heal use the Sovereign's maximum HP). Breach Lance (1.5 s telegraph, 150% Magical Power, 7 s cooldown, phase 2 only).
+- Phase 3, Unbound (below 35%): pressure every 3 s up to 10 stacks with the Warden's per-stack numbers (this is the enrage; there is no time pressure). Breach Pulse (1.5 s telegraph, 120% Magical Power, one Chill, 6 s cooldown, phase 3 only). Breaking Verdict stays; surviving Echoes stay.
+- No Bleed or Poison.
+- Drops 12 bloodstone (range 10-15). Gold uses the boss rate (level x 3). Standard XP.
+
+Rewards:
+
+- First clear (automatic, the first-clear table): 30 x 40 = 1,200 gold and 1 free upgrade. Gold only.
+- Legacy: a one-time +30 (range 20-40) for the first defeat (`boss:sundered-sovereign`).
+- No Echo-like ranks and no unique item.
+
+Reincarnation: the Sovereign counts as a boss faced this life. A loss sets `bossLossThisLife`; a win is read from this life's defeated enemies. Remembered Paths and the elite list are unchanged. No save version bump.
+
+Measurement (`--matrix capstone`, rules unless noted; tiers Just arrived level 38, Well prepared level 40 with the Barrens prepared set but Nimble on hands and feet, 3 Healing Draughts and 1 Ward Charm, Over-levelled level 43 as prepared; 12 nodes and quality 124% everywhere; the arrived tier carries 3 Draughts). Pass bands, mean of seeds 1-3 x 100 runs:
+
+- (a) The median of the five prepared win rates is 35-65%.
+- (b) Every class is at least 20% prepared.
+- (c) At most 2 classes are at 85% or more prepared.
+- (d) The spread (best minus worst) of Warrior, Ranger, Mage and Cleric prepared is at most 50 points.
+- (e) Arrived is at most 30% for at least 3 classes, and over-levelled at least 75% for at least 4.
+- (f) Rules minus blind (prepared) is at least +5 points for at least 2 classes.
+- (g) The median fight lasts 60-150 s (record only).
+- (h) `--expedition frontier-breach` seeds 1-5 run cleanly (record how many reach the boss).
+
+Accepted misses (recorded, not a stall): the Assassin at 85% or more; one class at 15%-19.9% in (b) if (a) holds; the Ranger and/or Mage up to 10 points short of 75% in (e); the Ranger failing (f).
+
+Tuning order if a band fails: seed 1 x 100 prepared rules over HP {8, 9, 10} x Power {1.3, 1.4, 1.5}, pick the fewest misses, then at most two fallbacks (phase 3 pressure every 4 s; then no Ward Echo in the summon), then seeds 1-3 once. A miss outside the accepted list after that stops the step; no band is loosened.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
@@ -1608,6 +1660,7 @@ First-region level bands:
 - Withered Grove: levels 6-14
 - Fallen Bastion: levels 8-16
 - Fractured Warden: level 20 at Echo rank 0
+- Sundered Sovereign: level 40 (The Frontier Breach, levels 38-40, Step 14.7)
 
 These formulas are calibration targets. Individual enemies can override any value when their role requires it.
 
@@ -2852,7 +2905,7 @@ Result: two gated cells still fail after one halving (Warden + Colossus signatur
 ### Trigger
 
 - During every life, the hero must face a boss before reincarnation becomes available: a loss or a victory both unlock it (changed 2026-11-18, Step 13.27; it needed a loss, which locked out strong heroes).
-- The Fractured Warden is the only boss. A victory at any Echo rank counts. It is read from the hero's `echoRank`, which a Warden victory raises and reincarnation resets to 0, so no new save field is needed and a hero who already beat the Warden this life is unlocked at once. A loss still sets `bossLossThisLife`.
+- The bosses are the Fractured Warden and the Sundered Sovereign (Step 14.7); either one counts. A Warden victory at any Echo rank is read from the hero's `echoRank`, which it raises and reincarnation resets to 0. A Sovereign victory is read from this life's defeated enemies. So no new save field is needed and a hero who already beat a boss this life is unlocked at once. A loss to either still sets `bossLossThisLife`.
 - Reincarnation is optional after that.
 - Facing the boss does not itself grant a reward: Legacy stays level-based plus one-time bonuses, so losing on purpose pays nothing extra.
 - All normal defeat costs apply before reincarnation.

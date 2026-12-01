@@ -1698,6 +1698,15 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-11-28: Final decision applied: signature-only cells leave out the Talisman built-in stat; Warden + Matriarch signature re-measured at +6.0 / +0.3 / +2.3 / +5.3 / +0.3 (pass); Warden + Colossus signature accepted as an exception.
   - 2026-11-28: P7 done: plan closed, changelog lines moved under `## 0.25.0 · 2026-11-28 · Elite uniques`, HANDOFF rewritten.
 
+### Step 14.7: Frontier capstone boss
+- Status: `in progress`
+- Depends on: 14.6
+- Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.8). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
+- Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
+- Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (reference, warden, barrens, elites at seed 1 x 100) byte-identical to origin/main.
+- Progress:
+  - 2026-12-01: P1 done (docs).
+
 ## 8. Risks, and what would reveal them early
 
 | Risk | Early signal | Mitigation |

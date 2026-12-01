@@ -9,6 +9,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ---
 
+## Unreleased
+- Tech: design and plan for the Frontier capstone boss (Step 14.7).
+
 ## 0.25.0 · 2026-11-28 · Elite uniques
 - Fixed: a curse kept from an earlier life no longer blocks Start before Cursebound is learned again.
 - Improved: the next-life planner uses + and − on each Legacy purchase, so you can change the plan before you reincarnate.
