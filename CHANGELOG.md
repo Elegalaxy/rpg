@@ -10,7 +10,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ---
 
 ## Unreleased
-- Balance: life steal from gear now heals the Assassin at half strength; the equipment screen shows the real value. Other classes are unchanged. [14.8]
+- Balance: life steal from gear now heals the Assassin at 30% strength; the equipment screen shows the real value. Other classes are unchanged. [14.8]
 
 ## 0.26.0 · 2026-12-01 · Frontier capstone
 - New: the Frontier Breach lies past the Bloodthorn Barrens. Beat the Briar Matriarch this life to open the way to the Sundered Sovereign, a three-phase level 40 boss that calls a Blade Echo and grows stronger near the end. [14.7]

@@ -215,8 +215,8 @@ describe('the Rift Hollows modifiers', () => {
     const bloodbound = ITEM_MODIFIERS.bloodbound!
     expect(modifierTextFor(bloodbound, 'warrior')).toBe(bloodbound.text)
     expect(modifierTextFor(bloodbound, undefined)).toBe(bloodbound.text)
-    expect(modifierTextFor(bloodbound, 'assassin')).toBe('Heals 5% of damage dealt (2.5% for the Assassin)')
-    expect(modifierTextFor(bloodbound, 'assassin', 2)).toBe('Heals 7.5% of damage dealt (3.8% for the Assassin)')
+    expect(modifierTextFor(bloodbound, 'assassin')).toBe('Heals 5% of damage dealt (1.5% for the Assassin)')
+    expect(modifierTextFor(bloodbound, 'assassin', 3)).toBe('Heals 10% of damage dealt (3% for the Assassin)')
     expect(modifierTextFor(ITEM_MODIFIERS.stalwart!, 'assassin')).toBe(ITEM_MODIFIERS.stalwart!.text)
   })
 

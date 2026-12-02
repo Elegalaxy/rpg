@@ -245,7 +245,7 @@ Each class has:
 - All Advantage and fractional Advantage progress are lost when an encounter ends.
 - The initial web focuses on daggers and light melee weapons, stealth, Poison, Mark, and execution.
 - Envenomed strikes (Step 13.39, live): every direct-damage action (a basic attack or a damaging skill) tries one Poison application on each enemy it damaged, using the normal contact rule (the attack hit and dealt HP damage greater than 0), at most once per target per action, ticking for 10% of snapshotted Physical Power (Step 13.50; it was 8% without the Venom Edge node before). Poison ticks and Toxic Sovereign's spread never trigger it. It replaces the Venom Edge skill; see "Venom passive (Step 13.39)" in section 10.
-- Life steal from gear heals the Assassin at a reduced strength (Step 14.8: `CLASS_LIFESTEAL_FACTOR`, 0.5 at the start, range 0.3-0.7; every other class keeps 1).
+- Life steal from gear heals the Assassin at a reduced strength (Step 14.8: `CLASS_LIFESTEAL_FACTOR`, 0.3 shipped, tried from 0.5, range 0.3-0.7; every other class keeps 1).
 - Only one enemy can have Mark for Death. Reapplying it moves the Mark.
 - Mark for Death lasts 8 seconds and has a 6-second base cooldown.
 - Assassin attacks refresh Mark to at least 8 seconds remaining. Extensions from nodes or effects cannot raise it above 12 seconds remaining.
@@ -1479,6 +1479,21 @@ Tuning order (seed 1 x 100, `--matrix elites` for the Warden, Reaver, Tyrant and
 2. If the Matriarch or the Sovereign is still above 85: A2 at 0.8, then 0.6, at the chosen factor.
 3. Stop rule: if the Tyrant is still above 85 at 0.3, or the Reaver falls under 40 before the Tyrant reaches 85, stop, record the numbers here, mark the step blocked and report. The same applies if any other band outside the accepted list fails at the end. No range is left and no band is loosened.
 4. At the chosen point: seeds 1-3 for the cells above, (D) at seed 1, then the guards.
+
+Tuning record (2026-12-01, Step 14.8 P3). Assassin, rules mode. Seed 1 x 100 first, wins %; P = prepared, O = over-levelled, A = arrived; Sov = Sovereign (`--matrix capstone`), the rest `--matrix elites`:
+
+| Factor | Reaver P | Tyrant P | Matriarch P | Sov P | Reaver O | Tyrant O | Matriarch O | Sov O | Warden causeway | Tyrant A |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.6 | 75 | 85 | 93 | 85 | 94 | 100 | 100 | 100 | 100 | 23 |
+| 0.5 | 71 | 82 | 87 | 80 | 91 | 100 | 100 | 99 | 100 | 21 |
+| 0.4 | 70 | 80 | 84 | 69 | 93 | 100 | 100 | 97 | 100 | 16 |
+| 0.3 | 66 | 82 | 78 | 52 | 93 | 99 | 99 | 99 | 100 | 13 |
+
+- 0.6 fails the Matriarch ceiling and 0.5 fails it and the Tyrant arrived ceiling (21), at seed 1. 0.4 passes at seed 1.
+- Seeds 1-3 at 0.4 (mean): Reaver P 68.3, Tyrant P 84.3, Matriarch P 86.3, Sov P 64.3. The Matriarch ceiling (85) fails by 1.3, and the other cells pass.
+- Fallback A2 at 0.4 (cap factor 0.8, seeds 1-3, Sovereign prepared 52 / 54 / 53, blind 40 / 43 / 44; cap factor 0.6, seed 1: Sovereign prepared 41, blind 22): the Matriarch prepared stays 84 / 88 / 87 (and 84 at 0.6). The Matriarch is an elite, not a boss, so the boss Poison cap factor never applies to it; A2 only moves the Sovereign, which was already inside the band, so it is not shipped.
+- The next factor in the order, 0.3, passes every band. Seeds 1-3 at 0.3 (mean): Reaver P 63.3, Tyrant P 82.3, Matriarch P 76.7, Sov P 53.3; Reaver O 88.3, Tyrant O 98.7, Matriarch O 99.3, Sov O 98.7; Warden causeway 100; Tyrant A 11.3; Matriarch A 31 (accepted miss); Sov A 2.3; Sov prepared blind 39.3.
+- Shipped: factor 0.3 (the bottom of the range), `toxicBossCapFactor` unchanged at 1. The stop rule did not trigger (Tyrant 82.3 is under 85 and Reaver 63.3 is over 40).
 
 ### Events
 
