@@ -21,6 +21,7 @@ import { createRng, nextFloat, type RngState } from '../rng.ts'
 import { CLASS_HOOK_NAMES, type CombatSetup, type CombatState, type EnemyDef, type GameDefs, type SkillDef } from '../types.ts'
 import { focusResourceMultiplier, focusRollFloorBonus } from './adjustments.ts'
 import { beastfolkRace, ferocityTier } from './beastfolk.ts'
+import { dwarfRace, GRIT_MAX, GRIT_PER_HIT_CAP, GRIT_REDUCTION_PER_POINT, gritIncomingFactor, gritOf } from './dwarf.ts'
 import { elfRace } from './elf.ts'
 import { humanOrdinaryXp, humanRace } from './human.ts'
 import { undeadRace } from './undead.ts'
@@ -55,6 +56,7 @@ function setup(options?: {
   startingFocus?: number
   enemyHp?: number
   enemyAction?: number
+  enemyPower?: number
 }): { setup: CombatSetup; defs: GameDefs } {
   const skill = options?.skill
   const enemy: EnemyDef = {
@@ -66,6 +68,7 @@ function setup(options?: {
     overrides: {
       ...(options?.enemyHp !== undefined ? { maxHp: options.enemyHp } : {}),
       ...(options?.enemyAction !== undefined ? { actionTime: options.enemyAction } : {}),
+      ...(options?.enemyPower !== undefined ? { power: options.enemyPower } : {}),
     },
   }
   const hero: CombatSetup['hero'] = {
@@ -706,7 +709,7 @@ describe('racial cores', () => {
   })
 
   it('uses only class hooks and leaves branch systems off', () => {
-    const modules = [humanRace, elfRace, beastfolkRace, undeadRace]
+    const modules = [humanRace, elfRace, beastfolkRace, undeadRace, dwarfRace]
     for (const race of modules) {
       for (const key of Object.keys(race)) expect(CLASS_HOOK_NAMES).toContain(key)
     }
@@ -714,5 +717,86 @@ describe('racial cores', () => {
     console.log('[sim]', 'race hooks', modules.map((race) => Object.keys(race)))
     expect(road.hero).not.toHaveProperty('mastery')
     expect(road).not.toHaveProperty('soulFragments')
+  })
+})
+
+describe('Dwarf Grit', () => {
+  function notice(state: CombatState, hpLost: number, kind: 'hit' | 'statusTick' | 'miss' = 'hit', barrierAbsorbed = 0) {
+    return { kind, hpLost, hpBefore: state.hero.hp, barrierAbsorbed, timeMs: state.timeMs + 5, school: 'physical' as const }
+  }
+
+  it('starts every fight at 0 Grit and logs it', () => {
+    const { state } = open({ race: 'dwarf' })
+    expect(gritOf(state.hero)).toBe(0)
+    expect(raceLines(state).some((line) => line.endsWith('Dwarf Grit is 0/100.'))).toBe(true)
+  })
+
+  it('gives 1 Grit per 1% of maximum HP a direct hit removes, at most 10 per hit', () => {
+    const { state } = open({ race: 'dwarf' })
+    const hero = state.hero
+    dwarfRace.damageTaken?.(state, notice(state, hero.maxHp * 0.04))
+    expect(gritOf(hero)).toBeCloseTo(4, 9)
+    dwarfRace.damageTaken?.(state, notice(state, hero.maxHp * 0.5))
+    expect(gritOf(hero)).toBeCloseTo(4 + GRIT_PER_HIT_CAP, 9)
+  })
+
+  it('gives no Grit for ticks, misses, fully absorbed hits or a dead hero meter overflow', () => {
+    const { state } = open({ race: 'dwarf' })
+    const hero = state.hero
+    dwarfRace.damageTaken?.(state, notice(state, hero.maxHp * 0.1, 'statusTick'))
+    dwarfRace.damageTaken?.(state, notice(state, 0, 'miss'))
+    dwarfRace.damageTaken?.(state, notice(state, 0, 'hit', hero.maxHp * 0.2))
+    expect(gritOf(hero)).toBe(0)
+    hero.raceState.grit = 95
+    dwarfRace.damageTaken?.(state, notice(state, hero.maxHp * 0.5))
+    expect(gritOf(hero)).toBe(GRIT_MAX)
+  })
+
+  it('cuts direct-hit damage by 0.1% per Grit, 10% at 100', () => {
+    expect(gritIncomingFactor(0)).toBe(1)
+    expect(gritIncomingFactor(50)).toBeCloseTo(1 - 50 * GRIT_REDUCTION_PER_POINT, 12)
+    expect(gritIncomingFactor(100)).toBeCloseTo(0.9, 12)
+    const hit = (grit: number) => {
+      const { state, defs } = open({ race: 'dwarf', enemyPower: 200, enemyAction: 1.5, enemyHp: 1_000_000 })
+      state.hero.raceState.grit = grit
+      stepUntil(state, defs, (current) => current.log.some((event) => event.type === 'damage' && event.targetId === current.hero.id && event.hit))
+      const event = state.log.find((entry) => entry.type === 'damage' && entry.targetId === state.hero.id && entry.hit)
+      if (event?.type !== 'damage') throw new Error('no hit')
+      return event
+    }
+    const plain = hit(0)
+    const full = hit(100)
+    console.log('[sim]', 'grit direct hit', { plain: plain.afterIncoming, full: full.afterIncoming })
+    expect(full.afterIncoming / plain.afterIncoming).toBeCloseTo(0.9, 6)
+  })
+
+  it('does not reduce status ticks', () => {
+    const tick = (grit: number) => {
+      const { state, defs } = open({ race: 'dwarf', enemyPower: 0, enemyHp: 1_000_000 })
+      state.hero.raceState.grit = grit
+      const stack = { power: 500, penetration: 0, coefficient: 1, attackerLevel: 20, sourceId: 'x', sourceName: 'X' }
+      state.hero.statuses.burn = {
+        ...stack,
+        name: 'Burn',
+        intensity: 1,
+        expiresMs: 60_000,
+        tickMs: 1000,
+        nextTickMs: 1000,
+      }
+      stepUntil(state, defs, (current) => current.log.some((event) => event.type === 'statusTick' && event.targetId === current.hero.id))
+      const event = state.log.find((entry) => entry.type === 'statusTick' && entry.targetId === state.hero.id)
+      if (event?.type !== 'statusTick') throw new Error('no tick')
+      return event.hpDamage
+    }
+    const plain = tick(0)
+    expect(plain).toBeGreaterThan(0)
+    expect(tick(100)).toBe(plain)
+  })
+
+  it('does not carry Grit into the next fight', () => {
+    const first = open({ race: 'dwarf' })
+    first.state.hero.raceState.grit = 60
+    const second = open({ race: 'dwarf' })
+    expect(gritOf(second.state.hero)).toBe(0)
   })
 })

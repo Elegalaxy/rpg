@@ -10,7 +10,7 @@ import { racialWebs } from './racial.ts'
 describe('skill web text', () => {
   it('describes every class and racial node, and nothing else', () => {
     const ids = [...Object.values(classWebs).flatMap((web) => web.nodes), ...Object.values(racialWebs).flatMap((web) => web.nodes)].map((node) => node.id)
-    expect(ids).toHaveLength(91)
+    expect(ids).toHaveLength(95)
     for (const id of ids) expect(nodeText[id], id).toBeTruthy()
     expect(Object.keys(nodeText).sort()).toEqual([...ids].sort())
   })

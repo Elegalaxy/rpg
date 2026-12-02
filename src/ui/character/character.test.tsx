@@ -26,7 +26,7 @@ describe('hero creation screen', () => {
 
   it('offers every race and class with the first summaries visible', () => {
     const html = renderToStaticMarkup(<CreateHero />)
-    for (const race of ['Human', 'Elf', 'Beastfolk', 'Undead']) expect(html).toContain(race)
+    for (const race of ['Human', 'Elf', 'Beastfolk', 'Undead', 'Dwarf']) expect(html).toContain(race)
     for (const name of ['Warrior', 'Assassin', 'Ranger', 'Mage', 'Cleric']) expect(html).toContain(name)
     expect(html).toContain(raceIdentity.human.summary)
     expect(html).toContain(classIdentity.warrior.summary)

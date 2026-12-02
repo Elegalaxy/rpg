@@ -407,7 +407,7 @@ describe('architecture boundaries', () => {
 
   it('does not branch combat.ts on a race id and keeps racial branch systems out of the race modules', () => {
     const combat = readFileSync(join(SRC_DIR, 'sim', 'combat.ts'), 'utf8')
-    expect(combat).not.toMatch(/['"]human['"]|['"]elf['"]|['"]beastfolk['"]|['"]undead['"]/)
+    expect(combat).not.toMatch(/['"]human['"]|['"]elf['"]|['"]beastfolk['"]|['"]undead['"]|['"]dwarf['"]/)
     const raceDir = join(SRC_DIR, 'sim', 'races')
     // Step 6.9 added the racial branch nodes and the Undead curses, so only the systems that
     // are still unbuilt stay banned here.

@@ -11,7 +11,7 @@ import {
 import type { Attributes } from './stats.ts'
 import { xpToNextLevel } from './stats.ts'
 
-export const HERO_RACES = ['human', 'elf', 'beastfolk', 'undead'] as const
+export const HERO_RACES = ['human', 'elf', 'beastfolk', 'undead', 'dwarf'] as const
 export type HeroRace = (typeof HERO_RACES)[number]
 
 const ATTRIBUTE_KEYS = ['strength', 'vitality', 'agility', 'intellect', 'spirit'] as const

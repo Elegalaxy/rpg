@@ -23,7 +23,7 @@ function must(result: ReturnType<typeof createHero>): SaveData {
 }
 
 describe('hero creation', () => {
-  it('creates every one of the 20 race and class pairs', () => {
+  it('creates every one of the 25 race and class pairs', () => {
     let count = 0
     for (const race of HERO_RACES) {
       for (const classId of HERO_CLASSES) {
@@ -45,12 +45,12 @@ describe('hero creation', () => {
         count += 1
       }
     }
-    expect(count).toBe(20)
+    expect(count).toBe(25)
   })
 
   it('shows different identity text for every race and every class', () => {
-    expect(new Set(HERO_RACES.map((race) => raceIdentity[race].summary)).size).toBe(4)
-    expect(new Set(HERO_RACES.map((race) => raceIdentity[race].core)).size).toBe(4)
+    expect(new Set(HERO_RACES.map((race) => raceIdentity[race].summary)).size).toBe(HERO_RACES.length)
+    expect(new Set(HERO_RACES.map((race) => raceIdentity[race].core)).size).toBe(HERO_RACES.length)
     expect(new Set(HERO_CLASSES.map((id) => classIdentity[id].summary)).size).toBe(5)
     expect(new Set(HERO_CLASSES.map((id) => classIdentity[id].core)).size).toBe(5)
     for (const race of HERO_RACES) expect(raceIdentity[race].name.length).toBeGreaterThan(0)

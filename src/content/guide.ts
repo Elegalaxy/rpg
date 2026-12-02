@@ -190,6 +190,13 @@ export const raceGuide: Record<HeroRace, TipEntry> = {
       'With Cursebound, choose one curse before you leave. It lasts the whole expedition, and choosing none is allowed.',
     ],
   },
+  dwarf: {
+    tips: [
+      'Grit builds as direct hits land on you and eases the next ones, so a Dwarf is toughest in the middle of a long fight, not at its start.',
+      'Big hits give more Grit than small ones, up to a limit per hit. Poison and other ticks give none and are not reduced.',
+      'Grit starts at zero every fight. Dwarves pair well with classes that shrug off damage or heal it back.',
+    ],
+  },
 }
 
 export type VowGuideEntry = { name: string; when: string; note: string }

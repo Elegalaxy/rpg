@@ -1,6 +1,7 @@
 import { HERO_RACES, type HeroRace } from '../progression.ts'
 import type { ClassModule } from '../types.ts'
 import { beastfolkRace, FEROCITY_CAP } from './beastfolk.ts'
+import { dwarfRace } from './dwarf.ts'
 import { elfRace, FOCUS_MAX } from './elf.ts'
 import { humanRace } from './human.ts'
 import { undeadRace } from './undead.ts'
@@ -10,6 +11,7 @@ const RACE_MODULES: { [id: string]: ClassModule } = {
   elf: elfRace,
   beastfolk: beastfolkRace,
   undead: undeadRace,
+  dwarf: dwarfRace,
 }
 
 function describeValue(value: unknown): string {

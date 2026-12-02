@@ -17,8 +17,10 @@ import {
 } from '../sim/progression.ts'
 import { apexOutputFactor, ferocityTier, longHuntRegenFactor } from '../sim/races/beastfolk.ts'
 import { clarityActive, FOCUS_MAX, elfRace, focusResourceMultiplier } from '../sim/races/elf.ts'
+import { dwarfRace, gritOf } from '../sim/races/dwarf.ts'
 import { humanOrdinaryXp } from '../sim/races/human.ts'
 import {
+  ANVIL_POWER,
   APEX_CRIT_DAMAGE,
   APEX_HEALING,
   CLARITY_COOLDOWN,
@@ -29,12 +31,17 @@ import {
   FOCUS_GAIN_NODE,
   FOCUS_LOSS_NODE,
   FORESIGHT_EVASION,
+  GRUDGES_START_GRIT,
   HOLLOW_HEALING_RECEIVED,
   HOLLOW_POWER,
   NODE_BEAST_APEX_INSTINCT,
   NODE_BEAST_BLOOD_SCENT,
   NODE_BEAST_LONG_HUNT,
   NODE_BEAST_THICK_HIDE,
+  NODE_DWARF_ANVIL_HEART,
+  NODE_DWARF_OLD_GRUDGES,
+  NODE_DWARF_STONEBLOOD,
+  NODE_DWARF_STUBBORN,
   NODE_ELF_EFFICIENT_FLOW,
   NODE_ELF_FOCUSED_MIND,
   NODE_ELF_FORESIGHT,
@@ -53,6 +60,9 @@ import {
   RENAISSANCE_POWER,
   SOUL_CAP,
   SOUL_DEBT_FEE,
+  STONEBLOOD_RESISTANCE,
+  STUBBORN_HIT_CAP,
+  STUBBORN_PER_PERCENT,
   THICK_HIDE_HP,
   THICK_HIDE_REGEN,
   soulsOf,
@@ -136,7 +146,7 @@ function raceLines(state: CombatState): string[] {
 
 describe('racial webs', () => {
   it('give every race one line of four nodes, none a keystone', () => {
-    for (const race of ['human', 'elf', 'beastfolk', 'undead'] as const) {
+    for (const race of ['human', 'elf', 'beastfolk', 'undead', 'dwarf'] as const) {
       const web = racialWebs[race]
       expect(web.nodes).toHaveLength(4)
       expect(web.nodes.map((node) => node.index)).toEqual([1, 2, 3, 4])
@@ -516,6 +526,66 @@ describe('undead nodes', () => {
     undeadRace.actionChosen?.(empty.state, basicAction(), 100)
     expect(empty.state.hero.raceState.damageRollFloorBonus).toBe(0.1)
     expect(empty.state.hero.critChance).toBe(crit)
+  })
+})
+
+describe('dwarf nodes', () => {
+  it('Stubborn raises Grit per 1% of maximum HP lost to 1.5 and the per-hit cap to 15', () => {
+    expect(nodeId('dwarf', 'Stubborn')).toBe(NODE_DWARF_STUBBORN)
+    const plain = open({ race: 'dwarf' })
+    const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_STUBBORN] })
+    dwarfRace.damageTaken?.(plain.state, hit(plain.state, 0.04 * plain.state.hero.maxHp))
+    dwarfRace.damageTaken?.(noded.state, hit(noded.state, 0.04 * noded.state.hero.maxHp))
+    expect(gritOf(plain.state.hero)).toBeCloseTo(4, 9)
+    expect(gritOf(noded.state.hero)).toBeCloseTo(4 * STUBBORN_PER_PERCENT, 9)
+    dwarfRace.damageTaken?.(plain.state, hit(plain.state, 0.6 * plain.state.hero.maxHp))
+    dwarfRace.damageTaken?.(noded.state, hit(noded.state, 0.6 * noded.state.hero.maxHp))
+    expect(gritOf(plain.state.hero)).toBeCloseTo(14, 9)
+    expect(gritOf(noded.state.hero)).toBeCloseTo(6 + STUBBORN_HIT_CAP, 9)
+  })
+
+  it('Stoneblood adds 15 physical and magical status resistance at 50 or more Grit', () => {
+    expect(nodeId('dwarf', 'Stoneblood')).toBe(NODE_DWARF_STONEBLOOD)
+    const plain = open({ race: 'dwarf' })
+    const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_STONEBLOOD] })
+    const base = plain.state.hero
+    expect(noded.state.hero.physicalStatusResistance).toBe(base.physicalStatusResistance)
+    for (const fight of [plain, noded]) {
+      fight.state.hero.raceState.grit = 45
+      dwarfRace.damageTaken?.(fight.state, hit(fight.state, 0.05 * fight.state.hero.maxHp))
+    }
+    expect(gritOf(noded.state.hero)).toBeCloseTo(50, 9)
+    expect(noded.state.hero.physicalStatusResistance - base.physicalStatusResistance).toBe(STONEBLOOD_RESISTANCE)
+    expect(noded.state.hero.magicalStatusResistance - base.magicalStatusResistance).toBe(STONEBLOOD_RESISTANCE)
+    expect(plain.state.hero.physicalStatusResistance).toBe(base.physicalStatusResistance)
+    dwarfRace.encounterStart?.(noded.state, 0)
+    expect(noded.state.hero.physicalStatusResistance).toBe(base.physicalStatusResistance)
+    expect(noded.state.hero.magicalStatusResistance).toBe(base.magicalStatusResistance)
+  })
+
+  it('Old Grudges starts each encounter at 25 Grit', () => {
+    expect(nodeId('dwarf', 'Old Grudges')).toBe(NODE_DWARF_OLD_GRUDGES)
+    const plain = open({ race: 'dwarf' })
+    const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_OLD_GRUDGES] })
+    expect(gritOf(plain.state.hero)).toBe(0)
+    expect(gritOf(noded.state.hero)).toBe(GRUDGES_START_GRIT)
+    expect(raceLines(noded.state).some((line) => line.includes('Grit is 25/100'))).toBe(true)
+  })
+
+  it('Anvil Heart adds 12% physical and magical damage at 100 Grit and nothing to healing or barriers', () => {
+    expect(nodeId('dwarf', 'Anvil Heart')).toBe(NODE_DWARF_ANVIL_HEART)
+    const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_ANVIL_HEART] })
+    const plain = open({ race: 'dwarf' })
+    const query = (school: 'physical' | 'magical' | 'healing') => ({ school, skill: null })
+    expect(dwarfRace.outgoingModifiers?.(noded.state, query('physical'))).toBe(1)
+    noded.state.hero.raceState.grit = 99
+    expect(dwarfRace.outgoingModifiers?.(noded.state, query('magical'))).toBe(1)
+    noded.state.hero.raceState.grit = 100
+    plain.state.hero.raceState.grit = 100
+    expect(dwarfRace.outgoingModifiers?.(noded.state, query('physical'))).toBe(ANVIL_POWER)
+    expect(dwarfRace.outgoingModifiers?.(noded.state, query('magical'))).toBe(ANVIL_POWER)
+    expect(dwarfRace.outgoingModifiers?.(noded.state, query('healing'))).toBe(1)
+    expect(dwarfRace.outgoingModifiers?.(plain.state, query('physical'))).toBe(1)
   })
 })
 

@@ -51,4 +51,5 @@ export const racialIntro: { readonly [race in HeroRace]: string } = {
   elf: 'Focus: gain it faster, lose less, and use its bonuses sooner. The capstone makes rolls near-perfect at full Focus, but damage removes it.',
   beastfolk: 'Ferocity: tougher, quicker to recover, and stronger at higher tiers. The capstone adds critical damage and healing at tier 3.',
   undead: 'Stillness and Souls: stronger patient strikes, Soul Fragments, an expedition curse, and a capstone that spends a Soul for a guaranteed strong hit.',
+  dwarf: 'Grit: build it faster, shrug off status effects at 50, start fights with some, and a capstone that adds Power at full Grit.',
 }

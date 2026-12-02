@@ -16,6 +16,10 @@ export const NODE_UNDEAD_PATIENT_KILLER = 'undead-patient-killer'
 export const NODE_UNDEAD_SOUL_HARVEST = 'undead-soul-harvest'
 export const NODE_UNDEAD_CURSEBOUND = 'undead-cursebound'
 export const NODE_UNDEAD_DEATHLY_PRECISION = 'undead-deathly-precision'
+export const NODE_DWARF_STUBBORN = 'dwarf-stubborn'
+export const NODE_DWARF_STONEBLOOD = 'dwarf-stoneblood'
+export const NODE_DWARF_OLD_GRUDGES = 'dwarf-old-grudges'
+export const NODE_DWARF_ANVIL_HEART = 'dwarf-anvil-heart'
 
 export const CURSE_HOLLOW_HUNGER = 'hollow-hunger'
 export const CURSE_GRAVE_PATIENCE = 'grave-patience'
@@ -50,6 +54,13 @@ export const GRAVE_READY = 2
 export const SOUL_DEBT_PER_SOUL = 0.03
 export const SOUL_DEBT_FEE = 1.5
 export const PRECISION_CRIT = 0.25
+export const STUBBORN_PER_PERCENT = 1.5
+export const STUBBORN_HIT_CAP = 15
+export const STONEBLOOD_GRIT = 50
+export const STONEBLOOD_RESISTANCE = 15
+export const GRUDGES_START_GRIT = 25
+export const ANVIL_GRIT = 100
+export const ANVIL_POWER = 1.12
 
 export function hasRacialNode(ids: readonly string[] | undefined, id: string): boolean {
   return ids !== undefined && ids.includes(id)

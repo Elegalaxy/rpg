@@ -30,4 +30,5 @@ export const racialWebs: { readonly [race in HeroRace]: RacialWeb } = {
   elf: defineRacialWeb('elf', ['Focused Mind', 'Efficient Flow', 'Foresight', 'Perfect Clarity']),
   beastfolk: defineRacialWeb('beastfolk', ['Thick Hide', 'Blood Scent', 'Long Hunt', 'Apex Instinct']),
   undead: defineRacialWeb('undead', ['Patient Killer', 'Soul Harvest', 'Cursebound', 'Deathly Precision']),
+  dwarf: defineRacialWeb('dwarf', ['Stubborn', 'Stoneblood', 'Old Grudges', 'Anvil Heart']),
 }

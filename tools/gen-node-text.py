@@ -19,7 +19,7 @@ for i, line in enumerate(doc):
     m = re.match(r'^#### (\w+) branch', line)
     if m and mode is not None or re.match(r'^### Provisional racial branches', line):
         pass
-    m = re.match(r'^#### (Human|Elf|Beastfolk|Undead) branch', line)
+    m = re.match(r'^#### (Human|Elf|Beastfolk|Undead|Dwarf) branch', line)
     if m:
         mode = ('race', m.group(1).lower()); pending = None; continue
     if line.startswith('### ') and not re.match(r'^### Provisional', line):

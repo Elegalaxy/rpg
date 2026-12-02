@@ -490,14 +490,22 @@ function heroOutgoing(
   return classFactor * raceFactor
 }
 
-function heroIncomingExtra(state: CombatState, school: DamageSchool, skill: SkillDef | null): number {
-  const hook = classModule(state.hero.classId)?.incomingModifiers
-  if (hook === undefined) return 1
-  const extra = hook(state, { school, skill })
+function readIncomingExtra(extra: number): number {
   if (typeof extra !== 'number' || !Number.isFinite(extra) || extra < 0) {
     throw new Error(`incoming modifier must be at least 0, received ${describeValue(extra)}`)
   }
   return extra
+}
+
+/** The class hook, and for direct hits (`direct`) also the race hook. Status ticks pass false. */
+function heroIncomingExtra(state: CombatState, school: DamageSchool, skill: SkillDef | null, direct: boolean): number {
+  const classHook = classModule(state.hero.classId)?.incomingModifiers
+  const raceHook = direct ? raceModule(state.hero.race)?.incomingModifiers : undefined
+  if (classHook === undefined && raceHook === undefined) return 1
+  let extra = 1
+  if (classHook !== undefined) extra = readIncomingExtra(classHook(state, { school, skill }))
+  if (raceHook === undefined) return extra
+  return extra * readIncomingExtra(raceHook(state, { school, skill }))
 }
 
 function incomingModifierFor(
@@ -508,7 +516,7 @@ function incomingModifierFor(
 ): number {
   const base = incomingDamageFactor(target)
   if (target.id !== state.hero.id) return base
-  const extra = heroIncomingExtra(state, school, skill)
+  const extra = heroIncomingExtra(state, school, skill, true)
   if (extra === 1) return base
   return base * extra
 }
@@ -534,7 +542,7 @@ function applyStatusDamage(state: CombatState, defs: GameDefs, tick: StatusTickD
   if (!target.alive) return
   let hpDamage = tick.hpDamage
   if (target.id === state.hero.id) {
-    const extra = heroIncomingExtra(state, tick.school, null)
+    const extra = heroIncomingExtra(state, tick.school, null, false)
     if (extra !== 1) {
       hpDamage = Math.round(tick.hpDamage * extra)
       if (hpDamage < 0) hpDamage = 0

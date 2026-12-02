@@ -10,6 +10,7 @@ export const racialStartingAttributes: Record<HeroRace, Attributes> = {
   elf: { strength: 8, vitality: 9, agility: 12, intellect: 12, spirit: 9 },
   beastfolk: { strength: 13, vitality: 13, agility: 9, intellect: 7, spirit: 8 },
   undead: { strength: 8, vitality: 9, agility: 13, intellect: 11, spirit: 9 },
+  dwarf: { strength: 11, vitality: 14, agility: 7, intellect: 9, spirit: 9 },
 }
 
 // Human level-20 reference heroes: attributes plus gear. No passive nodes or consumables.
@@ -269,6 +270,11 @@ export const raceIdentity: Record<HeroRace, Identity> = {
     name: 'Undead',
     summary: 'Patient and relentless. Three actions without direct HP damage charge a powerful strike.',
     core: 'Stillness: after 3 undamaged actions the next attack gains +20 Accuracy, +10% damage, a higher minimum roll.',
+  },
+  dwarf: {
+    name: 'Dwarf',
+    summary: 'Stubborn and hard to wear down. Every hit taken builds Grit, which blunts the next one.',
+    core: 'Grit 0-100: each 1% of max HP lost to a direct hit gives 1 (up to 10 per hit); each Grit cuts direct damage taken by 0.1%. Starts at 0 each fight.',
   },
 }
 

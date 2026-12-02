@@ -7,9 +7,9 @@ import { deriveHeroStats } from '../sim/stats.ts'
 import { comboPairs, comboSeed, runComboFight } from './combos.ts'
 
 describe('combo matrix', () => {
-  it('runs one fight for each of the 20 race and class pairs', () => {
+  it('runs one fight for each of the 25 race and class pairs', () => {
     const pairs = comboPairs()
-    expect(pairs).toHaveLength(20)
+    expect(pairs).toHaveLength(25)
     expect(comboSeed(1, 0, 50, 0)).toBe(deriveSeed(1, 0))
     expect(comboSeed(1, 3, 50, 4)).toBe(deriveSeed(1, 3 * 50 + 4))
     for (const pair of pairs) {
