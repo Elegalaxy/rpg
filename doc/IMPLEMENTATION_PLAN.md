@@ -157,7 +157,7 @@ rpg/
       enemyAi.ts              enemy skill choice, telegraphs, traits, phases
       log.ts                  formatEvent, summarizeDefeat
       classes/                warrior, assassin, ranger, mage, cleric, index
-      races/                  human, elf, beastfolk, undead, index
+      races/                  human, elf, beastfolk, undead, dwarf, index
       expedition.ts           travel, encounter chains, momentum, retreat, defeat (Stage 5)
       progression.ts          XP, levels, attributes, skill webs (Stage 6), reincarnation (Stage 10)
       economy.ts              items, durability, crafting, contracts (Stage 9)
@@ -1701,7 +1701,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 ### Step 14.7: Frontier capstone boss
 - Status: `done` (2026-12-01; band (d) accepted as a recorded exception; follow-up: a Cleric and Assassin balance pass)
 - Depends on: 14.6
-- Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.9). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
+- Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 15.0). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
 - Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
 - Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (reference, warden, barrens, elites at seed 1 x 100) byte-identical to origin/main.
 - Progress:
@@ -1720,7 +1720,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 ### Step 14.8: Cleric and Assassin balance pass
 - Status: `done` (2026-12-01; life steal factor 0.3, fallback A2 not used)
 - Depends on: 14.7
-- Goal: bring the Assassin's boss win rates into band by weakening its gear life steal (a new class rule, `CLASS_LIFESTEAL_FACTOR`). The Cleric gets no number change (Sovereign band (d) stays a permanent exception). Diagnosis, levers, bands, tuning order and stop rule in GAME_DESIGN "Cleric and Assassin balance pass (Step 14.8)". The capstone unique moves to Step 14.9. No save version bump (derived stats only).
+- Goal: bring the Assassin's boss win rates into band by weakening its gear life steal (a new class rule, `CLASS_LIFESTEAL_FACTOR`). The Cleric gets no number change (Sovereign band (d) stays a permanent exception). Diagnosis, levers, bands, tuning order and stop rule in GAME_DESIGN "Cleric and Assassin balance pass (Step 14.8)". The capstone unique moves to Step 15.0. No save version bump (derived stats only).
 - Parts: P1 docs; P2 code (life steal factor at 0.5 and player text); P3 tuning; P4 fallback A2, only if needed; P5 final measurement and guards; P6 close.
 - Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (GAME_DESIGN band (F)) against origin/main 63e3791.
 - Progress:
@@ -1764,3 +1764,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - 2026-10-22: Recorded Q6. Arcane Bolt is an innate Mage fallback and does not take one of the four loadout slots. Step 2.4 is done. Next step is 2.5.
 - 2026-10-21: Recorded the approved decisions: stack (Q1), fixed 10 ms clock (Q2) and resolve-on-ready action timing (Q3). The clock and timing mechanics now live in GAME_DESIGN §7. Step 1.3 points there. Step 0.1 is ready. Added Q15 (enemy timing after a telegraph) for Step 2.7.
 - 2026-10-21: Created the plan with the stack recommendation (TypeScript + React + Vite, no engine), the folder structure, architectural boundaries, 12 stages (0–11) and 52 steps. The deterministic simulation harness comes first.
+
+### Step 14.9: Fifth race, Dwarf (Grit)
+- Status: `in progress`
+- Depends on: 14.8
+- Goal: add the Dwarf (Grit: damage reduction built by enduring direct hits) as the fifth race, 25 race and class pairs, release 0.28.0. Rules, numbers, pass bands, accepted misses and tuning order in GAME_DESIGN "Fifth race: Dwarf (Step 14.9)". The capstone unique is Step 15.0. No save version bump.
+- Parts: P1 docs; P2 sim and content; P3 `--matrix races`; P4 measure and tune; P5 UI check and Guide; P6 close.
+- Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (reference, warden, barrens, elites, capstone at seed 1 x 100, golden snapshot, expedition seed 5, combos 20 existing rows) identical to origin/main 5d1bf79.
+- Progress:
+  - 2026-12-03: P1 done (docs; the capstone unique renumbered to Step 15.0).

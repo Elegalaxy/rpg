@@ -145,11 +145,20 @@ All classes must be playable with all races. Some combinations may intentionally
 - Another racial node unlocks one curse chosen for the expedition. Curses trade a penalty for power and can spend Soul Fragments.
 - Starting attributes: Strength 8, Vitality 9, Agility 13, Intellect 11, Spirit 9.
 
+#### Dwarf
+
+- Primary identity: Grit, built by enduring direct hits.
+- Secondary identity: durable and hard to wear down; slow to build momentum.
+- Grit uses a 0-100 meter. Each fight starts at 0 and Grit is not carried between fights. It does not decay inside a fight.
+- A direct hit that removes HP gives 1 Grit per 1% of maximum HP lost, at most 10 per hit. Status ticks, misses and damage fully absorbed by a barrier give none.
+- Each Grit reduces direct-hit damage taken by 0.1%, up to 10% at 100 Grit. It multiplies with class damage reductions. It does not apply to status ticks.
+- Starting attributes: Strength 11, Vitality 14, Agility 7, Intellect 9, Spirit 9.
+
 Racial traits should unlock in layers through the individual hero's mastery rather than all applying at full strength immediately.
 
 First-playable racial layers, decided 2026-10-24:
 
-- The core is on at creation. Human ordinary XP is +5%. Elf Focus, Beastfolk Ferocity, and Undead Stillness use the core numbers above.
+- The core is on at creation. Human ordinary XP is +5%. Elf Focus, Beastfolk Ferocity, Undead Stillness, and Dwarf Grit use the core numbers above.
 - Branch nodes wait for skill points. Attachment points, Quick Study, Soul Fragments, and curses are not active.
 - Mastery layers wait. A new hero does not start with the stronger mastery version of a racial trait.
 - The Human bonus does not apply to one-time milestone rewards. Ordinary mastery will use the same 5% when a mastery counter exists. No mastery counter exists yet.
@@ -196,6 +205,13 @@ First-playable racial layers, decided 2026-10-24:
    - Grave Patience: −15% action speed, but Stillness requires only two undamaged actions. One Soul may be spent when Stillness triggers to preserve one progress after consumption.
    - Soul Debt: rescue fees and resulting debt increase by 50%; each held Soul grants +3% all Power, up to +15%.
 4. Deathly Precision, capstone: when consuming Stillness, spend one Soul if available to force a 100% damage roll and gain +25 percentage points of critical chance for that action.
+
+#### Dwarf branch
+
+1. Stubborn: increase Grit gained per 1% of maximum HP lost from 1 to 1.5 and the per-hit cap from 10 to 15.
+2. Stoneblood: at 50 or more Grit, gain +15 Physical and Magical status resistance.
+3. Old Grudges: each encounter starts at 25 Grit.
+4. Anvil Heart, capstone: at 100 Grit, gain +12% Physical and Magical Power. Healing and barriers get nothing.
 
 Exact racial-node effects, meter rates, Ferocity requirements/benefits, Soul Fragment cap, and curses remain open.
 
@@ -1290,7 +1306,7 @@ Guards (final, 2026-11-24): against a fresh baseline taken on the tree before th
 
 ### Frontier capstone (Step 14.7)
 
-Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.9). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. The numbers below are the shipped ones; the measurement history follows them.
+Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 15.0). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. The numbers below are the shipped ones; the measurement history follows them.
 
 Shipped 2026-12-01 (user approved): the best candidate of the second tuning round (no Ward Echo in the phase 2 summon, HP 9.25x, Power 1.6x, Armor 2x, Resistance 0.75x, phase 3 pressure every 3 s). Band (d) is accepted as a recorded exception: the mean of seeds 1-3 x 100 prepared is 32 / 98.7 / 57 / 23 / 98.7 (W/A/R/M/C), a spread of 75.7 against the bound of 50; every other band passes. A later Cleric and Assassin balance pass is a follow-up, outside Step 14.7. No further tuning in this step.
 
@@ -1442,7 +1458,7 @@ Step 14.8 update (2026-12-01): with the Assassin life steal factor 0.3 the Assas
 
 ### Cleric and Assassin balance pass (Step 14.8)
 
-Decided 2026-12-01 (user approved the plan as recommended). The capstone unique moves to Step 14.9.
+Decided 2026-12-01 (user approved the plan as recommended). The capstone unique moves to Step 15.0.
 
 Diagnosis:
 
@@ -1518,6 +1534,40 @@ Result (2026-12-01, Step 14.8 P5; mean of seeds 1-3 x 100, rules mode):
 Accepted misses that stand: the Assassin Matriarch arrived 31 (above 25). Assassin mixed fights cost more HP than before (for example Cinder deep prepared 22% to 32% lost, Barrens deep 44% lost), still inside the regular-fight win band.
 
 Guards (stdout minus the runs-per-second line; the baseline was captured from the code of 63e3791 before any change): `--matrix reference` and `causeway` are byte-identical in every row; `warden` differs only in the Assassin causeway rows (lost 42% to 46% and 42% to 40%, supplies 2.9 to 3.3 and 2.3 to 2.8, wins 100% in both); `elites`, `capstone`, `barrens`, `late` and `uniques` with `--classes warrior,ranger,mage,cleric` are byte-identical (elites run one class at a time, lines identical); `cinder` and `hollows` differ only in their Assassin rows. The Assassin Sovereign fight is the only capstone cell that moves among the classes.
+
+### Fifth race: Dwarf (Step 14.9)
+
+Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf is the fifth race (25 pairs). Only the sim, content and a measurement matrix change; no save version bump (Grit is an encounter-scope meter with no stored field).
+
+Rules (core and branch text are in "Initial race roster" and "Provisional racial branches"):
+
+- Grit, 0-100. A fight starts at 0 (Old Grudges: 25). No carry between fights, no decay.
+- A direct hit that removes HP (`notice.kind === 'hit'`, `hpLost > 0`) gives `GRIT_PER_PERCENT` (1) Grit per 1% of maximum HP lost, at most `GRIT_PER_HIT_CAP` (10) per hit. Ticks, misses and fully absorbed hits give none.
+- Damage reduction: `GRIT_REDUCTION_PER_POINT` (0.1% per Grit, 10% at 100), applied through the incoming-modifier path on direct hits only. It multiplies with Unbroken, Berserker and Shield Brace. Status ticks are not reduced (confirmed by a test).
+- Stubborn: 1.5 per 1% and cap 15. Stoneblood: at 50 Grit or more +15 physical and magical status resistance (switches on and off like Elf Foresight). Old Grudges: start at 25. Anvil Heart: at 100 Grit +12% Physical and Magical Power (healing and barriers get nothing).
+- No curse, no hybrid node, no Echo or Legacy rule specific to Dwarves. Legacy Attribute Seeds add to the Dwarf base as for every race.
+- Sim impact: `src/sim/races/dwarf.ts` with `encounterStart`, `damageTaken`, `outgoingModifiers` and `incomingModifiers`. One wiring change: the hero incoming-damage extra also multiplies by the race module's `incomingModifiers` when it exists (no new hook name). No new RNG draws, no tie-order change.
+- Numbers: starting attributes Strength 11, Vitality 14, Agility 7, Intellect 9, Spirit 9 (total 50).
+
+Tuning ranges: Grit per 1% HP 1 (0.75-1.25); per-hit cap 10 (8-15); reduction per Grit 0.1% (0.08-0.12%, cap 8-12%); Stubborn 1.5 / 15 (1.25-2); Stoneblood +15 (10-20); Old Grudges 25 (15-35); Anvil Heart +12% (8-15%).
+
+Measurement: `--matrix races` (`src/harness/races.ts`). Bosses: Warden prepared, Matriarch prepared, Sovereign prepared, rules mode. The race is overlaid on the existing prepared setups. Variant `core` adds no racial node; `branch` appends the four racial nodes (Human gets Renaissance when its condition holds) and sets carry-ins for the other races (Undead Hollow Hunger with 5 Souls, Beastfolk Ferocity 4, Elf Focus 50, Dwarf none). Seeds are derived as in `--matrix capstone`, so Human core reproduces the capstone rows exactly. Filters: `--races`, `--classes`, `--bosses`, `--variants`. Attributes stay the reference ones: racial starting attributes are not measured. Lift L = Dwarf minus Human, same variant, cell and seeds. Existing races are not measured by the boss matrices (their setups pass no race); the other races' numbers here are first measurements and record-only.
+
+Pass bands (mean of seeds 1-3 x 100 at the Matriarch and Sovereign; seed 1 x 100 at the Warden):
+
+- (a) Core: every class L between -5 and +12 at each boss; the five-class mean L between +2 and +8.
+- (b) Branch: every class L between -5 and +18; mean between +4 and +12.
+- (c) Assassin and Cleric branch L at most the median of the Warrior, Ranger and Mage branch L, at the Matriarch and Sovereign.
+- (d) Sovereign branch spread (Warrior, Ranger, Mage, Cleric) no wider than the Human branch spread.
+- (e) Envelope: the Dwarf branch per class within (lowest of the other four races - 5) and (highest + 5) at the Matriarch and Sovereign.
+- (f) `--matrix combos`: 25 pairs, errors 0.
+- (g) Record only: median fight length and HP lost.
+
+Accepted misses: one cell per boss in (a) or (b) up to 3 points outside; (c) wherever Human is already at 90% or more for that class; (d) up to +5 points; (e) where another race is the outlier.
+
+Tuning order (screens at seed 1 x 50, Dwarf branch, Matriarch and Sovereign, at most 4 points in total), one dimension at a time: 1 reduction per Grit {0.08, 0.12}%; 2 Anvil Heart {8, 15}%; 3 Grit per 1% HP {0.75, 1.25}; 4 fallback Old Grudges {15, 35}. Then seeds 1-3 x 100 once. A miss outside the accepted list after that: record everything, set the step to blocked and stop. No band is loosened.
+
+Budget: about 1 fight per second on the shared machine; runs in the background in shards of 35 minutes or less, at most 2 in parallel. Guards (seed 1 x 100): reference, warden, barrens, elites, capstone, the duel-basic golden snapshot, expedition seed 5, and the 20 existing combos rows unchanged.
 
 ### Events
 
@@ -3706,7 +3756,7 @@ Build the four-race and five-class framework together before using a single pair
 - Complete event-policy system
 - Full offline progression
 - Post-final-boss world tiers
-- Final balance for all 20 combinations
+- Final balance for all 25 combinations
 - Final business model and release packaging
 
 ## 15. First Playable Success Criteria
@@ -3726,9 +3776,9 @@ The first playable is successful when a player can:
 
 ## 16. Major Design Risks
 
-### Twenty-combination MVP scope
+### Twenty-five-combination MVP scope
 
-Four races and five classes require substantial skill, UI, content, and balance work even when implemented compositionally. The framework should prevent bespoke combination code, and preliminary balance should not block early combat testing.
+Five races and five classes require substantial skill, UI, content, and balance work even when implemented compositionally. The framework should prevent bespoke combination code, and preliminary balance should not block early combat testing.
 
 ### Permanent choices
 

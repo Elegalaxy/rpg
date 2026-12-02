@@ -12,4 +12,4 @@
 - **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (add the heading; never leave it empty). `npm test` rewrites the scenarios snapshot: restore it. Matriarch enemy tuning stays as accepted. The Cleric keeps its Sovereign exception (band (d)); no anti-healing.
 - **Risks:** the Assassin mixed fights cost more HP (Cinder deep prepared 22% to 32% lost); the Mage at the Tyrant (93) and Sovereign (23) is out of scope (boss damage school); the equip comparison notes were unit-tested only, not checked in a browser.
 - **Not verified:** the modifier lines for an Assassin in Craft, Ranks, Sockets and the recipe list in a browser.
-- **Exact Next Step:** Step 14.9 (the capstone unique), or a browser pass over the Assassin modifier lines; the user picks.
+- **Exact Next Step:** Step 15.0 (the capstone unique), or a browser pass over the Assassin modifier lines; the user picks.
