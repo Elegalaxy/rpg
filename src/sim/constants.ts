@@ -9,6 +9,9 @@ export type Ratio = {
 export const HERO_CLASSES = ['warrior', 'assassin', 'ranger', 'mage', 'cleric'] as const
 export type HeroClass = (typeof HERO_CLASSES)[number]
 
+/** How much of the life steal from gear each class gets (GAME_DESIGN, "Cleric and Assassin balance pass"). */
+export const CLASS_LIFESTEAL_FACTOR: { readonly [c in HeroClass]: number } = { warrior: 1, assassin: 0.5, ranger: 1, mage: 1, cleric: 1 }
+
 export const WEAPON_POWER_FACTOR = {
   dagger: { numerator: 17, denominator: 20 }, // 0.85
   oneHanded: { numerator: 1, denominator: 1 }, // 1

@@ -282,7 +282,7 @@ export const classIdentity: Record<HeroClass, Identity> = {
   assassin: {
     name: 'Assassin',
     summary: 'Agile duelist who marks a target, stacks poison, and executes.',
-    core: 'Advantage 0-5: crits, evasion, and Mark builds stacks; Execute spends them.',
+    core: 'Advantage 0-5: crits, evasion, and Mark builds stacks; Execute spends them. Life steal from gear heals at half strength.',
   },
   ranger: {
     name: 'Ranger',

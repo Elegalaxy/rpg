@@ -1,5 +1,5 @@
 import { developmentItems, itemBase, itemName } from '../content/items.ts'
-import { ITEM_MODIFIERS, modifierRankAt, modifierTemperAt, modifierTextAt, TEMPER_PER_POINT, rankName, equipBlock, equipItem, gearBonusesFor, gearFromEquipment, slotsFor, type EquipmentSlotId, type ItemInstance, type Wearer } from '../sim/economy.ts'
+import { ITEM_MODIFIERS, modifierRankAt, modifierTemperAt, modifierTextFor, TEMPER_PER_POINT, rankName, equipBlock, equipItem, gearBonusesFor, gearFromEquipment, slotsFor, type EquipmentSlotId, type ItemInstance, type Wearer } from '../sim/economy.ts'
 import { uniqueDef, uniqueSignatureText } from '../sim/uniques.ts'
 import { NODE_HUMAN_CROSS_TRAINING } from '../sim/races/racialNodes.ts'
 import { deriveHeroStats, type HeroDerivedStats } from '../sim/stats.ts'
@@ -102,7 +102,7 @@ function replacedPiece(item: ItemInstance | null | undefined): ReplacedPiece | n
 }
 
 /** The modifiers that leave the hero and those that arrive, from the whole worn set before and after. */
-function modifierNotes(before: readonly ItemInstance[], after: readonly ItemInstance[]): string[] {
+function modifierNotes(before: readonly ItemInstance[], after: readonly ItemInstance[], classId: SavedHero['classId']): string[] {
   const count = (items: readonly ItemInstance[]) => {
     const tally: { [key: string]: number } = {}
     for (const item of items)
@@ -121,7 +121,7 @@ function modifierNotes(before: readonly ItemInstance[], after: readonly ItemInst
     const temper = Number(temperText)
     const modifier = ITEM_MODIFIERS[id]
     const tempered = temper > 0 ? ` (temper +${Math.round(temper * TEMPER_PER_POINT * 100)}%)` : ''
-    return `${modifier?.name ?? id}${rank > 1 ? ` ${rankName(rank)}` : ''}${tempered}: ${modifier === undefined ? '' : modifierTextAt(modifier, rank, temper)}`
+    return `${modifier?.name ?? id}${rank > 1 ? ` ${rankName(rank)}` : ''}${tempered}: ${modifier === undefined ? '' : modifierTextFor(modifier, classId, rank, temper)}`
   }
   for (const key of Object.keys(was)) {
     if ((now[key] ?? 0) < (was[key] ?? 0)) notes.push(`Loses ${label(key)}`)
@@ -173,7 +173,7 @@ export function previewEquip(save: SaveData, heroId: string, itemId: string, slo
   const bagBefore = bagCapacity(hero)
   const bagAfter = bagCapacity(afterHero)
   if (bagBefore !== bagAfter) extras.push({ label: 'Bag room', before: bagBefore, after: bagAfter, unit: '' })
-  const notes = modifierNotes(worn(hero), worn(afterHero))
+  const notes = modifierNotes(worn(hero), worn(afterHero), hero.classId)
   const before = statsFor(hero)
   const after = statsFor(afterHero)
   if (before === null || after === null) return { block: null, slot: chosen, changes: [], replaces, extras, notes }

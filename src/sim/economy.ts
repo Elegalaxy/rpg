@@ -1,4 +1,4 @@
-import { CLASS_PREFERENCE, type HeroClass } from './constants.ts'
+import { CLASS_LIFESTEAL_FACTOR, CLASS_PREFERENCE, type HeroClass } from './constants.ts'
 import type { ArmorCategory, ArmorSlot, OffHandKind, WeaponKind } from './constants.ts'
 import { uniqueSignature } from './uniques.ts'
 import type { AccessoryPiece, ArmorPiece, HeroGear, OffHandPiece, WeaponPiece } from './stats.ts'
@@ -412,6 +412,15 @@ export function modifierTextAt(modifier: ItemModifier, rank: number, temper = 0)
   const factor = bonusFactor(rank, temper)
   if ((rank <= 1 && temper <= 0) || factor === undefined) return modifier.text
   return modifier.text.replace(/\d+(\.\d+)?/g, (digits) => String(Math.round(Number(digits) * factor * 10) / 10))
+}
+
+/** The effect line as a hero of this class gets it: where gear life steal is weakened for the class, the real figure follows. */
+export function modifierTextFor(modifier: ItemModifier, classId: HeroClass | undefined, rank = 1, temper = 0): string {
+  const text = modifierTextAt(modifier, rank, temper)
+  const nominal = modifier.bonus.lifestealFraction
+  if (nominal === undefined || classId === undefined || CLASS_LIFESTEAL_FACTOR[classId] === 1) return text
+  const effective = scaledBonus('lifestealFraction', nominal, rank, temper) * CLASS_LIFESTEAL_FACTOR[classId]
+  return `${text} (${Math.round(effective * 1000) / 10}% for the ${classId.charAt(0).toUpperCase()}${classId.slice(1)})`
 }
 
 /** An item holds one modifier, or two once it has a socket (GAME_DESIGN §9, "Gold sinks"). */

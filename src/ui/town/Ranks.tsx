@@ -4,7 +4,7 @@ import { itemName } from '../../content/items.ts'
 import { selectedHero } from '../../persist/character.ts'
 import { CRAFT_MS, RANK_MATERIAL_COST, rankCheck, rankGold, rankMaterials, rareMaterialsText, socketTargets, temperGrade } from '../../persist/crafting.ts'
 import { purseOf } from '../../persist/save.ts'
-import { ITEM_MODIFIERS, MODIFIER_RANK_MAX, MODIFIER_RANK_MULTIPLIER, modifierRankAt, modifierTemperAt, modifierTextAt, rankName, rankable, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
+import { ITEM_MODIFIERS, MODIFIER_RANK_MAX, MODIFIER_RANK_MULTIPLIER, modifierRankAt, modifierTemperAt, modifierTextFor, rankName, rankable, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
 import { Help } from '../Help.tsx'
 import { ShopRow, Tag } from '../Kit.tsx'
 import { queueRankUpFromUi, spendFreeUpgradeFromUi, useSaveStatus } from '../store.ts'
@@ -98,7 +98,7 @@ export function Ranks({ accepts = () => true }: { accepts?: (baseId: string) => 
                       <dt>Rank</dt>
                       <dd>{maxed ? `${rankName(current)} (highest)` : `${rankName(current)} → ${rankName(toRank)}`}</dd>
                       <dt>Effect</dt>
-                      <dd data-testid="rank-effect">{maxed ? modifierTextAt(modifier, current, oldTemper) : `${modifierTextAt(modifier, current, oldTemper)} → ${modifierTextAt(modifier, toRank, newTemper)}`}</dd>
+                      <dd data-testid="rank-effect">{maxed ? modifierTextFor(modifier, hero.classId, current, oldTemper) : `${modifierTextFor(modifier, hero.classId, current, oldTemper)} → ${modifierTextFor(modifier, hero.classId, toRank, newTemper)}`}</dd>
                       <dt>Temper</dt>
                       <dd data-testid="rank-temper">{maxed || newTemper === oldTemper ? `${temperText(oldTemper)}${maxed ? '' : ' (kept)'}` : `${temperText(oldTemper)} → ${temperText(newTemper)}`}</dd>
                       <dt>Time</dt>

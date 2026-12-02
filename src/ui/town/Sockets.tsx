@@ -17,7 +17,7 @@ import {
   temperGrade,
 } from '../../persist/crafting.ts'
 import { purseOf } from '../../persist/save.ts'
-import { ITEM_MODIFIERS, modifierFits, modifierRankAt, rankName, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
+import { ITEM_MODIFIERS, modifierFits, modifierRankAt, modifierTextFor, rankName, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
 import { Help } from '../Help.tsx'
 import { ShopRow, Tag } from '../Kit.tsx'
 import { queueInfuseFromUi, queueSocketFromUi, spendFreeUpgradeFromUi, useSaveStatus } from '../store.ts'
@@ -191,7 +191,7 @@ export function Sockets({ accepts = () => true }: { accepts?: (baseId: string) =
                         >
                           {options.map((id) => (
                             <option key={id} value={id}>
-                              {ITEM_MODIFIERS[id]?.name} ({ITEM_MODIFIERS[id]?.text})
+                              {ITEM_MODIFIERS[id]?.name} ({ITEM_MODIFIERS[id] === undefined ? '' : modifierTextFor(ITEM_MODIFIERS[id], hero.classId)})
                             </option>
                           ))}
                         </select>

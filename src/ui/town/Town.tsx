@@ -14,7 +14,7 @@ import { previewBuy, repairAllCost } from '../../persist/town.ts'
 import { GearChanges } from './GearChanges.tsx'
 import { groupItems } from './groupItems.ts'
 import { SellList } from './SellList.tsx'
-import { ITEM_MODIFIERS, appliesToText, type ItemBase, type ItemInstance } from '../../sim/economy.ts'
+import { ITEM_MODIFIERS, appliesToText, modifierTextFor, type ItemBase, type ItemInstance } from '../../sim/economy.ts'
 import { SUPPLY_SLOT_COUNT } from '../../sim/expedition.ts'
 import { packSlots, stackLimit } from '../../persist/pack.ts'
 import { PackWorkshop } from './PackWorkshop.tsx'
@@ -396,6 +396,7 @@ function Enchanter() {
   const closed = save.expedition !== null
   const forSale = recipesForSale(save)
   const heroLevel = selectedHero(save)?.progress.level ?? 1
+  const heroClass = selectedHero(save)?.classId
   const gold = purseOf(save).gold
   const seen = useSeenRecipes()
   // The recipes that were new when the player opened this place keep their tag until they leave.
@@ -459,7 +460,7 @@ function Enchanter() {
                       ) : null}
                     </>
                   }
-                  effect={`${modifier.text} · ${appliesToText(modifier)}`}
+                  effect={`${modifierTextFor(modifier, heroClass)} · ${appliesToText(modifier)}`}
                   costs={[[{ kind: 'gold', amount: price }]]}
                   note={
                     <>

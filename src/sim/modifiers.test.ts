@@ -10,6 +10,7 @@ import {
   modifierCounts,
   modifierFits,
   modifierTextAt,
+  modifierTextFor,
   rankName,
   TEMPER_PER_POINT,
   rankable,
@@ -21,6 +22,7 @@ import {
   type ItemBase,
   type ItemInstance,
 } from './economy.ts'
+import { CLASS_LIFESTEAL_FACTOR, HERO_CLASSES } from './constants.ts'
 import { deriveHeroStats, type HeroStatInput } from './stats.ts'
 
 function item(id: string, modifiers: string[]): ItemInstance {
@@ -201,6 +203,21 @@ describe('the Rift Hollows modifiers', () => {
     expect(devout.healingPower).toBeCloseTo(plain.healingPower + 12, 10)
     const blood = deriveHeroStats({ ...input, ...statBonusesFor(worn({ mainHand: ['bloodbound'] })) })
     expect(blood.lifestealFraction).toBeCloseTo(0.05, 10)
+  })
+
+  it('weakens gear life steal for the Assassin only', () => {
+    const gear = statBonusesFor(worn({ mainHand: ['bloodbound'] }))
+    const assassin = deriveHeroStats({ ...input, classId: 'assassin', ...gear })
+    expect(assassin.lifestealFraction).toBeCloseTo(0.05 * CLASS_LIFESTEAL_FACTOR.assassin, 10)
+    for (const classId of HERO_CLASSES.filter((id) => id !== 'assassin')) {
+      expect(deriveHeroStats({ ...input, classId, ...gear }).lifestealFraction).toBeCloseTo(0.05, 10)
+    }
+    const bloodbound = ITEM_MODIFIERS.bloodbound!
+    expect(modifierTextFor(bloodbound, 'warrior')).toBe(bloodbound.text)
+    expect(modifierTextFor(bloodbound, undefined)).toBe(bloodbound.text)
+    expect(modifierTextFor(bloodbound, 'assassin')).toBe('Heals 5% of damage dealt (2.5% for the Assassin)')
+    expect(modifierTextFor(bloodbound, 'assassin', 2)).toBe('Heals 7.5% of damage dealt (3.8% for the Assassin)')
+    expect(modifierTextFor(ITEM_MODIFIERS.stalwart!, 'assassin')).toBe(ITEM_MODIFIERS.stalwart!.text)
   })
 
   it('respect the two-piece stack cap, one modifier per item', () => {

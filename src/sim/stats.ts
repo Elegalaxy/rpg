@@ -15,6 +15,7 @@ import {
   ARMOR_CATEGORY_FACTOR,
   ARMOR_SLOT_FRACTION,
   ARMOR_SLOTS,
+  CLASS_LIFESTEAL_FACTOR,
   CLASS_PREFERENCE,
   COOLDOWN_REDUCTION_CAP,
   COOLDOWN_REDUCTION_FACTOR,
@@ -686,7 +687,7 @@ export function deriveHeroStats(input: HeroStatInput): HeroDerivedStats {
       (ORDINARY_XP_FACTOR * attributes.spirit) / (attributes.spirit + ORDINARY_XP_SOFT_CAP),
     outOfCombatRegenPerSecond: REGEN_PER_VITALITY * attributes.vitality,
     healingReceivedBonus: healingReceivedBonus(attributes.vitality),
-    lifestealFraction: optionalBonus(input.lifestealFraction, 'lifesteal fraction'),
+    lifestealFraction: optionalBonus(input.lifestealFraction, 'lifesteal fraction') * CLASS_LIFESTEAL_FACTOR[input.classId],
     magicalStatusResistance: optionalBonus(input.magicalStatusResistanceBonus, 'magical status resistance bonus'),
     physicalStatusResistance: optionalBonus(input.physicalStatusResistanceBonus, 'physical status resistance bonus'),
   }

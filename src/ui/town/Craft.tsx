@@ -25,7 +25,7 @@ import {
   upgradeCheck,
 } from '../../persist/crafting.ts'
 import { wearerOf } from '../../persist/equipment.ts'
-import { ITEM_MODIFIERS, classBlock, modifierFits, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
+import { ITEM_MODIFIERS, classBlock, modifierFits, modifierTextFor, type EquipmentSlotId, type ItemInstance } from '../../sim/economy.ts'
 import { temperText } from './materialEffect.ts'
 import { QualityHelp } from './QualityHelp.tsx'
 import { Ranks } from './Ranks.tsx'
@@ -200,7 +200,7 @@ export function Craft({ accepts = () => true, part }: { accepts?: (baseId: strin
               <label key={id} className={shownModifier === id ? 'craft-modifier craft-modifier-chosen' : 'craft-modifier'}>
                 <input type="radio" name="craft-modifier" aria-label={`Craft modifier ${modifier?.name}`} checked={shownModifier === id} onChange={() => setModifierId(id)} />
                 <span className="craft-modifier-name">{modifier?.name}</span>
-                <span className="craft-modifier-effect" data-testid={shownModifier === id ? 'modifier-effect' : undefined}>{modifier?.text}</span>
+                <span className="craft-modifier-effect" data-testid={shownModifier === id ? 'modifier-effect' : undefined}>{modifier === undefined ? null : modifierTextFor(modifier, hero.classId)}</span>
                 <span className="craft-modifier-level muted">level {modifier?.minLevel}</span>
               </label>
             )
