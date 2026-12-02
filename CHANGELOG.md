@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 - New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.1%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]
+- Tech: `--matrix races` measures every race at the Warden, the Matriarch and the Sovereign, with and without the racial branch, and prints the Dwarf's lead over Humans. [14.9]
 
 ## 0.27.0 · 2026-12-01 · Assassin balance
 - Balance: life steal from gear now heals the Assassin at 30% strength; the equipment screen and the modifier lines show the real value. Other classes are unchanged. [14.8]

@@ -29,7 +29,9 @@ import { formatPackTable, runPackMatrix } from './pack.ts'
 import { formatSlotsTable, runSlotsMatrix } from './slots.ts'
 import { formatToxicTable, runToxicMatrix } from './toxic.ts'
 import { formatWardenTable, runWardenMatrix } from './warden.ts'
+import { RACE_BOSSES, RACE_VARIANTS, formatRaceTable, runRaceMatrix } from './races.ts'
 import { formatMatrixCsv, runReferenceMatrix } from './report.ts'
+import { HERO_RACES } from '../sim/progression.ts'
 
 const RPG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const REFERENCE_CSV_PATH = resolve(RPG_ROOT, 'reports', '2026-10-23-reference.csv')
@@ -58,6 +60,9 @@ type ParsedArgs = {
   tiers?: string
   modes?: string
   fights?: string
+  races?: string
+  bosses?: string
+  variants?: string
 }
 
 function parseArgs(argv: readonly string[]): ParsedArgs {
@@ -95,7 +100,10 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       name !== '--elites' &&
       name !== '--tiers' &&
       name !== '--modes' &&
-      name !== '--fights'
+      name !== '--fights' &&
+      name !== '--races' &&
+      name !== '--bosses' &&
+      name !== '--variants'
     ) {
       throw new CliError(`unknown argument ${JSON.stringify(token)}`)
     }
@@ -118,6 +126,9 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     else if (name === '--tiers') parsed.tiers = value
     else if (name === '--modes') parsed.modes = value
     else if (name === '--fights') parsed.fights = value
+    else if (name === '--races') parsed.races = value
+    else if (name === '--bosses') parsed.bosses = value
+    else if (name === '--variants') parsed.variants = value
     else parsed.matrix = value
   }
   return parsed
@@ -283,8 +294,8 @@ function printExpedition(args: ParsedArgs): void {
 }
 
 function printMatrix(args: ParsedArgs): void {
-  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone') {
-    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone`)
+  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races') {
+    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races`)
   }
   if (args.seed === undefined) throw new CliError('missing --seed')
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
@@ -372,6 +383,20 @@ function printMatrix(args: ParsedArgs): void {
     })
     const elapsedMs = performance.now() - started
     process.stdout.write(formatCapstoneTable(rows))
+    printTiming(rows.length * runs, elapsedMs)
+    return
+  }
+  if (args.matrix === 'races') {
+    console.log(`[sim] matrix races seed ${seed} runs ${runs}`)
+    const started = performance.now()
+    const rows = runRaceMatrix(seed, runs, {
+      ...(args.races === undefined ? {} : { races: parseList('--races', args.races, HERO_RACES) }),
+      ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
+      ...(args.bosses === undefined ? {} : { bosses: parseList('--bosses', args.bosses, RACE_BOSSES) }),
+      ...(args.variants === undefined ? {} : { variants: parseList('--variants', args.variants, RACE_VARIANTS) }),
+    })
+    const elapsedMs = performance.now() - started
+    process.stdout.write(formatRaceTable(rows))
     printTiming(rows.length * runs, elapsedMs)
     return
   }
