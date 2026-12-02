@@ -245,6 +245,7 @@ Each class has:
 - All Advantage and fractional Advantage progress are lost when an encounter ends.
 - The initial web focuses on daggers and light melee weapons, stealth, Poison, Mark, and execution.
 - Envenomed strikes (Step 13.39, live): every direct-damage action (a basic attack or a damaging skill) tries one Poison application on each enemy it damaged, using the normal contact rule (the attack hit and dealt HP damage greater than 0), at most once per target per action, ticking for 10% of snapshotted Physical Power (Step 13.50; it was 8% without the Venom Edge node before). Poison ticks and Toxic Sovereign's spread never trigger it. It replaces the Venom Edge skill; see "Venom passive (Step 13.39)" in section 10.
+- Life steal from gear heals the Assassin at a reduced strength (Step 14.8: `CLASS_LIFESTEAL_FACTOR`, 0.5 at the start, range 0.3-0.7; every other class keeps 1).
 - Only one enemy can have Mark for Death. Reapplying it moves the Mark.
 - Mark for Death lasts 8 seconds and has a 6-second base cooldown.
 - Assassin attacks refresh Mark to at least 8 seconds remaining. Extensions from nodes or effects cannot raise it above 12 seconds remaining.
@@ -404,7 +405,7 @@ The MVP Assassin web has fifteen nodes: five per cluster. Connections follow the
 1. Venom Edge: no effect of its own. Envenomed strikes (the Assassin's innate Poison on direct damage) ticks for 10% of snapshotted Physical Power with or without the node; the node is the entry of the Venom branch and the prerequisite of Potent Toxins.
 2. Potent Toxins: increase Poison's stack cap from 5 to 7, shared duration from 8 to 10 seconds, and Poison application Potency by 10.
 3. Fan of Knives: unlock the multi-target active skill. With Envenomed strikes it spreads Poison to every enemy it hits.
-4. Toxic Opportunity: applying at least one Poison stack to the Marked target grants one Advantage, subject to the normal one-trigger-per-action cap. Poison ticks do not generate Advantage. Bosses keep the full Poison stack cap (no 60% reduction) while this node is allocated.
+4. Toxic Opportunity: applying at least one Poison stack to the Marked target grants one Advantage, subject to the normal one-trigger-per-action cap. Poison ticks do not generate Advantage. Bosses keep the full Poison stack cap (no 60% reduction) while this node is allocated. (Step 14.8 fallback A2, not applied unless needed: the boss cap factor may drop from 1.0 to 0.8, range 0.6-1.0.)
 5. Toxic Sovereign, major keystone: Poison on the Marked target no longer loses duration. When that target dies, apply half its Poison stacks, rounded down, to every surviving enemy, subject to each target's cap.
 
 #### Execution cluster
@@ -1285,7 +1286,7 @@ Guards (final, 2026-11-24): against a fresh baseline taken on the tree before th
 
 ### Frontier capstone (Step 14.7)
 
-Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.8). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. The numbers below are the shipped ones; the measurement history follows them.
+Decided 2026-12-01 (user approved: theme Sundered Sovereign at the Frontier Breach; a capstone loss or win counts as "boss faced this life"; the gate is the Briar Matriarch beaten this life; no capstone unique, that is deferred to Step 14.9). One boss on a new node past the Bloodthorn Barrens. No sim mechanic changes: it reuses boss phases, phase-limited skills, phase summons built from the summoner, the defense bonus and phase pressure. The numbers below are the shipped ones; the measurement history follows them.
 
 Shipped 2026-12-01 (user approved): the best candidate of the second tuning round (no Ward Echo in the phase 2 summon, HP 9.25x, Power 1.6x, Armor 2x, Resistance 0.75x, phase 3 pressure every 3 s). Band (d) is accepted as a recorded exception: the mean of seeds 1-3 x 100 prepared is 32 / 98.7 / 57 / 23 / 98.7 (W/A/R/M/C), a spread of 75.7 against the bound of 50; every other band passes. A later Cleric and Assassin balance pass is a follow-up, outside Step 14.7. No further tuning in this step.
 
@@ -1432,6 +1433,52 @@ Best candidate: variant 3 without the Ward Echo at HP 9.25x, Power 1.6x. All tie
 Reading: the Cleric stays above 90% at every variant 3 point while the Mage and Warrior set the lower end, so (d) needs a lever that acts on the Cleric's sustain alone (for example anti-healing or a damage source its defences do not blunt), or an accepted miss for the Cleric in (c) and (d). `--expedition frontier-breach` (band (h)) was not run in this round: the node did not exist yet.
 
 Band (h), measured 2026-12-01 with the node in place: `--expedition frontier-breach` seeds 1 to 5 run cleanly and 0 of 5 reach the boss. All five end at the first Barrens fight (four retreats, one defeat), because the command's reference hero is capped at level 20; the fight itself is measured by `--matrix capstone`.
+
+### Cleric and Assassin balance pass (Step 14.8)
+
+Decided 2026-12-01 (user approved the plan as recommended). The capstone unique moves to Step 14.9.
+
+Diagnosis:
+
+- The Assassin is out of line at every boss from level 26: gear life steal (Siphoning 3%, Bloodbound 5%, healing from damage dealt after mitigation) multiplied by its burst damage on the smallest HP pool.
+- Ablation (seed 1 x 60, prepared rules, wins % Sovereign / Tyrant / Matriarch):
+
+| Variant | Sovereign | Tyrant | Matriarch |
+| --- | --- | --- | --- |
+| Base | 98 | 95 | 98 |
+| No life steal | 23 | 70 | 62 |
+| 3% instead of 5% | 83 | 83 | 95 |
+| 8 web nodes | 75 | 98 | 98 |
+| 10 web nodes | 90 | 95 | 97 |
+
+- The boss hit rate on the Assassin is 59-71%, so evasion is not the cause.
+- The Cleric is out of line only at the Sovereign: (healing + barrier) / damage taken is 0.83-0.86 at the other bosses and 0.90 at the Sovereign, which has no time pressure and no damage over time. Removing Reciprocal Purpose and Final Mercy gives Sovereign / Matriarch 78 / 2, and removing Kindled and Devout gives 75 / 13, against a base of 98 / 48.
+- Diagnostic wins (seed 1 x 30, W/A/R/M/C): Warden 43/20/43/37/30, Colossus 70/57/33/70/50, Reaver 43/90/80/80/67, Tyrant 53/97/67/100/27, Matriarch 63/97/40/60/37, Sovereign 30/97/63/23/97.
+
+Decisions:
+
+1. Assassin: new class rule `CLASS_LIFESTEAL_FACTOR`: gear life steal is multiplied by 0.5 for the Assassin (range 0.3-0.7) and by 1 for every other class. The effective value is the derived stat the equipment screen shows.
+2. Cleric: no number change. Sovereign band (d) stays a permanent Cleric exception, and the Matriarch "0.7 over" miss is recorded as seed noise. No anti-healing.
+3. Mage (Tyrant 93, Sovereign 23): out of scope, recorded as a boss damage school matter.
+4. Fallback A2: `ENVENOM.toxicBossCapFactor` from 1.0 to 0.8 (allowed 0.6-1.0).
+
+Pass bands (mean of seeds 1-3 x 100, rules mode unless noted):
+
+- (A) Assassin prepared: Reaver 40-85, Tyrant 40-85, Matriarch 30-85, Sovereign 20-85.
+- (B) Assassin over-levelled: at least 85 at Reaver, Tyrant and Matriarch; at least 75 at Sovereign.
+- (C) Assassin Warden causeway tier at least 85 (the Step 13.5 band). Tyrant arrived at most 20.
+- (D) Assassin regular fights, prepared: at least 95% wins in the Hollows, the Cinder Scar and the Barrens.
+- (E) Capstone bands (a), (b), (e) and (f) still pass; (c) is recorded.
+- (F) Guards, seed 1 x 100 against a baseline from the commit 63e3791: `--matrix reference` and `causeway` byte-identical in all rows; `warden` identical except the Assassin causeway rows; every non-Assassin row identical in elites, capstone, cinder, barrens, late, uniques and hollows (the runs-per-second line is ignored).
+
+Closes: the Assassin Tyrant cell (96), the Assassin Sovereign at 85 or more, and the Assassin Matriarch 96. Accepted misses: the Assassin Matriarch arrived above 25 (already recorded); the Assassin Sovereign above 85 only if A2 at 0.6 still cannot reach it while every other band holds.
+
+Tuning order (seed 1 x 100, `--matrix elites` for the Warden, Reaver, Tyrant and Matriarch at tiers prepared, over, causeway and arrived, and `--matrix capstone`, Assassin only, rules mode):
+
+1. The life steal factor in the order 0.5, 0.4, 0.6, 0.3, 0.7. Pick the largest factor that meets the (A) ceilings while (B) and (C) hold.
+2. If the Matriarch or the Sovereign is still above 85: A2 at 0.8, then 0.6, at the chosen factor.
+3. Stop rule: if the Tyrant is still above 85 at 0.3, or the Reaver falls under 40 before the Tyrant reaches 85, stop, record the numbers here, mark the step blocked and report. The same applies if any other band outside the accepted list fails at the end. No range is left and no band is loosened.
+4. At the chosen point: seeds 1-3 for the cells above, (D) at seed 1, then the guards.
 
 ### Events
 

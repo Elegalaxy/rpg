@@ -1701,7 +1701,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 ### Step 14.7: Frontier capstone boss
 - Status: `done` (2026-12-01; band (d) accepted as a recorded exception; follow-up: a Cleric and Assassin balance pass)
 - Depends on: 14.6
-- Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.8). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
+- Goal: the Sundered Sovereign at the Frontier Breach, a three-phase level-40 boss past the Briar Matriarch that counts as a boss faced this life. Rules, numbers, pass bands, accepted misses and fallbacks in GAME_DESIGN "Frontier capstone (Step 14.7)". No capstone unique (deferred to 14.9). No sim mechanic change (only the route id is appended to `EXPEDITION_IDS`).
 - Parts: P1 docs; P2 content (skills, enemy, encounter, tests); P3 `--matrix capstone`; P4 tuning; P5 world and persist (node, leg, route, map, boss faced, Legacy bonus); P6 wording, Guide, browser check; P7 close.
 - Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (reference, warden, barrens, elites at seed 1 x 100) byte-identical to origin/main.
 - Progress:
@@ -1716,6 +1716,15 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P6 done: moment kind `boss` (card "Boss faced"), reincarnation block, Legacy, hint, Echo help and the "You defeated a boss" line cover both bosses; Guide text and a Legacy fact for the Frontier Breach. The map node moved to {475, 200} with its name above it (the planned spot clipped the name). Browser-checked on the dev server of this worktree at 1280 and 375 wide (map and route info, outcome card, Legacy, Guide; no horizontal overflow, no console errors). The "Boss faced" notice card is unit-tested only.
   - 2026-12-01: Guards: `--matrix reference`, `warden`, `barrens` and `elites` at seed 1 x 100 are identical to the pre-step run (the 7df4bd4 code; runs-per-second line left out).
   - 2026-12-01: P7 done: plan closed, changelog lines moved under `## 0.26.0 · 2026-12-01 · Frontier capstone`, HANDOFF rewritten.
+
+### Step 14.8: Cleric and Assassin balance pass
+- Status: `in progress`
+- Depends on: 14.7
+- Goal: bring the Assassin's boss win rates into band by weakening its gear life steal (a new class rule, `CLASS_LIFESTEAL_FACTOR`). The Cleric gets no number change (Sovereign band (d) stays a permanent exception). Diagnosis, levers, bands, tuning order and stop rule in GAME_DESIGN "Cleric and Assassin balance pass (Step 14.8)". The capstone unique moves to Step 14.9. No save version bump (derived stats only).
+- Parts: P1 docs; P2 code (life steal factor at 0.5 and player text); P3 tuning; P4 fallback A2, only if needed; P5 final measurement and guards; P6 close.
+- Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (GAME_DESIGN band (F)) against origin/main 63e3791.
+- Progress:
+  - 2026-12-01: P1 done (docs).
 
 ## 8. Risks, and what would reveal them early
 
