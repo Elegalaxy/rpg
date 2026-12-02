@@ -1725,8 +1725,10 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the pass bands; typecheck, lint, npm test and architecture test pass; guards (GAME_DESIGN band (F)) against origin/main 63e3791.
 - Progress:
   - 2026-12-01: P1 done (docs).
-
-## 8. Risks, and what would reveal them early
+  - 2026-12-01: P2 done: `CLASS_LIFESTEAL_FACTOR` in `sim/constants.ts`, applied to the derived `lifestealFraction` in `sim/stats.ts`; `modifierTextFor` (`sim/economy.ts`) adds the Assassin's real value to the modifier lines in the equip comparison notes, Craft, Ranks, Sockets and the recipe list; class core line and Guide tip; tests in `sim/modifiers.test.ts`. Started at 0.5.
+  - 2026-12-01: P3 done: tuning grid and seeds 1-3 in GAME_DESIGN. 0.5 fails (Matriarch 87, Tyrant arrived 21 at seed 1); 0.4 passes at seed 1 but the seeds 1-3 Matriarch mean is 86.3; A2 cannot move the Matriarch (an elite, not a boss), so the next factor in the order, 0.3, was measured and passes every band. Shipped 0.3, A2 not used (P4 skipped).
+  - 2026-12-01: P5 done: guards byte-identical except the Assassin rows (reference, causeway and every non-Assassin row; warden's Assassin causeway rows; cinder and hollows Assassin rows). Records of the Tyrant, Matriarch and capstone updated in GAME_DESIGN.
+, and what would reveal them early
 
 | Risk | Early signal | Mitigation |
 | --- | --- | --- |

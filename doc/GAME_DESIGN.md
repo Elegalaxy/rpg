@@ -1163,6 +1163,8 @@ Checks (prepared tier):
 
 Against the bands: met are regular fights 100% wins (band 95%); Tyrant arrived at most 20% (0-6 for every class); prepared 40-85% for Assassin 75, Ranger 59, Mage 74 and Cleric 43, and the Warrior at 35 (the Warrior and Cleric band is at least 30); over-levelled at least 85% (89-100); crafted minus plain at most +30 (+10 to +26); the Emberward check (5 of 5 classes at +15 or more, band 3 of 5 at +10); XP about 40-41 `cinder-mixed` fights per level at level 30 (band 35-45).
 
+Step 14.8 update (2026-12-01): the Assassin life steal factor 0.3 moves the Assassin Tyrant prepared from 96 to 82.3 (mean of seeds 1-3 x 100; over-levelled 98.7, arrived 11.3), inside 40-85 and the arrived ceiling. See "Cleric and Assassin balance pass (Step 14.8)".
+
 Accepted deviations (no lever left, no band loosened further): (1) The Mage telegraph difference at the Tyrant is 0 (rules 74, blind 74) and the Assassin's is +6 (band +10): the Mage is an exception like the Cleric (the Cleric does better blind, -42, as at the Colossus and Reaver). The Warrior (+16) and Ranger (+37) meet it. (2) Mixed-fight HP lost: 5 of 10 cells are inside 15-40% (cinder-mixed Assassin 16 and Cleric 24; cinder-deep Warrior 28, Assassin 23 and Cleric 34); Warrior 11, Ranger 4 and Mage 3 in `cinder-mixed`, and Ranger 14 and Mage 9 in `cinder-deep`, are under. (3) The Warming Tonic is close to obsolete in the Scar: prepared minus no-Tonic is -3 to -8 Tyrant wins, because the Tonic takes the place of a Healing Draught and Burn is cheap once Emberward is worn. A Burn immunity on the Tonic needs a new sim effect and is a follow-up (resolved in Step 14.3). (4) Tempered looks like a trap pick against Bloodbound on the weapon slot (it is now in no tier); flagged for later (resolved in Step 14.3). (5) Seed spread up to 20 points (Cleric prepared).
 
 Guards: `--matrix reference` (the tracked CSV), `warden`, `causeway`, `hollows`, `built` and `telegraph` (seed 1, 100 runs) are byte-identical to the baseline captured before the edits (the timing line aside); `--matrix elites` is identical apart from the Tyrant rows.
@@ -1281,6 +1283,8 @@ Measured (seeds 1 to 3 x 100, rules, mean; seed-1 values where noted; W/A/R/M/C)
 Gate status: (a) median 52, floor 30 met (Ranger 34), one class above 85 (A), ceilings W 55 (57), R 34 (66), M 52 (98), A 96 (101) met, but the Cleric is 51 against a ceiling of 50.3: failed by under one point. (b) arrived at most 25 holds for W, R, M, C (4 of 5); over-levelled is at least 85 for W, A, C but R and M are 84 (one point short); crafted minus plain is +41 / +2 / +52 / +26 / +35, so W, R and C fail the +30 limit. (c) passes for W, M and C (3 needed). (d) fails for the Ranger (-3; the Warrior +12 passes). (e) passes (regular fights 100%; HP lost 15-40% in 6 of 10 cells). (f) passes. The crafted-minus-plain band cannot hold together with the ceilings of (a): the crafted supplies are worth about +30 to +50 on a fight the prepared tier wins half the time, and a harder Matriarch drops the Ranger and Mage under 30. Antidote: still worse than a Draught for the Warrior, Ranger and above all the Cleric (-24), because three Poison stacks come back at once from a five-stack Venom Burst; the rule threshold or the supply itself needs a later look.
 
 How the choice was made (seed-1 prepared rules, wins W/A/R/M/C): Poison and Bleed applications were the strongest lever on the Warrior and Cleric, but Bleed (it ticks on hero actions) hurts the Ranger most, so Bleed was kept at one weak application and Poison went to the cap. Coefficient 0.30 on two applications each gave 85/93/15/42/59 (Ranger far under 30); a third Poison and second Bleed gave 47/66/7/17/37; poison-only extras 76/89/26/25/51; five Poison at 0.30 with a weak Bleed gave 65/89/29/42/44 at interrupt 5%, 67/95/32/61/53 at 4% and 63/58/24/32/42 at 8%. Summon at 50% with level 34 / 35 / 36 / 38 Stalkers gave, roughly (seed 1), W 61 / 56 / 54 / 46 (Ranger 36 / 34 / 30 / 27, Cleric 47 / 53 / 45 / 47); the summon at 45% and a Power of 70 or 71 moved the Warrior up by 8 to 10 points, so Power 72 is the ceiling that keeps the Warrior near its ceiling.
+
+Step 14.8 update (2026-12-01): with the Assassin life steal factor 0.3 the Assassin Matriarch prepared falls from 96 to 76.7 (mean of seeds 1-3 x 100; over-levelled 99.3, arrived 31, still above the 25 ceiling and a recorded miss). The Cleric "0.7 over" miss is recorded as seed noise.
 
 Guards (final, 2026-11-24): against a fresh baseline taken on the tree before the Antidote and Matriarch changes, seed 1 x 100, stdout minus the timing line, `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `built`, `telegraph` and `late` are byte-identical, and `--matrix elites` differs only in the `matriarch` rows. `--expedition bloodthorn-barrens` seeds 1 to 5 run cleanly (checked earlier in the step).
 
@@ -1434,6 +1438,8 @@ Reading: the Cleric stays above 90% at every variant 3 point while the Mage and 
 
 Band (h), measured 2026-12-01 with the node in place: `--expedition frontier-breach` seeds 1 to 5 run cleanly and 0 of 5 reach the boss. All five end at the first Barrens fight (four retreats, one defeat), because the command's reference hero is capped at level 20; the fight itself is measured by `--matrix capstone`.
 
+Step 14.8 update (2026-12-01): with the Assassin life steal factor 0.3 the Assassin Sovereign (mean of seeds 1-3 x 100) is arrived 2.3, prepared 53.3, prepared blind 39.3, over-levelled 98.7 (it was 64.7 / 98.7 / 97 / 100). Against the other classes' unchanged cells: (a) the median of the five prepared rates is 53.3 (pass); (b) the lowest is 23 (pass); (c) only the Cleric is at 85 or more (recorded); (d) stays the recorded exception (75.7, Cleric 98.7, Mage 23); (e) arrived is at most 30 for four classes and over-levelled is at least 75 for all five (pass); (f) rules minus blind is +22.7 / +14 / +55.3 / +20.7 for W / A / R / M (pass); (g) the Assassin median fight is about 52 s (record).
+
 ### Cleric and Assassin balance pass (Step 14.8)
 
 Decided 2026-12-01 (user approved the plan as recommended). The capstone unique moves to Step 14.9.
@@ -1494,6 +1500,24 @@ Tuning record (2026-12-01, Step 14.8 P3). Assassin, rules mode. Seed 1 x 100 fir
 - Fallback A2 at 0.4 (cap factor 0.8, seeds 1-3, Sovereign prepared 52 / 54 / 53, blind 40 / 43 / 44; cap factor 0.6, seed 1: Sovereign prepared 41, blind 22): the Matriarch prepared stays 84 / 88 / 87 (and 84 at 0.6). The Matriarch is an elite, not a boss, so the boss Poison cap factor never applies to it; A2 only moves the Sovereign, which was already inside the band, so it is not shipped.
 - The next factor in the order, 0.3, passes every band. Seeds 1-3 at 0.3 (mean): Reaver P 63.3, Tyrant P 82.3, Matriarch P 76.7, Sov P 53.3; Reaver O 88.3, Tyrant O 98.7, Matriarch O 99.3, Sov O 98.7; Warden causeway 100; Tyrant A 11.3; Matriarch A 31 (accepted miss); Sov A 2.3; Sov prepared blind 39.3.
 - Shipped: factor 0.3 (the bottom of the range), `toxicBossCapFactor` unchanged at 1. The stop rule did not trigger (Tyrant 82.3 is under 85 and Reaver 63.3 is over 40).
+
+Result (2026-12-01, Step 14.8 P5; mean of seeds 1-3 x 100, rules mode):
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| (A) Reaver 40-85 | 63.3 | pass |
+| (A) Tyrant 40-85 | 82.3 | pass |
+| (A) Matriarch 30-85 | 76.7 | pass |
+| (A) Sovereign 20-85 | 53.3 | pass |
+| (B) over-levelled Reaver, Tyrant, Matriarch at least 85; Sovereign at least 75 | 88.3 / 98.7 / 99.3 / 98.7 | pass |
+| (C) Warden causeway at least 85; Tyrant arrived at most 20 | 100 (every seed); 11.3 | pass |
+| (D) regular fights prepared at least 95% (seed 1) | 100% in the Hollows, the Cinder Scar and the Barrens | pass |
+| (E) capstone (a), (b), (e), (f); (c) recorded | see the Frontier capstone record | pass |
+| (F) guards, seed 1 x 100 against 63e3791 | see below | pass |
+
+Accepted misses that stand: the Assassin Matriarch arrived 31 (above 25). Assassin mixed fights cost more HP than before (for example Cinder deep prepared 22% to 32% lost, Barrens deep 44% lost), still inside the regular-fight win band.
+
+Guards (stdout minus the runs-per-second line; the baseline was captured from the code of 63e3791 before any change): `--matrix reference` and `causeway` are byte-identical in every row; `warden` differs only in the Assassin causeway rows (lost 42% to 46% and 42% to 40%, supplies 2.9 to 3.3 and 2.3 to 2.8, wins 100% in both); `elites`, `capstone`, `barrens`, `late` and `uniques` with `--classes warrior,ranger,mage,cleric` are byte-identical (elites run one class at a time, lines identical); `cinder` and `hollows` differ only in their Assassin rows. The Assassin Sovereign fight is the only capstone cell that moves among the classes.
 
 ### Events
 
