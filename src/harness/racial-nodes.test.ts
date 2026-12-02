@@ -17,7 +17,7 @@ import {
 } from '../sim/progression.ts'
 import { apexOutputFactor, ferocityTier, longHuntRegenFactor } from '../sim/races/beastfolk.ts'
 import { clarityActive, FOCUS_MAX, elfRace, focusResourceMultiplier } from '../sim/races/elf.ts'
-import { dwarfRace, gritOf } from '../sim/races/dwarf.ts'
+import { GRIT_PER_PERCENT, dwarfRace, gritOf } from '../sim/races/dwarf.ts'
 import { humanOrdinaryXp } from '../sim/races/human.ts'
 import {
   ANVIL_POWER,
@@ -530,18 +530,18 @@ describe('undead nodes', () => {
 })
 
 describe('dwarf nodes', () => {
-  it('Stubborn raises Grit per 1% of maximum HP lost to 1.5 and the per-hit cap to 15', () => {
+  it('Stubborn raises Grit per 1% of maximum HP lost from 0.75 to 1.5 and the per-hit cap to 15', () => {
     expect(nodeId('dwarf', 'Stubborn')).toBe(NODE_DWARF_STUBBORN)
     const plain = open({ race: 'dwarf' })
     const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_STUBBORN] })
     dwarfRace.damageTaken?.(plain.state, hit(plain.state, 0.04 * plain.state.hero.maxHp))
     dwarfRace.damageTaken?.(noded.state, hit(noded.state, 0.04 * noded.state.hero.maxHp))
-    expect(gritOf(plain.state.hero)).toBeCloseTo(4, 9)
+    expect(gritOf(plain.state.hero)).toBeCloseTo(4 * GRIT_PER_PERCENT, 9)
     expect(gritOf(noded.state.hero)).toBeCloseTo(4 * STUBBORN_PER_PERCENT, 9)
     dwarfRace.damageTaken?.(plain.state, hit(plain.state, 0.6 * plain.state.hero.maxHp))
     dwarfRace.damageTaken?.(noded.state, hit(noded.state, 0.6 * noded.state.hero.maxHp))
-    expect(gritOf(plain.state.hero)).toBeCloseTo(14, 9)
-    expect(gritOf(noded.state.hero)).toBeCloseTo(6 + STUBBORN_HIT_CAP, 9)
+    expect(gritOf(plain.state.hero)).toBeCloseTo(4 * GRIT_PER_PERCENT + 10, 9)
+    expect(gritOf(noded.state.hero)).toBeCloseTo(4 * STUBBORN_PER_PERCENT + STUBBORN_HIT_CAP, 9)
   })
 
   it('Stoneblood adds 15 physical and magical status resistance at 50 or more Grit', () => {
@@ -551,10 +551,10 @@ describe('dwarf nodes', () => {
     const base = plain.state.hero
     expect(noded.state.hero.physicalStatusResistance).toBe(base.physicalStatusResistance)
     for (const fight of [plain, noded]) {
-      fight.state.hero.raceState.grit = 45
+      fight.state.hero.raceState.grit = 48
       dwarfRace.damageTaken?.(fight.state, hit(fight.state, 0.05 * fight.state.hero.maxHp))
     }
-    expect(gritOf(noded.state.hero)).toBeCloseTo(50, 9)
+    expect(gritOf(noded.state.hero)).toBeGreaterThanOrEqual(50)
     expect(noded.state.hero.physicalStatusResistance - base.physicalStatusResistance).toBe(STONEBLOOD_RESISTANCE)
     expect(noded.state.hero.magicalStatusResistance - base.magicalStatusResistance).toBe(STONEBLOOD_RESISTANCE)
     expect(plain.state.hero.physicalStatusResistance).toBe(base.physicalStatusResistance)

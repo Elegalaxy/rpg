@@ -16,7 +16,7 @@ export const nodeText: { readonly [nodeId: string]: string } = {
   "undead-soul-harvest": "gain one Soul Fragment per kill, with a base cap of 5; fragments persist for the expedition and reset in town, on retreat, defeat, or reincarnation.",
   "undead-cursebound": "equip one curse before an expedition:\nHollow Hunger: −25% healing received and +15% all Power. When below 30% HP, one Soul may be spent automatically to heal 10% maximum HP, once per encounter.\nGrave Patience: −15% action speed, but Stillness requires only two undamaged actions. One Soul may be spent when Stillness triggers to preserve one progress after consumption.\nSoul Debt: rescue fees and resulting debt increase by 50%; each held Soul grants +3% all Power, up to +15%.",
   "undead-deathly-precision": "when consuming Stillness, spend one Soul if available to force a 100% damage roll and gain +25 percentage points of critical chance for that action.",
-  "dwarf-stubborn": "increase Grit gained per 1% of maximum HP lost from 1 to 1.5 and the per-hit cap from 10 to 15.",
+  "dwarf-stubborn": "increase Grit gained per 1% of maximum HP lost from 0.75 to 1.5 and the per-hit cap from 10 to 15.",
   "dwarf-stoneblood": "at 50 or more Grit, gain +15 Physical and Magical status resistance.",
   "dwarf-old-grudges": "each encounter starts at 25 Grit.",
   "dwarf-anvil-heart": "at 100 Grit, gain +12% Physical and Magical Power. Healing and barriers get nothing.",

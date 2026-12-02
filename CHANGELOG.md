@@ -10,7 +10,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ---
 
 ## Unreleased
-- New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.1%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]
+- New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.08%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]
+- Balance: Grit gives 0.75 per 1% of maximum HP lost and 0.08% less direct damage per Grit (8% at 100). In prepared boss fights the Dwarf still wins clearly more than Humans without the branch; this is a known balance gap. [14.9]
 - Tech: `--matrix races` measures every race at the Warden, the Matriarch and the Sovereign, with and without the racial branch, and prints the Dwarf's lead over Humans. [14.9]
 
 ## 0.27.0 · 2026-12-01 · Assassin balance

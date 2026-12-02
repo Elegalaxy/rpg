@@ -17,11 +17,11 @@ import {
 
 export const GRIT_MAX = 100
 /** Grit per 1% of maximum HP a direct hit removes. */
-export const GRIT_PER_PERCENT = 1
+export const GRIT_PER_PERCENT = 0.75
 /** Most Grit one hit gives. */
 export const GRIT_PER_HIT_CAP = 10
 /** 0.1% less direct-hit damage taken per Grit, so 10% at 100. */
-export const GRIT_REDUCTION_PER_POINT = 0.001
+export const GRIT_REDUCTION_PER_POINT = 0.0008
 
 export function gritOf(hero: CombatHero): number {
   const value = hero.raceState.grit

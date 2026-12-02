@@ -274,7 +274,7 @@ export const raceIdentity: Record<HeroRace, Identity> = {
   dwarf: {
     name: 'Dwarf',
     summary: 'Stubborn and hard to wear down. Every hit taken builds Grit, which blunts the next one.',
-    core: 'Grit 0-100: each 1% of max HP lost to a direct hit gives 1 (up to 10 per hit); each Grit cuts direct damage taken by 0.1%. Starts at 0 each fight.',
+    core: 'Grit 0-100: each 1% of max HP lost to a direct hit gives 0.75 (up to 10 per hit); each Grit cuts direct damage taken by 0.08%. Starts at 0 each fight.',
   },
 }
 
