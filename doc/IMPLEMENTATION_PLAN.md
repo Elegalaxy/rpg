@@ -1718,7 +1718,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P7 done: plan closed, changelog lines moved under `## 0.26.0 · 2026-12-01 · Frontier capstone`, HANDOFF rewritten.
 
 ### Step 14.8: Cleric and Assassin balance pass
-- Status: `in progress`
+- Status: `done` (2026-12-01; life steal factor 0.3, fallback A2 not used)
 - Depends on: 14.7
 - Goal: bring the Assassin's boss win rates into band by weakening its gear life steal (a new class rule, `CLASS_LIFESTEAL_FACTOR`). The Cleric gets no number change (Sovereign band (d) stays a permanent exception). Diagnosis, levers, bands, tuning order and stop rule in GAME_DESIGN "Cleric and Assassin balance pass (Step 14.8)". The capstone unique moves to Step 14.9. No save version bump (derived stats only).
 - Parts: P1 docs; P2 code (life steal factor at 0.5 and player text); P3 tuning; P4 fallback A2, only if needed; P5 final measurement and guards; P6 close.
@@ -1727,7 +1727,9 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-01: P1 done (docs).
   - 2026-12-01: P2 done: `CLASS_LIFESTEAL_FACTOR` in `sim/constants.ts`, applied to the derived `lifestealFraction` in `sim/stats.ts`; `modifierTextFor` (`sim/economy.ts`) adds the Assassin's real value to the modifier lines in the equip comparison notes, Craft, Ranks, Sockets and the recipe list; class core line and Guide tip; tests in `sim/modifiers.test.ts`. Started at 0.5.
   - 2026-12-01: P3 done: tuning grid and seeds 1-3 in GAME_DESIGN. 0.5 fails (Matriarch 87, Tyrant arrived 21 at seed 1); 0.4 passes at seed 1 but the seeds 1-3 Matriarch mean is 86.3; A2 cannot move the Matriarch (an elite, not a boss), so the next factor in the order, 0.3, was measured and passes every band. Shipped 0.3, A2 not used (P4 skipped).
+  - 2026-12-01: P4 skipped (A2 not needed, and it cannot move the Matriarch).
   - 2026-12-01: P5 done: guards byte-identical except the Assassin rows (reference, causeway and every non-Assassin row; warden's Assassin causeway rows; cinder and hollows Assassin rows). Records of the Tyrant, Matriarch and capstone updated in GAME_DESIGN.
+  - 2026-12-01: P6 done: plan closed, changelog lines moved under `## 0.27.0 · 2026-12-01 · Assassin balance`, HANDOFF rewritten.
 , and what would reveal them early
 
 | Risk | Early signal | Mitigation |
