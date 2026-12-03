@@ -73,8 +73,8 @@ describe('unique items: content', () => {
       expect(uniqueBaseFor(def, classId)).toBe(`armor-${armor[classId]}-hands`)
       const item = uniqueItemFor('hero-1', def, classId)
       expect(item.itemLevel).toBe(40)
-      expect(item.modifiers).toEqual(['ironbound'])
-      expect(itemName(item)).toBe("Sovereign's Grasp · Ironbound")
+      expect(item.modifiers).toEqual(['nimble'])
+      expect(itemName(item)).toBe("Sovereign's Grasp · Nimble")
       expect(itemSellPrice(item)).toBe(800)
     }
     expect(uniqueSourceName(def)).toBe('Sundered Sovereign')

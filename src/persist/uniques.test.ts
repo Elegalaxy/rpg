@@ -193,7 +193,7 @@ describe("Sovereign's Grasp (Step 15.0)", () => {
 
   it('is an heirloom at level 20 with half the signature', () => {
     const item = { ...uniqueItemFor('hero-1', uniqueDef('sovereigns-grasp')!, 'warrior'), itemLevel: 20 }
-    expect(uniqueSignature(item)).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 })
+    expect(uniqueSignature(item)).toEqual({ armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01, cooldownReductionBonus: 0.005 })
   })
 })
 

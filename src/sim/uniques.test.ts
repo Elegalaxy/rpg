@@ -38,23 +38,23 @@ describe('unique table', () => {
 describe("Sovereign's Grasp (Step 15.0)", () => {
   const gloves: ItemBase = { id: 'gloves', name: 'Gloves', type: 'armor', slot: 'hands', category: 'light' }
 
-  it('is the hands unique at level 40 with Ironbound, which fits hands and is unlocked at that level', () => {
+  it('is the hands unique at level 40 with Nimble, which fits hands and is unlocked at that level', () => {
     const def = uniqueDef('sovereigns-grasp')!
     expect(def.slot).toBe('hands')
     expect(def.itemLevel).toBe(40)
-    expect(def.modifier).toBe('ironbound')
-    expect(modifierFits(ITEM_MODIFIERS.ironbound!, gloves)).toBe(true)
-    expect(ITEM_MODIFIERS.ironbound!.minLevel).toBeLessThanOrEqual(def.itemLevel)
+    expect(def.modifier).toBe('nimble')
+    expect(modifierFits(ITEM_MODIFIERS.nimble!, gloves)).toBe(true)
+    expect(ITEM_MODIFIERS.nimble!.minLevel).toBeLessThanOrEqual(def.itemLevel)
   })
 
   it('has the Sunder signature at full strength at level 40 and half strength at level 20', () => {
     const grasp = unique('sovereigns-grasp', 40, 'gloves')
-    expect(uniqueSignature(grasp)).toEqual({ armorPenetrationBonus: 0.04, magicalPenetrationBonus: 0.04, cooldownReductionBonus: 0.02 })
-    expect(uniqueSignatureText(grasp)).toBe('+4 points armor and magical penetration, +2 points cooldown reduction')
+    expect(uniqueSignature(grasp)).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 })
+    expect(uniqueSignatureText(grasp)).toBe('+2 points armor and magical penetration, +1 point cooldown reduction')
     const heirloom = unique('sovereigns-grasp', 20, 'gloves')
     expect(uniqueScale(heirloom)).toBe(0.5)
-    expect(uniqueSignature(heirloom)).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 })
-    expect(uniqueSignatureText(heirloom)).toBe('+2 points armor and magical penetration, +1 points cooldown reduction')
+    expect(uniqueSignature(heirloom)).toEqual({ armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01, cooldownReductionBonus: 0.005 })
+    expect(uniqueSignatureText(heirloom)).toBe('+1 points armor and magical penetration, +0.5 point cooldown reduction')
   })
 })
 

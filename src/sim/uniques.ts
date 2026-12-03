@@ -105,10 +105,10 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     enemyId: 'sundered-sovereign',
     itemLevel: 40,
     slot: 'hands',
-    modifier: 'ironbound',
+    modifier: 'nimble',
     signatureName: 'Sunder',
-    signature: { armorPenetrationBonus: 0.04, magicalPenetrationBonus: 0.04, cooldownReductionBonus: 0.02 },
-    signatureText: '+4 points armor and magical penetration, +2 points cooldown reduction',
+    signature: { armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 },
+    signatureText: '+2 points armor and magical penetration, +1 point cooldown reduction',
   },
 ]
 

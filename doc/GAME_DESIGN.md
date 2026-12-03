@@ -3260,7 +3260,7 @@ Decided 2026-12-03 (user approved every recommended choice). The Sundered Sovere
 
 | Source (zone) | Unique | Slot | Item level | Fixed modifier | Signature |
 |---|---|---|---|---|---|
-| Sundered Sovereign (The Frontier Breach) | Sovereign's Grasp (`sovereigns-grasp`) | hands (the only slot no unique uses) | 40 | Ironbound (+7% maximum HP, minimum level 36, armor only) | Sunder: +4 points armor and magical penetration, +2 points cooldown reduction |
+| Sundered Sovereign (The Frontier Breach) | Sovereign's Grasp (`sovereigns-grasp`) | hands (the only slot no unique uses) | 40 | Nimble (+3 Evasion; first proposal Ironbound, +7% maximum HP, swapped 2026-12-04 by the pre-approved fallback) | Sunder: +2 points armor and magical penetration, +1 point cooldown reduction (first proposal +4 / +4 / +2, halved 2026-12-04) |
 
 Tuning ranges: penetration 2-5 points, cooldown reduction 1-3 points. Quality 1.10; the base is the class armor hands base (it follows the hero's class like the other non-accessory uniques); sell price by the existing formula (item level 40 x 20 = 800 gold). Legacy is unchanged.
 
@@ -3276,6 +3276,30 @@ Gates (mean of seeds 1-3 x 100, rules, win points over the prepared baseline):
 - G2: `warden-grasp-sig` minus Warden prepared is at most +8 for every class.
 
 Fallback order if a gate fails: (1) if the split shows the fixed modifier is the cause, swap Ironbound for Nimble (pre-approved); (2) halve the failing signature once and re-measure; then stop, mark the step blocked and report. A band is never loosened. Fallback numbers are recorded here before the code changes.
+
+**Measured 2026-12-04** (`--matrix uniques`, seeds 1-3 x 100, rules, mean; win points over the prepared baseline, W/A/R/M/C; a `*` marks a failing gate). Baselines: Warden 40.7 / 24.0 / 48.3 / 37.3 / 46.3, Matriarch 55.3 / 76.7 / 33.7 / 52.3 / 51.3, Sovereign 32.0 / 53.3 / 57.0 / 23.0 / 98.7.
+
+| Cell | At the proposed item (Ironbound, Sunder +4 / +4 / +2) | Bound |
+|---|---|---|
+| `sovereign-grasp` (G1) | +28.7 / +17.0 / +20.3 / +20.3 / +0.7 \* | +8 |
+| `sovereign-grasp-sig` | +5.7 / +2.7 / +11.0 / +9.3 / +0.3 | record |
+| `sovereign-grasp-mod` | +23.0 / +17.0 / +12.3 / +12.7 / +0.7 | record |
+| `warden-grasp-sig` (G2) | +4.3 / +1.3 / +1.0 / +2.0 / -8.0 | +8 |
+| `warden-grasp` | +28.3 / +12.7 / +13.3 / +19.3 / +8.3 | record |
+| `warden-grasp-mod` | +24.0 / +12.3 / +11.3 / +16.7 / +15.3 | record |
+| `matriarch-grasp-sig` (heirloom, level 38) | +9.7 / +4.0 / +5.3 / +2.7 / +2.0 | record |
+| `sovereign-u-all` (all seven) | +57.0 / +42.0 / +36.0 / +41.7 / +1.3 | record |
+
+G2 passes. G1 fails and the split shows the fixed modifier is the main cause (the capstone prepared tier already wears Nimble on its hands, so Ironbound adds +7% maximum HP on top and the modifier-only cell moves the Warrior +23.0). Fallback step (1), the pre-approved swap of Ironbound for Nimble (+3 Evasion, minimum level 3, armor and accessory), leaves the capstone tier's hands as measured, so G1 then equals the signature-only cell: +5.7 / +2.7 / +11.0 / +9.3 / +0.3, which still fails for the Ranger and the Mage. Fallback step (2), applied with it: the Sunder signature is halved once to +2 points armor and magical penetration and +1 point cooldown reduction (both inside the tuning ranges). The numbers below are measured with Nimble and the halved signature; this is the last allowed fallback.
+
+**Result 2026-12-04, shipped item (Nimble, Sunder +2 / +2 / +1)**, seeds 1-3 x 100, rules, mean, win points over the prepared baseline (W/A/R/M/C):
+
+| Gate | Result | Bound |
+|---|---|---|
+| G1 `sovereign-grasp` | +2.3 / +1.3 / +4.3 / +0.3 / +0.3 (Sovereign prepared 32.0 / 53.3 / 57.0 / 23.0 / 98.7 becomes 34.3 / 54.7 / 61.3 / 23.3 / 99.0) | +8, pass |
+| G2 `warden-grasp-sig` | +3.7 / -1.7 / +2.0 / +2.3 / -8.0 (Warden prepared 40.7 / 24.0 / 48.3 / 37.3 / 46.3 becomes 44.3 / 22.3 / 50.3 / 39.7 / 38.3) | +8, pass |
+
+Both gates pass after the two fallback steps. Because the capstone tier already wears Nimble on its hands, the shipped item changes the tier only through the Sunder signature.
 
 Guards: `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, scenario `duel-basic`, `--expedition frontier-breach --seed 5` and the full pre-step `--matrix uniques` ids at seed 1 x 100 are byte-identical to the pre-step tree (the capstone must not move at all).
 
