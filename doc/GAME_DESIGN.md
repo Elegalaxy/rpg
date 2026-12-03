@@ -1608,6 +1608,13 @@ Band results:
 
 Diagnosis: Grit saturates within about ten hits because boss hits remove 10% or more of maximum HP, so the Dwarf core is in practice a flat 8% less direct damage after the first fifteen to twenty seconds. The prepared Human sits at 23-55% in these fights (the steep part of the win curve), where 8% less damage is worth 10-30 points. Grit gain and the per-hit cap cannot move this (the meter fills anyway); only the reduction per Grit moves it, and it is already at the bottom of its range. The branch cannot be told apart from Human at the Sovereign (ceiling) and the Human branch is inert at the Warden.
 
+Second tuning round (decided 2026-12-03, user approved one more bounded round):
+
+1. Range extension: reduction per Grit may go below the old range, new range 0.04-0.06% (cap 4-6% at 100 Grit). Screens at seed 1 x 50 (Dwarf core and branch at the Matriarch and Sovereign, plus Warden core), in order 0.06%, 0.05%, 0.04%; stop at the first point that passes (a) or pick the best. At most 3 points. Other numbers stay unless a point shows a clear reason.
+2. Fallback if no point passes (a): a slower meter, one point only (per-hit cap 5, allowed 4-8; or Grit per 1% HP 0.5, allowed 0.4-0.75), at the best reduction value. Damage is not cut further.
+3. Band (b) reading, user-approved: the branch comparison is judged at the Matriarch only (all of (b) as written). At the Warden and Sovereign the branch lifts are record-only, because the Human branch is inert at the Warden (no combat effect at 6 nodes except the Warrior's Renaissance) and Humans already win 86-100% at the Sovereign (saturation, no lift is possible). Bands (a), (c), (d), (e), (f) and their accepted misses stay as written.
+4. Then acceptance once at the chosen point (seeds 1-3 x 100 at the Matriarch and Sovereign, Warden seed 1 x 100) and the guards once.
+
 Status: BLOCKED on band (a) (and (b) mean at the Sovereign, (b) at the Warden). No band loosened. The user decides: a reduction per Grit below 0.08% (for example 0.04-0.05%), or a slower meter that does not saturate against bosses, or the Warden comparison against a Human branch that carries a combat effect.
 
 ### Events
