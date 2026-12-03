@@ -150,8 +150,8 @@ All classes must be playable with all races. Some combinations may intentionally
 - Primary identity: Grit, built by enduring direct hits.
 - Secondary identity: durable and hard to wear down; slow to build momentum.
 - Grit uses a 0-100 meter. Each fight starts at 0 and Grit is not carried between fights. It does not decay inside a fight.
-- A direct hit that removes HP gives 0.75 Grit per 1% of maximum HP lost, at most 10 per hit. Status ticks, misses and damage fully absorbed by a barrier give none.
-- Each Grit reduces direct-hit damage taken by 0.05%, up to 5% at 100 Grit. It multiplies with class damage reductions. It does not apply to status ticks.
+- A direct hit that removes HP gives 0.75 Grit per 1% of maximum HP lost, at most 6 per hit. Status ticks, misses and damage fully absorbed by a barrier give none.
+- Each Grit reduces direct-hit damage taken by 0.03%, up to 3% at 100 Grit. It multiplies with class damage reductions. It does not apply to status ticks.
 - Starting attributes: Strength 11, Vitality 14, Agility 7, Intellect 9, Spirit 9.
 
 Racial traits should unlock in layers through the individual hero's mastery rather than all applying at full strength immediately.
@@ -208,10 +208,10 @@ First-playable racial layers, decided 2026-10-24:
 
 #### Dwarf branch
 
-1. Stubborn: increase Grit gained per 1% of maximum HP lost from 0.75 to 1.5 and the per-hit cap from 10 to 15.
-2. Stoneblood: at 50 or more Grit, gain +15 Physical and Magical status resistance.
-3. Old Grudges: each encounter starts at 25 Grit.
-4. Anvil Heart, capstone: at 100 Grit, gain +12% Physical and Magical Power. Healing and barriers get nothing.
+1. Stubborn: increase Grit gained per 1% of maximum HP lost from 0.75 to 1.5 and the per-hit cap from 6 to 15.
+2. Stoneblood: at 50 or more Grit, gain +25 Physical and Magical status resistance.
+3. Old Grudges: each encounter starts at 35 Grit.
+4. Anvil Heart, capstone: at 100 Grit, gain +18% Physical and Magical Power. Healing and barriers get nothing.
 
 Exact racial-node effects, meter rates, Ferocity requirements/benefits, Soul Fragment cap, and curses remain open.
 
@@ -1541,10 +1541,10 @@ Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf
 
 Rules (core and branch text are in "Initial race roster" and "Provisional racial branches"):
 
-- Grit, 0-100. A fight starts at 0 (Old Grudges: 25). No carry between fights, no decay.
-- A direct hit that removes HP (`notice.kind === 'hit'`, `hpLost > 0`) gives `GRIT_PER_PERCENT` (0.75; 1 as first proposed) Grit per 1% of maximum HP lost, at most `GRIT_PER_HIT_CAP` (10) per hit. Ticks, misses and fully absorbed hits give none.
-- Damage reduction: `GRIT_REDUCTION_PER_POINT` (0.05% per Grit, 5% at 100; 0.1% and 10% as first proposed, 0.08% after the first round), applied through the incoming-modifier path on direct hits only. It multiplies with Unbroken, Berserker and Shield Brace. Status ticks are not reduced (confirmed by a test).
-- Stubborn: 1.5 per 1% (from 0.75) and cap 15. Stoneblood: at 50 Grit or more +15 physical and magical status resistance (switches on and off like Elf Foresight). Old Grudges: start at 25. Anvil Heart: at 100 Grit +12% Physical and Magical Power (healing and barriers get nothing).
+- Grit, 0-100. A fight starts at 0 (Old Grudges: 35). No carry between fights, no decay.
+- A direct hit that removes HP (`notice.kind === 'hit'`, `hpLost > 0`) gives `GRIT_PER_PERCENT` (0.75; 1 as first proposed) Grit per 1% of maximum HP lost, at most `GRIT_PER_HIT_CAP` (6; 10 as first proposed) per hit. Ticks, misses and fully absorbed hits give none.
+- Damage reduction: `GRIT_REDUCTION_PER_POINT` (0.03% per Grit, 3% at 100; 0.1% and 10% as first proposed, 0.08% after round 1, 0.05% after round 2), applied through the incoming-modifier path on direct hits only. It multiplies with Unbroken, Berserker and Shield Brace. Status ticks are not reduced (confirmed by a test).
+- Stubborn: 1.5 per 1% (from 0.75) and cap 15. Stoneblood: at 50 Grit or more +25 physical and magical status resistance (switches on and off like Elf Foresight). Old Grudges: start at 35 (25 originally). Anvil Heart: at 100 Grit +18% (12% originally) Physical and Magical Power (healing and barriers get nothing).
 - No curse, no hybrid node, no Echo or Legacy rule specific to Dwarves. Legacy Attribute Seeds add to the Dwarf base as for every race.
 - Sim impact: `src/sim/races/dwarf.ts` with `encounterStart`, `damageTaken`, `outgoingModifiers` and `incomingModifiers`. One wiring change: the hero incoming-damage extra also multiplies by the race module's `incomingModifiers` when it exists (no new hook name). No new RNG draws, no tie-order change.
 - Numbers: starting attributes Strength 11, Vitality 14, Agility 7, Intellect 9, Spirit 9 (total 50).
@@ -1650,7 +1650,42 @@ Reading: the core is still too strong at the Warden and Sovereign (a flat 5% at 
 
 Third tuning round, "rebalance split" (decided 2026-12-03, user approved one more bounded round). Goal: lower the Dwarf core (Warden and Sovereign core mean L were +14.2 and +9.9, outside band (a)) and lift the branch (Matriarch branch mean +1.8, needs +4 or more; Sovereign branch spread within +5 of Human's). Range extensions, honestly extensions of the earlier ranges: reduction per Grit 0.03-0.05% (below the 0.04-0.06% of round 2); Anvil Heart up to 18% (was 8-15%); Old Grudges up to 35 (was 15-35, unchanged top); Stoneblood up to +25 (was 10-20). Per-hit cap and Grit per 1% HP stay as shipped unless a point gives a clear reason. At most 4 combined screen points at seed 1 x 50 (Dwarf core and branch at the Matriarch and Sovereign, plus Warden core); band (b) is read at the Matriarch only (round-2 reading); the point with the fewest cells outside is chosen, then acceptance once (seeds 1-3 x 100 at the Matriarch and Sovereign, Warden seed 1 x 100) and the guards once. If (a) and (b) pass (accepted one-cell misses as before), the step closes; otherwise it stays blocked.
 
-Status: BLOCKED after the second round on (a) at the Warden and Sovereign, (b) mean at the Matriarch and (d). No band loosened. The user decides: a reduction per Grit below 0.08% (for example 0.04-0.05%), or a slower meter that does not saturate against bosses, or the Warden comparison against a Human branch that carries a combat effect.
+Round 3 results (2026-12-03). Screens at seed 1 x 50 (Dwarf minus Human; mean L Warden core / Matriarch core / Sovereign core; Matriarch branch mean):
+
+| Point | Setting | Core means | Matriarch branch mean | Notes |
+| --- | --- | --- | --- | --- |
+| 9 | 0.04% per Grit, Anvil Heart 18%, Old Grudges 35, Stoneblood +25 | +16.4 / +7.2 / +9.2 | +6.4 | Warden 3 outside, Sovereign Warrior +24, Matriarch Ranger branch +20 (2 outside) |
+| 10 | as 9 with 0.03% per Grit | +15.2 / +4.8 / +6.8 | +5.6 | Warden 3 outside, Matriarch Cleric +14, Sovereign Warrior +14 |
+| 11 | as 10 with per-hit cap 6 | +15.6 / +4.8 / +6.8 | +5.6 | Warden 3 outside, Sovereign Warrior +14 (best by cells outside; chosen) |
+| 12 | as 11 with cap 4 and 0.5 Grit per 1% HP; Warden core at x100 | Warden +8.6 (x100), Matriarch +4.8, Sovereign +6.4 | +5.6 | Warden Warrior +21 still outside; not chosen (screen noise at x50 is about 10 points per cell) |
+
+A reduction of 0 gives identical Human and Dwarf Warden core results (all five classes, seed 1 x 50), so the remaining Warden lift is Grit itself: the Warden fights end with the hero at 3-8% HP, so even 3% less damage flips many fights.
+
+Chosen point 11: 0.03% per Grit (3% at 100), 0.75 Grit per 1% HP, cap 6, Stubborn 1.5 / 15, Stoneblood +25, Old Grudges 35, Anvil Heart 18%.
+
+Acceptance (those numbers; Matriarch and Sovereign seeds 1-3 x 100, Warden seed 1 x 100; Human numbers reused). Wins %, W/A/R/M/C:
+
+| Boss | Variant | Dwarf | L | Mean L |
+| --- | --- | --- | --- | --- |
+| Warden | core | 65 / 23 / 50 / 48 / 56 | +20 / +4 / +4 / +11 / +12 | +10.2 |
+| Warden | branch (record only) | 99 / 73 / 81 / 95 / 99 | +2 / +54 / +35 / +58 / +55 | +40.8 |
+| Matriarch | core | 63.3 / 78.0 / 35.3 / 51.7 / 53.7 | +8.0 / +1.3 / +1.7 / -0.7 / +2.3 | +2.5 |
+| Matriarch | branch | 100 / 96.3 / 88.0 / 90.0 / 98.7 | +2.0 / -2.7 / +13.7 / +17.0 / +2.7 | +6.5 |
+| Sovereign | core | 42.0 / 58.3 / 65.3 / 28.3 / 100 | +10.0 / +5.0 / +8.3 / +5.3 / +1.3 | +6.0 |
+| Sovereign | branch (record only) | 97.3 / 92.0 / 98.7 / 87.3 / 100 | +2.3 / -4.3 / +1.7 / +1.3 / 0 | +0.2 |
+
+Band results at point 11:
+
+- (a) Core: Matriarch passes (all inside, mean +2.5). Sovereign passes (all inside, mean +6.0). Warden: Warrior +20 is 8 points outside (more than the accepted 3) and the mean is +10.2 (above +8): MISS.
+- (b) Branch at the Matriarch: every class inside, mean +6.5: PASS (Sovereign and Warden branch are record-only by the round-2 reading).
+- (c) Pass at both bosses (the Sovereign Cleric +0.0 against median +1.7 is inside; Human at 100% anyway).
+- (d) Sovereign branch spread: Dwarf 12.7 against Human 14.0: PASS.
+- (e) Envelope: PASS for every class at both bosses.
+- (f) `--matrix combos`: 25 pairs, errors 0.
+
+Residual miss: only the Warden core (Warrior +20, mean +10.2). Nothing else is outside. The Warrior at the Warden (Human 45%) sits on the steepest part of the win curve; the Dwarf lift there does not fall with the allowed levers (reduction 0.03% is the floor of the round-3 range).
+
+Status: BLOCKED after the third round on (a) at the Warden only (Warrior +20, mean +10.2). No band loosened. The user decides: a reduction per Grit below 0.08% (for example 0.04-0.05%), or a slower meter that does not saturate against bosses, or the Warden comparison against a Human branch that carries a combat effect.
 
 ### Events
 

@@ -57,10 +57,10 @@ export const PRECISION_CRIT = 0.25
 export const STUBBORN_PER_PERCENT = 1.5
 export const STUBBORN_HIT_CAP = 15
 export const STONEBLOOD_GRIT = 50
-export const STONEBLOOD_RESISTANCE = 15
-export const GRUDGES_START_GRIT = 25
+export const STONEBLOOD_RESISTANCE = 25
+export const GRUDGES_START_GRIT = 35
 export const ANVIL_GRIT = 100
-export const ANVIL_POWER = 1.12
+export const ANVIL_POWER = 1.18
 
 export function hasRacialNode(ids: readonly string[] | undefined, id: string): boolean {
   return ids !== undefined && ids.includes(id)

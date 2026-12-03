@@ -17,7 +17,7 @@ import {
 } from '../sim/progression.ts'
 import { apexOutputFactor, ferocityTier, longHuntRegenFactor } from '../sim/races/beastfolk.ts'
 import { clarityActive, FOCUS_MAX, elfRace, focusResourceMultiplier } from '../sim/races/elf.ts'
-import { GRIT_PER_PERCENT, dwarfRace, gritOf } from '../sim/races/dwarf.ts'
+import { GRIT_PER_HIT_CAP, GRIT_PER_PERCENT, dwarfRace, gritOf } from '../sim/races/dwarf.ts'
 import { humanOrdinaryXp } from '../sim/races/human.ts'
 import {
   ANVIL_POWER,
@@ -540,7 +540,7 @@ describe('dwarf nodes', () => {
     expect(gritOf(noded.state.hero)).toBeCloseTo(4 * STUBBORN_PER_PERCENT, 9)
     dwarfRace.damageTaken?.(plain.state, hit(plain.state, 0.6 * plain.state.hero.maxHp))
     dwarfRace.damageTaken?.(noded.state, hit(noded.state, 0.6 * noded.state.hero.maxHp))
-    expect(gritOf(plain.state.hero)).toBeCloseTo(4 * GRIT_PER_PERCENT + 10, 9)
+    expect(gritOf(plain.state.hero)).toBeCloseTo(4 * GRIT_PER_PERCENT + GRIT_PER_HIT_CAP, 9)
     expect(gritOf(noded.state.hero)).toBeCloseTo(4 * STUBBORN_PER_PERCENT + STUBBORN_HIT_CAP, 9)
   })
 
@@ -563,13 +563,13 @@ describe('dwarf nodes', () => {
     expect(noded.state.hero.magicalStatusResistance).toBe(base.magicalStatusResistance)
   })
 
-  it('Old Grudges starts each encounter at 25 Grit', () => {
+  it('Old Grudges starts each encounter at 35 Grit', () => {
     expect(nodeId('dwarf', 'Old Grudges')).toBe(NODE_DWARF_OLD_GRUDGES)
     const plain = open({ race: 'dwarf' })
     const noded = open({ race: 'dwarf', nodes: [NODE_DWARF_OLD_GRUDGES] })
     expect(gritOf(plain.state.hero)).toBe(0)
     expect(gritOf(noded.state.hero)).toBe(GRUDGES_START_GRIT)
-    expect(raceLines(noded.state).some((line) => line.includes('Grit is 25/100'))).toBe(true)
+    expect(raceLines(noded.state).some((line) => line.includes('Grit is 35/100'))).toBe(true)
   })
 
   it('Anvil Heart adds 12% physical and magical damage at 100 Grit and nothing to healing or barriers', () => {
