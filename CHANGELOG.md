@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 - New: Beating the Sundered Sovereign and getting home safely now pays a unique item, Sovereign's Grasp. [15.0]
+- Improved: Route info now shows a Unique card on routes that end at a unique's source, with its name and whether you have claimed it. [15.0]
 
 ## 0.28.0 · 2026-12-03 · Dwarves of the Frontier
 - New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.03%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]

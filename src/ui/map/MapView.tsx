@@ -11,6 +11,8 @@ import {
   type NodeState,
 } from '../../persist/world.ts'
 import { firstClearReward, firstClearRewardText } from '../../content/firstClear.ts'
+import { UNIQUE_ITEMS } from '../../sim/uniques.ts'
+import { uniqueRewardId } from '../../persist/uniques.ts'
 import { legs, nodes, routes, type Route } from '../../content/world.ts'
 import { useNarrow } from '../useNarrow.ts'
 import { canStartRouteNow, getLastRouteId, startExpeditionFromUi, useSaveStatus } from '../store.ts'
@@ -49,6 +51,10 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const lastNodeId = routes[picked]?.nodeIds[(routes[picked]?.nodeIds.length ?? 1) - 1]
   const firstClear = lastNodeId === undefined ? null : firstClearReward(lastNodeId)
   const firstClearClaimed = hero?.firstClearIds?.includes(lastNodeId ?? '') === true
+  // A unique paid by an enemy that waits at the last node of the route (an elite or the capstone boss).
+  const lastNode = lastNodeId === undefined ? undefined : nodes[lastNodeId]
+  const routeUnique = lastNode === undefined ? undefined : UNIQUE_ITEMS.find((def) => lastNode.encounterIds.includes(def.enemyId))
+  const routeUniqueClaimed = routeUnique !== undefined && hero?.firstClearIds?.includes(uniqueRewardId(routeUnique.id)) === true
   const chosen = new Set(routes[picked]?.nodeIds ?? [])
   const position = expedition === null ? null : markerPosition(expedition)
   const marker = position === null ? null : point(position)
@@ -171,6 +177,15 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               note={firstClearClaimed ? 'Claimed' : 'Not claimed yet'}
               tone={firstClearClaimed ? undefined : 'gold'}
               testId="route-first-clear"
+            />
+          )}
+          {routeUnique === undefined ? null : (
+            <Kpi
+              label="Unique"
+              value={routeUnique.name}
+              note={routeUniqueClaimed ? 'Claimed' : 'Not claimed yet'}
+              tone={routeUniqueClaimed ? undefined : 'gold'}
+              testId="route-unique"
             />
           )}
         </KpiRow>

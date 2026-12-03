@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { contractList } from '../../content/contracts.ts'
 import { acceptContract } from '../../persist/contracts.ts'
@@ -7,6 +7,13 @@ import { createHero } from '../../persist/roster.ts'
 import { newSave, updatePurse } from '../../persist/save.ts'
 import { commitSave } from '../store.ts'
 import { MapView } from './MapView.tsx'
+
+// The picked route comes from the last route the player started; a test can pin it here.
+const pinned: { route: string | null } = { route: null }
+vi.mock('../store.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../store.ts')>()
+  return { ...actual, getLastRouteId: () => pinned.route ?? actual.getLastRouteId() }
+})
 
 describe('world map without a hero', () => {
   it('shows every node with its state and the road route, and says why it cannot start', () => {
@@ -79,5 +86,43 @@ describe('map contract track', () => {
     if (!made.ok) throw new Error(made.reason)
     commitSave(made.save, 'test', false)
     expect(renderToStaticMarkup(<MapView />)).toContain('None accepted')
+  })
+})
+
+function heroSave(patch: Record<string, unknown> = {}) {
+  const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+  if (!made.ok) throw new Error(made.reason)
+  return { ...made.save, heroes: made.save.heroes.map((hero) => ({ ...hero, ...patch })) }
+}
+
+/** The markup of the Unique KPI card alone. */
+const uniqueKpi = (html: string): string => /<div class="kpi[^"]*" data-testid="route-unique">.*?<\/div>/.exec(html)?.[0] ?? ''
+
+describe('route Unique KPI', () => {
+  afterEach(() => {
+    pinned.route = null
+    commitSave(newSave(), 'test', false)
+  })
+
+  it('shows the capstone unique on the Frontier Breach route, gold until claimed', () => {
+    pinned.route = 'frontier-breach'
+    commitSave(heroSave(), 'test', false)
+    const open = renderToStaticMarkup(<MapView />)
+    expect(open).toContain('data-testid="route-unique"')
+    expect(open).toContain('Sovereign&#x27;s Grasp')
+    expect(uniqueKpi(open)).toContain('Not claimed yet')
+    expect(uniqueKpi(open)).toContain('kpi-gold')
+    commitSave(heroSave({ firstClearIds: ['unique:sovereigns-grasp'] }), 'test', false)
+    const claimed = renderToStaticMarkup(<MapView />)
+    expect(claimed).toContain('Sovereign&#x27;s Grasp')
+    expect(uniqueKpi(claimed)).toContain('Claimed')
+    expect(uniqueKpi(claimed)).not.toContain('Not claimed yet')
+    expect(uniqueKpi(claimed)).not.toContain('kpi-gold')
+  })
+
+  it('shows nothing on a route whose last node holds no unique source', () => {
+    pinned.route = 'splintered-road'
+    commitSave(heroSave(), 'test', false)
+    expect(renderToStaticMarkup(<MapView />)).not.toContain('data-testid="route-unique"')
   })
 })
