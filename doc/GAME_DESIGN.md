@@ -3299,9 +3299,13 @@ G2 passes. G1 fails and the split shows the fixed modifier is the main cause (th
 | G1 `sovereign-grasp` | +2.3 / +1.3 / +4.3 / +0.3 / +0.3 (Sovereign prepared 32.0 / 53.3 / 57.0 / 23.0 / 98.7 becomes 34.3 / 54.7 / 61.3 / 23.3 / 99.0) | +8, pass |
 | G2 `warden-grasp-sig` | +3.7 / -1.7 / +2.0 / +2.3 / -8.0 (Warden prepared 40.7 / 24.0 / 48.3 / 37.3 / 46.3 becomes 44.3 / 22.3 / 50.3 / 39.7 / 38.3) | +8, pass |
 
+Record-only cells at the shipped item (same seeds, win points over the prepared baseline, W/A/R/M/C): `sovereign-grasp-sig` +2.3 / +1.3 / +4.3 / +0.3 / +0.3 (equal to G1, as expected); `sovereign-grasp-mod` 0 for every class (Nimble is already worn on the capstone prepared hands); `warden-grasp` +3.7 / -1.7 / +2.0 / +2.3 / -8.0 (equal to its signature half) and `warden-grasp-mod` 0 (the Warden prepared hands also wear Nimble); `matriarch-grasp-sig` (heirloom at level 38) +6.3 / +1.0 / +2.7 / +3.0 / 0.0; `sovereign-u-all` (all seven uniques) +44.7 / +34.0 / +25.3 / +23.0 / +1.0 (Sovereign prepared becomes 76.7 / 87.3 / 82.3 / 46.0 / 99.7).
+
 Both gates pass after the two fallback steps. Because the capstone tier already wears Nimble on its hands, the shipped item changes the tier only through the Sunder signature.
 
 Guards: `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, scenario `duel-basic`, `--expedition frontier-breach --seed 5` and the full pre-step `--matrix uniques` ids at seed 1 x 100 are byte-identical to the pre-step tree (the capstone must not move at all).
+
+Guards passed 2026-12-04 on the final code: all of the above are byte-identical to the pre-step tree 995b910, the capstone included.
 
 ## 10. Reincarnation and Long-Term Progression
 

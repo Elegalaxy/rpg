@@ -1,14 +1,15 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code implementer (2026-12-03, Step 14.9 done)
-- **Current Goal:** Step 14.9 "Fifth race: Dwarf (Grit)" is done and pushed to `origin/main`, release 0.28.0 (`## 0.28.0 · 2026-12-03 · Dwarves of the Frontier`).
+- **Last Updated By:** Claude Code implementer (2026-12-04, Step 15.0 done)
+- **Current Goal:** Step 15.0 "Capstone unique" is done and pushed to `origin/main`. Changelog lines are closed under `## 0.29.0 · 2026-12-04 · Sovereign's Grasp`.
 - **Recent Changes & Files Touched:**
-  - Sim: `sim/races/dwarf.ts` (Grit meter 0-100, encounter-scoped, no save field), nodes in `sim/races/racialNodes.ts`, `heroIncomingExtra(..., direct)` in `sim/combat.ts` (only direct hits are reduced, status ticks are not), HERO_RACES in `sim/progression.ts` (dwarf last).
-  - Content: `content/webs/racial.ts`, `heroes.ts`, `webs/intro.ts`, `guide.ts`, generated `webs/nodeText.ts` (`tools/gen-node-text.py` now reads the Dwarf branch).
-  - Harness: `harness/races.ts`, `--matrix races` (+ `--races`, `--bosses`, `--variants`).
-  - Docs: GAME_DESIGN "Fifth race: Dwarf (Step 14.9)" with three tuning rounds; plan Step 14.9 `done`. The capstone unique is now Step 15.0.
-- **Shipped numbers:** 0.03% less direct damage per Grit (3% at 100), 0.75 Grit per 1% max HP lost, up to 6 per hit; Stubborn 1.5 / cap 15; Stoneblood +25 status resistance at 50 Grit; Old Grudges starts at 35; Anvil Heart +18% Power at 100.
-- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (add the heading; never leave it empty). `npm test` rewrites the scenarios snapshot: restore it. Accepted exception: band (a) at the Warden core (Dwarf Warrior +20, mean +10.2); do not retune without a user decision. Existing races are byte-identical to 5d1bf79 in the guard matrices.
-- **Risks:** the Dwarf wins clearly more often than Humans at the Warden; the Dwarf has no Grit meter in the combat card (it shows in the log only, like other race meters); combos report only a summary line.
-- **Not verified:** the Dwarf with classes other than Warrior in a browser; a long expedition or AFK run with a Dwarf.
-- **Exact Next Step:** Step 15.0 (the capstone unique); the user picks.
+  - Item: `sovereigns-grasp` (Sovereign's Grasp), source `sundered-sovereign`, hands, item level 40, fixed modifier Nimble, signature Sunder (+2 points armor and magical penetration, +1 point cooldown reduction). Last row of `UNIQUE_ITEMS` (`sim/uniques.ts`). Rules are the 14.6 ones: once per hero ever, paid on a safe return, retroactive, kept through reincarnation. No save version bump.
+  - Harness: `--matrix uniques` has zone `sovereign` and eight new cells; `ALL_IDS` in `harness/uniques.ts` stays at the six elite uniques so older `*-u-all` rows do not move.
+  - UI: route info "Unique" KPI (`route-unique`, `ui/map/MapView.tsx`), Guide Breach sentence (`content/guide.ts`). Tests in `sim`, `persist`, `harness`, `ui/guide`, `ui/notices`, `ui/map`.
+  - Docs: GAME_DESIGN section 9 "Capstone unique (Step 15.0)" with the measurements and the fallback record; plan Step 15.0.
+- **Results (seeds 1-3 x 100, rules, mean):** proposed item (Ironbound, +4/+4/+2) failed G1 (+28.7 / +17.0 / +20.3 / +20.3 / +0.7 W/A/R/M/C; modifier the main cause). After the two fallbacks G1 +2.3 / +1.3 / +4.3 / +0.3 / +0.3, G2 (`warden-grasp-sig`) +3.7 / -1.7 / +2.0 / +2.3 / -8.0; bound +8.
+- **Guards:** reference, warden, barrens, elites, capstone, races, duel-basic, frontier-breach seed 5 and the pre-step uniques ids at seed 1 x 100 are byte-identical to 995b910.
+- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (add the heading; never leave it empty). `npm test` rewrites the scenarios snapshot: restore it. Capstone numbers (Sovereign) unchanged; the Cleric keeps its Sovereign exception.
+- **Risks:** the browser check was done on the first item (Ironbound text) before the fallback; layout is unchanged, only the modifier and signature text differ. Nimble on the Grasp is the same modifier the capstone prepared hands already wear, so the item is mostly a signature piece at that tier.
+- **Not verified:** the Equipment and Guide text for the final Nimble item in a browser.
+- **Exact Next Step:** the user picks (see the list of ideas in the report); nothing is blocked.

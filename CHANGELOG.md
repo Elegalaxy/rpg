@@ -9,8 +9,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ---
 
-## Unreleased
-- New: Beating the Sundered Sovereign and getting home safely now pays a unique item, Sovereign's Grasp. [15.0]
+## 0.29.0 · 2026-12-04 · Sovereign's Grasp
+- New: Beating the Sundered Sovereign and getting home safely now pays a unique item, Sovereign's Grasp (hands, Nimble, Sunder: a little armor and magical penetration and cooldown reduction). [15.0]
 - Improved: Route info now shows a Unique card on routes that end at a unique's source, with its name and whether you have claimed it. [15.0]
 
 ## 0.28.0 · 2026-12-03 · Dwarves of the Frontier
