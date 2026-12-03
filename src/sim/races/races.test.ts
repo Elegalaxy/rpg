@@ -753,10 +753,10 @@ describe('Dwarf Grit', () => {
     expect(gritOf(hero)).toBe(GRIT_MAX)
   })
 
-  it('cuts direct-hit damage by 0.08% per Grit, 8% at 100', () => {
+  it('cuts direct-hit damage by 0.05% per Grit, 5% at 100', () => {
     expect(gritIncomingFactor(0)).toBe(1)
     expect(gritIncomingFactor(50)).toBeCloseTo(1 - 50 * GRIT_REDUCTION_PER_POINT, 12)
-    expect(gritIncomingFactor(100)).toBeCloseTo(0.92, 12)
+    expect(gritIncomingFactor(100)).toBeCloseTo(0.95, 12)
     const hit = (grit: number) => {
       const { state, defs } = open({ race: 'dwarf', enemyPower: 200, enemyAction: 1.5, enemyHp: 1_000_000 })
       state.hero.raceState.grit = grit
@@ -768,7 +768,7 @@ describe('Dwarf Grit', () => {
     const plain = hit(0)
     const full = hit(100)
     console.log('[sim]', 'grit direct hit', { plain: plain.afterIncoming, full: full.afterIncoming })
-    expect(full.afterIncoming / plain.afterIncoming).toBeCloseTo(0.92, 6)
+    expect(full.afterIncoming / plain.afterIncoming).toBeCloseTo(0.95, 6)
   })
 
   it('does not reduce status ticks', () => {
