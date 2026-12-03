@@ -1338,7 +1338,7 @@ Rewards:
 
 - First clear (automatic, the first-clear table): 30 x 40 = 1,200 gold and 1 free upgrade. Gold only.
 - Legacy: a one-time +30 (range 20-40) for the first defeat (`boss:sundered-sovereign`).
-- No Echo-like ranks and no unique item.
+- No Echo-like ranks. The unique item is Sovereign's Grasp (Step 15.0, section 9 "Capstone unique").
 
 Reincarnation: the Sovereign counts as a boss faced this life. A loss sets `bossLossThisLife`; a win is read from this life's defeated enemies. Remembered Paths and the elite list are unchanged. No save version bump.
 
@@ -3253,6 +3253,31 @@ Result: two gated cells still fail after one halving (Warden + Colossus signatur
 - The current signature values stay.
 
 **Measured 2026-11-28** (seeds 1 to 3 x 100 runs, rules, mean): Warden + Matriarch, signature alone, +6.0 / +0.3 / +2.3 / +5.3 / +0.3 (W/A/R/M/C), inside +8: pass. With the accepted Colossus exception every gate of the step is settled.
+
+### Capstone unique (Step 15.0)
+
+Decided 2026-12-03 (user approved every recommended choice). The Sundered Sovereign pays one unique item with the elite-unique rules of Step 14.6, the Sovereign being the source. No sim mechanic changes beyond one more table row; no RNG change and no save version bump (`uniqueId` is already optional and validated).
+
+| Source (zone) | Unique | Slot | Item level | Fixed modifier | Signature |
+|---|---|---|---|---|---|
+| Sundered Sovereign (The Frontier Breach) | Sovereign's Grasp (`sovereigns-grasp`) | hands (the only slot no unique uses) | 40 | Ironbound (+7% maximum HP, minimum level 36, armor only) | Sunder: +4 points armor and magical penetration, +2 points cooldown reduction |
+
+Tuning ranges: penetration 2-5 points, cooldown reduction 1-3 points. Quality 1.10; the base is the class armor hands base (it follows the hero's class like the other non-accessory uniques); sell price by the existing formula (item level 40 x 20 = 800 gold). Legacy is unchanged.
+
+Rules (same as the elite uniques, with the Sovereign as the source):
+- Paid once per hero ever, when the hero has defeated the Sovereign this life and the expedition settles with the outcome returned. A defeated run keeps it due. A hero that already beat the Sovereign this life on an old save is paid retroactively at its next safe return. Reincarnation keeps the ledger (`unique:sundered-sovereign` in the first-clear ledger), so it is not paid twice.
+- The same item for every class. An heirloom below item level 40 keeps a fraction of the signature (level 20 is half strength).
+- Route info shows a "Unique" KPI next to "First clear" for routes whose last node holds a unique source, with the item name and "Claimed" or "Not claimed yet".
+
+Measurement (`--matrix uniques`, new zone `sovereign`: the capstone prepared tier, rules, with its hands slot replaced by the unique's modifier and the signature added at the tier level). Cells appended after the existing ones: `sovereign-grasp` (gated), `sovereign-grasp-sig` and `sovereign-grasp-mod` (record only), `warden-grasp` (record only), `warden-grasp-sig` (gated), `warden-grasp-mod` (record only), `matriarch-grasp-sig` (record only, heirloom at level 38) and `sovereign-u-all` (all seven, record only). The `*-u-all` rows of the old zones keep the six elite uniques, so their numbers do not move.
+
+Gates (mean of seeds 1-3 x 100, rules, win points over the prepared baseline):
+- G1: `sovereign-grasp` minus Sovereign prepared is at most +8 for every class (baselines 32 / 53.3 / 57 / 23 / 98.7, W/A/R/M/C).
+- G2: `warden-grasp-sig` minus Warden prepared is at most +8 for every class.
+
+Fallback order if a gate fails: (1) if the split shows the fixed modifier is the cause, swap Ironbound for Nimble (pre-approved); (2) halve the failing signature once and re-measure; then stop, mark the step blocked and report. A band is never loosened. Fallback numbers are recorded here before the code changes.
+
+Guards: `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, scenario `duel-basic`, `--expedition frontier-breach --seed 5` and the full pre-step `--matrix uniques` ids at seed 1 x 100 are byte-identical to the pre-step tree (the capstone must not move at all).
 
 ## 10. Reincarnation and Long-Term Progression
 
