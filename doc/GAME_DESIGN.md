@@ -1685,7 +1685,7 @@ Band results at point 11:
 
 Residual miss: only the Warden core (Warrior +20, mean +10.2). Nothing else is outside. The Warrior at the Warden (Human 45%) sits on the steepest part of the win curve; the Dwarf lift there does not fall with the allowed levers (reduction 0.03% is the floor of the round-3 range).
 
-Status: BLOCKED after the third round on (a) at the Warden only (Warrior +20, mean +10.2). No band loosened. The user decides: a reduction per Grit below 0.08% (for example 0.04-0.05%), or a slower meter that does not saturate against bosses, or the Warden comparison against a Human branch that carries a combat effect.
+Status: DONE with an accepted deviation (decided 2026-12-03, user chose "Accept and ship"). Band (a) at the Warden core is recorded as an exception, like the Cleric Sovereign exception: Warrior +20 (Human 45%, Dwarf 65%) and five-class mean +10.2 (above +8). Reason: Warden fights end with the hero at 3-8% HP, so even 3% less damage sits on the steepest part of the win curve; the reduction per Grit is already at the floor of the allowed range (0.03%), and the cap, Grit rate and branch values do not move the Warrior. A reduction of 0 gave identical Human and Dwarf results, so the lift is the Grit effect itself. Every other band passes (Matriarch and Sovereign core, Matriarch branch, c, d, e, f). No other band was loosened.
 
 ### Events
 

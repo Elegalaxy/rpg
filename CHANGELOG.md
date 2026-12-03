@@ -9,9 +9,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ---
 
-## Unreleased
+## 0.28.0 · 2026-12-03 · Dwarves of the Frontier
 - New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.03%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]
-- Balance: Grit gives 0.75 per 1% of maximum HP lost and 0.03% less direct damage per Grit (3% at 100), at most 6 Grit per hit; Stoneblood gives +25 status resistance, Old Grudges starts fights at 35 Grit and Anvil Heart adds 18% Power. In prepared boss fights the Dwarf still wins clearly more than Humans without the branch; this is a known balance gap. [14.9]
+- Balance: Grit gives 0.75 per 1% of maximum HP lost and 0.03% less direct damage per Grit (3% at 100), at most 6 Grit per hit; Stoneblood gives +25 status resistance, Old Grudges starts fights at 35 Grit and Anvil Heart adds 18% Power. Against the Fractured Warden the Dwarf still wins clearly more often than a Human (a known, accepted gap). [14.9]
 - Tech: `--matrix races` measures every race at the Warden, the Matriarch and the Sovereign, with and without the racial branch, and prints the Dwarf's lead over Humans. [14.9]
 
 ## 0.27.0 · 2026-12-01 · Assassin balance
