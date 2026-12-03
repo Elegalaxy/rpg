@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { uniqueItemFor } from '../content/uniques.ts'
 import type { ExpeditionState } from '../sim/expedition.ts'
-import { UNIQUE_ITEMS, uniqueDef } from '../sim/uniques.ts'
+import { UNIQUE_ITEMS, uniqueDef, uniqueSignature } from '../sim/uniques.ts'
 
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
@@ -145,6 +145,55 @@ describe('settleExpedition and the unique payout', () => {
     // The elite is only remembered now, so a new life does not pay it again even after the item is gone.
     const gone = { ...next, purse: { ...next.purse, archive: [] } }
     expect(uniquesDue(gone)).toEqual([])
+  })
+})
+
+describe("Sovereign's Grasp (Step 15.0)", () => {
+  const SOVEREIGN = ['sundered-sovereign']
+  const graspOf = (h: SavedHero) => h.purse.archive.filter((item) => item.uniqueId === 'sovereigns-grasp')
+
+  it('pays on a safe return after the Sovereign was beaten, on the class hands base', () => {
+    const home = settleExpedition(finished(withHero({ defeatedEnemyIds: SOVEREIGN }), 'returned'), 1)
+    expect(graspOf(hero(home))).toHaveLength(1)
+    expect(graspOf(hero(home))[0]!.baseId).toBe('armor-heavy-hands')
+    expect(hero(home).firstClearIds).toContain('unique:sovereigns-grasp')
+    expect(() => assertSaveData(home)).not.toThrow()
+    expect(graspOf(hero(settleExpedition(finished(home, 'returned'), 1)))).toHaveLength(1)
+  })
+
+  it('keeps it due after a defeat and pays it at the next safe return', () => {
+    const lost = settleExpedition(finished(withHero({ defeatedEnemyIds: SOVEREIGN }), 'defeat'), 1)
+    expect(graspOf(hero(lost))).toHaveLength(0)
+    expect(uniquesDue(hero(lost)).map((def) => def.id)).toEqual(['sovereigns-grasp'])
+    expect(graspOf(hero(settleExpedition(finished(lost, 'returned'), 1)))).toHaveLength(1)
+  })
+
+  it('pays an old save that already has the Sovereign in its defeated list, retroactively', () => {
+    const old = withHero({ defeatedEnemyIds: ['briar-matriarch', 'sundered-sovereign'], firstClearIds: ['splintered-road', 'frontier-breach'] })
+    const home = settleExpedition(finished(old, 'returned'), 1)
+    expect(hero(home).purse.archive.map((item) => item.uniqueId)).toEqual(['briarheart-talisman', 'sovereigns-grasp'])
+  })
+
+  it('keeps the ledger through reincarnation and does not pay again', () => {
+    const home = settleExpedition(finished(withHero({ defeatedEnemyIds: SOVEREIGN, bossLossThisLife: true }), 'returned'), 1)
+    const result = reincarnate(home, hero(home).id, null)
+    if (!result.ok) throw new Error(result.reason)
+    const next = hero(result.save)
+    expect(next.firstClearIds).toContain('unique:sovereigns-grasp')
+    expect(next.purse.archive.map((item) => item.uniqueId)).toContain('sovereigns-grasp')
+    expect(uniquesDue(next)).toEqual([])
+  })
+
+  it('names the Sundered Sovereign in the moment line', () => {
+    const before = withHero({ defeatedEnemyIds: SOVEREIGN })
+    const after = settleExpedition(finished(before, 'returned'), 1)
+    const unique = momentsBetween(before, after).find((moment) => moment.kind === 'unique')
+    expect(momentLine(unique!)).toBe("New unique item: Sovereign's Grasp, from the Sundered Sovereign. It is in your archive.")
+  })
+
+  it('is an heirloom at level 20 with half the signature', () => {
+    const item = { ...uniqueItemFor('hero-1', uniqueDef('sovereigns-grasp')!, 'warrior'), itemLevel: 20 }
+    expect(uniqueSignature(item)).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 })
   })
 })
 

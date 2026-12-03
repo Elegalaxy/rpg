@@ -102,6 +102,12 @@ describe('unique item notices (Step 14.6)', () => {
     expect(html).toContain('Open Equipment')
   })
 
+  it('shows the capstone unique line from the Sundered Sovereign', () => {
+    reportMoments([{ kind: 'unique', text: "New unique item: Sovereign's Grasp, from the Sundered Sovereign. It is in your archive." }], 'hand')
+    commitSave(heroSave(), 'test', false)
+    expect(renderToStaticMarkup(<Notices onGo={() => undefined} />)).toContain('from the Sundered Sovereign')
+  })
+
   it('shows the same line as a toast under Auto run', () => {
     reportMoments([{ kind: 'unique', text: 'New unique item: Rootmaw Treads, from the Rootmaw Stalker. It is in your archive.' }], 'auto')
     expect(getNotices().toasts[0]?.text).toBe('New unique item: Rootmaw Treads, from the Rootmaw Stalker. It is in your archive.')

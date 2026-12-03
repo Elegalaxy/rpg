@@ -19,17 +19,42 @@ function unique(id: string, itemLevel: number, baseId = 'boots', extra: Partial<
 }
 
 describe('unique table', () => {
-  it('has six rows with distinct slots, ids, enemies and a fixed modifier that fits and is unlocked at the item level', () => {
-    expect(UNIQUE_ITEMS).toHaveLength(6)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.slot)).size).toBe(6)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(6)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(6)
+  it('has seven rows with distinct slots, ids, enemies and a fixed modifier that fits and is unlocked at the item level', () => {
+    expect(UNIQUE_ITEMS).toHaveLength(7)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.slot)).size).toBe(7)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(7)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(7)
+    expect(UNIQUE_ITEMS.at(-1)?.id).toBe('sovereigns-grasp')
+    expect(UNIQUE_ITEMS.at(-1)?.enemyId).toBe('sundered-sovereign')
     for (const def of UNIQUE_ITEMS) {
       const modifier = ITEM_MODIFIERS[def.modifier]!
       expect(modifier.minLevel).toBeLessThanOrEqual(def.itemLevel)
       expect(Object.keys(def.signature).length).toBeGreaterThan(0)
       expect(def.signatureText.length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe("Sovereign's Grasp (Step 15.0)", () => {
+  const gloves: ItemBase = { id: 'gloves', name: 'Gloves', type: 'armor', slot: 'hands', category: 'light' }
+
+  it('is the hands unique at level 40 with Ironbound, which fits hands and is unlocked at that level', () => {
+    const def = uniqueDef('sovereigns-grasp')!
+    expect(def.slot).toBe('hands')
+    expect(def.itemLevel).toBe(40)
+    expect(def.modifier).toBe('ironbound')
+    expect(modifierFits(ITEM_MODIFIERS.ironbound!, gloves)).toBe(true)
+    expect(ITEM_MODIFIERS.ironbound!.minLevel).toBeLessThanOrEqual(def.itemLevel)
+  })
+
+  it('has the Sunder signature at full strength at level 40 and half strength at level 20', () => {
+    const grasp = unique('sovereigns-grasp', 40, 'gloves')
+    expect(uniqueSignature(grasp)).toEqual({ armorPenetrationBonus: 0.04, magicalPenetrationBonus: 0.04, cooldownReductionBonus: 0.02 })
+    expect(uniqueSignatureText(grasp)).toBe('+4 points armor and magical penetration, +2 points cooldown reduction')
+    const heirloom = unique('sovereigns-grasp', 20, 'gloves')
+    expect(uniqueScale(heirloom)).toBe(0.5)
+    expect(uniqueSignature(heirloom)).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 })
+    expect(uniqueSignatureText(heirloom)).toBe('+2 points armor and magical penetration, +1 points cooldown reduction')
   })
 })
 

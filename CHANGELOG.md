@@ -9,6 +9,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ---
 
+## Unreleased
+- New: Beating the Sundered Sovereign and getting home safely now pays a unique item, Sovereign's Grasp. [15.0]
+
 ## 0.28.0 · 2026-12-03 · Dwarves of the Frontier
 - New: the Dwarf is the fifth race. Every direct hit that costs HP builds Grit, up to 100, and each Grit cuts direct damage taken by 0.03%. Grit starts at zero every fight. Racial branch: Stubborn, Stoneblood, Old Grudges and Anvil Heart. [14.9]
 - Balance: Grit gives 0.75 per 1% of maximum HP lost and 0.03% less direct damage per Grit (3% at 100), at most 6 Grit per hit; Stoneblood gives +25 status resistance, Old Grudges starts fights at 35 Grit and Anvil Heart adds 18% Power. Against the Fractured Warden the Dwarf still wins clearly more often than a Human (a known, accepted gap). [14.9]

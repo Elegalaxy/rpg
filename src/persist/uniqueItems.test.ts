@@ -66,6 +66,21 @@ describe('unique items: content', () => {
     expect(itemName(treads({ socketed: true, modifiers: ['nimble', 'precise'] }))).toBe('Rootmaw Treads · Nimble · Precise')
   })
 
+  it("makes Sovereign's Grasp on the class hands base, named, sold at 800 gold, for every class", () => {
+    const def = uniqueDef('sovereigns-grasp')!
+    const armor = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium' } as const
+    for (const classId of HERO_CLASSES) {
+      expect(uniqueBaseFor(def, classId)).toBe(`armor-${armor[classId]}-hands`)
+      const item = uniqueItemFor('hero-1', def, classId)
+      expect(item.itemLevel).toBe(40)
+      expect(item.modifiers).toEqual(['ironbound'])
+      expect(itemName(item)).toBe("Sovereign's Grasp · Ironbound")
+      expect(itemSellPrice(item)).toBe(800)
+    }
+    expect(uniqueSourceName(def)).toBe('Sundered Sovereign')
+    expect(uniqueZoneName(def)).toBe('The Frontier Breach')
+  })
+
   it('treats an unknown unique id as a plain item with the base name and no signature', () => {
     const odd = treads({ uniqueId: 'not-a-unique' })
     expect(itemName(odd)).toBe('Nimble Heavy Boots')

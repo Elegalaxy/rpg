@@ -62,7 +62,8 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   matriarch: 'matriarch-prepared',
 }
 
-const ALL_IDS: readonly string[] = UNIQUE_ITEMS.map((def) => def.id)
+/** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). */
+const ALL_IDS: readonly string[] = UNIQUE_ITEMS.filter((def) => def.enemyId !== 'sundered-sovereign').map((def) => def.id)
 const ID_BY_ENEMY = (enemyId: string): string => UNIQUE_ITEMS.find((def) => def.enemyId === enemyId)!.id
 
 const variant = (id: string, zone: UniqueZone, uniques: readonly string[], recordOnly = false, part?: UniquePart): UniqueVariant => ({

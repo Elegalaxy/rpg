@@ -2,7 +2,8 @@ import type { ArmorSlot } from './constants.ts'
 import { roundBonus, type ItemInstance, type StatBonuses } from './economy.ts'
 
 /**
- * Elite uniques (GAME_DESIGN section 9, Step 14.6). A hero's first safe-return defeat of an elite pays one named item:
+ * Elite uniques (GAME_DESIGN section 9, Step 14.6) and the capstone unique (Step 15.0). A hero's first safe-return defeat of an elite
+ * (or of the Sundered Sovereign) pays one named item:
  * a normal crafted-style item with one fixed modifier and one signature bonus. The signature is not a modifier (no
  * stack cap, rank or temper); it only shrinks when the item is below its table level. The sim reads it in
  * `gearBonusesFor` and nowhere else.
@@ -14,7 +15,7 @@ export type UniqueSlot = 'mainHand' | 'offHand' | ArmorSlot | 'accessory'
 export type UniqueItemDef = {
   id: string
   name: string
-  /** The elite whose first defeat pays it. */
+  /** The elite (or the capstone boss) whose first defeat pays it. */
   enemyId: string
   itemLevel: number
   slot: UniqueSlot
@@ -29,7 +30,7 @@ export type UniqueItemDef = {
   signatureText: string
 }
 
-/** The six uniques, in the order of the elites. */
+/** The seven uniques: the six elites in order, then the capstone boss's (Step 15.0). */
 export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
   {
     id: 'rootmaw-treads',
@@ -97,6 +98,17 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     signatureName: 'Thornblood',
     signature: { physicalStatusResistanceBonus: 5, maxHpBonus: 0.015 },
     signatureText: '+5 physical status resistance, +1.5% maximum HP',
+  },
+  {
+    id: 'sovereigns-grasp',
+    name: "Sovereign's Grasp",
+    enemyId: 'sundered-sovereign',
+    itemLevel: 40,
+    slot: 'hands',
+    modifier: 'ironbound',
+    signatureName: 'Sunder',
+    signature: { armorPenetrationBonus: 0.04, magicalPenetrationBonus: 0.04, cooldownReductionBonus: 0.02 },
+    signatureText: '+4 points armor and magical penetration, +2 points cooldown reduction',
   },
 ]
 

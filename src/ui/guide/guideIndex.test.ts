@@ -61,6 +61,7 @@ describe('buildGuide', () => {
       expect(/\d/.test([entry?.summary ?? '', ...(entry?.lines ?? []), ...(entry?.prose ?? [])].join(' ')), def.id).toBe(false)
     }
     expect(entries.filter((entry) => entry.group === 'Unique items')).toHaveLength(UNIQUE_ITEMS.length)
+    expect(entries.find((entry) => entry.id === 'unique-sovereigns-grasp')?.facts.find((fact) => fact.label === 'Source')?.value).toBe('Sundered Sovereign, The Frontier Breach')
     expect(searchGuide(entries, 'Rootmaw Treads', null).some((entry) => entry.id === 'unique-rootmaw-treads')).toBe(true)
   })
 
