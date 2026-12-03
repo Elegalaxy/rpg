@@ -9,6 +9,7 @@ import type { CombatSetup } from '../sim/types.ts'
 
 import { BARRENS_FIGHTS, BARRENS_TIERS, barrensSetup } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
+import { CAPSTONE_TIERS, capstoneSetup } from './capstone.ts'
 import { CINDER_FIGHTS, CINDER_TIERS, cinderSetup } from './cinder.ts'
 import { HOLLOWS_FIGHTS, HOLLOWS_TIERS, hollowsSetup } from './hollows.ts'
 import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
@@ -20,10 +21,14 @@ import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
  * signature-only cells, which measure the signature alone (decision 2026-11-28).
  * Every cell is read against the unchanged prepared tier of its zone. Measurements only.
  *
+ * Capstone unique (Step 15.0): the zone `sovereign` is the capstone prepared tier (level 40, rules mode) and Sovereign's Grasp
+ * replaces the hands modifier. Its cells come after the older ones, and the `*-u-all` rows of the older zones stay at the six
+ * elite uniques so their numbers do not move.
+ *
  * Gates (decision 2026-11-25) apply at a unique's own zone tier and later. At the level 20 Warden tier a later-zone unique is
  * gated on its signature-only cell, and every Warden cell that carries a later-zone fixed modifier is record only.
  */
-export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch'
+export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign'
 
 export type UniqueVariant = {
   id: string
@@ -46,6 +51,7 @@ const wardenPrepared = (): WardenTier => WARDEN_TIERS.find((tier) => tier.id ===
 const hollowsPrepared = (): WardenTier => HOLLOWS_TIERS.find((tier) => tier.id === 'prepared')!
 const cinderPrepared = (): WardenTier => CINDER_TIERS.find((tier) => tier.id === 'prepared')!
 const barrensPrepared = (): WardenTier => BARRENS_TIERS.find((tier) => tier.id === 'prepared')!
+const sovereignPrepared = (): WardenTier => CAPSTONE_TIERS.find((tier) => tier.id === 'prepared')!
 
 /** The prepared tier of each zone, which is the baseline of its cells. */
 export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => WardenTier } = {
@@ -53,6 +59,7 @@ export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => Warde
   reaver: hollowsPrepared,
   tyrant: cinderPrepared,
   matriarch: barrensPrepared,
+  sovereign: sovereignPrepared,
 }
 
 export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
@@ -60,6 +67,7 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   reaver: 'reaver-prepared',
   tyrant: 'tyrant-prepared',
   matriarch: 'matriarch-prepared',
+  sovereign: 'sovereign-prepared',
 }
 
 /** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). */
@@ -79,6 +87,7 @@ const COLOSSUS = ID_BY_ENEMY('tidebound-colossus')
 const REAVER = ID_BY_ENEMY('hollowmaw-reaver')
 const TYRANT = ID_BY_ENEMY('emberwrought-tyrant')
 const MATRIARCH = ID_BY_ENEMY('briar-matriarch')
+const GRASP = ID_BY_ENEMY('sundered-sovereign')
 
 /** The cells that also get a signature-only and a modifier-only split. */
 const SPLIT_CELLS: readonly { id: string; zone: UniqueZone; uniques: readonly string[] }[] = [
@@ -113,6 +122,15 @@ export const UNIQUE_VARIANTS: readonly UniqueVariant[] = [
     variant(`${cell.id}-sig`, cell.zone, cell.uniques, !GATED_SIGNATURE_CELLS.includes(cell.id), 'signature'),
     variant(`${cell.id}-mod`, cell.zone, cell.uniques, true, 'modifier'),
   ]),
+  // Sovereign's Grasp (Step 15.0). Gated: the full cell at the capstone prepared tier, and the signature alone at the Warden.
+  variant('sovereign-grasp', 'sovereign', [GRASP]),
+  variant('sovereign-grasp-sig', 'sovereign', [GRASP], true, 'signature'),
+  variant('sovereign-grasp-mod', 'sovereign', [GRASP], true, 'modifier'),
+  variant('warden-grasp', 'warden', [GRASP], true),
+  variant('warden-grasp-sig', 'warden', [GRASP], false, 'signature'),
+  variant('warden-grasp-mod', 'warden', [GRASP], true, 'modifier'),
+  variant('matriarch-grasp-sig', 'matriarch', [GRASP], true, 'signature'),
+  variant('sovereign-u-all', 'sovereign', UNIQUE_ITEMS.map((def) => def.id), true),
 ]
 
 export type UniqueRow = {
@@ -192,7 +210,9 @@ export function uniqueSetup(classId: HeroClass, zone: UniqueZone, uniqueIds: rea
         ? hollowsSetup(classId, tier, HOLLOWS_FIGHTS.find((fight) => fight.id === 'reaver')!, 'rules')
         : zone === 'tyrant'
           ? cinderSetup(classId, tier, CINDER_FIGHTS.find((fight) => fight.id === 'tyrant')!, 'rules')
-          : barrensSetup(classId, tier, BARRENS_FIGHTS.find((fight) => fight.id === 'matriarch')!, 'rules')
+          : zone === 'sovereign'
+            ? capstoneSetup(classId, tier, 'rules')
+            : barrensSetup(classId, tier, BARRENS_FIGHTS.find((fight) => fight.id === 'matriarch')!, 'rules')
   if (uniqueIds.length === 0 || part === 'modifier') return setup
   return { ...setup, hero: { ...setup.hero, statBonuses: addStatBonuses(setup.hero.statBonuses ?? {}, uniqueBonuses(uniqueIds, tier.level, factor, part !== 'signature')) } }
 }

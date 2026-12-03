@@ -18,9 +18,28 @@ describe('the uniques matrix', () => {
       'warden-reaver-sig',
       'warden-tyrant-sig',
       'warden-matriarch-sig',
+      'sovereign-grasp',
+      'warden-grasp-sig',
     ])
     expect(UNIQUE_VARIANTS.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toContain('matriarch-u-all')
     for (const entry of UNIQUE_VARIANTS) expect(UNIQUE_BASELINE_IDS[entry.zone]).toBe(entry.baseline)
+  })
+
+  it("measures Sovereign's Grasp at the capstone prepared tier, the Warden and the Matriarch, and keeps the older u-all rows at six uniques", () => {
+    const ids = UNIQUE_VARIANTS.map((entry) => entry.id)
+    expect(ids.slice(-8)).toEqual(['sovereign-grasp', 'sovereign-grasp-sig', 'sovereign-grasp-mod', 'warden-grasp', 'warden-grasp-sig', 'warden-grasp-mod', 'matriarch-grasp-sig', 'sovereign-u-all'])
+    expect(UNIQUE_BASELINE_IDS.sovereign).toBe('sovereign-prepared')
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'warden-u-all')?.uniques).toHaveLength(6)
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'sovereign-u-all')?.uniques).toHaveLength(7)
+    const tier = uniqueTier('sovereign', ['sovereigns-grasp'], 'sovereign-grasp')
+    expect(tier.modifiers.hands).toBe('ironbound')
+    expect(tier.level).toBe(40)
+    expect(uniqueBonuses(['sovereigns-grasp'], 40)).toEqual({ armorPenetrationBonus: 0.04, magicalPenetrationBonus: 0.04, cooldownReductionBonus: 0.02 })
+    expect(uniqueBonuses(['sovereigns-grasp'], 20).armorPenetrationBonus).toBe(0.02)
+    const plain = uniqueSetup('warrior', 'sovereign', [], 'p')
+    const worn = uniqueSetup('warrior', 'sovereign', ['sovereigns-grasp'], 'w')
+    expect(plain.enemies[0]?.defId).toBe('sundered-sovereign')
+    expect(worn.hero.statBonuses?.armorPenetrationBonus ?? 0).toBeGreaterThan(plain.hero.statBonuses?.armorPenetrationBonus ?? 0)
   })
 
   it('swaps each unique modifier into its slot and keeps the other slots', () => {
