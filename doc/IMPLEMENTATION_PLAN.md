@@ -1795,3 +1795,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-03: P2 done (table row, tests, changelog) and P3 done (`sovereign` zone and eight cells in `--matrix uniques`; the `*-u-all` rows of the older zones stay at six uniques). P5 done and browser-checked on this worktree's dev server (route info Unique card at 1280 and 375 wide with no horizontal overflow, Equipment row with Unique tag and Signature line, Guide entry, Sell confirmation +800 g).
   - 2026-12-04: P4 measured. At the proposed item (Ironbound, Sunder +4 / +4 / +2) G1 failed (+28.7 / +17.0 / +20.3 / +20.3 / +0.7) and G2 passed; the split put the cause on the modifier, and the signature-only cell still failed for the Ranger and Mage (+11.0 / +9.3). Fallbacks applied in order (docs first): Ironbound swapped for Nimble, Sunder halved once to +2 / +2 / +1. Re-measured: G1 +2.3 / +1.3 / +4.3 / +0.3 / +0.3, G2 +3.7 / -1.7 / +2.0 / +2.3 / -8.0 (bound +8, both pass).
   - 2026-12-04: Guards rerun on the final code (seed 1 x 100, runs-per-second line left out): `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, `duel-basic`, `--expedition frontier-breach --seed 5` and `--matrix uniques` with the pre-step ids are byte-identical to 995b910 (the capstone did not move). P6 done: changelog lines moved under `## 0.29.0 · 2026-12-04 · Sovereign's Grasp`, HANDOFF rewritten.
+
+### Step 15.1: Mage damage school pass
+- Status: `in progress`
+- Depends on: 15.0
+- Goal: lift the Mage Sovereign prepared rate (23) into 35-60 by lowering the Sundered Sovereign's Resistance multiplier from 0.75x to 0.5x (ladder 0.5, 0.4, 0.35 or 0.6). The Mage Tyrant counter-matchup (93-96) is accepted and recorded. Rules, bands, ladder and stop rule in GAME_DESIGN "Mage damage school pass (Step 15.1)".
+- Parts: P1 docs; P2 code, tests and changelog; P3 measure; P4 guards, Guide, close.
+- Acceptance: Mage Sovereign prepared mean 35-60, over-levelled at least 75, arrived at most 30; G1 at most +8 for Mage and Cleric; typecheck, lint, npm test, build pass; guards byte-identical except the Mage and Cleric Sovereign rows.
+- Progress:
+  - 2026-12-04: P1 done (docs).

@@ -1323,7 +1323,7 @@ Boss: Sundered Sovereign (`sundered-sovereign`), level 40. A boss without Echo r
 | HP | 9.25x Standard (8,140) | 9x (8x-10.5x) |
 | Power | 1.6x (77) | 1.4x (1.3x-1.5x) |
 | Armor | 2x (170) | 1.5x |
-| Resistance | 0.75x (64) | 1.5x |
+| Resistance | 0.5x (43); shipped 0.75x until Step 15.1 | 1.5x |
 | Accuracy / Evasion / Consistency | 60 / 35 / 50 | same |
 | Base action time | 2.2 s | same |
 
@@ -1481,7 +1481,7 @@ Decisions:
 
 1. Assassin: new class rule `CLASS_LIFESTEAL_FACTOR`: gear life steal is multiplied by 0.5 for the Assassin (range 0.3-0.7) and by 1 for every other class. The effective value is the derived stat the equipment screen shows.
 2. Cleric: no number change. Sovereign band (d) stays a permanent Cleric exception, and the Matriarch "0.7 over" miss is recorded as seed noise. No anti-healing.
-3. Mage (Tyrant 93, Sovereign 23): out of scope, recorded as a boss damage school matter.
+3. Mage (Tyrant 93, Sovereign 23): out of scope here; see "Mage damage school pass (Step 15.1)".
 4. Fallback A2: `ENVENOM.toxicBossCapFactor` from 1.0 to 0.8 (allowed 0.6-1.0).
 
 Pass bands (mean of seeds 1-3 x 100, rules mode unless noted):
@@ -1534,6 +1534,43 @@ Result (2026-12-01, Step 14.8 P5; mean of seeds 1-3 x 100, rules mode):
 Accepted misses that stand: the Assassin Matriarch arrived 31 (above 25). Assassin mixed fights cost more HP than before (for example Cinder deep prepared 22% to 32% lost, Barrens deep 44% lost), still inside the regular-fight win band.
 
 Guards (stdout minus the runs-per-second line; the baseline was captured from the code of 63e3791 before any change): `--matrix reference` and `causeway` are byte-identical in every row; `warden` differs only in the Assassin causeway rows (lost 42% to 46% and 42% to 40%, supplies 2.9 to 3.3 and 2.3 to 2.8, wins 100% in both); `elites`, `capstone`, `barrens`, `late` and `uniques` with `--classes warrior,ranger,mage,cleric` are byte-identical (elites run one class at a time, lines identical); `cinder` and `hollows` differ only in their Assassin rows. The Assassin Sovereign fight is the only capstone cell that moves among the classes.
+
+### Mage damage school pass (Step 15.1)
+
+Decided 2026-12-04 (user approved D1 a and D2 a).
+
+Diagnosis (baselines from Step 14.8, rules mode, mean of seeds 1-3 x 100: Mage Sovereign prepared 23, over-levelled at least 75, arrived at most 30; Tyrant prepared 93):
+
+- At the Sovereign the Mage loses close races with about 4% of the boss's HP left. The shortfall is damage output, not armor: the Mage's damage is Magical and the Sovereign's Resistance 0.75x (64) blunts it more than needed.
+- At the Tyrant the cloth armor gives 0.5 Armor and 1.4 Resistance, which blunts Pyre Wave and Burn, so the Mage prepared sits at 93 to 96 (ceiling 85).
+
+Screen (Mage Sovereign prepared, seed 1 x 100, wins %; Warrior, Assassin and Ranger unchanged by every Sovereign Resistance value):
+
+| Lever | Mage Sovereign prepared |
+| --- | --- |
+| Sovereign Resistance 0.5x | 45 |
+| 0.4x | 52 |
+| 0.35x | 54 |
+| 0.25x | 62 |
+| Tyrant own Resistance 1.25x | Cleric Tyrant 36 to 25 (rejected) |
+| Cloth Resistance changes | shift every Mage row (rejected) |
+
+Decisions:
+
+1. D1 (a): the Sundered Sovereign's `resistanceMultiplier` goes from 0.75 to 0.5 (`src/content/enemies.ts`, `sunderedSovereign`). Tuning range 0.35-0.75. No Mage-only class or cloth change.
+2. D2 (a): the Mage's Tyrant result (93-96, ceiling 85) is accepted as a recorded counter-matchup, like the Cleric Sovereign exception. A boss-side lever hurts the Cleric; Mage-only levers hit the Reaver harder. The Tyrant and cloth are not touched.
+
+Pass bands (mean of seeds 1-3 x 100, rules mode):
+
+- Mage Sovereign prepared 35 to 60; Mage over-levelled at least 75; Mage arrived at most 30.
+- G1: `sovereign-grasp` minus Sovereign prepared (`--matrix uniques`) at most +8 for the Mage and the Cleric.
+- Record only: capstone bands (d) and (f), races matrix Mage and Cleric Sovereign rows.
+
+Ladder (Mage prepared, seed 1 x 100 first, then seeds 1-3 once at the chosen value): start at 0.5; if the mean is under 35 try 0.4, then 0.35 (the floor); if over 60 try 0.6.
+
+Stop rule: stop, record the numbers, mark the step blocked and report (never loosen a band) if the mean is still under 35 at 0.35 or over 60 at 0.6, any Warrior, Assassin or Ranger row differs in a guard, or G1 exceeds +8 for the Mage or the Cleric. Any fallback number goes into this section before code.
+
+Guards (seed 1 x 100, runs-per-second line left out, against the tree at 028b98d): `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `elites`, `late`, `capstone`, `races`, `uniques`, `--scenario duel-basic` and `--expedition frontier-breach --seed 5` must be byte-identical except the capstone Mage and Cleric rows, the races Sovereign rows for the Mage and Cleric, and the uniques `sovereign-*` rows for the Mage and Cleric. Every Warrior, Assassin and Ranger row is identical.
 
 ### Fifth race: Dwarf (Step 14.9)
 
