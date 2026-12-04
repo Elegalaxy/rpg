@@ -67,6 +67,20 @@ describe('pop-up notices', () => {
     expect(getNotices().toasts).toEqual([])
   })
 
+  it('keeps the unique toast when more moments arrive than fit under Auto run', () => {
+    reportMoments(
+      [
+        { kind: 'unique', text: 'New unique item: Test, from the Boss. It is in your archive.' },
+        { kind: 'firstClear', text: 'A: 1 g' },
+        { kind: 'firstClear', text: 'B: 1 g' },
+        { kind: 'contract', text: 'Bounty: X' },
+        { kind: 'discovery', text: 'Place' },
+      ],
+      'auto',
+    )
+    expect(getNotices().toasts.some((toast) => toast.text.includes('New unique item'))).toBe(true)
+  })
+
   it('a settle by hand pops up the level up but not the first clear the outcome card already shows', () => {
     const save = heroSave(() => ({ clearedNodeIds: ['splintered-road'] }))
     const expedition = startExpedition(selectedHero(save)!, 'splintered-road', 1)

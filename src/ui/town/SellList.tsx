@@ -38,6 +38,8 @@ function GroupBadge({ group }: { group: SellGroup }) {
  * The Sell job of a gear shop (Step 13.44): worn gear and the archive in headed groups, riskiest first, with a badge on every
  * row. Risky pieces ask twice. An heirloom stays disabled until the hero reaches the level it was kept at.
  */
+const sellConfirmNote = (item: Parameters<typeof isUnique>[0]): string => `Asks you to confirm before it sells.${isUnique(item) ? ` ${UNIQUE_SELL_WARNING}.` : ''}`
+
 export function SellList({
   save,
   hero,
@@ -97,11 +99,11 @@ export function SellList({
                     }
                     note={
                       isWorn ? (
-                        blockedReason ?? (confirm ? 'Asks you to confirm before it sells.' : undefined)
+                        blockedReason ?? (confirm ? sellConfirmNote(item) : undefined)
                       ) : (
                         <>
                           <GearChanges preview={previewEquip(save, hero.id, item.id)} empty="No stat change from what you wear." />
-                          {blockedReason !== null ? <> {blockedReason}</> : confirm ? ' Asks you to confirm before it sells.' : null}
+                          {blockedReason !== null ? <> {blockedReason}</> : confirm ? ` ${sellConfirmNote(item)}` : null}
                         </>
                       )
                     }

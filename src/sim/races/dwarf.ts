@@ -20,7 +20,7 @@ export const GRIT_MAX = 100
 export const GRIT_PER_PERCENT = 0.75
 /** Most Grit one hit gives. */
 export const GRIT_PER_HIT_CAP = 6
-/** 0.1% less direct-hit damage taken per Grit, so 10% at 100. */
+/** 0.03% less direct-hit damage taken per Grit, so 3% at 100. */
 export const GRIT_REDUCTION_PER_POINT = 0.0003
 
 export function gritOf(hero: CombatHero): number {

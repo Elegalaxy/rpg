@@ -78,7 +78,8 @@ export function reportMoments(moments: readonly Moment[], mode: NoticeMode): voi
   debugLog('[ui]', 'notice moments', { mode, kinds: moments.map((moment) => moment.kind) })
   if (moments.some((moment) => moment.kind === 'level')) playLevel()
   if (mode === 'auto') {
-    for (const moment of moments) pushToast(momentLine(moment))
+    // Only the last three toasts stay, so push the most important moment last.
+    for (const moment of [...sortMoments(moments)].reverse()) pushToast(momentLine(moment))
     return
   }
   if (cardLeaveTimer !== null) {
