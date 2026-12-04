@@ -1422,7 +1422,7 @@ export const sunderedSovereign: EnemyDef = {
     hpMultiplier: 9.25,
     powerMultiplier: 1.6,
     armorMultiplier: 2,
-    resistanceMultiplier: 0.75,
+    resistanceMultiplier: 0.5,
     accuracy: 60,
     evasion: 35,
     consistency: 50,

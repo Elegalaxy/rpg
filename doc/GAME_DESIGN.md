@@ -1456,6 +1456,8 @@ Band (h), measured 2026-12-01 with the node in place: `--expedition frontier-bre
 
 Step 14.8 update (2026-12-01): with the Assassin life steal factor 0.3 the Assassin Sovereign (mean of seeds 1-3 x 100) is arrived 2.3, prepared 53.3, prepared blind 39.3, over-levelled 98.7 (it was 64.7 / 98.7 / 97 / 100). Against the other classes' unchanged cells: (a) the median of the five prepared rates is 53.3 (pass); (b) the lowest is 23 (pass); (c) only the Cleric is at 85 or more (recorded); (d) stays the recorded exception (75.7, Cleric 98.7, Mage 23); (e) arrived is at most 30 for four classes and over-levelled is at least 75 for all five (pass); (f) rules minus blind is +22.7 / +14 / +55.3 / +20.7 for W / A / R / M (pass); (g) the Assassin median fight is about 52 s (record).
 
+Step 15.1 update (2026-12-04): the Sovereign Resistance multiplier is now 0.5x (43). Mean of seeds 1-3 x 100, rules mode: Mage arrived 3.3, prepared 42.3 (45 / 32 / 50), prepared blind 13.3, over-levelled 94; Cleric arrived 94, prepared 99.3, over-levelled 100. The Warrior, Assassin and Ranger cells do not move. See "Mage damage school pass (Step 15.1)".
+
 ### Cleric and Assassin balance pass (Step 14.8)
 
 Decided 2026-12-01 (user approved the plan as recommended). The capstone unique moves to Step 15.0.
@@ -1571,6 +1573,21 @@ Ladder (Mage prepared, seed 1 x 100 first, then seeds 1-3 once at the chosen val
 Stop rule: stop, record the numbers, mark the step blocked and report (never loosen a band) if the mean is still under 35 at 0.35 or over 60 at 0.6, any Warrior, Assassin or Ranger row differs in a guard, or G1 exceeds +8 for the Mage or the Cleric. Any fallback number goes into this section before code.
 
 Guards (seed 1 x 100, runs-per-second line left out, against the tree at 028b98d): `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `elites`, `late`, `capstone`, `races`, `uniques`, `--scenario duel-basic` and `--expedition frontier-breach --seed 5` must be byte-identical except the capstone Mage and Cleric rows, the races Sovereign rows for the Mage and Cleric, and the uniques `sovereign-*` rows for the Mage and Cleric. Every Warrior, Assassin and Ranger row is identical.
+
+Ladder and result (2026-12-04, Step 15.1 P3; rules mode, wins %):
+
+- Ladder: Resistance 0.5x at seed 1 x 100 gave Mage Sovereign prepared 45 (arrived 1, prepared blind 14, over-levelled 93), inside 35-60, so the ladder stopped at the first value (0.4, 0.35 and 0.6 were not needed).
+- Seeds 1 / 2 / 3: Mage arrived 1 / 4 / 5 (mean 3.3), prepared 45 / 32 / 50 (mean 42.3), prepared blind 14 / 12 / 14 (mean 13.3), over-levelled 93 / 93 / 96 (mean 94). Cleric arrived 93 / 95 / 94 (mean 94), prepared 99 / 99 / 100 (mean 99.3), over-levelled 100 / 100 / 100.
+- G1 (`sovereign-grasp` minus Sovereign prepared): Mage -3 / +6 / -1, Cleric +1 / 0 / 0; all at most +8.
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| Mage Sovereign prepared 35-60 | 42.3 | pass |
+| Mage over-levelled at least 75 | 94 | pass |
+| Mage arrived at most 30 | 3.3 | pass |
+| G1 at most +8 (Mage, Cleric) | +6 worst | pass |
+| Tyrant Mage 93-96 (ceiling 85) | unchanged | recorded counter-matchup (D2 a) |
+
 
 ### Fifth race: Dwarf (Step 14.9)
 
@@ -3339,6 +3356,8 @@ G2 passes. G1 fails and the split shows the fixed modifier is the main cause (th
 Record-only cells at the shipped item (same seeds, win points over the prepared baseline, W/A/R/M/C): `sovereign-grasp-sig` +2.3 / +1.3 / +4.3 / +0.3 / +0.3 (equal to G1, as expected); `sovereign-grasp-mod` 0 for every class (Nimble is already worn on the capstone prepared hands); `warden-grasp` +3.7 / -1.7 / +2.0 / +2.3 / -8.0 (equal to its signature half) and `warden-grasp-mod` 0 (the Warden prepared hands also wear Nimble); `matriarch-grasp-sig` (heirloom at level 38) +6.3 / +1.0 / +2.7 / +3.0 / 0.0; `sovereign-u-all` (all seven uniques) +44.7 / +34.0 / +25.3 / +23.0 / +1.0 (Sovereign prepared becomes 76.7 / 87.3 / 82.3 / 46.0 / 99.7).
 
 Both gates pass after the two fallback steps. Because the capstone tier already wears Nimble on its hands, the shipped item changes the tier only through the Sunder signature.
+
+Step 15.1 update (2026-12-04): with the Sovereign Resistance at 0.5x, G1 (seeds 1-3 x 100, `sovereign-grasp` minus Sovereign prepared) reads Mage -3 / +6 / -1 (mean +0.7) and Cleric +1 / 0 / 0 (mean +0.3), bound +8, pass.
 
 Guards: `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, scenario `duel-basic`, `--expedition frontier-breach --seed 5` and the full pre-step `--matrix uniques` ids at seed 1 x 100 are byte-identical to the pre-step tree (the capstone must not move at all).
 

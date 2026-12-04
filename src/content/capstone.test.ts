@@ -49,7 +49,7 @@ describe('Sundered Sovereign', () => {
   it('has the designed stats at level 40', () => {
     const stats = deriveEnemyStats({ level: 40, archetype: 'standard', overrides: sunderedSovereign.overrides })
     expect([stats.maxHp, stats.power, stats.armor, stats.resistance, stats.accuracy, stats.evasion, stats.consistency, stats.actionTime]).toEqual([
-      8140, 77, 170, 64, 60, 35, 50, 2.2,
+      8140, 77, 170, 43, 60, 35, 50, 2.2,
     ])
   })
 
@@ -80,7 +80,7 @@ describe('Sundered Sovereign', () => {
     expect(boss.bossPhase).toBe(2)
     const court = state.enemies.slice(1)
     expect(court.map((actor) => [actor.defId, actor.level, actor.maxHp, actor.armor, actor.resistance, actor.power, actor.actionTimeMs])).toEqual([
-      ['blade-echo', 40, 1221, 128, 48, 54, 1650],
+      ['blade-echo', 40, 1221, 128, 32, 54, 1650],
     ])
     dropTo(state, defs, 0.34)
     expect(boss.bossPhase).toBe(3)
