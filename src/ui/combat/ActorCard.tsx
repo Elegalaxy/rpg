@@ -23,6 +23,7 @@ import { debugLog } from '../debug.ts'
 import { playHit } from '../sound.ts'
 import { useCount } from '../useCount.ts'
 import { noteHeroQueue } from '../store.ts'
+import type { RaceMeterView } from './raceMeter.ts'
 import { interruptText, isHeavy, telegraphSkill } from './telegraphInfo.ts'
 
 const missingSprites = new Set<string>()
@@ -55,6 +56,8 @@ export type ActorCardProps = {
   log: readonly LogEvent[]
   equippedSkillIds?: readonly string[]
   classResource?: ClassResource
+  /** Hero only: the racial meter (Dwarf Grit, Elf Focus). Omitted for races without one. */
+  raceMeter?: RaceMeterView
   manualQueue?: {
     state: CombatState
     queueError: string | null
@@ -251,6 +254,32 @@ function Meter({
   )
 }
 
+function RaceMeter({ view }: { view: RaceMeterView }) {
+  const current = Math.round(view.current)
+  return (
+    <div className={`race-meter race-meter-${view.id}`} data-testid="race-meter">
+      <div className="meter-row">
+        <span className="meter-label">{view.label}</span>
+        <span className="meter-value">
+          {shown(current)} / {shown(view.max)}
+        </span>
+      </div>
+      <div
+        className="meter-track"
+        role="meter"
+        aria-label={view.label}
+        aria-valuemin={0}
+        aria-valuemax={view.max}
+        aria-valuenow={current}
+        aria-valuetext={`${current} of ${view.max}. ${view.effect}`}
+      >
+        <div className="meter-fill meter-fill-race" style={{ width: `${ratioPercent(current, view.max)}%` }} />
+      </div>
+      <p className="race-meter-effect">{view.effect}</p>
+    </div>
+  )
+}
+
 /** Why a skill cannot be queued right now, or null when it can. */
 function queueBlock(state: CombatState, skillId: string, timeMs: number): string | null {
   const skill = skills[skillId]
@@ -382,7 +411,7 @@ function useDisplayedChange(actorId: string, kind: 'telegraph' | 'boss phase', v
   }, [actorId, kind, value])
 }
 
-export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, classResource, manualQueue }: ActorCardProps) {
+export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, classResource, raceMeter, manualQueue }: ActorCardProps) {
   const cardRef = useRef<HTMLElement>(null)
   const seenAct = useRef<string | null | undefined>(undefined)
   const seenLog = useRef<number | null>(null)
@@ -467,6 +496,7 @@ export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, clas
       {classResource !== undefined ? (
         <Meter label={capitalized(classResource.id)} current={classResource.current} max={classResource.max} kind="resource" />
       ) : null}
+      {raceMeter !== undefined ? <RaceMeter view={raceMeter} /> : null}
       {equippedSkillIds !== undefined ? (
         <SkillList skillIds={equippedSkillIds} cooldowns={actor.cooldowns} timeMs={timeMs} manualQueue={manualQueue} />
       ) : null}

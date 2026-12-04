@@ -9,6 +9,7 @@ import { LogPanel } from '../log/LogPanel.tsx'
 import { noteHeroQueue } from '../store.ts'
 
 import { ActorCard } from './ActorCard.tsx'
+import { raceMeterFor } from './raceMeter.ts'
 import { StackBar } from './StackBar.tsx'
 import './combat.css'
 
@@ -165,6 +166,7 @@ export function FightView({
                 log={combat.log}
                 equippedSkillIds={hero.equippedSkillIds}
                 classResource={{ id: hero.classResourceId, current: hero.classResource, max: hero.classResourceMax }}
+                raceMeter={raceMeterFor(hero) ?? undefined}
                 manualQueue={live ? { state: combat, queueError } : undefined}
               />
               <div className="fight-hero-tools">

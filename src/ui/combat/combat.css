@@ -115,6 +115,23 @@
   background: #3d7ea6;
 }
 
+.meter-fill-race {
+  background: #2a8f8f;
+}
+
+.race-meter {
+  margin: var(--s2) 0 0;
+}
+
+.race-meter-effect {
+  margin: var(--s1) 0 0;
+  min-height: 2.4em; /* two lines reserved, so a longer effect never moves the card */
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--muted, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
 .meter-fill-resource {
   background: #c47b16;
 }
