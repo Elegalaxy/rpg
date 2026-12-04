@@ -10,10 +10,14 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ---
 
 ## Unreleased
-- Balance: The Sundered Sovereign's magic wards are weaker (Resistance halved from 0.75x to 0.5x of its base), so Mages and Clerics hit it harder. [15.1]
+
 - Improved: Dwarf Grit and Elf Focus now show as a meter on the hero's combat card, with the effect they give right now. [UI]
 - Fixed: The unique sell confirmation now shows the 'Cannot be earned again' warning as visible text. [15.0]
 - Fixed: With Auto run on, a unique drop is no longer hidden behind first-clear toasts. [15.0]
+
+## 0.30.0 · 2026-12-05 · Sundered wards
+- Improved: The Guide now says the Sundered Sovereign's wards are weak against magic. [15.1]
+- Balance: The Sundered Sovereign's magic wards are weaker (Resistance halved from 0.75x to 0.5x of its base), so Mages and Clerics hit it harder. [15.1]
 
 ## 0.29.0 · 2026-12-04 · Sovereign's Grasp
 - New: Beating the Sundered Sovereign and getting home safely now pays a unique item, Sovereign's Grasp (hands, Nimble, Sunder: a little armor and magical penetration and cooldown reduction). [15.0]

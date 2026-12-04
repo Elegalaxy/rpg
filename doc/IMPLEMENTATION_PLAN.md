@@ -1797,10 +1797,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-04: Guards rerun on the final code (seed 1 x 100, runs-per-second line left out): `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`, `duel-basic`, `--expedition frontier-breach --seed 5` and `--matrix uniques` with the pre-step ids are byte-identical to 995b910 (the capstone did not move). P6 done: changelog lines moved under `## 0.29.0 · 2026-12-04 · Sovereign's Grasp`, HANDOFF rewritten.
 
 ### Step 15.1: Mage damage school pass
-- Status: `in progress`
+- Status: `done` (Resistance 0.5x at the first ladder value; Mage Sovereign prepared 42.3)
 - Depends on: 15.0
 - Goal: lift the Mage Sovereign prepared rate (23) into 35-60 by lowering the Sundered Sovereign's Resistance multiplier from 0.75x to 0.5x (ladder 0.5, 0.4, 0.35 or 0.6). The Mage Tyrant counter-matchup (93-96) is accepted and recorded. Rules, bands, ladder and stop rule in GAME_DESIGN "Mage damage school pass (Step 15.1)".
 - Parts: P1 docs; P2 code, tests and changelog; P3 measure; P4 guards, Guide, close.
 - Acceptance: Mage Sovereign prepared mean 35-60, over-levelled at least 75, arrived at most 30; G1 at most +8 for Mage and Cleric; typecheck, lint, npm test, build pass; guards byte-identical except the Mage and Cleric Sovereign rows.
 - Progress:
   - 2026-12-04: P1 done (docs).
+  - 2026-12-04: P2 done (Sovereign `resistanceMultiplier` 0.75 to 0.5, capstone test values 64 to 43 and 48 to 32, changelog). P3 measured: ladder stopped at 0.5 (seed 1 Mage prepared 45); seeds 1-3 Mage arrived 3.3, prepared 42.3, over-levelled 94; Cleric prepared 99.3; G1 Mage -3 / +6 / -1, Cleric +1 / 0 / 0.
+  - 2026-12-05: P4 done: Guide sentence added; guards identical except the Mage and Cleric Sovereign rows; changelog moved under 0.30.0; HANDOFF rewritten. The Mage Tyrant counter-matchup (93-96) stays recorded.

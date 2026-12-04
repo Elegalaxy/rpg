@@ -1588,6 +1588,8 @@ Ladder and result (2026-12-04, Step 15.1 P3; rules mode, wins %):
 | G1 at most +8 (Mage, Cleric) | +6 worst | pass |
 | Tyrant Mage 93-96 (ceiling 85) | unchanged | recorded counter-matchup (D2 a) |
 
+Guard results (2026-12-04, seed 1 x 100, runs-per-second line left out, against 028b98d): `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `elites`, `late`, `--scenario duel-basic` and `--expedition frontier-breach --seed 5` are byte-identical. `--matrix capstone` differs only in the Mage and Cleric rows (Mage arrived 0 to 1, prepared 26 to 45, prepared blind 0 to 14, over-levelled 78 to 93; Cleric arrived 89 to 93, prepared 99, blind 100 to 99, over-levelled 100). `--matrix races` differs only in the Sovereign rows for the Mage and Cleric (for example Human core Mage 26 to 45; Elf core Mage 36 to 61; Dwarf branch Mage 91 to 100) and the two Dwarf Sovereign lift lines for the Mage and Cleric; record only. `--matrix uniques` differs only in the Mage and Cleric values of the `sovereign-*` rows. Every Warrior, Assassin and Ranger row is identical. The stop rule did not trigger.
+
 
 ### Fifth race: Dwarf (Step 14.9)
 
