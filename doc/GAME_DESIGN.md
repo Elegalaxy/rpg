@@ -222,6 +222,7 @@ Exact racial-node effects, meter rates, Ferocity requirements/benefits, Soul Fra
 - Ranger
 - Mage
 - Cleric
+- Spellblade (Step 15.2)
 
 Each class has:
 
@@ -320,6 +321,20 @@ Each class has:
 - Undead Clerics use Soul Restoration presentation for direct healing with the same base numbers. A later Undead/Cleric hybrid node may convert part of it into life-drain with a real trade-off.
 
 Exact generation rates, costs, decay, and keystone rules remain open.
+
+#### Spellblade: Resonance
+
+Decided 2026-12-05 (Step 15.2; user approved concept A, the name, no carry between fights and creation-time availability). A melee hybrid that trades blows and spells: weapon hits charge it, spells spend it and leave the blade humming.
+
+- Resonance uses a 0-100 meter. Every fight starts at 0 and nothing carries between fights (`carryResource` false, like the Assassin's Advantage).
+- A weapon action that deals HP damage to an enemy gives 12 base Resonance (tuning 8-15), at most once per hero action. Basic attacks use the normal basic-attack normalisation. Spirit's resource-generation multiplier applies to the gain; spell costs are not multiplied.
+- Spells (skills tagged as spells) spend Resonance and Imbue the blade: Imbue is set to 2 charges (tuning 1-3), never stacking above the amount. A new spell while Imbued resets the charges to the full amount. Charges last until the fight ends.
+- Each weapon hit that deals HP damage spends one Imbue charge and adds a Magical rider on the same target: 30% Magical Power (tuning 20-45%), resolved through the normal damage pipeline (Resistance, Barriers, critical rules). A rider cannot spend a charge and does not generate Resonance.
+- Imbue is class state, so the automation condition `Imbue` (charges, compared with the usual operators) is limited to this class in the rule editor.
+- Gear: preferred weapons one-handed, off-hand focus, medium armor. A two-handed weapon is allowed off-preference. Life steal factor is 1 (the rider adds a second damage instance per hit; if it over-heals, `CLASS_LIFESTEAL_FACTOR` is the pre-approved fallback).
+- A new Spellblade begins with Runic Strike and Arcane Edge in addition to the normal basic attack.
+- Level 20 reference attributes (total 88): Strength 24, Vitality 18, Agility 12, Intellect 24, Spirit 10.
+- Sim impact: `src/sim/classes/spellblade.ts` and `spellbladeAdjust.ts` (hooks `actionResolved`, `damageDealt`, `encounterStart`, `outgoingModifiers`, `incomingModifiers`) and an optional `ClassModule.adjustSkill` hook that returns the skill definition with the rider as one extra magical damage effect. No new RNG draw and no tie-order change for any other class. No save version bump: Resonance and Imbue live only inside a fight.
 
 ### Attributes
 
@@ -554,6 +569,37 @@ The MVP Cleric web has fifteen nodes: five per cluster. Connections follow the f
    - Spirit applies to Grace/Wrath generation. Costs are not multiplied.
 
 Only one of Exalted Vow, Living Sanctuary, or Sacred Balance can be active during a life.
+The chosen major keystone cannot change until reincarnation.
+
+### Provisional Spellblade web
+
+The MVP Spellblade web has fifteen nodes: five per cluster. Connections follow the first-playable rule above (node 1 has no prerequisite, the rest chain, node 5 is the keystone). One keystone per life. Only existing effect kinds (damage, status, barrier) and statuses (Burn, Chill, Expose) are used. Numbers are first proposals.
+
+#### Blade cluster
+
+1. Runic Strike: increase damage from 120% to 140% Physical Power and cut the cooldown from 3 to 2.5 seconds.
+2. Keen Edge: +10% Resonance gained from weapon hits.
+3. Sundering Rune: unlock the weapon skill that deals 120% Physical Power and applies Expose (30% Armor for 8 seconds, 6-second cooldown).
+4. Follow-Through: a weapon hit that spends an Imbue charge refunds 5 base Resonance.
+5. Twin Edge, major keystone: spells give 3 Imbue charges instead of 2, and Imbue riders can critically strike.
+
+#### Weave cluster
+
+1. Arcane Edge: increase damage from 150% to 165% Magical Power.
+2. Frost Brand: unlock the spell that costs 25 Resonance, deals 100% Magical Power Frost damage, applies one Chill and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Chill.
+3. Flame Brand: unlock the spell that costs 25 Resonance, deals 100% Magical Power Fire damage, applies one Burn (tick 10% of snapshotted Magical Power) and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Burn.
+4. Spell Echo: a spell cast while Imbued costs 20% less Resonance.
+5. Spellsurge, major keystone: at 100 Resonance the next spell costs nothing and deals 40% more damage.
+
+#### Aegis cluster
+
+1. Spell Parry: unlock the spell that costs 20 Resonance, makes a barrier of 80% Magical Power for up to 8 seconds and Imbues; 10-second cooldown.
+2. Warding Rune: +15% barrier from Spellblade skills.
+3. Blade Ward: unlock the weapon skill that deals 100% Physical Power and grants +30 Evasion until the next Spellblade action; 8-second cooldown.
+4. Resonant Guard: a weapon hit that spends an Imbue charge gives a barrier of 10% of the damage dealt (rider included) for up to 6 seconds.
+5. Arcane Bulwark, major keystone: while Imbued, take 10% less damage; Imbue charges are not spent by a miss.
+
+Only one of Twin Edge, Spellsurge or Arcane Bulwark can be active during a life.
 The chosen major keystone cannot change until reincarnation.
 
 ## 5. Core Gameplay Loop
@@ -1590,6 +1636,46 @@ Ladder and result (2026-12-04, Step 15.1 P3; rules mode, wins %):
 
 Guard results (2026-12-04, seed 1 x 100, runs-per-second line left out, against 028b98d): `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `elites`, `late`, `--scenario duel-basic` and `--expedition frontier-breach --seed 5` are byte-identical. `--matrix capstone` differs only in the Mage and Cleric rows (Mage arrived 0 to 1, prepared 26 to 45, prepared blind 0 to 14, over-levelled 78 to 93; Cleric arrived 89 to 93, prepared 99, blind 100 to 99, over-levelled 100). `--matrix races` differs only in the Sovereign rows for the Mage and Cleric (for example Human core Mage 26 to 45; Elf core Mage 36 to 61; Dwarf branch Mage 91 to 100) and the two Dwarf Sovereign lift lines for the Mage and Cleric; record only. `--matrix uniques` differs only in the Mage and Cleric values of the `sovereign-*` rows. Every Warrior, Assassin and Ranger row is identical. The stop rule did not trigger.
 
+
+### Sixth class: Spellblade (Step 15.2)
+
+Decided 2026-12-05 (user approved D1 concept A, D2 name "Spellblade", D3 Resonance not carried between fights, D4 available at character creation, D5 stop and report if balance stalls after the ladder). The roster grows from 25 to 30 race/class pairs. The five existing classes' harness rows, golden snapshot entries and RNG draw order must not change. Class rules are in "Spellblade: Resonance", the web in "Provisional Spellblade web", the skills in "Provisional MVP active skills".
+
+Numbers (first proposals; ranges in brackets):
+
+| Rule | Value | Range |
+| --- | --- | --- |
+| Resonance per weapon hit | 12 | 8-15 |
+| Runic Strike extra Resonance | +8 | |
+| Imbue charges per spell | 2 | 1-3 |
+| Rider (Magical Power) | 30% | 20-45% |
+| Arcane Edge cost / damage | 25 / 150% | 25-30 |
+| Spell Parry cost / barrier | 20 / 80% | |
+| Life steal factor | 1 | 0.3-1 (fallback) |
+| Reference attributes (level 20, total 88) | Str 24, Vit 18, Agi 12, Int 24, Spi 10 | Str/Int +/-4 |
+
+Reference priority rows: 1 Spell Parry when hero HP is at or under 45% or a telegraph is within 1000 ms; 2 Arcane Edge when Resonance is at least 25 and Imbue is 0; 3 Runic Strike when ready; 4 basic attack. Rule templates "Weave rhythm" and "Brand and strike". The harness build order takes 12 nodes and never a keystone first.
+
+Harness note: `combos.ts` derives each pair's seed from `raceIndex * HERO_CLASSES.length + classIndex`. Appending a class would re-seed 20 existing pairs, so the 25 legacy pairs keep their old indices (`raceIndex * 5 + classIndex`) and the Spellblade pairs take 25-29.
+
+Pass bands (rules mode; mean of seeds 1-3 x 100 unless marked seed 1; always `--classes spellblade`):
+
+- (a) Reference level-20 duel win rate and time to kill within the envelope of the five classes, +/-5 (seed 1).
+- (b) Warden prepared within the five-class [min-5, max+5]; causeway tier at least 85.
+- (c) Causeway, hollows, cinder, barrens: prepared regular fights at least 95% wins (seed 1).
+- (d) Elites: prepared Reaver 40-85, Tyrant 40-85, Matriarch 30-85; over-levelled at least 85; arrived Tyrant at most 20.
+- (e) Capstone: prepared 20-85, over-levelled at least 75, arrived at most 30; re-read capstone bands (a), (c), (e), (f) with six classes ((d) stays the recorded Cleric exception).
+- (f) Races: the core variant inside the envelope of the other classes' same-race cells +/-5 (record only; a Dwarf-minus-Human lift above +12 is a miss).
+- (g) Uniques: G1 at most +8 on gated cells.
+- (h) `--matrix combos`: 30 pairs, errors 0.
+
+Accepted misses: one cell per matrix up to 3 points outside a band, and any cell where the other five classes already sit at 90% or more.
+
+Ladder (Spellblade class numbers only, never enemy or other-class numbers; screens at seed 1 x 50 on elites prepared and capstone prepared, at most 4 points in total, one dimension at a time): 1 rider coefficient 0.30, then 0.25 or 0.40; 2 Resonance per weapon hit 12, then 10 or 14; 3 Imbue charges 2, then 3 (or Arcane Edge cost 25, then 30); 4 fallback reference attribute split (Str/Int +/-4). Any fallback number goes into this section before code.
+
+Stop rule: a miss outside the accepted list after the ladder stops the step; record everything here, mark the step blocked and report. No band is loosened and the user picks the next move.
+
+Guards (seed 1 x 100, runs-per-second line left out, against the tree at 3ed7166): `--matrix reference`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `elites`, `late`, `capstone`, `races`, `uniques`, `--scenario duel-basic` and `--expedition frontier-breach --seed 5` must be byte-identical for every Warrior, Assassin, Ranger, Mage and Cleric row once the Spellblade rows are filtered out. The golden snapshot gains only appended entries.
 
 ### Fifth race: Dwarf (Step 14.9)
 
@@ -2642,6 +2728,16 @@ Elemental-charge and prepared-casting keystones modify how this base kit is paid
 The Grace/Wrath keystone changes the costs and payoffs of this base kit.
 
 The default interface should remain approachable while the detailed log provides deep analysis.
+
+#### Spellblade
+
+1. Runic Strike (weapon): 120% Physical Power; generates the ordinary 12 Resonance plus 8 additional; 3-second cooldown; 1.0x action time.
+2. Arcane Edge (spell): costs 25 Resonance; deals 150% Magical Power; sets Imbue to 2 charges; 4-second cooldown; 1.0x action time.
+3. Sundering Rune (weapon): 120% Physical Power; applies 30% Armor Expose for 8 seconds; 6-second cooldown.
+4. Frost Brand (spell): costs 25 Resonance; 100% Magical Power Frost; applies one Chill; Imbues with Chill riders; 5-second cooldown.
+5. Flame Brand (spell): costs 25 Resonance; 100% Magical Power Fire; applies one Burn; Imbues with Burn riders; 5-second cooldown.
+6. Spell Parry (spell): costs 20 Resonance; barrier of 80% Magical Power for up to 8 seconds; Imbues; 10-second cooldown; 0.75x action time.
+7. Blade Ward (weapon): 100% Physical Power; +30 Evasion until the next Spellblade action; 8-second cooldown; 0.8x action time.
 
 ### Combat feedback
 
@@ -3985,7 +4081,7 @@ Build the four-race and five-class framework together before using a single pair
 - Complete event-policy system
 - Full offline progression
 - Post-final-boss world tiers
-- Final balance for all 25 combinations
+- Final balance for all 30 combinations
 - Final business model and release packaging
 
 ## 15. First Playable Success Criteria
@@ -4005,7 +4101,7 @@ The first playable is successful when a player can:
 
 ## 16. Major Design Risks
 
-### Twenty-five-combination MVP scope
+### Thirty-combination MVP scope
 
 Five races and five classes require substantial skill, UI, content, and balance work even when implemented compositionally. The framework should prevent bespoke combination code, and preliminary balance should not block early combat testing.
 

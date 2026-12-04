@@ -1806,3 +1806,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-04: P1 done (docs).
   - 2026-12-04: P2 done (Sovereign `resistanceMultiplier` 0.75 to 0.5, capstone test values 64 to 43 and 48 to 32, changelog). P3 measured: ladder stopped at 0.5 (seed 1 Mage prepared 45); seeds 1-3 Mage arrived 3.3, prepared 42.3, over-levelled 94; Cleric prepared 99.3; G1 Mage -3 / +6 / -1, Cleric +1 / 0 / 0.
   - 2026-12-05: P4 done: Guide sentence added; guards identical except the Mage and Cleric Sovereign rows; changelog moved under 0.30.0; HANDOFF rewritten. The Mage Tyrant counter-matchup (93-96) stays recorded.
+
+### Step 15.2: Sixth class, Spellblade
+- Status: `in progress`
+- Depends on: 15.1
+- Goal: add the Spellblade (Resonance, Imbue) as the sixth class, 30 race/class pairs, release 0.31.0. Rules, numbers, bands, ladder and stop rule in GAME_DESIGN "Sixth class: Spellblade (Step 15.2)". No save version bump.
+- Parts: P1 docs; P2 sim and content (types force one commit); P3 harness (combos index freeze, 30 pairs); P4 UI and Guide with browser check; P5 measure and tune; P6 guards and close.
+- Acceptance: the bands in GAME_DESIGN (Spellblade only); typecheck, lint, npm test, build pass; guards byte-identical for the five existing classes against 3ed7166; `--matrix combos` 30 pairs, errors 0.
+- Progress:
+  - 2026-12-05: P1 done (docs).
