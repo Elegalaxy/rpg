@@ -1808,7 +1808,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-05: P4 done: Guide sentence added; guards identical except the Mage and Cleric Sovereign rows; changelog moved under 0.30.0; HANDOFF rewritten. The Mage Tyrant counter-matchup (93-96) stays recorded.
 
 ### Step 15.2: Sixth class, Spellblade
-- Status: `blocked`
+- Status: `done`
 - Depends on: 15.1
 - Goal: add the Spellblade (Resonance, Imbue) as the sixth class, 30 race/class pairs, release 0.31.0. Rules, numbers, bands, ladder and stop rule in GAME_DESIGN "Sixth class: Spellblade (Step 15.2)". No save version bump.
 - Parts: P1 docs; P2 sim and content (types force one commit); P3 harness (combos index freeze, 30 pairs); P4 UI and Guide with browser check; P5 measure and tune; P6 guards and close.
@@ -1820,3 +1820,4 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-05: P5 blocked (stop rule). Round 1 (rider 0.40): still 0% on elites and capstone. Round 2 "Bigger numbers", five screens (seed 1 x 50): the best point P-D passes the capstone and Reaver bands but misses Tyrant prepared (4 against 40-85), Tyrant over-levelled (44 against at least 85) and Matriarch prepared (96 against at most 85); no screen point passes. Numbers and options in GAME_DESIGN "Sixth class: Spellblade". No screen code committed; the user picks the next move.
   - 2026-12-05: user approved "Accept D, ship": point D applied in code with two accepted exceptions (Tyrant, Matriarch prepared). Acceptance at seeds 1-3 x 100 passes the reference, capstone and Reaver cells but misses the Warden (prepared 0 against 14-51, causeway 0 against at least 85) and Colossus prepared (6-9 against 40-85). Stopped again, blocked; hollows, cinder, barrens, late, uniques, races and combos not rerun. Details in GAME_DESIGN.
   - 2026-12-06: round 3 (targeting): lowestArmor on the Spellblade rows and Resonant Guard 5% (06d6b0e, 6378a2e). Acceptance passes every band (reference, warden causeway, regular fights, elites, capstone, races, combos, five-class guards byte-identical) except the Tyrant, Matriarch-exception removal and Warden-prepared overshoot now accepted, and the uniques gate G1: Spellblade +13 / +15 / +17 (mean +15) against +8. Blocked on G1; the user picks. Details in GAME_DESIGN.
+  - 2026-12-06: done. The user accepted the Spellblade G1 exception (+15 against +8, no number change). Released as 0.31.0 "Spellblade". Accepted exceptions: Tyrant prepared and over-levelled, Warden prepared overshoot, uniques G1.

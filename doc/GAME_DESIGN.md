@@ -1739,6 +1739,8 @@ Record only: Tyrant crafted minus plain +43 and Matriarch +47 (a consequence of 
 
 Stop rule (2026-12-06): G1 fails for the Spellblade by +15 on average, a miss outside the accepted list and outside the Spellblade class numbers (the Sovereign Grasp signature and modifier belong to the shared unique item; halving them would move the other classes' G1 cells and break the five-class guards). Step 15.2 is blocked at P4 acceptance and 0.31.0 is not cut. No band is loosened. The targeting fix and the 5% guard are committed and everything else passes. Options for the user: accept a G1 exception for the Spellblade (like the Cleric Sovereign exception), or approve a Spellblade-only lever (for example the Sunder interaction), or halve the Grasp signature for all classes with a full guard rerun.
 
+Close (2026-12-06, user approved option (a)): the Spellblade Sovereign's Grasp G1 miss (+13 / +15 / +17 at seeds 1 / 2 / 3, mean +15 against +8) is an accepted Spellblade exception, like the Cleric Sovereign exception. No number changes. The final accepted exceptions for the Spellblade are: Tyrant prepared (19) and over-levelled (80); Warden prepared (about 76, above the five-class ceiling of 51); uniques G1 (+15). Step 15.2 is done and released as 0.31.0 "Spellblade".
+
 ### Fifth race: Dwarf (Step 14.9)
 
 Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf is the fifth race (25 pairs). Only the sim, content and a measurement matrix change; no save version bump (Grit is an encounter-scope meter with no stored field).
