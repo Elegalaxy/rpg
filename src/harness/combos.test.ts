@@ -7,9 +7,22 @@ import { deriveHeroStats } from '../sim/stats.ts'
 import { comboPairs, comboSeed, runComboFight } from './combos.ts'
 
 describe('combo matrix', () => {
-  it('runs one fight for each of the 25 race and class pairs', () => {
+  it('keeps the legacy pair indices and appends the later classes', () => {
     const pairs = comboPairs()
-    expect(pairs).toHaveLength(25)
+    expect(pairs.map((pair) => pair.pairIndex)).toEqual(pairs.map((_, index) => index))
+    expect(pairs.slice(0, 25).every((pair) => pair.classId !== 'spellblade')).toBe(true)
+    expect(pairs.slice(25).every((pair) => pair.classId === 'spellblade')).toBe(true)
+    const at = (race: string, classId: string) => pairs.find((pair) => pair.race === race && pair.classId === classId)?.pairIndex
+    expect(at('human', 'warrior')).toBe(0)
+    expect(at('elf', 'warrior')).toBe(5)
+    expect(at('dwarf', 'cleric')).toBe(24)
+    expect(at('human', 'spellblade')).toBe(25)
+    expect(at('dwarf', 'spellblade')).toBe(29)
+  })
+
+  it('runs one fight for each of the 30 race and class pairs', () => {
+    const pairs = comboPairs()
+    expect(pairs).toHaveLength(30)
     expect(comboSeed(1, 0, 50, 0)).toBe(deriveSeed(1, 0))
     expect(comboSeed(1, 3, 50, 4)).toBe(deriveSeed(1, 3 * 50 + 4))
     for (const pair of pairs) {

@@ -162,6 +162,14 @@ export const classGuide: Record<HeroClass, TipEntry> = {
       'Penance trades health for Faith, so use it only when you can afford the cost.',
     ],
   },
+  spellblade: {
+    tips: [
+      'Weapon hits build Resonance, and a spell spends it. Each spell Imbues your next two weapon actions, so a spell followed by two strikes is the basic rhythm.',
+      'Resonance starts at zero every fight and does not carry over. Open with basic attacks and Runic Strike, then cast.',
+      'An Imbued hit adds a magic strike on the same enemy. Casting again while still Imbued only refills the charges, so wait for them to run out.',
+      'Spell Parry is a barrier that also Imbues. It is your answer to a telegraphed hit when Resonance is high enough.',
+    ],
+  },
 }
 
 export const raceGuide: Record<HeroRace, TipEntry> = {

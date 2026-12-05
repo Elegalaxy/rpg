@@ -6,11 +6,11 @@ export type Ratio = {
   readonly denominator: number
 }
 
-export const HERO_CLASSES = ['warrior', 'assassin', 'ranger', 'mage', 'cleric'] as const
+export const HERO_CLASSES = ['warrior', 'assassin', 'ranger', 'mage', 'cleric', 'spellblade'] as const
 export type HeroClass = (typeof HERO_CLASSES)[number]
 
 /** How much of the life steal from gear each class gets (GAME_DESIGN, "Cleric and Assassin balance pass"). */
-export const CLASS_LIFESTEAL_FACTOR: { readonly [c in HeroClass]: number } = { warrior: 1, assassin: 0.3, ranger: 1, mage: 1, cleric: 1 }
+export const CLASS_LIFESTEAL_FACTOR: { readonly [c in HeroClass]: number } = { warrior: 1, assassin: 0.3, ranger: 1, mage: 1, cleric: 1, spellblade: 1 }
 
 export const WEAPON_POWER_FACTOR = {
   dagger: { numerator: 17, denominator: 20 }, // 0.85
@@ -76,6 +76,7 @@ export const CLASS_PREFERENCE: {
   ranger: { weapons: ['bow'], offHands: ['quiver'], armor: 'medium' },
   mage: { weapons: ['caster'], offHands: ['focus'], armor: 'cloth' },
   cleric: { weapons: ['caster'], offHands: ['shield'], armor: 'medium' },
+  spellblade: { weapons: ['oneHanded'], offHands: ['focus'], armor: 'medium' },
 }
 
 export const PREFERRED_EFFECTIVENESS: Ratio = { numerator: 1, denominator: 1 } // 100%

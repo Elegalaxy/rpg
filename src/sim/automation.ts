@@ -214,6 +214,16 @@ function parseCondition(value: unknown, label: string): AutomationCondition | st
     return { kind, meter: record.meter, operator, value: amount }
   }
 
+  if (kind === 'imbue') {
+    const extra = unexpectedKey(record, ['kind', 'operator', 'value'])
+    if (extra !== null) return `${label} has unknown field '${extra}'`
+    const operator = readCompare(record.operator)
+    if (operator === null) return `${label} operator is invalid, received ${describeValue(record.operator)}`
+    const amount = parseNumber(record.value, `${label} value`)
+    if (typeof amount === 'string') return amount
+    return { kind, operator, value: amount }
+  }
+
   if (kind === 'enemyType') {
     const extra = unexpectedKey(record, ['kind', 'operator', 'value'])
     if (extra !== null) return `${label} has unknown field '${extra}'`
@@ -705,6 +715,7 @@ function conditionNeedsTarget(condition: AutomationCondition): boolean {
       return false
     case 'classResource':
     case 'balance':
+    case 'imbue':
     case 'barrier':
     case 'specialAmmo':
     case 'enemyCount':
@@ -783,6 +794,11 @@ export function conditionFailure(
       const stored = hero.classState[condition.meter]
       if (typeof stored !== 'number') return `no ${condition.meter} meter`
       return numericFailure(condition.meter, stored, condition.operator, condition.value)
+    }
+    case 'imbue': {
+      const stored = hero.classState.imbueCharges
+      if (typeof stored !== 'number') return 'no imbue state'
+      return numericFailure('imbue charges', stored, condition.operator, condition.value)
     }
     case 'specialAmmo':
       return numericFailure('special ammo', hero.specialAmmo, condition.operator, condition.value)

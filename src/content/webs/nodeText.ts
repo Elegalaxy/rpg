@@ -94,5 +94,20 @@ export const nodeText: { readonly [nodeId: string]: string } = {
   "cleric-righteous-force": "Faith-spending offensive skills gain +15% damage and +10 percentage points of magical penetration.",
   "cleric-reciprocal-purpose": "alternating between offensive and defensive Cleric skills reduces the second skill's Faith cost by 20%.",
   "cleric-final-mercy": "an effective Mend or Ward empowers the next Smite or Judgment by 25%; killing an enemy empowers the next Mend or Ward by 25%. Each side stores at most one charge.",
-  "cleric-sacred-balance": "replace Faith and vows with 0-100 Grace and Wrath meters:\nWeapon basic attacks generate 5 base Wrath.\nSmite generates 10 base Wrath.\nMend costs 25 Wrath and generates 15 base Grace after effective healing.\nWard costs 30 Wrath and generates 20 base Grace after absorbing damage.\nJudgment costs 50 Grace and generates 25 base Wrath.\nConsecration costs 20 Grace and 20 Wrath.\nPenance consumes 10% maximum HP and generates 20 base Grace plus 20 base Wrath.\nSpirit applies to Grace/Wrath generation. Costs are not multiplied."
+  "cleric-sacred-balance": "replace Faith and vows with 0-100 Grace and Wrath meters:\nWeapon basic attacks generate 5 base Wrath.\nSmite generates 10 base Wrath.\nMend costs 25 Wrath and generates 15 base Grace after effective healing.\nWard costs 30 Wrath and generates 20 base Grace after absorbing damage.\nJudgment costs 50 Grace and generates 25 base Wrath.\nConsecration costs 20 Grace and 20 Wrath.\nPenance consumes 10% maximum HP and generates 20 base Grace plus 20 base Wrath.\nSpirit applies to Grace/Wrath generation. Costs are not multiplied.",
+  "spellblade-runic-strike": "increase damage from 120% to 140% Physical Power and cut the cooldown from 3 to 2.5 seconds.",
+  "spellblade-keen-edge": "+10% Resonance gained from weapon hits.",
+  "spellblade-sundering-rune": "unlock the weapon skill that deals 120% Physical Power and applies Expose (30% Armor for 8 seconds, 6-second cooldown).",
+  "spellblade-follow-through": "a weapon hit that spends an Imbue charge refunds 5 base Resonance.",
+  "spellblade-twin-edge": "spells give 3 Imbue charges instead of 2, and Imbue riders can critically strike.",
+  "spellblade-arcane-edge": "increase damage from 150% to 165% Magical Power.",
+  "spellblade-frost-brand": "unlock the spell that costs 25 Resonance, deals 100% Magical Power Frost damage, applies one Chill and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Chill.",
+  "spellblade-flame-brand": "unlock the spell that costs 25 Resonance, deals 100% Magical Power Fire damage, applies one Burn (tick 10% of snapshotted Magical Power) and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Burn.",
+  "spellblade-spell-echo": "a spell cast while Imbued costs 20% less Resonance.",
+  "spellblade-spellsurge": "at 100 Resonance the next spell costs nothing and deals 40% more damage.",
+  "spellblade-spell-parry": "increase the barrier from 65% to 80% Magical Power.",
+  "spellblade-warding-rune": "+15% barrier from Spell Parry.",
+  "spellblade-blade-ward": "unlock the weapon skill that deals 100% Physical Power and grants +30 Evasion until the next Spellblade action; 8-second cooldown.",
+  "spellblade-resonant-guard": "a weapon hit that spends an Imbue charge gives a barrier of 10% of the damage dealt (rider included) for up to 6 seconds.",
+  "spellblade-arcane-bulwark": "while Imbued, take 10% less damage; Imbue charges are not spent by a miss."
 }

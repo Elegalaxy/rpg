@@ -793,6 +793,18 @@ const referenceRows: { [classId in HeroClass]: readonly PriorityRow[] } = {
     { skillId: 'judgment', conditions: [{ kind: 'classResource', operator: 'atLeast', value: 75 }], targetPriority: 'lowestResistance' },
     { skillId: 'smite', targetPriority: 'lowestResistance' },
   ],
+  spellblade: [
+    { skillId: 'spell-parry', conditions: [{ kind: 'hpPercent', who: 'hero', operator: 'atMost', value: 45 }] },
+    { skillId: 'spell-parry', conditions: [{ kind: 'telegraph', operator: 'atMost', value: 1000 }] },
+    {
+      skillId: 'arcane-edge',
+      conditions: [
+        { kind: 'classResource', operator: 'atLeast', value: 25 },
+        { kind: 'imbue', operator: 'equal', value: 0 },
+      ],
+    },
+    { skillId: 'runic-strike' },
+  ],
 }
 
 const referenceSkills: { [classId in HeroClass]: readonly string[] } = {
@@ -801,6 +813,7 @@ const referenceSkills: { [classId in HeroClass]: readonly string[] } = {
   ranger: ['aimed-shot', 'piercing-arrow', 'fade-back', 'snare-trap'],
   mage: ['fireball', 'frost-lance', 'mana-ward', 'arcane-recovery'],
   cleric: ['smite', 'mend', 'ward', 'judgment'],
+  spellblade: ['runic-strike', 'arcane-edge', 'spell-parry'],
 }
 
 describe('reference matrix', () => {
@@ -814,7 +827,7 @@ describe('reference matrix', () => {
     ).sort()
     console.log('[hero] reference ids', { count: ids.length, ids })
     expect(ids).toEqual(expectedIds)
-    expect(ids).toHaveLength(75)
+    expect(ids).toHaveLength(90)
     expect(scenarios['duel-basic']?.heroLevel).toBeUndefined()
     expect(scenarios['warrior-vs-warden']?.heroLevel).toBeUndefined()
     expect(scenarios['warrior-vs-standard']?.priorityRows?.[1]?.conditions).toEqual([
@@ -915,7 +928,7 @@ describe('reference matrix', () => {
     const example = results.find((result) => result.id === 'ref-warrior-shardling')
     console.log('[hero] example outcome', example)
     expect(example).toEqual({ id: 'ref-warrior-shardling', outcome: 'victory', durationMs: 3_636 })
-    expect(results).toHaveLength(75)
-    expect(new Set(results.map((result) => result.id)).size).toBe(75)
+    expect(results).toHaveLength(90)
+    expect(new Set(results.map((result) => result.id)).size).toBe(90)
   }, 300_000)
 })

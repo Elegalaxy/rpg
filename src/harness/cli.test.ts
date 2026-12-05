@@ -147,7 +147,7 @@ describe('harness CLI', () => {
       'wisp',
       'wolf',
     ]
-    const classes = ['assassin', 'cleric', 'mage', 'ranger', 'warrior']
+    const classes = ['assassin', 'cleric', 'mage', 'ranger', 'spellblade', 'warrior']
     const refIds = classes.flatMap((classId) => encounters.map((encounter) => `ref-${classId}-${encounter}`))
     console.log('[sim] scenario list', { count: ids.length, ref: refIds.length })
     expect(list.stdout).toBe(`[sim] scenarios\n${ids.join('\n')}\n`)
@@ -235,7 +235,7 @@ describe('harness CLI', () => {
     const csv = readFileSync(resolve(RPG_ROOT, 'reports', '2026-10-23-reference.csv'), 'utf8')
     console.log('[sim] matrix csv bytes', csv.length)
     expect(csv).toBe(table)
-    expect(csv.split('\n').filter((line) => line.length > 0)).toHaveLength(76)
+    expect(csv.split('\n').filter((line) => line.length > 0)).toHaveLength(91)
     expect(csv.startsWith('class,encounter,winPercent,')).toBe(true)
   }, 180_000)
 

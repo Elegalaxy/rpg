@@ -29,6 +29,7 @@ export type ConditionType =
   | 'resource'
   | 'grace'
   | 'wrath'
+  | 'imbue'
   | 'enemyCount'
   | 'barrier'
   | 'targetStatus'
@@ -80,6 +81,7 @@ export const CONDITION_KINDS: readonly ConditionKind[] = [
   { type: 'resource', label: 'Class resource', operators: COMPARE, numeric: true },
   { type: 'grace', label: 'Grace (Sacred Balance)', operators: COMPARE, numeric: true, classes: ['cleric'] },
   { type: 'wrath', label: 'Wrath (Sacred Balance)', operators: COMPARE, numeric: true, classes: ['cleric'] },
+  { type: 'imbue', label: 'Imbue charges', operators: COMPARE, numeric: true, classes: ['spellblade'] },
   { type: 'enemyCount', label: 'Enemies alive', operators: COMPARE, numeric: true },
   { type: 'barrier', label: 'Hero barrier', operators: PRESENCE, numeric: false },
   { type: 'targetStatus', label: 'Target status', operators: PRESENCE, numeric: false },
@@ -115,6 +117,7 @@ export const RESOURCE_NAMES: { [classId in HeroClass]: string } = {
   ranger: 'Readiness',
   mage: 'Mana',
   cleric: 'Faith',
+  spellblade: 'Resonance',
 }
 
 export const TARGET_LABELS: { [priority in TargetPriority]: string } = {
@@ -197,6 +200,8 @@ export function buildCondition(draft: ConditionDraft): AutomationCondition | str
         return { kind: 'balance', meter: 'grace', operator: compare, value: amount }
       case 'wrath':
         return { kind: 'balance', meter: 'wrath', operator: compare, value: amount }
+      case 'imbue':
+        return { kind: 'imbue', operator: compare, value: amount }
       case 'enemyCount':
         return { kind: 'enemyCount', operator: compare, value: amount }
       case 'telegraphWithin':
@@ -261,6 +266,8 @@ export function describeCondition(condition: AutomationCondition, classId: HeroC
       return `${RESOURCE_NAMES[classId]} ${op(condition.operator)} ${condition.value}`
     case 'balance':
       return `${condition.meter === 'grace' ? 'Grace' : 'Wrath'} ${op(condition.operator)} ${condition.value}`
+    case 'imbue':
+      return `Imbue charges ${op(condition.operator)} ${condition.value}`
     case 'enemyCount':
       return `Enemies alive ${op(condition.operator)} ${condition.value}`
     case 'specialAmmo':
@@ -335,6 +342,8 @@ export function draftsFromRows(rows: readonly PriorityRow[]): RowDraft[] {
           return [base('resource', condition.operator, String(condition.value))]
         case 'balance':
           return [base(condition.meter, condition.operator, String(condition.value))]
+        case 'imbue':
+          return [base('imbue', condition.operator, String(condition.value))]
         case 'enemyCount':
           return [base('enemyCount', condition.operator, String(condition.value))]
         case 'specialAmmo':

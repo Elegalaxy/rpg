@@ -7,7 +7,7 @@ import type { HeroClass } from '../sim/constants.ts'
  * Hints are generic and never name a skill.
  */
 
-export type TemplateConditionType = 'heroHp' | 'resource' | 'enemyCount' | 'telegraph' | 'telegraphWithin' | 'mark' | 'bossPhase'
+export type TemplateConditionType = 'heroHp' | 'resource' | 'imbue' | 'enemyCount' | 'telegraph' | 'telegraphWithin' | 'mark' | 'bossPhase'
 
 export type TemplateCondition = {
   type: TemplateConditionType
@@ -212,6 +212,36 @@ export const ruleTemplates: readonly RuleTemplate[] = [
       { skillId: 'mend', hint: SLOT_HINT, condition: { type: 'heroHp', operator: 'atMost', value: '', hint: 'At what HP % to heal.' } },
       { skillId: 'ward', hint: SLOT_HINT, condition: { type: 'telegraph', operator: 'present', value: '' } },
       { skillId: 'smite', hint: SLOT_HINT },
+    ],
+    unlock: 'open',
+    unlockHint: UNLOCK_HINTS.open,
+  },
+  {
+    id: 'spellblade-weave-rhythm',
+    name: 'Weave rhythm',
+    classId: 'spellblade',
+    kind: 'rows',
+    situation: 'damage',
+    summary: 'Cast when the blade is plain, then strike while it is Imbued.',
+    tradeOff: 'Nothing answers a telegraphed hit: add a ward row above it.',
+    rows: [
+      { skillId: 'arcane-edge', hint: SLOT_HINT, condition: { type: 'imbue', operator: 'equal', value: '', hint: 'How many Imbue charges must be left before casting again (0 waits until they are spent).' } },
+      { skillId: 'runic-strike', hint: SLOT_HINT },
+    ],
+    unlock: 'open',
+    unlockHint: UNLOCK_HINTS.open,
+  },
+  {
+    id: 'spellblade-brand-and-strike',
+    name: 'Brand and strike',
+    classId: 'spellblade',
+    kind: 'rows',
+    situation: 'damage',
+    summary: 'Brand the blade with an element once Resonance is high, then strike.',
+    tradeOff: 'Waits for a full meter before casting, so the first blows are plain.',
+    rows: [
+      { skillId: 'frost-brand', hint: SLOT_HINT, condition: { type: 'resource', operator: 'atLeast', value: '', hint: 'How much Resonance to hold before branding.' } },
+      { skillId: 'runic-strike', hint: SLOT_HINT },
     ],
     unlock: 'open',
     unlockHint: UNLOCK_HINTS.open,

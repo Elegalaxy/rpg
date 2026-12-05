@@ -4,6 +4,7 @@ import { assassinClass } from './assassin.ts'
 import { clericClass } from './cleric.ts'
 import { mageClass } from './mage.ts'
 import { rangerClass } from './ranger.ts'
+import { spellbladeClass } from './spellblade.ts'
 import { warriorClass } from './warrior.ts'
 
 const CLASS_MODULES: { [id: string]: ClassModule } = {
@@ -12,6 +13,7 @@ const CLASS_MODULES: { [id: string]: ClassModule } = {
   ranger: rangerClass,
   mage: mageClass,
   cleric: clericClass,
+  spellblade: spellbladeClass,
 }
 
 /** Class behavior lives on the module. Combat looks up hooks here and does not branch on class id. */

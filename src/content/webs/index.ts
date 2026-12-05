@@ -5,6 +5,7 @@ import { assassinWeb } from './assassin.ts'
 import { clericWeb } from './cleric.ts'
 import { mageWeb } from './mage.ts'
 import { rangerWeb } from './ranger.ts'
+import { spellbladeWeb } from './spellblade.ts'
 import { warriorWeb } from './warrior.ts'
 
 export const classWebs: { readonly [id in HeroClass]: SkillWeb } = {
@@ -13,6 +14,7 @@ export const classWebs: { readonly [id in HeroClass]: SkillWeb } = {
   ranger: rangerWeb,
   mage: mageWeb,
   cleric: clericWeb,
+  spellblade: spellbladeWeb,
 }
 
-export { assassinWeb, clericWeb, mageWeb, rangerWeb, warriorWeb }
+export { assassinWeb, clericWeb, mageWeb, rangerWeb, spellbladeWeb, warriorWeb }

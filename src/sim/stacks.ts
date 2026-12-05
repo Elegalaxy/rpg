@@ -51,6 +51,8 @@ export function describeCondition(condition: AutomationCondition): string {
       return `class resource ${valueText(condition.operator, condition.value)}`
     case 'balance':
       return `${condition.meter} ${valueText(condition.operator, condition.value)}`
+    case 'imbue':
+      return `imbue ${valueText(condition.operator, condition.value)}`
     case 'barrier':
       return `hero barrier ${valueText(condition.operator, condition.value)}`
     case 'status':

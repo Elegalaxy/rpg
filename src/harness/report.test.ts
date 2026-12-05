@@ -144,7 +144,7 @@ describe('runReferenceMatrix', () => {
     expect(first.baseSeed).toBe(1)
     expect(first.runs).toBe(1)
     expect(first.rows.map((row) => row.scenarioId)).toEqual(ids)
-    expect(ids).toHaveLength(75)
+    expect(ids).toHaveLength(90)
     expect(opening.wins).toBe(seeded.outcome === 'victory' ? 1 : 0)
     expect(opening.timeouts).toBe(seeded.outcome === 'timeout' ? 1 : 0)
 

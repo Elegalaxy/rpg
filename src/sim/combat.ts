@@ -91,6 +91,7 @@ import type {
   CombatHeroSetup,
   CombatSetup,
   CombatState,
+  ClassAction,
   ClassStrike,
   FieldExpiredEvent,
   FieldHealEvent,
@@ -763,6 +764,7 @@ function resolveBasicAttack(state: CombatState, defs: GameDefs, actor: CombatAct
       targetId: target.id,
       hpLost: hpBeforeHit - target.hp,
     }
+    resolveFollowUp(state, defs, resolved, scheduled, deaths)
     classModule(state.hero.classId)?.actionResolved?.(state, resolved, scheduled, defs)
     raceModule(state.hero.race)?.actionResolved?.(state, resolved, scheduled)
   }
@@ -1881,6 +1883,39 @@ function paySkillCosts(state: CombatState, skill: SkillDef, timeMs: number): { a
   return { ammoSpent: ammoCost, ammoRemaining: hero.specialAmmo }
 }
 
+/**
+ * A class follow-up strike (a Spellblade Imbue rider) runs through the normal skill effect pipeline
+ * right after the hero's own hit. Classes without the hook never reach this body.
+ */
+function resolveFollowUp(
+  state: CombatState,
+  defs: GameDefs,
+  action: ClassAction,
+  scheduled: number,
+  deaths: PendingDeath[],
+): void {
+  const hook = classModule(state.hero.classId)?.followUp
+  if (hook === undefined) return
+  const followUp = hook(state, action, scheduled)
+  if (followUp === null) return
+  const targets: CombatActor[] = []
+  for (const enemy of state.enemies) {
+    if (enemy.alive && followUp.targetIds.includes(enemy.id)) targets.push(enemy)
+  }
+  if (targets.length === 0) return
+  const hero = state.hero
+  const strikes: ClassStrike[] = []
+  applySkillEffects(state, defs, hero, followUp.skill, targets, scheduled, (school) => heroOutgoing(state, school, followUp.skill), (
+    actor,
+    result,
+  ) => {
+    const hpBefore = actor.hp
+    applyHit(state, defs, hero, actor, scheduled, result, deaths)
+    strikes.push({ targetId: actor.id, hit: result.hit, crit: result.crit, hpLost: hpBefore - actor.hp })
+  })
+  followUp.resolved?.(state, strikes, scheduled)
+}
+
 function resolveSkill(
   state: CombatState,
   defs: GameDefs,
@@ -1922,6 +1957,7 @@ function resolveSkill(
   })
   const crit = strikes.some((strike) => strike.hit && strike.crit)
   const resolved = { kind: 'skill' as const, skill, targetId, crit, strikes }
+  resolveFollowUp(state, defs, resolved, scheduled, deaths)
   classModule(hero.classId)?.actionResolved?.(state, resolved, scheduled, defs)
   raceModule(hero.race)?.actionResolved?.(state, resolved, scheduled)
   commitDeaths(state, deaths)

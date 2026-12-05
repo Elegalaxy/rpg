@@ -1,4 +1,6 @@
 import { ADVANTAGE_MAXIMUM, ADVANTAGE_RESOURCE_ID } from './classes/assassin.ts'
+import { RESONANCE_RESOURCE_ID } from './classes/spellblade.ts'
+import { RESONANCE_MAXIMUM } from './classes/spellbladeAdjust.ts'
 import { FAITH_MAXIMUM, FAITH_RESOURCE_ID, FAITH_START } from './classes/cleric.ts'
 import { MANA_MAXIMUM, MANA_RESOURCE_ID, MANA_TRAVEL_REGEN_PER_SECOND } from './classes/mage.ts'
 import { encounterRestoreCount, manaRegenFactor, restoreChargeText } from './classes/mageAdjust.ts'
@@ -529,6 +531,8 @@ function initialMeter(classId: HeroClass): { id: string; maximum: number; amount
       return { id: MANA_RESOURCE_ID, maximum: MANA_MAXIMUM, amount: MANA_MAXIMUM }
     case 'cleric':
       return { id: FAITH_RESOURCE_ID, maximum: FAITH_MAXIMUM, amount: FAITH_START }
+    case 'spellblade':
+      return { id: RESONANCE_RESOURCE_ID, maximum: RESONANCE_MAXIMUM, amount: 0 }
     default: {
       const unexpected: never = classId
       throw new Error(`unknown hero class ${String(unexpected)}`)
@@ -1012,7 +1016,7 @@ function combatSetup(state: ExpeditionState, encounter: ExpeditionEncounterDef):
     supplies: carriedSupplyIds(state),
   }
   if (state.heroTemplate.race === 'undead') setup.startingSouls = state.hero.souls ?? 0
-  if (classId === 'assassin') delete setup.startingResource
+  if (classId === 'assassin' || classId === 'spellblade') delete setup.startingResource
   else setup.startingResource = state.hero.classResource
   if (classId === 'ranger') {
     setup.specialAmmo = state.hero.specialAmmo
@@ -1093,7 +1097,7 @@ function carryFromCombat(state: ExpeditionState): void {
       state.hero.mageCharges = restored
     }
   }
-  if (state.classId === 'assassin') {
+  if (state.classId === 'assassin' || state.classId === 'spellblade') {
     state.hero.classResource = 0
     state.hero.resourceFraction = 0
   }

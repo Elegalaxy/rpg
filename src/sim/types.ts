@@ -451,6 +451,8 @@ export type AutomationCondition =
   | { kind: 'classResource'; operator: CompareOperator; value: number }
   /** Cleric Sacred Balance Grace or Wrath. Fails when the hero has no such meter. */
   | { kind: 'balance'; meter: 'grace' | 'wrath'; operator: CompareOperator; value: number }
+  /** Spellblade Imbue charges left. Fails when the hero has no Imbue state. */
+  | { kind: 'imbue'; operator: CompareOperator; value: number }
   | { kind: 'barrier'; operator: ConditionOperator; value?: number }
   | {
       kind: 'status'
@@ -1173,6 +1175,8 @@ export type DamageEffect = {
   armorPenetrationBonus?: number
   /** Added to magical penetration before the 80% cap. Magical hits only. 0.3 is 30 percentage points. */
   magicalPenetrationBonus?: number
+  /** The hit never critically strikes. The crit roll is still drawn. */
+  noCrit?: boolean
 }
 
 export type HealEffect = {
@@ -1886,11 +1890,24 @@ export type FallbackDecision =
   | { kind: 'skill'; skillId: string }
   | { kind: 'wait'; reason: string }
 
+/**
+ * A second strike a class adds right after a hero action (a Spellblade Imbue rider). Combat resolves
+ * it through the normal skill effect pipeline on the listed targets, with no cost, cooldown or action event.
+ */
+export type ClassFollowUp = {
+  skill: SkillDef
+  targetIds: readonly string[]
+  /** Called once the strike has resolved, with one entry per damaged target. */
+  resolved?: (state: CombatState, strikes: readonly ClassStrike[], timeMs: number) => void
+}
+
 export type ClassModule = {
   encounterStart?: (state: CombatState, timeMs: number, defs?: GameDefs) => void
   encounterEnd?: (state: CombatState, timeMs: number) => void
   actionChosen?: (state: CombatState, action: ClassAction, timeMs: number) => void
   actionResolved?: (state: CombatState, action: ClassAction, timeMs: number, defs?: GameDefs) => void
+  /** Runs after a hero action's own hits resolve and before `actionResolved`. Returns null for no follow-up. */
+  followUp?: (state: CombatState, action: ClassAction, timeMs: number) => ClassFollowUp | null
   damageDealt?: (state: CombatState, notice: DamageNotice) => void
   damageTaken?: (state: CombatState, notice: DamageNotice, defs?: GameDefs) => void
   kill?: (state: CombatState, victimId: string, timeMs: number) => void

@@ -1,5 +1,6 @@
 import { EXECUTE_TAG, MARK_EXPLOIT_TAG } from '../sim/classes/assassin.ts'
 import { FURY_GENERATOR_TAG, FURY_SPENDER_TAG } from '../sim/classes/warrior.ts'
+import { SPELL_TAG, WEAPON_TAG } from '../sim/classes/spellbladeAdjust.ts'
 import type { SkillDef } from '../sim/types.ts'
 
 // Venom Edge has no listed resource cost. Its status chance is 100% before the application clamp.
@@ -505,6 +506,95 @@ const sanctuaryReleaseStrike = {
 } satisfies SkillDef
 
 /** Supplies a priority rule can use. They are bought, not learned (see `supplies.ts`). */
+const runicStrike = {
+  id: 'runic-strike',
+  name: 'Runic Strike',
+  cost: 0,
+  cooldownSeconds: 3,
+  actionTimeCoefficient: 1,
+  tags: ['physical', 'attack', WEAPON_TAG],
+  target: 'single',
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.2 }],
+} satisfies SkillDef
+
+const arcaneEdge = {
+  id: 'arcane-edge',
+  name: 'Arcane Edge',
+  cost: 25,
+  cooldownSeconds: 0,
+  actionTimeCoefficient: 1,
+  tags: ['magical', 'arcane', 'attack', SPELL_TAG],
+  target: 'single',
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 1.5 }],
+} satisfies SkillDef
+
+const sunderingRune = {
+  id: 'sundering-rune',
+  name: 'Sundering Rune',
+  cost: 0,
+  cooldownSeconds: 6,
+  actionTimeCoefficient: 1,
+  tags: ['physical', 'attack', WEAPON_TAG],
+  target: 'single',
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 1.2 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, armorMagnitude: 0.3 },
+  ],
+} satisfies SkillDef
+
+const frostBrand = {
+  id: 'frost-brand',
+  name: 'Frost Brand',
+  cost: 25,
+  cooldownSeconds: 5,
+  actionTimeCoefficient: 1,
+  tags: ['magical', 'frost', 'attack', SPELL_TAG],
+  target: 'single',
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+} satisfies SkillDef
+
+const flameBrand = {
+  id: 'flame-brand',
+  name: 'Flame Brand',
+  cost: 25,
+  cooldownSeconds: 5,
+  actionTimeCoefficient: 1,
+  tags: ['magical', 'fire', 'attack', SPELL_TAG],
+  target: 'single',
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'burn', baseChance: 1, coefficient: 0.1, power: 'magical' },
+  ],
+} satisfies SkillDef
+
+const spellParry = {
+  id: 'spell-parry',
+  name: 'Spell Parry',
+  cost: 20,
+  cooldownSeconds: 10,
+  actionTimeCoefficient: 0.75,
+  tags: ['defense', 'magical', 'arcane', SPELL_TAG],
+  target: 'single',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 0.65, durationSeconds: 8 }],
+} satisfies SkillDef
+
+const bladeWard = {
+  id: 'blade-ward',
+  name: 'Blade Ward',
+  cost: 0,
+  cooldownSeconds: 8,
+  actionTimeCoefficient: 0.8,
+  tags: ['physical', 'attack', WEAPON_TAG],
+  target: 'single',
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 1 },
+    { kind: 'evasion', amount: 30 },
+  ],
+} satisfies SkillDef
+
 const healingDraught = {
   id: 'healing-draught',
   name: 'Healing Draught',
@@ -627,4 +717,11 @@ export const skills: { [id: string]: SkillDef } = {
   [greaterDraught.id]: greaterDraught,
   [riftglassWard.id]: riftglassWard,
   [wardCharm.id]: wardCharm,
+  [runicStrike.id]: runicStrike,
+  [arcaneEdge.id]: arcaneEdge,
+  [sunderingRune.id]: sunderingRune,
+  [frostBrand.id]: frostBrand,
+  [flameBrand.id]: flameBrand,
+  [spellParry.id]: spellParry,
+  [bladeWard.id]: bladeWard,
 }

@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: The Spellblade, a sixth class. A sword-and-spell fighter: weapon hits build Resonance, spells spend it and Imbue the next weapon hits with a magic strike. Fifteen web nodes, seven skills, and two rule templates (Weave rhythm, Brand and strike). [15.2]
 - Improved: Dwarf Grit and Elf Focus now show as a meter on the hero's combat card, with the effect they give right now. [UI]
 - Fixed: The unique sell confirmation now shows the 'Cannot be earned again' warning as visible text. [15.0]
 - Fixed: With Auto run on, a unique drop is no longer hidden behind first-clear toasts. [15.0]

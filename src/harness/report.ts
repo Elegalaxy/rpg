@@ -221,7 +221,7 @@ function topDefeatCause(causes: readonly string[]): string {
 }
 
 function parseReferenceId(scenarioId: string): { classId: string; encounter: string } {
-  const match = /^ref-(warrior|assassin|ranger|mage|cleric)-(.+)$/.exec(scenarioId)
+  const match = /^ref-(warrior|assassin|ranger|mage|cleric|spellblade)-(.+)$/.exec(scenarioId)
   if (match === null) throw new Error(`reference scenario id '${scenarioId}' is not ref-<class>-<encounter>`)
   const classId = match[1]
   const encounter = match[2]

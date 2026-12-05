@@ -20,6 +20,7 @@ export const BUILD_ORDER: { readonly [classId in HeroClass]: readonly string[] }
   ranger: ['Aimed Shot', 'Steady Hands', 'Piercing Arrow', 'Patient Shot', 'Snare Trap', 'Reinforced Snare', "Hunter's Mark", 'Trail Sense', 'Flame Arrow', 'Efficient Quiver', 'Volley', 'Press the Trail'],
   mage: ['Fireball', 'Frost Lance', 'Arcane Bolt', 'Mana Ward', 'Arcane Recovery', 'Efficient Channeling', 'Chain Lightning', 'Elemental Affinity', 'Spell Memory', 'Quick Study', 'Defensive Preparation', 'Rehearsed Casting'],
   cleric: ['Smite', 'Vowkeeper', 'Mend', 'Penance', 'Ward', 'Steadfast Spirit', 'Judgment', 'Righteous Force', 'Consecration', 'Safeguard', 'Reciprocal Purpose', 'Final Mercy'],
+  spellblade: ['Runic Strike', 'Arcane Edge', 'Spell Parry', 'Keen Edge', 'Warding Rune', 'Frost Brand', 'Sundering Rune', 'Follow-Through', 'Flame Brand', 'Spell Echo', 'Blade Ward', 'Resonant Guard'],
 }
 
 /** The node ids of the first `points` nodes of a class's reference build. */
@@ -42,6 +43,25 @@ export function builtNodeIds(classId: HeroClass, points: number): string[] {
 type UnlockedRow = { readonly row: PriorityRow; readonly place: 'first' | 'last' }
 const UNLOCKED_ROWS: { readonly [classId in HeroClass]?: { readonly [skillId: string]: UnlockedRow } } = {
   assassin: { 'smoke-step': { row: { skillId: 'smoke-step' }, place: 'last' } },
+  spellblade: {
+    'frost-brand': {
+      row: {
+        skillId: 'frost-brand',
+        conditions: [
+          { kind: 'classResource', operator: 'atLeast', value: 25 },
+          { kind: 'imbue', operator: 'equal', value: 0 },
+        ],
+      },
+      place: 'first',
+    },
+    'sundering-rune': {
+      row: {
+        skillId: 'sundering-rune',
+        conditions: [{ kind: 'status', who: 'target', statusId: 'expose', measure: 'presence', operator: 'absent' }],
+      },
+      place: 'first',
+    },
+  },
 }
 
 /** A reference scenario with the class's build of `points` nodes allocated. Zero points is the floor build. */

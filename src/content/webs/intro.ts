@@ -11,6 +11,7 @@ export const classWebIntro: { readonly [classId in HeroClass]: string } = {
   ranger: SAME_RULES,
   mage: SAME_RULES,
   cleric: SAME_RULES,
+  spellblade: SAME_RULES,
 }
 
 /** What each cluster is about, by class and cluster name. */
@@ -42,6 +43,11 @@ export const clusterIntro: { readonly [classId in HeroClass]: { readonly [cluste
     Devotion: 'Vows, Faith, and Smite. The keystone, Exalted Vow, strengthens your vow in exchange for a harsher penalty if you break it.',
     Sanctuary: 'Healing, Ward, and the Consecration field. The keystone, Living Sanctuary, stores healing and returns it.',
     Judgment: 'Faith-spending offence and Judgment. The keystone, Sacred Balance, replaces Faith and vows with Grace and Wrath meters.',
+  },
+  spellblade: {
+    Blade: 'Runic Strike, Resonance gain, and the Sundering Rune. The keystone, Twin Edge, gives spells three Imbue charges and lets riders crit.',
+    Weave: 'Spells and what Imbue adds: Frost and Flame Brand put Chill or Burn on your riders. The keystone, Spellsurge, makes a full-Resonance spell free and stronger.',
+    Aegis: 'Spell Parry, barriers, and evasion. The keystone, Arcane Bulwark, cuts the damage you take while Imbued.',
   },
 }
 

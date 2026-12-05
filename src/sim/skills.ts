@@ -181,6 +181,12 @@ function assertEffect(value: unknown, skillId: string): SkillEffect {
       }
       effect.armorPenetrationBonus = value.armorPenetrationBonus
     }
+    if (value.noCrit !== undefined) {
+      if (typeof value.noCrit !== 'boolean') {
+        throw new Error(`skill '${skillId}' damage noCrit must be true or false, received ${describeValue(value.noCrit)}`)
+      }
+      effect.noCrit = value.noCrit
+    }
     if (value.magicalPenetrationBonus !== undefined) {
       assertFiniteNumber(value.magicalPenetrationBonus, `skill '${skillId}' magical penetration`)
       if (value.magicalPenetrationBonus < 0) {
@@ -870,6 +876,7 @@ function strike(
   outgoingModifier: number,
   scheduledMs: number,
   magicalPenetrationBonus = 0,
+  noCrit = false,
 ): DamageResult {
   const bounds = consistencyBounds(hero.consistency)
   const floorBonus = heroDamageRollFloorBonus(hero)
@@ -889,7 +896,7 @@ function strike(
     coefficient: usedCoefficient,
     outgoingModifier,
     consistency: hero.consistency,
-    critChance: hero.critChance,
+    critChance: noCrit ? 0 : hero.critChance,
     critDamage: hero.critDamage,
     barrier: activeBarrier(target, scheduledMs),
     penetration,
@@ -934,6 +941,7 @@ export function applySkillEffects(
             outgoingFor(effect.school) * markedDirectFactor(hero, target),
             scheduledMs,
             (effect.magicalPenetrationBonus ?? 0) + righteousPenetration(hero, skill),
+            effect.noCrit === true,
           ),
         )
         applyDamage(target, result)

@@ -22,6 +22,7 @@ export const FIFTH_SKILL_CANDIDATES: { readonly [classId in HeroClass]: readonly
   ranger: ['hunters-mark', 'flame-arrow', 'volley'],
   mage: ['chain-lightning'],
   cleric: ['penance', 'consecration'],
+  spellblade: ['sundering-rune', 'frost-brand'],
 }
 
 export const SLOT_VARIANTS = ['four', 'five-last', 'five-first'] as const
@@ -91,6 +92,8 @@ export const TUNED_ROWS: { readonly [skillId: string]: readonly PriorityRow[] } 
   ],
   volley: [{ skillId: 'volley', conditions: [atLeast('classResource', 80)] }],
   'chain-lightning': [{ skillId: 'chain-lightning', conditions: [enemies2, atLeast('classResource', 60)] }],
+  'sundering-rune': [{ skillId: 'sundering-rune', conditions: [{ kind: 'status', who: 'target', statusId: 'expose', measure: 'presence', operator: 'absent' }] }],
+  'frost-brand': [{ skillId: 'frost-brand', conditions: [atLeast('classResource', 25), { kind: 'imbue', operator: 'equal', value: 0 }] }],
   penance: [{ skillId: 'penance', conditions: [heroHp('atLeast', 70), atMostResource(50)] }],
   // Two rows (the same skill twice is the OR). They fit the 12-row cap everywhere except the Cinder Tyrant, which is recorded as `row cap` like the Mage. A one-row draft (healthy target and resource only) fitted the Tyrant and measured worse; see GAME_DESIGN.
   consecration: [

@@ -48,7 +48,7 @@ describe('unique items: content', () => {
   })
 
   it('follows the hero class for armor, weapon and off-hand, and uses the Talisman for the accessory', () => {
-    const armor = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium' } as const
+    const armor = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium', spellblade: 'medium' } as const
     for (const classId of HERO_CLASSES) {
       expect(uniqueBaseFor(uniqueDef('echoing-visor')!, classId)).toBe(`armor-${armor[classId]}-head`)
       expect(itemBase(uniqueBaseFor(uniqueDef('hollowmaw-fang')!, classId))?.type).toBe('weapon')
@@ -68,7 +68,7 @@ describe('unique items: content', () => {
 
   it("makes Sovereign's Grasp on the class hands base, named, sold at 800 gold, for every class", () => {
     const def = uniqueDef('sovereigns-grasp')!
-    const armor = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium' } as const
+    const armor = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium', spellblade: 'medium' } as const
     for (const classId of HERO_CLASSES) {
       expect(uniqueBaseFor(def, classId)).toBe(`armor-${armor[classId]}-hands`)
       const item = uniqueItemFor('hero-1', def, classId)

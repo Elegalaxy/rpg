@@ -212,6 +212,21 @@ export const referenceHeroes = {
     feet: referenceGear.mediumFeet,
     accessories,
   }),
+  spellblade: hero('ref-human-spellblade', 'spellblade', {
+    strength: 24,
+    vitality: 18,
+    agility: 12,
+    intellect: 24,
+    spirit: 10,
+  }, {
+    mainHand: referenceGear.oneHanded,
+    offHand: referenceGear.focus,
+    head: referenceGear.mediumHead,
+    chest: referenceGear.mediumChest,
+    hands: referenceGear.mediumHands,
+    feet: referenceGear.mediumFeet,
+    accessories,
+  }),
 } satisfies Record<HeroClass, ReferenceHero>
 
 /** Human reference hero at level L. Level 20 reproduces the published §9 hero. */
@@ -304,5 +319,10 @@ export const classIdentity: Record<HeroClass, Identity> = {
     name: 'Cleric',
     summary: 'Vow-bound healer and smiter who protects the party of one.',
     core: 'Faith 0-100 from one chosen vow (Zeal, Endurance, or Temperance), spent on heals, wards, and Judgment.',
+  },
+  spellblade: {
+    name: 'Spellblade',
+    summary: 'Melee fighter who weaves spells into sword strikes and wards off hits with magic.',
+    core: 'Resonance 0-100: weapon hits build it, spells spend it and Imbue your next 2 weapon hits with magic.',
   },
 }

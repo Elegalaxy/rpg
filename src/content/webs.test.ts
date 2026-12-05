@@ -20,6 +20,7 @@ const clusters: { [id in HeroClass]: readonly string[] } = {
   ranger: ['Marksmanship', 'Traps', 'Pathfinder'],
   mage: ['Elemental', 'Arcane', 'Prepared'],
   cleric: ['Devotion', 'Sanctuary', 'Judgment'],
+  spellblade: ['Blade', 'Weave', 'Aegis'],
 }
 
 const names: { [id in HeroClass]: readonly (readonly [string, string, string, string, string])[] } = {
@@ -48,6 +49,11 @@ const names: { [id in HeroClass]: readonly (readonly [string, string, string, st
     ['Mend', 'Ward', 'Consecration', 'Safeguard', 'Living Sanctuary'],
     ['Judgment', 'Righteous Force', 'Reciprocal Purpose', 'Final Mercy', 'Sacred Balance'],
   ],
+  spellblade: [
+    ['Runic Strike', 'Keen Edge', 'Sundering Rune', 'Follow-Through', 'Twin Edge'],
+    ['Arcane Edge', 'Frost Brand', 'Flame Brand', 'Spell Echo', 'Spellsurge'],
+    ['Spell Parry', 'Warding Rune', 'Blade Ward', 'Resonant Guard', 'Arcane Bulwark'],
+  ],
 }
 
 const starting: { [id in HeroClass]: readonly string[] } = {
@@ -56,6 +62,7 @@ const starting: { [id in HeroClass]: readonly string[] } = {
   ranger: ['aimed-shot', 'piercing-arrow', 'fade-back', 'snare-trap'],
   mage: ['fireball', 'frost-lance', 'mana-ward', 'arcane-recovery'],
   cleric: ['smite', 'mend', 'ward', 'judgment'],
+  spellblade: ['runic-strike', 'arcane-edge', 'spell-parry'],
 }
 
 const unlocks: { [id: string]: string } = {
@@ -81,6 +88,10 @@ const unlocks: { [id: string]: string } = {
   'cleric-ward': 'ward',
   'cleric-consecration': 'consecration',
   'cleric-judgment': 'judgment',
+  'spellblade-sundering-rune': 'sundering-rune',
+  'spellblade-frost-brand': 'frost-brand',
+  'spellblade-flame-brand': 'flame-brand',
+  'spellblade-blade-ward': 'blade-ward',
 }
 
 function nodeId(classId: HeroClass, name: string): string {

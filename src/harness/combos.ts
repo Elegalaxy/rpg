@@ -42,15 +42,27 @@ function assertRuns(runs: unknown): asserts runs is number {
   }
 }
 
-/** Race-major, then the class roster. Pair 0 is human warrior. */
+/** The five classes the matrix started with. Their pair indices stay `raceIndex * 5 + classIndex`, so adding a class does not re-seed them. */
+const LEGACY_CLASS_COUNT = 5
+
+/** Race-major over the first five classes (pair 0 is human warrior, 24 is dwarf cleric), then the later classes race-major from index 25. */
 export function comboPairs(): ComboPair[] {
   const pairs: ComboPair[] = []
   for (let raceIndex = 0; raceIndex < HERO_RACES.length; raceIndex += 1) {
-    for (let classIndex = 0; classIndex < HERO_CLASSES.length; classIndex += 1) {
+    for (let classIndex = 0; classIndex < LEGACY_CLASS_COUNT; classIndex += 1) {
       const race = HERO_RACES[raceIndex]
       const classId = HERO_CLASSES[classIndex]
       if (race === undefined || classId === undefined) continue
-      pairs.push({ race, classId, pairIndex: raceIndex * HERO_CLASSES.length + classIndex })
+      pairs.push({ race, classId, pairIndex: raceIndex * LEGACY_CLASS_COUNT + classIndex })
+    }
+  }
+  let next = HERO_RACES.length * LEGACY_CLASS_COUNT
+  for (let classIndex = LEGACY_CLASS_COUNT; classIndex < HERO_CLASSES.length; classIndex += 1) {
+    for (const race of HERO_RACES) {
+      const classId = HERO_CLASSES[classIndex]
+      if (classId === undefined) continue
+      pairs.push({ race, classId, pairIndex: next })
+      next += 1
     }
   }
   return pairs

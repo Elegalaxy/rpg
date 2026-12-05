@@ -97,9 +97,9 @@ describe('starter gear', () => {
         expect(item?.durability).toBe(100)
       }
       const gear = gearFromEquipment(equipment, itemBase)
-      expect(gear.mainHand.kind).toBe({ warrior: 'oneHanded', assassin: 'dagger', ranger: 'bow', mage: 'caster', cleric: 'caster' }[classId])
-      expect(gear.offHand?.kind).toBe({ warrior: 'shield', assassin: 'dagger', ranger: 'quiver', mage: 'focus', cleric: 'shield' }[classId])
-      const heavy = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium' }[classId]
+      expect(gear.mainHand.kind).toBe({ warrior: 'oneHanded', assassin: 'dagger', ranger: 'bow', mage: 'caster', cleric: 'caster', spellblade: 'oneHanded' }[classId])
+      expect(gear.offHand?.kind).toBe({ warrior: 'shield', assassin: 'dagger', ranger: 'quiver', mage: 'focus', cleric: 'shield', spellblade: 'focus' }[classId])
+      const heavy = { warrior: 'heavy', assassin: 'light', ranger: 'medium', mage: 'cloth', cleric: 'medium', spellblade: 'medium' }[classId]
       for (const slot of armorSlots) expect(gear[slot].category).toBe(heavy)
     }
   })

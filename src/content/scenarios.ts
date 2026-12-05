@@ -277,7 +277,7 @@ export type ReferenceLoadout = {
   vow?: string
 }
 
-const REFERENCE_CLASSES: readonly HeroClass[] = ['warrior', 'assassin', 'ranger', 'mage', 'cleric']
+const REFERENCE_CLASSES: readonly HeroClass[] = ['warrior', 'assassin', 'ranger', 'mage', 'cleric', 'spellblade']
 
 // Q4 harness fixtures. Unanswered, so these are the written recommendations.
 const referenceLoadouts: { [classId in HeroClass]: ReferenceLoadout } = {
@@ -385,6 +385,28 @@ const referenceLoadouts: { [classId in HeroClass]: ReferenceLoadout } = {
         targetPriority: 'lowestResistance',
       },
       { skillId: 'smite', targetPriority: 'lowestResistance' },
+    ],
+  },
+  spellblade: {
+    heroName: 'Spellblade',
+    equippedSkillIds: ['runic-strike', 'arcane-edge', 'spell-parry'],
+    priorityRows: [
+      {
+        skillId: 'spell-parry',
+        conditions: [{ kind: 'hpPercent', who: 'hero', operator: 'atMost', value: 45 }],
+      },
+      {
+        skillId: 'spell-parry',
+        conditions: [{ kind: 'telegraph', operator: 'atMost', value: 1000 }],
+      },
+      {
+        skillId: 'arcane-edge',
+        conditions: [
+          { kind: 'classResource', operator: 'atLeast', value: 25 },
+          { kind: 'imbue', operator: 'equal', value: 0 },
+        ],
+      },
+      { skillId: 'runic-strike' },
     ],
   },
 }

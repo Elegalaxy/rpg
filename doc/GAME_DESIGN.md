@@ -329,12 +329,12 @@ Decided 2026-12-05 (Step 15.2; user approved concept A, the name, no carry betwe
 - Resonance uses a 0-100 meter. Every fight starts at 0 and nothing carries between fights (`carryResource` false, like the Assassin's Advantage).
 - A weapon action that deals HP damage to an enemy gives 12 base Resonance (tuning 8-15), at most once per hero action. Basic attacks use the normal basic-attack normalisation. Spirit's resource-generation multiplier applies to the gain; spell costs are not multiplied.
 - Spells (skills tagged as spells) spend Resonance and Imbue the blade: Imbue is set to 2 charges (tuning 1-3), never stacking above the amount. A new spell while Imbued resets the charges to the full amount. Charges last until the fight ends.
-- Each weapon hit that deals HP damage spends one Imbue charge and adds a Magical rider on the same target: 30% Magical Power (tuning 20-45%), resolved through the normal damage pipeline (Resistance, Barriers, critical rules). A rider cannot spend a charge and does not generate Resonance.
+- Each weapon action that hits spends one Imbue charge and adds a Magical rider on the same target: 30% Magical Power (tuning 20-45%), resolved through the normal damage pipeline (Resistance, Barriers). A rider cannot crit unless Twin Edge is held, cannot spend a charge and does not generate Resonance. A weapon action is a basic attack or a weapon skill; a spell is never one. A basic attack that misses also spends a charge (Arcane Bulwark keeps it); skills never miss. A hit that kills its target adds no rider and keeps the charge.
 - Imbue is class state, so the automation condition `Imbue` (charges, compared with the usual operators) is limited to this class in the rule editor.
 - Gear: preferred weapons one-handed, off-hand focus, medium armor. A two-handed weapon is allowed off-preference. Life steal factor is 1 (the rider adds a second damage instance per hit; if it over-heals, `CLASS_LIFESTEAL_FACTOR` is the pre-approved fallback).
-- A new Spellblade begins with Runic Strike and Arcane Edge in addition to the normal basic attack.
+- A new Spellblade begins with Runic Strike, Arcane Edge and Spell Parry in addition to the normal basic attack (the web needs three starting skills).
 - Level 20 reference attributes (total 88): Strength 24, Vitality 18, Agility 12, Intellect 24, Spirit 10.
-- Sim impact: `src/sim/classes/spellblade.ts` and `spellbladeAdjust.ts` (hooks `actionResolved`, `damageDealt`, `encounterStart`, `outgoingModifiers`, `incomingModifiers`) and an optional `ClassModule.adjustSkill` hook that returns the skill definition with the rider as one extra magical damage effect. No new RNG draw and no tie-order change for any other class. No save version bump: Resonance and Imbue live only inside a fight.
+- Sim impact: `src/sim/classes/spellblade.ts` and `spellbladeAdjust.ts` (hooks `actionChosen`, `actionResolved`, `encounterStart`, `encounterEnd`, `outgoingModifiers`, `incomingModifiers`) and a new optional `ClassModule.followUp` hook (a second strike resolved through the normal skill effect pipeline right after the hero's own hit, for basic attacks and skills alike; `DamageEffect.noCrit` keeps the rider from critting). Starting-skill nodes now accept more than one bonus per skill (`heroSkill`). No new RNG draw and no tie-order change for any other class. No save version bump: Resonance and Imbue live only inside a fight.
 
 ### Attributes
 
@@ -593,8 +593,8 @@ The MVP Spellblade web has fifteen nodes: five per cluster. Connections follow t
 
 #### Aegis cluster
 
-1. Spell Parry: unlock the spell that costs 20 Resonance, makes a barrier of 80% Magical Power for up to 8 seconds and Imbues; 10-second cooldown.
-2. Warding Rune: +15% barrier from Spellblade skills.
+1. Spell Parry: increase the barrier from 65% to 80% Magical Power.
+2. Warding Rune: +15% barrier from Spell Parry.
 3. Blade Ward: unlock the weapon skill that deals 100% Physical Power and grants +30 Evasion until the next Spellblade action; 8-second cooldown.
 4. Resonant Guard: a weapon hit that spends an Imbue charge gives a barrier of 10% of the damage dealt (rider included) for up to 6 seconds.
 5. Arcane Bulwark, major keystone: while Imbued, take 10% less damage; Imbue charges are not spent by a miss.
@@ -1650,7 +1650,7 @@ Numbers (first proposals; ranges in brackets):
 | Imbue charges per spell | 2 | 1-3 |
 | Rider (Magical Power) | 30% | 20-45% |
 | Arcane Edge cost / damage | 25 / 150% | 25-30 |
-| Spell Parry cost / barrier | 20 / 80% | |
+| Spell Parry cost / barrier | 20 / 65%, 80% with its node | |
 | Life steal factor | 1 | 0.3-1 (fallback) |
 | Reference attributes (level 20, total 88) | Str 24, Vit 18, Agi 12, Int 24, Spi 10 | Str/Int +/-4 |
 
@@ -2732,11 +2732,11 @@ The default interface should remain approachable while the detailed log provides
 #### Spellblade
 
 1. Runic Strike (weapon): 120% Physical Power; generates the ordinary 12 Resonance plus 8 additional; 3-second cooldown; 1.0x action time.
-2. Arcane Edge (spell): costs 25 Resonance; deals 150% Magical Power; sets Imbue to 2 charges; 4-second cooldown; 1.0x action time.
+2. Arcane Edge (spell): costs 25 Resonance; deals 150% Magical Power; sets Imbue to 2 charges; no cooldown; 1.0x action time.
 3. Sundering Rune (weapon): 120% Physical Power; applies 30% Armor Expose for 8 seconds; 6-second cooldown.
 4. Frost Brand (spell): costs 25 Resonance; 100% Magical Power Frost; applies one Chill; Imbues with Chill riders; 5-second cooldown.
 5. Flame Brand (spell): costs 25 Resonance; 100% Magical Power Fire; applies one Burn; Imbues with Burn riders; 5-second cooldown.
-6. Spell Parry (spell): costs 20 Resonance; barrier of 80% Magical Power for up to 8 seconds; Imbues; 10-second cooldown; 0.75x action time.
+6. Spell Parry (spell): costs 20 Resonance; barrier of 65% Magical Power (80% with its node) for up to 8 seconds; Imbues; 10-second cooldown; 0.75x action time.
 7. Blade Ward (weapon): 100% Physical Power; +30 Evasion until the next Spellblade action; 8-second cooldown; 0.8x action time.
 
 ### Combat feedback

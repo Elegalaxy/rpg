@@ -91,6 +91,7 @@ const STARTER: { [classId in HeroClass]: { main: string; off: string; armor: Arm
   ranger: { main: 'weapon-bow', off: 'offhand-quiver', armor: 'medium' },
   mage: { main: 'weapon-caster', off: 'offhand-focus', armor: 'cloth' },
   cleric: { main: 'weapon-caster', off: 'offhand-shield', armor: 'medium' },
+  spellblade: { main: 'weapon-one-handed', off: 'offhand-focus', armor: 'medium' },
 }
 
 /** The starter base ids of a class: its main-hand weapon, off-hand and armor category. An elite unique takes the class's kind of base. */
