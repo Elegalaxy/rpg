@@ -1718,6 +1718,27 @@ Ladder (at most 3 points, seed 1 x 50 screens then acceptance): 1 guard 0.05; if
 
 Accepted exceptions rewritten (supersede the earlier two): (1) Tyrant prepared and over-levelled stay an accepted exception if they remain below their bands (5400 HP, 100 s enrage, imps; single-target class). (2) The Matriarch exception is removed (the guard drop and the targeting should bring it inside 30-85). (3) NEW: Warden prepared above the five-class ceiling (about 77 against 51) is an accepted overshoot if it lands there. Any other miss outside the usual accepted list (one cell per matrix up to 3 points, cells where the other five classes sit at 90% or more) stops the step.
 
+Round 3 results (2026-12-06; rules mode, `--classes spellblade`; the reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone and races matrices were run for every class at seed 1 x 100 and their rows for the five existing classes are byte-identical to the 3ed7166 baselines; `duel-basic` and `--expedition frontier-breach --seed 5` are identical).
+
+Screen (seed 1 x 50, guard 0.05; the ladder stopped at its first point): capstone arrived 16 / prepared 66 / over 98; elites prepared / over: Warden 74 / 100, Colossus 54 / 100, Reaver 52 / 96, Tyrant 20 / 82, Matriarch 36 / 88.
+
+Acceptance (wins %, Spellblade only):
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| (a) Reference level 20, seed 1 x 100 | every win rate inside the five-class envelope +/-5; median time to kill inside +/-5% | pass |
+| (b) Warden, seed 1 x 100 | prepared 76 (five-class band [14, 51]); causeway 100 (at least 85); over 100; prepared-crafted 99 | prepared above the ceiling: accepted exception 3; causeway pass |
+| (c) Regular fights, causeway / hollows / cinder / barrens, seed 1 x 100 | 100% in every tier | pass |
+| (d) Elites, seeds 1-3 x 100 means | Reaver prepared 64.0, over 97.7; Tyrant arrived 0, prepared 19.0, over 80.0; Matriarch arrived 0.3, prepared 30.7, over 87.0; Colossus prepared 53.7, over 99.7; Warden prepared 75.3, over 100 | Reaver, Matriarch, Colossus pass; Tyrant prepared and over-levelled are accepted exception 1; the Matriarch exception is not needed |
+| (e) Capstone, seeds 1-3 x 100 means | arrived 23.3, prepared 65.3, over 98.3 | pass |
+| (f) Races core, seeds 1-3 x 100 means | Dwarf minus Human +10.0 (Warden), +5.0 (Matriarch), +7.7 (Sovereign), all at most +12; Warden core cells sit above the other classes (the same prepared setup as the accepted overshoot) | pass; Warden overshoot accepted |
+| (g) Uniques G1 (`sovereign-grasp` minus Sovereign prepared) | +13 / +15 / +17 at seeds 1 / 2 / 3, mean +15 (G2 `warden-grasp-sig` +4) | MISS: 7 points over the +8 gate, beyond the accepted 3 points |
+| (h) `--matrix combos` | 30 pairs, errors 0 | pass |
+
+Record only: Tyrant crafted minus plain +43 and Matriarch +47 (a consequence of the low plain cells; those two crafted-gap bands were not in the Spellblade list); `warden-reaver` and `warden-u-all` lifts +24; `matriarch-u-all` +27.
+
+Stop rule (2026-12-06): G1 fails for the Spellblade by +15 on average, a miss outside the accepted list and outside the Spellblade class numbers (the Sovereign Grasp signature and modifier belong to the shared unique item; halving them would move the other classes' G1 cells and break the five-class guards). Step 15.2 is blocked at P4 acceptance and 0.31.0 is not cut. No band is loosened. The targeting fix and the 5% guard are committed and everything else passes. Options for the user: accept a G1 exception for the Spellblade (like the Cleric Sovereign exception), or approve a Spellblade-only lever (for example the Sunder interaction), or halve the Grasp signature for all classes with a full guard rerun.
+
 ### Fifth race: Dwarf (Step 14.9)
 
 Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf is the fifth race (25 pairs). Only the sim, content and a measurement matrix change; no save version bump (Grit is an encounter-scope meter with no stored field).
