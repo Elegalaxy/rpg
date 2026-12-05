@@ -1708,6 +1708,16 @@ Acceptance at the shipped numbers (point D applied in code, 2026-12-05; rules mo
 
 Stop rule (2026-12-05): the Warden (prepared 0% against [14, 51], causeway 0% against at least 85) and Colossus prepared (6-9% against 40-85) are misses beyond the two accepted exceptions, so Step 15.2 is blocked again at P5 and 0.31.0 is not cut. No band is loosened and no enemy or other-class number is touched. The code at the shipped point D stays on main (commit "apply point D"), so Spellblade is playable but unreleased; the CHANGELOG line stays under Unreleased. The Warden and Colossus are 5000+ HP single elites like the Tyrant, so the same single-target limit is the likely cause. Options for the user: accept further exceptions (Warden prepared and causeway, Colossus prepared), allow a multi-target or area element in the kit, or raise the damage levers past the approved ranges (rider above 1.2, base coefficients above +50%).
 
+Round 3: targeting (decided 2026-12-05, user approved building the targeting fix; class numbers and harness rows only, no enemy or other-class number, no new mechanic).
+
+Diagnosis: the Spellblade reference rows have no `targetPriority`, so every damage row hits the first living enemy, the elite, while the summoned adds (the Tyrant's Cinder Imps, the Warden and Colossus adds) stay alive and keep hitting. Other classes already steer: Mage and Cleric rows use `lowestResistance`, others use their own priorities. Resonant Guard at 25% barrier also hides the true damage gap (Matriarch prepared 90-98 with a sustain lever the other classes lack).
+
+Rule: the `runic-strike` and `arcane-edge` reference rows (`content/scenarios.ts` `referenceLoadouts.spellblade`) and the `frost-brand` and `sundering-rune` rows of `UNLOCKED_ROWS.spellblade` (`harness/builds.ts`) get `targetPriority: lowestArmor` (adds have far less Armor than the elite). The Spell Parry rows stay untargeted. Resonant Guard barrier goes from 25% to 5% (range 4-7%). Kept: rider 1.2, Imbue charges 3, Twin Edge 4, Str 20 / Vit 22, Resonance 20, base coefficients as shipped. The player's own rules can pick any target priority; only the harness and the starter loadout are affected.
+
+Ladder (at most 3 points, seed 1 x 50 screens then acceptance): 1 guard 0.05; if capstone arrived is above 30, 0.04; if Matriarch prepared is below 30 or capstone prepared is below 20, 0.07.
+
+Accepted exceptions rewritten (supersede the earlier two): (1) Tyrant prepared and over-levelled stay an accepted exception if they remain below their bands (5400 HP, 100 s enrage, imps; single-target class). (2) The Matriarch exception is removed (the guard drop and the targeting should bring it inside 30-85). (3) NEW: Warden prepared above the five-class ceiling (about 77 against 51) is an accepted overshoot if it lands there. Any other miss outside the usual accepted list (one cell per matrix up to 3 points, cells where the other five classes sit at 90% or more) stops the step.
+
 ### Fifth race: Dwarf (Step 14.9)
 
 Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf is the fifth race (25 pairs). Only the sim, content and a measurement matrix change; no save version bump (Grit is an encounter-scope meter with no stored field).
@@ -2762,8 +2772,8 @@ The default interface should remain approachable while the detailed log provides
 
 #### Spellblade
 
-1. Runic Strike (weapon): 120% Physical Power; generates the ordinary 12 Resonance plus 8 additional; 3-second cooldown; 1.0x action time.
-2. Arcane Edge (spell): costs 25 Resonance; deals 150% Magical Power; sets Imbue to 2 charges; no cooldown; 1.0x action time.
+1. Runic Strike (weapon): 180% Physical Power (120% in the first proposal); generates the ordinary 20 Resonance plus 8 additional; 3-second cooldown; 1.0x action time.
+2. Arcane Edge (spell): costs 25 Resonance; deals 225% Magical Power (150% in the first proposal); sets Imbue to 3 charges; no cooldown; 1.0x action time.
 3. Sundering Rune (weapon): 120% Physical Power; applies 30% Armor Expose for 8 seconds; 6-second cooldown.
 4. Frost Brand (spell): costs 25 Resonance; 100% Magical Power Frost; applies one Chill; Imbues with Chill riders; 5-second cooldown.
 5. Flame Brand (spell): costs 25 Resonance; 100% Magical Power Fire; applies one Burn; Imbues with Burn riders; 5-second cooldown.
