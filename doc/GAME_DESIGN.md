@@ -327,13 +327,13 @@ Exact generation rates, costs, decay, and keystone rules remain open.
 Decided 2026-12-05 (Step 15.2; user approved concept A, the name, no carry between fights and creation-time availability). A melee hybrid that trades blows and spells: weapon hits charge it, spells spend it and leave the blade humming.
 
 - Resonance uses a 0-100 meter. Every fight starts at 0 and nothing carries between fights (`carryResource` false, like the Assassin's Advantage).
-- A weapon action that deals HP damage to an enemy gives 12 base Resonance (tuning 8-15), at most once per hero action. Basic attacks use the normal basic-attack normalisation. Spirit's resource-generation multiplier applies to the gain; spell costs are not multiplied.
-- Spells (skills tagged as spells) spend Resonance and Imbue the blade: Imbue is set to 2 charges (tuning 1-3), never stacking above the amount. A new spell while Imbued resets the charges to the full amount. Charges last until the fight ends.
-- Each weapon action that hits spends one Imbue charge and adds a Magical rider on the same target: 30% Magical Power (tuning 20-45%), resolved through the normal damage pipeline (Resistance, Barriers). A rider cannot crit unless Twin Edge is held, cannot spend a charge and does not generate Resonance. A weapon action is a basic attack or a weapon skill; a spell is never one. A basic attack that misses also spends a charge (Arcane Bulwark keeps it); skills never miss. A hit that kills its target adds no rider and keeps the charge.
+- A weapon action that deals HP damage to an enemy gives 20 base Resonance (shipped Step 15.2 round 2; first proposal 12, range 8-20), at most once per hero action. Basic attacks use the normal basic-attack normalisation. Spirit's resource-generation multiplier applies to the gain; spell costs are not multiplied.
+- Spells (skills tagged as spells) spend Resonance and Imbue the blade: Imbue is set to 3 charges (shipped round 2; first proposal 2, range 1-3), never stacking above the amount. A new spell while Imbued resets the charges to the full amount. Charges last until the fight ends.
+- Each weapon action that hits spends one Imbue charge and adds a Magical rider on the same target: 120% Magical Power (shipped round 2; first proposal 30%, range 20-120%), resolved through the normal damage pipeline (Resistance, Barriers). A rider cannot crit unless Twin Edge is held, cannot spend a charge and does not generate Resonance. A weapon action is a basic attack or a weapon skill; a spell is never one. A basic attack that misses also spends a charge (Arcane Bulwark keeps it); skills never miss. A hit that kills its target adds no rider and keeps the charge.
 - Imbue is class state, so the automation condition `Imbue` (charges, compared with the usual operators) is limited to this class in the rule editor.
 - Gear: preferred weapons one-handed, off-hand focus, medium armor. A two-handed weapon is allowed off-preference. Life steal factor is 1 (the rider adds a second damage instance per hit; if it over-heals, `CLASS_LIFESTEAL_FACTOR` is the pre-approved fallback).
 - A new Spellblade begins with Runic Strike, Arcane Edge and Spell Parry in addition to the normal basic attack (the web needs three starting skills).
-- Level 20 reference attributes (total 88): Strength 24, Vitality 18, Agility 12, Intellect 24, Spirit 10.
+- Level 20 reference attributes (total 88): Strength 20, Vitality 22, Agility 12, Intellect 24, Spirit 10 (first proposal Strength 24, Vitality 18).
 - Sim impact: `src/sim/classes/spellblade.ts` and `spellbladeAdjust.ts` (hooks `actionChosen`, `actionResolved`, `encounterStart`, `encounterEnd`, `outgoingModifiers`, `incomingModifiers`) and a new optional `ClassModule.followUp` hook (a second strike resolved through the normal skill effect pipeline right after the hero's own hit, for basic attacks and skills alike; `DamageEffect.noCrit` keeps the rider from critting). Starting-skill nodes now accept more than one bonus per skill (`heroSkill`). No new RNG draw and no tie-order change for any other class. No save version bump: Resonance and Imbue live only inside a fight.
 
 ### Attributes
@@ -577,15 +577,15 @@ The MVP Spellblade web has fifteen nodes: five per cluster. Connections follow t
 
 #### Blade cluster
 
-1. Runic Strike: increase damage from 120% to 140% Physical Power and cut the cooldown from 3 to 2.5 seconds.
+1. Runic Strike: increase damage from 180% to 210% Physical Power and cut the cooldown from 3 to 2.5 seconds.
 2. Keen Edge: +10% Resonance gained from weapon hits.
 3. Sundering Rune: unlock the weapon skill that deals 120% Physical Power and applies Expose (30% Armor for 8 seconds, 6-second cooldown).
 4. Follow-Through: a weapon hit that spends an Imbue charge refunds 5 base Resonance.
-5. Twin Edge, major keystone: spells give 3 Imbue charges instead of 2, and Imbue riders can critically strike.
+5. Twin Edge, major keystone: spells give 4 Imbue charges instead of 3, and Imbue riders can critically strike.
 
 #### Weave cluster
 
-1. Arcane Edge: increase damage from 150% to 165% Magical Power.
+1. Arcane Edge: increase damage from 225% to 247.5% Magical Power.
 2. Frost Brand: unlock the spell that costs 25 Resonance, deals 100% Magical Power Frost damage, applies one Chill and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Chill.
 3. Flame Brand: unlock the spell that costs 25 Resonance, deals 100% Magical Power Fire damage, applies one Burn (tick 10% of snapshotted Magical Power) and Imbues; 5-second cooldown. Riders of an Imbue it sets also try one Burn.
 4. Spell Echo: a spell cast while Imbued costs 20% less Resonance.
@@ -596,7 +596,7 @@ The MVP Spellblade web has fifteen nodes: five per cluster. Connections follow t
 1. Spell Parry: increase the barrier from 65% to 80% Magical Power.
 2. Warding Rune: +15% barrier from Spell Parry.
 3. Blade Ward: unlock the weapon skill that deals 100% Physical Power and grants +30 Evasion until the next Spellblade action; 8-second cooldown.
-4. Resonant Guard: a weapon hit that spends an Imbue charge gives a barrier of 10% of the damage dealt (rider included) for up to 6 seconds.
+4. Resonant Guard: a weapon hit that spends an Imbue charge gives a barrier of 25% of the damage dealt (rider included) for up to 6 seconds.
 5. Arcane Bulwark, major keystone: while Imbued, take 10% less damage; Imbue charges are not spent by a miss.
 
 Only one of Twin Edge, Spellsurge or Arcane Bulwark can be active during a life.
@@ -1645,14 +1645,14 @@ Numbers (first proposals; ranges in brackets):
 
 | Rule | Value | Range |
 | --- | --- | --- |
-| Resonance per weapon hit | 12 | 8-15 |
+| Resonance per weapon hit | 20 | 8-20 (first proposal 12) |
 | Runic Strike extra Resonance | +8 | |
-| Imbue charges per spell | 2 | 1-3 |
-| Rider (Magical Power) | 30% | 20-45% |
-| Arcane Edge cost / damage | 25 / 150% | 25-30 |
+| Imbue charges per spell | 3 | 1-3 (first proposal 2) |
+| Rider (Magical Power) | 120% | 20-120% (first proposal 30%) |
+| Arcane Edge cost / damage | 25 / 225% | 25-30 (first proposal 150%); Runic Strike 180% (120%) |
 | Spell Parry cost / barrier | 20 / 65%, 80% with its node | |
 | Life steal factor | 1 | 0.3-1 (fallback) |
-| Reference attributes (level 20, total 88) | Str 24, Vit 18, Agi 12, Int 24, Spi 10 | Str/Int +/-4 |
+| Reference attributes (level 20, total 88) | Str 20, Vit 22, Agi 12, Int 24, Spi 10 | first proposal Str 24, Vit 18 |
 
 Reference priority rows: 1 Spell Parry when hero HP is at or under 45% or a telegraph is within 1000 ms; 2 Arcane Edge when Resonance is at least 25 and Imbue is 0; 3 Runic Strike when ready; 4 basic attack. Rule templates "Weave rhythm" and "Brand and strike". The harness build order takes 12 nodes and never a keystone first.
 
@@ -1692,6 +1692,10 @@ P-D = P-C with Strength 20 and Vitality 22: capstone 28 / 72 / 96 (in band), Rea
 P-E (P-D with Resonant Guard 40%, Strength 18 / Vitality 24): capstone 82 / 100 / 100 (arrived over the band, prepared over), Reaver prepared 64 and over 98, Colossus over 94, Matriarch prepared 100 and over 100, Tyrant prepared 2 and over 44, rootmaw 100%.
 
 Round 2 outcome (2026-12-05): all five screen points are used and the Tyrant cells do not reach their bands at any point (prepared 0-8% against 40-85, over-levelled 34-44% against at least 85), so the stop rule applies and Step 15.2 is blocked. No band was loosened and no code from the screens is committed; the shipped code keeps the first-proposal numbers (rider 0.30, charges 2, guard 10%, Runic Strike 1.2, Arcane Edge 1.5, Resonance 12, Str 24 / Vit 18), which win 0% on elites and capstone. Best point: P-D (rider 1.2, Runic Strike and Arcane Edge x1.5 including their node coefficients, Resonance per hit 20, Imbue charges 3, Resonant Guard 25%, Strength 20 / Vitality 22). Residual misses at P-D (seed 1 x 50, not yet run at seeds 1-3 x 100): Tyrant prepared 4 (band 40-85), Tyrant over-levelled 44 (at least 85), Matriarch prepared 96 (band 30-85, 11 over). In band at P-D: capstone 28 / 72 / 96 (arrived at most 30, prepared 20-85, over at least 75), Reaver prepared 52 and over 96, Tyrant arrived 0, rootmaw reference 100%. Not measured: warden, causeway, hollows, cinder, barrens, races, uniques and the G1 watch. Cause of the Tyrant miss: 5400 HP, a 100 s enrage and summoned imps against a single-target class; the lever that fixes the Tyrant (survivability, P-E) overshoots the capstone and Matriarch, and damage levers inside the approved ranges are exhausted (rider 1.2, base +50%, Resonance 20, charges 3). Options for the user: accept a Tyrant exception like the Cleric Sovereign exception, allow a small area or multi-target element in the kit (a new mechanic, not approved), or change the Tyrant (enemy numbers, not allowed in this step).
+
+Shipped numbers (decided 2026-12-05, user approved "Accept D, ship"; the tables above show them): rider 120% Magical Power; Runic Strike 180% Physical Power (node 210%, cooldown 2.5 s unchanged); Arcane Edge 225% (node 247.5%); Resonance per weapon hit 20; Imbue charges 3; Resonant Guard barrier 25% of damage dealt; reference attributes Strength 20, Vitality 22. Twin Edge now gives 4 charges (it gave 3 against a base of 2); the keystone is not in the harness build, so no measured row depends on it. Sundering Rune 120%, Blade Ward 100%, Frost and Flame Brand 100% and Spell Parry are unchanged.
+
+Accepted exceptions (like the Cleric Sovereign exception, recorded 2026-12-05 at seed 1 x 50 and re-read at acceptance below): (1) Tyrant: prepared 4% (band 40-85) and over-levelled 44% (band at least 85), because the Tyrant has 5400 HP, a 100 s enrage and summoned imps while the Spellblade is a single-target class; no enemy number is touched. (2) Matriarch prepared 96% (11 over the ceiling 85), an accepted overshoot. Any other miss outside the usual accepted list (one cell per matrix up to 3 points, cells where the other five classes sit at 90% or more) stops the step.
 
 ### Fifth race: Dwarf (Step 14.9)
 
