@@ -108,6 +108,6 @@ export const nodeText: { readonly [nodeId: string]: string } = {
   "spellblade-spell-parry": "increase the barrier from 65% to 80% Magical Power.",
   "spellblade-warding-rune": "+15% barrier from Spell Parry.",
   "spellblade-blade-ward": "unlock the weapon skill that deals 100% Physical Power and grants +30 Evasion until the next Spellblade action; 8-second cooldown.",
-  "spellblade-resonant-guard": "a weapon hit that spends an Imbue charge gives a barrier of 25% of the damage dealt (rider included) for up to 6 seconds.",
+  "spellblade-resonant-guard": "a weapon hit that spends an Imbue charge gives a barrier of 5% of the damage dealt (rider included) for up to 6 seconds.",
   "spellblade-arcane-bulwark": "while Imbued, take 10% less damage; Imbue charges are not spent by a miss."
 }

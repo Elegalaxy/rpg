@@ -802,8 +802,9 @@ const referenceRows: { [classId in HeroClass]: readonly PriorityRow[] } = {
         { kind: 'classResource', operator: 'atLeast', value: 25 },
         { kind: 'imbue', operator: 'equal', value: 0 },
       ],
+      targetPriority: 'lowestArmor',
     },
-    { skillId: 'runic-strike' },
+    { skillId: 'runic-strike', targetPriority: 'lowestArmor' },
   ],
 }
 

@@ -405,8 +405,9 @@ const referenceLoadouts: { [classId in HeroClass]: ReferenceLoadout } = {
           { kind: 'classResource', operator: 'atLeast', value: 25 },
           { kind: 'imbue', operator: 'equal', value: 0 },
         ],
+        targetPriority: 'lowestArmor',
       },
-      { skillId: 'runic-strike' },
+      { skillId: 'runic-strike', targetPriority: 'lowestArmor' },
     ],
   },
 }

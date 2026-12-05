@@ -51,6 +51,7 @@ const UNLOCKED_ROWS: { readonly [classId in HeroClass]?: { readonly [skillId: st
           { kind: 'classResource', operator: 'atLeast', value: 25 },
           { kind: 'imbue', operator: 'equal', value: 0 },
         ],
+        targetPriority: 'lowestArmor',
       },
       place: 'first',
     },
@@ -58,6 +59,7 @@ const UNLOCKED_ROWS: { readonly [classId in HeroClass]?: { readonly [skillId: st
       row: {
         skillId: 'sundering-rune',
         conditions: [{ kind: 'status', who: 'target', statusId: 'expose', measure: 'presence', operator: 'absent' }],
+        targetPriority: 'lowestArmor',
       },
       place: 'first',
     },

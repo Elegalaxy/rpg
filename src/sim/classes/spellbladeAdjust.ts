@@ -49,7 +49,7 @@ export const FOLLOW_THROUGH_REFUND = 5
 export const SPELL_ECHO_FACTOR = 0.8
 export const SPELLSURGE_DAMAGE = 1.4
 export const BULWARK_REDUCTION = 0.9
-export const GUARD_FRACTION = 0.25
+export const GUARD_FRACTION = 0.05
 export const GUARD_SECONDS = 6
 
 export const RUNIC_STRIKE_NODE_COEFFICIENT = 2.1
