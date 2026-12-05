@@ -1,14 +1,12 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code implementer (2026-12-05, Step 15.1 done)
-- **Current Goal:** Step 15.1 "Mage damage school pass" is done and pushed to `origin/main`. Changelog lines are closed under `## 0.30.0 · 2026-12-05 · Sundered wards`.
+- **Last Updated By:** Claude Code implementer (2026-12-05, Step 15.2 blocked)
+- **Current Goal:** Step 15.2 "Sixth class: Spellblade" is BLOCKED at P5 (balance). The class code, content, harness (30 pairs) and UI are pushed (P1-P4, `988b62e`, `471feb1`, `6c929c1`); the release 0.31.0 is not cut. `CHANGELOG.md` keeps the Spellblade line under `## Unreleased`.
 - **Recent Changes & Files Touched:**
-  - Rule: the Sundered Sovereign's `resistanceMultiplier` goes from 0.75 to 0.5 (`src/content/enemies.ts`), Resistance 64 to 43 and the Blade Echo 48 to 32 (`src/content/capstone.test.ts`). No class or cloth change, no save bump.
-  - Guide: one sentence in the Frontier Breach paragraph (`src/content/guide.ts`).
-  - Docs: GAME_DESIGN "Mage damage school pass (Step 15.1)" (diagnosis, screen, ladder, results, guards); capstone and 15.0 records carry short updates; the Frontier capstone stat table shows 0.5x (43).
-- **Results (mean of seeds 1-3 x 100, rules):** Mage Sovereign arrived 3.3, prepared 42.3 (45 / 32 / 50), blind 13.3, over-levelled 94. Cleric prepared 99.3. G1 Mage -3 / +6 / -1, Cleric +1 / 0 / 0. The ladder stopped at the first value (0.5).
-- **Guards (seed 1 x 100 against 028b98d):** reference, warden, causeway, hollows, cinder, barrens, elites, late, duel-basic and frontier-breach seed 5 are byte-identical; capstone, races and uniques differ only in Mage and Cleric Sovereign cells.
-- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot: restore it. The Mage Tyrant result (93-96, ceiling 85) is an accepted recorded counter-matchup (D2 a); the Cleric keeps its Sovereign exception. Do not touch the Tyrant or cloth for this.
-- **Risks:** the Mage now also leads at the Sovereign in the races matrix (Elf core 61, Dwarf branch 100); the Cleric Sovereign cell moved only in HP lost. Race matrix Mage and Cleric Sovereign rows changed (record only).
-- **Not verified:** the Guide sentence in a browser.
-- **Exact Next Step:** the next step in the plan (the user picks), or a Mage Tyrant counter-matchup follow-up if wanted.
+  - Sim: `sim/classes/spellblade.ts`, `spellbladeAdjust.ts`, new `ClassModule.followUp` hook (rider as a second strike), `DamageEffect.noCrit`, `imbue` condition.
+  - Content/harness/UI: `content/webs/spellblade.ts`, skills, heroes, items, scenarios, guide; `harness/builds.ts`, `combos.ts` (legacy 25 pairs keep their old seed index, Spellblade pairs 25-29); Imbue pips on the combat card.
+  - Docs: GAME_DESIGN "Sixth class: Spellblade (Step 15.2)" has bands, ladder, round 1 and round 2 screens and the outcome.
+- **Results (seed 1 x 50, rules):** shipped numbers (rider 0.30, charges 2) win 0% on every elite and capstone cell. Round 2 best point P-D (rider 1.2, Runic Strike and Arcane Edge x1.5, Resonance 20, charges 3, Resonant Guard 25%, Str 20 / Vit 22): capstone 28 / 72 / 96 and Reaver in band; misses Tyrant prepared 4 (40-85), Tyrant over 44 (at least 85), Matriarch prepared 96 (at most 85). P-E (guard 40%, Str 18 / Vit 24) overshoots the capstone and Matriarch and still misses the Tyrant.
+- **Active Decisions / Constraints:** Never remove `// admin code`. No band loosened; no screen code committed. `npm test` rewrites the scenarios snapshot: restore it. Five existing classes' rows are unchanged (reference, duel and expedition checked byte-identical against 3ed7166); the other guards were not rerun.
+- **Risks:** Spellblade as committed is unplayably weak; do not release 0.31.0 as is. Browser check done except the Guide Spellblade class entry and the 1280 Guide view.
+- **Exact Next Step:** the user picks: (a) take P-D numbers and accept a Tyrant exception like the Cleric Sovereign one, then run acceptance and P6 (guards, 0.31.0 close, ideas docs); (b) approve a small multi-target or area element for the kit (new mechanic); (c) shelve the class. Region 2 'The Pale Reach' stays queued behind this, renumbered 15.3+ once resolved.

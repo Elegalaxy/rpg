@@ -1808,7 +1808,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-05: P4 done: Guide sentence added; guards identical except the Mage and Cleric Sovereign rows; changelog moved under 0.30.0; HANDOFF rewritten. The Mage Tyrant counter-matchup (93-96) stays recorded.
 
 ### Step 15.2: Sixth class, Spellblade
-- Status: `in progress`
+- Status: `blocked`
 - Depends on: 15.1
 - Goal: add the Spellblade (Resonance, Imbue) as the sixth class, 30 race/class pairs, release 0.31.0. Rules, numbers, bands, ladder and stop rule in GAME_DESIGN "Sixth class: Spellblade (Step 15.2)". No save version bump.
 - Parts: P1 docs; P2 sim and content (types force one commit); P3 harness (combos index freeze, 30 pairs); P4 UI and Guide with browser check; P5 measure and tune; P6 guards and close.
@@ -1817,3 +1817,4 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-05: P1 done (docs).
   - 2026-12-05: P2 done (sim, content, tests, changelog; the combos index freeze and 30 pairs came into this commit because the roster count test would fail without it). Deviations from the brief: the rider uses a new `ClassModule.followUp` hook (a second strike through the normal skill pipeline) instead of `adjustSkill`, because a basic attack has no skill def; `DamageEffect.noCrit` keeps the rider from critting without Twin Edge; the web needs three starting skills, so Spell Parry starts known (65% barrier, 80% with its node, Warding Rune on top); Arcane Edge has no cooldown; a missed basic attack spends an Imbue charge unless Arcane Bulwark is held; `heroSkill` accepts several nodes per skill.
   - 2026-12-05: P3 done (combos matrix 30 pairs, errors 0; reference matrix rows for the five classes identical to 3ed7166, duel and expedition identical). P4 done: Imbue pips and Resonance bar on the hero combat card, `imbue` rule condition limited to the class; browser-checked at 1280 and 375 (skill web, loadout, rules editor, live fight pips, Guide, no console errors).
+  - 2026-12-05: P5 blocked (stop rule). Round 1 (rider 0.40): still 0% on elites and capstone. Round 2 "Bigger numbers", five screens (seed 1 x 50): the best point P-D passes the capstone and Reaver bands but misses Tyrant prepared (4 against 40-85), Tyrant over-levelled (44 against at least 85) and Matriarch prepared (96 against at most 85); no screen point passes. Numbers and options in GAME_DESIGN "Sixth class: Spellblade". No screen code committed; the user picks the next move.
