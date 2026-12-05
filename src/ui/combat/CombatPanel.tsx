@@ -1,6 +1,7 @@
 import type { CombatState } from '../../sim/types.ts'
 
 import { ActorCard } from './ActorCard.tsx'
+import { imbueFor } from './imbueMeter.ts'
 import { raceMeterFor } from './raceMeter.ts'
 import './combat.css'
 
@@ -20,6 +21,7 @@ export function CombatPanel({ combat, queueError = null }: { combat: CombatState
           max: hero.classResourceMax,
         }}
         raceMeter={raceMeterFor(hero) ?? undefined}
+                imbue={imbueFor(hero) ?? undefined}
         manualQueue={{ state: combat, queueError }}
       />
       {combat.enemies.map((enemy) => (

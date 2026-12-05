@@ -132,6 +132,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+.imbue-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 1.4rem; /* the row is always there for a Spellblade, so a cast never moves the card */
+  margin: var(--s2) 0 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.imbue-pips {
+  display: inline-flex;
+  gap: var(--s1);
+}
+
+.imbue-pip {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #2a8f8f;
+  border-radius: 50%;
+}
+
+.imbue-pip--on {
+  background: #2a8f8f;
+}
+
+.imbue-element {
+  flex: 1;
+  min-width: 2.5em;
+  color: var(--muted, inherit);
+}
+
+.imbue-meter .meter-value {
+  margin-left: auto;
+}
+
 .meter-fill-resource {
   background: #c47b16;
 }

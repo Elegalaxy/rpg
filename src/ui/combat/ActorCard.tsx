@@ -23,6 +23,7 @@ import { debugLog } from '../debug.ts'
 import { playHit } from '../sound.ts'
 import { useCount } from '../useCount.ts'
 import { noteHeroQueue } from '../store.ts'
+import type { ImbueView } from './imbueMeter.ts'
 import type { RaceMeterView } from './raceMeter.ts'
 import { interruptText, isHeavy, telegraphSkill } from './telegraphInfo.ts'
 
@@ -58,6 +59,8 @@ export type ActorCardProps = {
   classResource?: ClassResource
   /** Hero only: the racial meter (Dwarf Grit, Elf Focus). Omitted for races without one. */
   raceMeter?: RaceMeterView
+  /** Hero only: the Spellblade's Imbue charges, shown as pips beside the Resonance meter. */
+  imbue?: ImbueView
   manualQueue?: {
     state: CombatState
     queueError: string | null
@@ -254,6 +257,32 @@ function Meter({
   )
 }
 
+function ImbuePips({ view }: { view: ImbueView }) {
+  const pips = Array.from({ length: view.max }, (_, index) => index < view.charges)
+  return (
+    <div className="imbue-meter" data-testid="imbue-meter">
+      <span className="meter-label">Imbue</span>
+      <span
+        className="imbue-pips"
+        role="meter"
+        aria-label="Imbue charges"
+        aria-valuemin={0}
+        aria-valuemax={view.max}
+        aria-valuenow={view.charges}
+        aria-valuetext={`${view.charges} of ${view.max}. ${view.effect}`}
+      >
+        {pips.map((on, index) => (
+          <span key={index} className={on ? 'imbue-pip imbue-pip--on' : 'imbue-pip'} />
+        ))}
+      </span>
+      <span className="imbue-element">{view.element}</span>
+      <span className="meter-value">
+        {view.charges} / {view.max}
+      </span>
+    </div>
+  )
+}
+
 function RaceMeter({ view }: { view: RaceMeterView }) {
   const current = Math.round(view.current)
   return (
@@ -411,7 +440,7 @@ function useDisplayedChange(actorId: string, kind: 'telegraph' | 'boss phase', v
   }, [actorId, kind, value])
 }
 
-export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, classResource, raceMeter, manualQueue }: ActorCardProps) {
+export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, classResource, raceMeter, imbue, manualQueue }: ActorCardProps) {
   const cardRef = useRef<HTMLElement>(null)
   const seenAct = useRef<string | null | undefined>(undefined)
   const seenLog = useRef<number | null>(null)
@@ -496,6 +525,7 @@ export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, clas
       {classResource !== undefined ? (
         <Meter label={capitalized(classResource.id)} current={classResource.current} max={classResource.max} kind="resource" />
       ) : null}
+      {imbue !== undefined ? <ImbuePips view={imbue} /> : null}
       {raceMeter !== undefined ? <RaceMeter view={raceMeter} /> : null}
       {equippedSkillIds !== undefined ? (
         <SkillList skillIds={equippedSkillIds} cooldowns={actor.cooldowns} timeMs={timeMs} manualQueue={manualQueue} />
