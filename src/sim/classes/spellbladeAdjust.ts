@@ -37,24 +37,24 @@ export const STATE_SURGE = 'spellsurgeActive'
 
 export const RESONANCE_MAXIMUM = 100
 /** Base Resonance per weapon action that deals HP damage (GAME_DESIGN "Sixth class: Spellblade", range 8-15). */
-export const RESONANCE_PER_WEAPON_HIT = 12
+export const RESONANCE_PER_WEAPON_HIT = 20
 export const RUNIC_STRIKE_EXTRA_RESONANCE = 8
-export const IMBUE_CHARGES = 2
-export const TWIN_EDGE_CHARGES = 3
+export const IMBUE_CHARGES = 3
+export const TWIN_EDGE_CHARGES = 4
 /** Rider damage as a share of Magical Power (range 20-45%). */
-export const RIDER_COEFFICIENT = 0.3
+export const RIDER_COEFFICIENT = 1.2
 export const RIDER_BURN_TICK = 0.1
 export const KEEN_EDGE_FACTOR = 1.1
 export const FOLLOW_THROUGH_REFUND = 5
 export const SPELL_ECHO_FACTOR = 0.8
 export const SPELLSURGE_DAMAGE = 1.4
 export const BULWARK_REDUCTION = 0.9
-export const GUARD_FRACTION = 0.1
+export const GUARD_FRACTION = 0.25
 export const GUARD_SECONDS = 6
 
-export const RUNIC_STRIKE_NODE_COEFFICIENT = 1.4
+export const RUNIC_STRIKE_NODE_COEFFICIENT = 2.1
 export const RUNIC_STRIKE_NODE_COOLDOWN = 2.5
-export const ARCANE_EDGE_NODE_COEFFICIENT = 1.65
+export const ARCANE_EDGE_NODE_COEFFICIENT = 2.475
 export const SPELL_PARRY_NODE_COEFFICIENT = 0.8
 export const WARDING_RUNE_FACTOR = 1.15
 

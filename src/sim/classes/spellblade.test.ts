@@ -161,12 +161,12 @@ describe('spellblade resonance', () => {
 })
 
 describe('spellblade imbue', () => {
-  it('a spell sets 2 charges and each of the next two weapon hits adds one Magical rider', () => {
+  it('a spell sets 3 charges and each of the next three weapon hits adds one Magical rider', () => {
     const state = fight({ rows: [castWhenPlain] }, 5, 12_000, 100)
     const casts = state.log.filter((event) => event.type === 'action' && event.skillId === 'arcane-edge').length
     expect(casts).toBeGreaterThan(1)
     const found = riders(state)
-    expect(found.length).toBeGreaterThanOrEqual(IMBUE_CHARGES * (casts - 1))
+    expect(found.length).toBeGreaterThanOrEqual((IMBUE_CHARGES - 1) * (casts - 1))
     expect(found.length).toBeLessThanOrEqual(IMBUE_CHARGES * casts)
     // Every rider sits right behind a hero physical hit on the same target, at the same instant.
     const all = heroDamage(state)
@@ -191,17 +191,17 @@ describe('spellblade imbue', () => {
     expect(state.hero.classResource).toBe(0)
   })
 
-  it('Twin Edge makes spells give 3 charges instead of 2', () => {
+  it('Twin Edge makes spells give 4 charges instead of 3', () => {
     const plain = openFight({ rows: [castWhenPlain] }, 5, 2000, 100)
     const twin = openFight({ rows: [castWhenPlain], nodes: [NODE_TWIN_EDGE] }, 5, 2000, 100)
     expect(plain.hero.classState[STATE_IMBUE]).toBe(IMBUE_CHARGES)
-    expect(twin.hero.classState[STATE_IMBUE]).toBe(3)
+    expect(twin.hero.classState[STATE_IMBUE]).toBe(4)
   })
 
   it('a missed basic attack spends a charge and adds no rider, and Arcane Bulwark keeps it', () => {
     const plain = openFight({ rows: [castWhenPlain] }, 5, 6000, 100)
-    // Seed 5: the first two basic attacks after the cast miss the Dummy.
-    expect(plain.hero.classState[STATE_IMBUE]).toBe(0)
+    // Seed 5: the first two basic attacks after the cast miss the Dummy, so one of three charges is left.
+    expect(plain.hero.classState[STATE_IMBUE]).toBe(IMBUE_CHARGES - 2)
     const kept = openFight({ rows: [castWhenPlain], nodes: [NODE_ARCANE_BULWARK] }, 5, 6000, 100)
     expect(kept.hero.classState[STATE_IMBUE]).toBe(IMBUE_CHARGES)
   })

@@ -19,10 +19,10 @@ function spellblade(charges: number, element: string | null, nodes: string[] = [
 
 describe('imbueFor', () => {
   it('shows the charges, the element and what they do', () => {
-    expect(imbueFor(spellblade(2, null))).toMatchObject({ charges: 2, max: 2, element: '' })
+    expect(imbueFor(spellblade(2, null))).toMatchObject({ charges: 2, max: 3, element: '' })
     expect(imbueFor(spellblade(1, 'frost'))?.effect).toBe('Next weapon hit adds a magic strike with Chill')
     expect(imbueFor(spellblade(0, null))?.effect).toBe('Cast a spell to Imbue the next weapon hits')
-    expect(imbueFor(spellblade(3, 'fire', [NODE_TWIN_EDGE]))).toMatchObject({ max: 3, element: 'Burn' })
+    expect(imbueFor(spellblade(3, 'fire', [NODE_TWIN_EDGE]))).toMatchObject({ max: 4, element: 'Burn' })
   })
 
   it('is empty for every other class', () => {
@@ -35,7 +35,7 @@ describe('imbueFor', () => {
     const view = imbueFor(hero)
     const html = renderToStaticMarkup(<ActorCard actor={hero} spriteId="warrior" timeMs={0} log={[]} imbue={view ?? undefined} />)
     expect(html).toContain('data-testid="imbue-meter"')
-    expect(html).toContain('1 / 2')
+    expect(html).toContain('1 / 3')
     expect(html.match(/imbue-pip--on/g)).toHaveLength(1)
     const none = renderToStaticMarkup(<ActorCard actor={hero} spriteId="warrior" timeMs={0} log={[]} />)
     expect(none).not.toContain('imbue-meter')

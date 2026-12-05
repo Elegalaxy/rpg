@@ -45,7 +45,7 @@ export const clusterIntro: { readonly [classId in HeroClass]: { readonly [cluste
     Judgment: 'Faith-spending offence and Judgment. The keystone, Sacred Balance, replaces Faith and vows with Grace and Wrath meters.',
   },
   spellblade: {
-    Blade: 'Runic Strike, Resonance gain, and the Sundering Rune. The keystone, Twin Edge, gives spells three Imbue charges and lets riders crit.',
+    Blade: 'Runic Strike, Resonance gain, and the Sundering Rune. The keystone, Twin Edge, gives spells four Imbue charges and lets riders crit.',
     Weave: 'Spells and what Imbue adds: Frost and Flame Brand put Chill or Burn on your riders. The keystone, Spellsurge, makes a full-Resonance spell free and stronger.',
     Aegis: 'Spell Parry, barriers, and evasion. The keystone, Arcane Bulwark, cuts the damage you take while Imbued.',
   },

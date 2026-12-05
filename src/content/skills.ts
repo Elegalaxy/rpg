@@ -514,7 +514,7 @@ const runicStrike = {
   actionTimeCoefficient: 1,
   tags: ['physical', 'attack', WEAPON_TAG],
   target: 'single',
-  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.2 }],
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.8 }],
 } satisfies SkillDef
 
 const arcaneEdge = {
@@ -525,7 +525,7 @@ const arcaneEdge = {
   actionTimeCoefficient: 1,
   tags: ['magical', 'arcane', 'attack', SPELL_TAG],
   target: 'single',
-  effects: [{ kind: 'damage', school: 'magical', coefficient: 1.5 }],
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.25 }],
 } satisfies SkillDef
 
 const sunderingRune = {

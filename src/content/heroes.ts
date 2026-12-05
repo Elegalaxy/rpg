@@ -213,8 +213,8 @@ export const referenceHeroes = {
     accessories,
   }),
   spellblade: hero('ref-human-spellblade', 'spellblade', {
-    strength: 24,
-    vitality: 18,
+    strength: 20,
+    vitality: 22,
     agility: 12,
     intellect: 24,
     spirit: 10,
@@ -323,6 +323,6 @@ export const classIdentity: Record<HeroClass, Identity> = {
   spellblade: {
     name: 'Spellblade',
     summary: 'Melee fighter who weaves spells into sword strikes and wards off hits with magic.',
-    core: 'Resonance 0-100: weapon hits build it, spells spend it and Imbue your next 2 weapon hits with magic.',
+    core: 'Resonance 0-100: weapon hits build it, spells spend it and Imbue your next 3 weapon hits with magic.',
   },
 }
