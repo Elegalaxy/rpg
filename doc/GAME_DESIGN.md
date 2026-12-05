@@ -1697,6 +1697,17 @@ Shipped numbers (decided 2026-12-05, user approved "Accept D, ship"; the tables 
 
 Accepted exceptions (like the Cleric Sovereign exception, recorded 2026-12-05 at seed 1 x 50 and re-read at acceptance below): (1) Tyrant: prepared 4% (band 40-85) and over-levelled 44% (band at least 85), because the Tyrant has 5400 HP, a 100 s enrage and summoned imps while the Spellblade is a single-target class; no enemy number is touched. (2) Matriarch prepared 96% (11 over the ceiling 85), an accepted overshoot. Any other miss outside the usual accepted list (one cell per matrix up to 3 points, cells where the other five classes sit at 90% or more) stops the step.
 
+Acceptance at the shipped numbers (point D applied in code, 2026-12-05; rules mode, `--classes spellblade`; the reference, warden and causeway matrices print every class, and their rows for the five existing classes are byte-identical to the 3ed7166 baselines).
+
+- (a) Reference level 20, seed 1 x 100: pass. Win rates are inside the five-class envelope +/-5 on every encounter (rootmaw 99, echo-knight 10, warden 0 like the others); median time to kill is inside the envelope +/-5% on every encounter.
+- (d) Elites, seeds 1-3 x 100 (means): Reaver prepared 64.0 and over 97.7; Tyrant arrived 0, prepared 5.0 and over 50.0 (accepted exception 1); Matriarch arrived 0, prepared 90.0 (accepted exception 2) and over 100; Colossus arrived 0, prepared 8.7 (band 40-85, NEW MISS) and over 89.3; Warden prepared 0, over 1.0, causeway 0 (see (b)).
+- (e) Capstone, seeds 1-3 x 100 (means): arrived 29.7 (at most 30), prepared 73.3 (20-85), over 98.3 (at least 75): pass.
+- (b) Warden, seed 1 x 100: arrived 0, prepared 0 (band: five-class [14, 51]), over 2, causeway 0 (band at least 85), prepared-crafted 0, causeway-crafted 4: NEW MISS on both the prepared and the causeway cells. Warden elite HP left is 15-29% at death.
+- (c) Causeway matrix, seed 1 x 100: regular fights (leech, raider, bulwark, leech-swarm, causeway-mixed, causeway-deep) are 100% in every tier; the Colossus is arrived 0, prepared 6, over 89 against the other classes prepared 50-68 (NEW MISS, same as the elites Colossus cell).
+- Not run (stopped at the first new misses): hollows, cinder, barrens, late, uniques (G1), races (seeds 1-3), combos at the shipped numbers, and the P6 guard rerun on the new tree (the warden and causeway rows of the five existing classes were checked and are byte-identical).
+
+Stop rule (2026-12-05): the Warden (prepared 0% against [14, 51], causeway 0% against at least 85) and Colossus prepared (6-9% against 40-85) are misses beyond the two accepted exceptions, so Step 15.2 is blocked again at P5 and 0.31.0 is not cut. No band is loosened and no enemy or other-class number is touched. The code at the shipped point D stays on main (commit "apply point D"), so Spellblade is playable but unreleased; the CHANGELOG line stays under Unreleased. The Warden and Colossus are 5000+ HP single elites like the Tyrant, so the same single-target limit is the likely cause. Options for the user: accept further exceptions (Warden prepared and causeway, Colossus prepared), allow a multi-target or area element in the kit, or raise the damage levers past the approved ranges (rider above 1.2, base coefficients above +50%).
+
 ### Fifth race: Dwarf (Step 14.9)
 
 Decided 2026-12-03 (user approved the plan with every recommendation). The Dwarf is the fifth race (25 pairs). Only the sim, content and a measurement matrix change; no save version bump (Grit is an encounter-scope meter with no stored field).
