@@ -362,6 +362,47 @@ export const alphaEncounter: EncounterDef = {
   members: [{ enemyId: 'rimefang-alpha', slot: 0, level: 43 }],
 }
 
+/** Four level-43 Shiverglass Wisps. */
+export const wispSwarm: EncounterDef = {
+  id: 'wisp-swarm',
+  name: 'Shiverglass Wisp Swarm',
+  members: [
+    { enemyId: 'shiverglass-wisp', slot: 0, level: 43 },
+    { enemyId: 'shiverglass-wisp', slot: 1, level: 43 },
+    { enemyId: 'shiverglass-wisp', slot: 2, level: 43 },
+    { enemyId: 'shiverglass-wisp', slot: 3, level: 43 },
+  ],
+}
+
+/** Level-45 Mirror Shade and Rimecaller. */
+export const mereMixed: EncounterDef = {
+  id: 'mere-mixed',
+  name: 'Shiverglass Mere Mixed',
+  members: [
+    { enemyId: 'mirror-shade', slot: 0, level: 45 },
+    { enemyId: 'rimecaller', slot: 1, level: 45 },
+  ],
+}
+
+/** Two level-46 Shiverglass Wisps, a Mirror Shade and a Rimecaller. */
+export const mereDeep: EncounterDef = {
+  id: 'mere-deep',
+  name: 'Shiverglass Mere Deep',
+  members: [
+    { enemyId: 'shiverglass-wisp', slot: 0, level: 46 },
+    { enemyId: 'shiverglass-wisp', slot: 1, level: 46 },
+    { enemyId: 'mirror-shade', slot: 2, level: 46 },
+    { enemyId: 'rimecaller', slot: 3, level: 46 },
+  ],
+}
+
+/** The Shiverglass Mere elite, level 46. */
+export const hierophantEncounter: EncounterDef = {
+  id: 'glass-hierophant',
+  name: 'Glass Hierophant',
+  members: [{ enemyId: 'glass-hierophant', slot: 0, level: 46 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -400,6 +441,10 @@ export const encounters: { [id: string]: EncounterDef } = {
   [passMixed.id]: passMixed,
   [passDeep.id]: passDeep,
   [alphaEncounter.id]: alphaEncounter,
+  [wispSwarm.id]: wispSwarm,
+  [mereMixed.id]: mereMixed,
+  [mereDeep.id]: mereDeep,
+  [hierophantEncounter.id]: hierophantEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

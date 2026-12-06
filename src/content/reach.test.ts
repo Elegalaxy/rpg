@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatActor, CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
 
-import { alphaEncounter, encounters, houndPair, passDeep, passMixed, sentinelEncounter, toExpeditionEncounter } from './encounters.ts'
-import { enemies, frostboundSentinel, rimecaller, rimefangAlpha, rimeHound } from './enemies.ts'
+import { alphaEncounter, encounters, hierophantEncounter, houndPair, mereDeep, mereMixed, passDeep, passMixed, sentinelEncounter, toExpeditionEncounter, wispSwarm } from './encounters.ts'
+import { enemies, frostboundSentinel, glassHierophant, mirrorShade, rimecaller, rimefangAlpha, rimeHound, shiverglassWisp } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -60,7 +60,7 @@ describe('Frostfall Pass enemies', () => {
   })
 
   it('gives the Rimecaller a Rime Ward barrier, a chilling Frost Bolt and a rimesteel drop', () => {
-    expect(rimecaller).toMatchObject({ archetype: 'support', levelMin: 40, levelMax: 44 })
+    expect(rimecaller).toMatchObject({ archetype: 'support', levelMin: 40, levelMax: 47 })
     expect(rimecaller.overrides).toMatchObject({ armorMultiplier: 0.5, resistanceMultiplier: 1.5 })
     expect(rimecaller.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 3 })
     const [ward, bolt] = rimecaller.skills ?? []
@@ -163,6 +163,116 @@ describe('Frostfall Pass enemies', () => {
       [['frostbound-sentinel', 42], ['rimecaller', 42]].map(([id, enemyLevel]) => {
         const def = enemies[id as string]!
         return { xp: deriveEnemyStats({ level: enemyLevel as number, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: enemyLevel as number, summon: false }
+      }),
+    )
+    const fights = perLevel / xp
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Shiverglass Mere enemies', () => {
+  it('registers the three new enemies', () => {
+    expect(enemies['shiverglass-wisp']).toBe(shiverglassWisp)
+    expect(enemies['mirror-shade']).toBe(mirrorShade)
+    expect(enemies['glass-hierophant']).toBe(glassHierophant)
+  })
+
+  it('gives the Wisp a swarm death burst that can chill and a rimesteel drop', () => {
+    expect(shiverglassWisp).toMatchObject({ archetype: 'swarm', levelMin: 43, levelMax: 47, school: 'magical' })
+    expect(shiverglassWisp.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 1 })
+    const burst = shiverglassWisp.skills?.[0]
+    expect(burst).toMatchObject({ id: 'glass-burst', coefficient: 0.6, school: 'magical', telegraphMs: 1000, trigger: 'death' })
+    expect(burst?.effects[1]).toEqual({ kind: 'applyStatus', statusId: 'chill', baseChance: 0.5 })
+  })
+
+  it('chills the hero from a Wisp that has died', () => {
+    let chilled = 0
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const { state, defs } = open([{ defId: 'shiverglass-wisp', slot: 0, level: 43 }, { defId: 'shiverglass-wisp', slot: 1, level: 43 }], seed)
+      const wisp = actorAt(state, 0)
+      state.hero.hp = 1_000_000
+      state.hero.maxHp = 1_000_000
+      actorAt(state, 1).nextReadyMs = 1_000_000
+      wisp.nextReadyMs = 1_000_000
+      wisp.hp = 1
+      stepUntil(state, defs, () => state.hero.statuses.chill !== null, 20_000)
+      if (state.hero.statuses.chill !== null) chilled += 1
+    }
+    expect(chilled).toBeGreaterThan(0)
+  })
+
+  it('gives the Mirror Shade a Shatter Ray that exposes Resistance', () => {
+    expect(mirrorShade).toMatchObject({ archetype: 'skirmisher', levelMin: 43, levelMax: 47, school: 'magical' })
+    expect(mirrorShade.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 3 })
+    const ray = mirrorShade.skills?.[0]
+    expect(ray).toMatchObject({ id: 'shatter-ray', coefficient: 1.8, school: 'magical', telegraphMs: 2000, cooldownSeconds: 9 })
+    expect(ray?.effects[1]).toEqual({ kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 })
+  })
+
+  it('spawns the Hierophant as a level-46 elite whose heavy hit is a telegraphed, interruptible Shatterstorm', () => {
+    const { state } = open([{ defId: 'glass-hierophant', slot: 0 }])
+    const hierophant = actorAt(state, 0)
+    expect(hierophant.level).toBe(46)
+    expect(hierophant.elite).toBe(true)
+    expect(hierophant.stance).toBeNull()
+    expect(hierophant.maxHp).toBe(glassHierophant.overrides?.maxHp)
+    expect(glassHierophant.overrides).toMatchObject({ consistency: 25, actionTime: 2.2 })
+    expect(glassHierophant.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 12 })
+    const [storm, summon] = glassHierophant.skills ?? []
+    expect(storm).toMatchObject({ id: 'shatterstorm', coefficient: 2.8, school: 'magical', canCrit: false, cooldownSeconds: 7 })
+    expect(storm?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(storm?.telegraphMs).toBeLessThanOrEqual(3000)
+    expect(storm?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(storm?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(storm?.effects.filter((effect) => effect.kind === 'applyStatus' && effect.statusId === 'chill')).toHaveLength(2)
+    expect(summon).toMatchObject({ trigger: 'hp', telegraphMs: 2000 })
+    expect(summon?.effects).toHaveLength(3)
+  })
+
+  it('summons three Wisps when the Hierophant falls below the summon line', () => {
+    const { state, defs } = open([{ defId: 'glass-hierophant', slot: 0 }])
+    const hierophant = actorAt(state, 0)
+    state.hero.hp = 1_000_000
+    state.hero.maxHp = 1_000_000
+    state.hero.nextReadyMs = 1_000_000
+    hierophant.cooldowns['shatterstorm'] = 1_000_000
+    hierophant.nextReadyMs = 10
+    hierophant.hp = hierophant.maxHp * 0.3
+    onEnemyHpChanged(state, hierophant, state.timeMs)
+    stepUntil(state, defs, () => state.enemies.filter((enemy) => enemy.defId === 'shiverglass-wisp').length >= 3, 10_000)
+    const wisps = state.enemies.filter((enemy) => enemy.defId === 'shiverglass-wisp')
+    expect(wisps).toHaveLength(3)
+    expect(wisps.every((wisp) => wisp.summon && wisp.xp === 0 && wisp.level === 46)).toBe(true)
+  })
+
+  it('lays out the encounters, their drops and their gold', () => {
+    expect(wispSwarm.members.map((member) => [member.enemyId, member.level])).toEqual(Array.from({ length: 4 }, () => ['shiverglass-wisp', 43]))
+    expect(mereMixed.members.map((member) => [member.enemyId, member.level])).toEqual([
+      ['mirror-shade', 45],
+      ['rimecaller', 45],
+    ])
+    expect(mereDeep.members.map((member) => [member.enemyId, member.level])).toEqual([
+      ['shiverglass-wisp', 46],
+      ['shiverglass-wisp', 46],
+      ['mirror-shade', 46],
+      ['rimecaller', 46],
+    ])
+    expect(hierophantEncounter.members).toEqual([{ enemyId: 'glass-hierophant', slot: 0, level: 46 }])
+    for (const id of ['wisp-swarm', 'mere-mixed', 'mere-deep', 'glass-hierophant']) expect(encounters[id], id).toBeDefined()
+    expect(toExpeditionEncounter(hierophantEncounter).enemies[0]).toMatchObject({ materialId: 'rimesteel', baseQuantity: 12, gold: 138 })
+  })
+
+  it('pays about 35-45 mere-mixed fights per level at level 46', () => {
+    const level = 46
+    const hero = referenceHeroAtLevel('warrior', level)
+    const perLevel = Math.round(50 * level ** 1.5)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      mereMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
       }),
     )
     const fights = perLevel / xp

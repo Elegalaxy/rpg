@@ -1539,13 +1539,13 @@ const frostBolt: EnemySkillDef = {
   ],
 }
 
-/** Levels 40-44. Support defense is replaced by 0.5x Armor and 1.5x Resistance. Rime Ward shields an ally, then Frost Bolt chills. Drops 3 rimesteel. */
+/** Levels 40-47 (Frostfall Pass and Shiverglass Mere). Support defense is replaced by 0.5x Armor and 1.5x Resistance. Rime Ward shields an ally, then Frost Bolt chills. Drops 3 rimesteel. */
 export const rimecaller: EnemyDef = {
   id: 'rimecaller',
   name: 'Rimecaller',
   level: 40,
   levelMin: 40,
-  levelMax: 44,
+  levelMax: 47,
   archetype: 'support',
   school: 'magical',
   filler: { school: 'magical' },
@@ -1623,6 +1623,127 @@ export const rimefangAlpha: EnemyDef = {
   drop: { materialId: 'rimesteel', baseQuantity: 10 },
 }
 
+const glassBurst: EnemySkillDef = {
+  id: 'glass-burst',
+  name: 'Glass Burst',
+  coefficient: 0.6,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 1000,
+  tag: 'glass-burst',
+  tags: ['fracture-burst', 'magical'],
+  canCrit: false,
+  trigger: 'death',
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 0.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.5 },
+  ],
+}
+
+/** Levels 43-47. Swarm with a magical filler. Glass Burst fires on death and can chill. Drops 1 rimesteel. */
+export const shiverglassWisp: EnemyDef = {
+  id: 'shiverglass-wisp',
+  name: 'Shiverglass Wisp',
+  level: 43,
+  levelMin: 43,
+  levelMax: 47,
+  archetype: 'swarm',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 2.8 },
+  traitIds: [FRACTURE_BURST_TRAIT],
+  skills: [glassBurst],
+  drop: { materialId: 'rimesteel', baseQuantity: 1 },
+}
+
+const shatterRay: EnemySkillDef = {
+  id: 'shatter-ray',
+  name: 'Shatter Ray',
+  coefficient: 1.8,
+  school: 'magical',
+  cooldownSeconds: 9,
+  telegraphMs: 2000,
+  tag: 'shatter-ray',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.8 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
+  ],
+}
+
+/** Levels 43-47. Skirmisher with a magical filler. Shatter Ray is a 2.0 s wind-up that exposes Resistance. Drops 3 rimesteel. */
+export const mirrorShade: EnemyDef = {
+  id: 'mirror-shade',
+  name: 'Mirror Shade',
+  level: 43,
+  levelMin: 43,
+  levelMax: 47,
+  archetype: 'skirmisher',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 2.8 },
+  skills: [shatterRay],
+  drop: { materialId: 'rimesteel', baseQuantity: 3 },
+}
+
+const shatterstorm: EnemySkillDef = {
+  id: 'shatterstorm',
+  name: 'Shatterstorm',
+  coefficient: 2.8,
+  school: 'magical',
+  cooldownSeconds: 7,
+  telegraphMs: 2500,
+  tag: 'shatterstorm',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.05,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+}
+
+const summonShiverglassWisps: EnemySkillDef = {
+  id: 'summon-shiverglass-wisps',
+  name: 'Summon Shiverglass Wisps',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-wisps',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.6,
+  effects: [
+    { kind: 'summon', enemyId: 'shiverglass-wisp', level: 46 },
+    { kind: 'summon', enemyId: 'shiverglass-wisp', level: 46 },
+    { kind: 'summon', enemyId: 'shiverglass-wisp', level: 46 },
+  ],
+}
+
+/**
+ * Level 46 standard elite, the Shiverglass Mere (Step 15.4). Most of its damage is Shatterstorm, a telegraphed heavy hit that
+ * chills twice and can be interrupted by a small hit. At 60% HP it summons 3 level-46 Shiverglass Wisps. No stance. Late enrage.
+ * Drops 12 rimesteel. Numbers in GAME_DESIGN "Step 15.4".
+ */
+export const glassHierophant: EnemyDef = {
+  id: 'glass-hierophant',
+  name: 'Glass Hierophant',
+  level: 46,
+  archetype: 'standard',
+  elite: true,
+  school: 'magical',
+  filler: { school: 'magical', coefficient: 0.7 },
+  overrides: { maxHp: 8000, power: 110, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(130_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [shatterstorm, summonShiverglassWisps],
+  drop: { materialId: 'rimesteel', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -1660,4 +1781,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [frostboundSentinel.id]: frostboundSentinel,
   [rimecaller.id]: rimecaller,
   [rimefangAlpha.id]: rimefangAlpha,
+  [shiverglassWisp.id]: shiverglassWisp,
+  [mirrorShade.id]: mirrorShade,
+  [glassHierophant.id]: glassHierophant,
 }
