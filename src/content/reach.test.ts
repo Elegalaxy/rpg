@@ -84,7 +84,8 @@ describe('Frostfall Pass enemies', () => {
 
   it('defines Rend, a double-chilling interruptible Howl and the Hound summon', () => {
     const [rend, howl, summon] = rimefangAlpha.skills ?? []
-    expect(rend).toMatchObject({ id: 'rimefang-rend', coefficient: 1.2, school: 'physical', cooldownSeconds: 6 })
+    expect(rend).toMatchObject({ id: 'rimefang-rend', coefficient: 1.2, school: 'physical', cooldownSeconds: 6, telegraphMs: 1500 })
+    expect(rend).not.toHaveProperty('interruptMaxHpFraction')
     expect(howl).toMatchObject({ id: 'howl', school: 'magical', telegraphMs: 2000, canCrit: false, cooldownSeconds: 10 })
     expect(howl?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
     expect(howl?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)

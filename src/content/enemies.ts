@@ -1560,6 +1560,7 @@ const rimefangRend: EnemySkillDef = {
   coefficient: 1.2,
   school: 'physical',
   cooldownSeconds: 6,
+  telegraphMs: 1500,
   tag: 'rimefang-rend',
   tags: ['physical', 'attack'],
   canCrit: false,
@@ -1603,7 +1604,7 @@ const summonRimeHounds: EnemySkillDef = {
 }
 
 /**
- * Level 43 standard elite, the Frostfall Pass (Step 15.3). Rend hits hard, Howl is a 2.0 s wind-up that chills twice and can be
+ * Level 43 standard elite, the Frostfall Pass (Step 15.3). Rend is a 1.5 s telegraphed heavy hit (not interruptible), Howl is a 2.0 s wind-up that chills twice and can be
  * interrupted by a small hit (5%). At 40% HP it summons 2 level-43 Rime Hounds. No stance. Late enrage. Drops 10 rimesteel.
  * Numbers in GAME_DESIGN "Second region: The Pale Reach".
  */
@@ -1615,8 +1616,8 @@ export const rimefangAlpha: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical' },
-  overrides: { maxHp: 7400, power: 80, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(105_000),
+  overrides: { maxHp: 8000, power: 130, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(120_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [rimefangRend, howl, summonRimeHounds],
   drop: { materialId: 'rimesteel', baseQuantity: 10 },

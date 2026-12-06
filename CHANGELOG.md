@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Rimefang Alpha's Rend now shows a 1.5 s warning before it lands, and the Alpha hits harder, has more health and enrages later. [15.3]
 - New: Clearing the Frostfall Pass for the first time pays 1,320 gold, 15 rimesteel, a free upgrade and +2 Legacy; the first Rimefang Alpha defeat pays +3 Legacy. [15.3]
 - New: Salvage contracts for rimesteel (5-10 units, paid in bloodstone) once the Pass is open. [15.3]
 - Improved: The Guide now explains the Pale Reach, the Frostfall Pass and rimesteel. [15.3]
