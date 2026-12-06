@@ -13,6 +13,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 - New: Rimesteel, a new top-grade material (craft quality 118-128%, upgrade +7 up to 128%, opens sockets, sells for 14 gold). It drops from the Frostfall Pass enemies once the Pass opens. [15.3]
 - New: Frostfall Pass enemies: Rime Hounds, Frostbound Sentinels, Rimecallers and the elite Rimefang Alpha (Chill, Stun and a Hound summon). Not on the map yet. [15.3]
+- Tech: New `--matrix reach` harness for the Frostfall Pass (tiers, variants and fights). [15.3]
 - Tech: Design record for The Pale Reach, a second region (the Frostfall Pass first). [15.3]
 - Tech: Spellblade harness rows steer to the lowest-Armor enemy and the balance record (three tuning rounds, accepted exceptions) is in the design doc. [15.2]
 

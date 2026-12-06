@@ -21,6 +21,7 @@ import { formatModdedCsv, formatModdedTable, runModdedMatrix, writeModdedCsv } f
 import { formatHollowsTable, runHollowsMatrix } from './hollows.ts'
 import { formatCinderTable, runCinderMatrix } from './cinder.ts'
 import { BARRENS_FIGHT_IDS, BARRENS_MODES, BARRENS_TIER_IDS, formatBarrensTable, runBarrensMatrix } from './barrens.ts'
+import { REACH_FIGHT_IDS, REACH_MODES, REACH_TIER_IDS, formatReachTable, runReachMatrix } from './reach.ts'
 import { CAPSTONE_MODES, CAPSTONE_TIER_IDS, formatCapstoneTable, runCapstoneMatrix } from './capstone.ts'
 import { LATE_IDS, formatLateTable, runLateMatrix } from './late.ts'
 import { UNIQUE_MATRIX_IDS, formatUniquesTable, runUniquesMatrix } from './uniques.ts'
@@ -294,8 +295,8 @@ function printExpedition(args: ParsedArgs): void {
 }
 
 function printMatrix(args: ParsedArgs): void {
-  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races') {
-    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races`)
+  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach') {
+    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach`)
   }
   if (args.seed === undefined) throw new CliError('missing --seed')
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
@@ -397,6 +398,20 @@ function printMatrix(args: ParsedArgs): void {
     })
     const elapsedMs = performance.now() - started
     process.stdout.write(formatRaceTable(rows))
+    printTiming(rows.length * runs, elapsedMs)
+    return
+  }
+  if (args.matrix === 'reach') {
+    console.log(`[sim] matrix reach seed ${seed} runs ${runs}`)
+    const started = performance.now()
+    const rows = runReachMatrix(seed, runs, {
+      ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
+      ...(args.tiers === undefined ? {} : { tiers: parseList('--tiers', args.tiers, REACH_TIER_IDS) }),
+      ...(args.fights === undefined ? {} : { fights: parseList('--fights', args.fights, REACH_FIGHT_IDS) }),
+      ...(args.modes === undefined ? {} : { modes: parseList('--modes', args.modes, REACH_MODES) }),
+    })
+    const elapsedMs = performance.now() - started
+    process.stdout.write(formatReachTable(rows))
     printTiming(rows.length * runs, elapsedMs)
     return
   }
