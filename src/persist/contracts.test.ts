@@ -708,3 +708,32 @@ describe('the zone in a contract label', () => {
     expect(labels[1]).toBe('Patrol: Splintered Road')
   })
 })
+
+describe('Frostfall Pass Salvage', () => {
+  const found = [...newSave().account.discoveries, 'node:withered-grove', 'node:fallen-bastion', 'node:drowned-causeway', 'node:rift-hollows', 'node:cinder-scar', 'node:bloodthorn-barrens', 'node:frostfall-pass']
+  const matriarch = { defeatedEnemyIds: ['rootmaw-stalker', 'echo-knight', 'tidebound-colossus', 'hollowmaw-reaver', 'emberwrought-tyrant', 'briar-matriarch'] }
+  const sovereign = { defeatedEnemyIds: [...matriarch.defeatedEnemyIds, 'sundered-sovereign'] }
+
+  it('offers rimesteel Salvage once the Pass is discovered and the hero beat the Sovereign', () => {
+    expect(boardPool(found, sovereign).salvage.map((entry) => entry.key)).toEqual(['secure:riftglass', 'secure:duskiron', 'secure:cinderite', 'secure:bloodstone', 'secure:rimesteel'])
+    expect(boardPool(found, matriarch).salvage.map((entry) => entry.key)).not.toContain('secure:rimesteel')
+  })
+
+  it('rolls 5 to 10 rimesteel at level 42 paying bloodstone', () => {
+    const seen: ContractDef[] = []
+    for (let seed = 1; seed <= 6000 && seen.length < 12; seed += 1) {
+      const rng = createRng(seed)
+      const offer = rollContract(`r-${seed}`, found, () => nextFloat(rng), [], sovereign)
+      if (offer?.target.kind === 'secure' && offer.target.materialId === 'rimesteel') seen.push(offer)
+    }
+    expect(seen.length).toBeGreaterThan(0)
+    for (const offer of seen) {
+      expect(offer.count).toBeGreaterThanOrEqual(5)
+      expect(offer.count).toBeLessThanOrEqual(10)
+      expect(offer.level).toBe(42)
+      expect(offer.name).toBe('Salvage: Rimesteel')
+      expect(offer.description).toBe(`Salvage: bring home ${offer.count} rimesteel (Frostfall Pass).`)
+      expect(offer.reward.materialId).toBe('bloodstone')
+    }
+  })
+})

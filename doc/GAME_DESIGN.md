@@ -1969,6 +1969,33 @@ Accepted misses, named in advance (recorded, not a stall): the Cleric at 85% or 
 
 Tuning order (screens seed 1 x 50, prepared, rules, at most 9 points each): HP {-10%, 0, +10%} x Power {-8%, 0, +8%} inside the ranges above. Then one-time fallbacks in this order: enrage plus or minus 15 s; the interrupt fraction; the Chill and Stun chances (for (c)); one XP factor for all regulars (for (f)); the summon trigger 40% to 50% (for over-levelled). A miss outside the accepted list after that, or a number outside its range, stops the step: record it here, mark the step blocked, report. Never loosen a band.
 
+**Measured 2026-12-06, Step 15.3 P6 (BLOCKED: the Alpha cannot meet the bands inside the allowed ranges).** Seed 1 x 50 screens, rules mode, six classes (W / A / R / M / C / S = Warrior, Assassin, Ranger, Mage, Cleric, Spellblade), Alpha wins in %. The regular fights, XP and everything else are at the starting numbers.
+
+| Alpha (prepared unless noted) | W | A | R | M | C | S |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prepared, 7,400 HP, Power 80 (starting values) | 100 | 94 | 90 | 98 | 100 | 100 |
+| Arrived (HP lost 56 / 55 / 81 / 55 / 42 / 47) | 100 | 100 | 64 | 100 | 98 | 100 |
+| Over-levelled | 100 | 100 | 100 | 100 | 100 | 100 |
+| Prepared, blind | 100 | 96 | 78 | 96 | 100 | 100 |
+| Prepared, no Emberward | 100 | 100 | 90 | 96 | 100 | 100 |
+| Prepared, no Warming Tonic (record only) | 100 | 100 | 96 | 100 | 100 | 100 |
+
+Grid and fallbacks (prepared, W / A / R / M / C / S):
+
+| HP, Power, enrage, interrupt, summon | Wins |
+| --- | --- |
+| 7,400, 80 (start) | 100 / 94 / 90 / 98 / 100 / 100 |
+| 8,000, 86 (top of both ranges) | 100 / 92 / 70 / 98 / 98 / 100 |
+| 8,000, 86, enrage 90 s, interrupt 8%, summon 50% (hardest of every allowed lever) | 100 / 92 / 62 / 100 / 92 / 98 |
+| 8,000, 86, enrage 90 s, interrupt 8%, summon 40% | 100 / 86 / 68 / 98 / 84 / 100 |
+
+Exploratory, outside the ranges (enrage 90 s, interrupt 8%, summon 50%; not committed): HP 8,000 Power 92 gives 100 / 74 / 48 / 96 / 74 / 94 (median 84); Power 96 gives 100 / 64 / 24 / 98 / 66 / 88 (median 77, Ranger under 30, three classes above 85); Power 100 gives 100 / 50 / 20 / 92 / 60 / 74 (median 67, Ranger 20); HP 9,000 Power 92 gives 92 / 56 / 30 / 84 / 24 / 68 (median 62, Cleric 24); HP 10,000 Power 100 gives 26 / 10 / 8 / 8 / 0 / 8; Power 115 at 10,000 or 12,000 HP gives 0 everywhere.
+
+Gate status at the allowed ranges: (a) fails (median 99 at the start values and 95-99 at the hardest point against 50-75; four to five classes above 85 against at most 2); (b) arrived at most 25 fails for every class (the best is the Ranger at 64), over-levelled passes (all 100); (c) fails (prepared minus no-Emberward is -6 / -6 / 0 / +2 / 0 / 0; Chill barely matters at these numbers and the Warming Tonic row is worth less than the Draught it replaces); (d) the Warrior is 100 both ways and the Ranger +12 (passes for the Ranger only); (e) passes: every regular fight is 100% for every class, and `pass-mixed` and `pass-deep` cost 15-40% HP in 6 of the 12 prepared cells (`pass-deep` W 36, R 17, M 22, C 35, S 37; `pass-mixed` C 26; the Assassin `pass-deep` is 42, outside); (f) passes (the content test: 35-45 fights per level at the starting XP of 2.8); (g) not run (the CLI hero is level 20); (h) not completed (see Guards).
+
+Finding: the same split as the Barrens and the Sovereign. The fight is lost only through the enrage (84 s median for the Warrior against a 105 s start), and the win curve falls off a cliff between Power 100 with 8,000 HP (median 67) and 10,000 HP (everything under 30). The Warrior, Mage and Spellblade stay at 90-100% until the Ranger and the Cleric are already under 30, so no point of the allowed ranges, and no point outside them in the exploration, has a median of 50-75 with every class at least 30 and at most 2 classes above 85. The lever that is allowed (Chill and Stun chances) acts on (c) only. No band was loosened, no range exceeded in code: the Alpha in the code keeps the starting values, the fallbacks tried were enrage 90 s, interrupt 8% and summon 50% (screens only, not committed). Needs a user decision: a class-differentiating lever (for example a Power or HP above the range together with a Chill or Stun that the Warrior and Mage cannot ignore), the plan's accepted-miss list widened, or a different tier set (the tiers are measured at quality 1.26 and 12 nodes and the web is full).
+
+
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 
 ### Events

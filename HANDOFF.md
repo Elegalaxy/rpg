@@ -1,13 +1,14 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code implementer (2026-12-06, Step 15.2 done)
-- **Current Goal:** Step 15.2 "Sixth class: Spellblade" is done and pushed to `origin/main`. Changelog lines are closed under `## 0.31.0 · 2026-12-06 · Spellblade`.
+- **Last Updated By:** Claude Code implementer (2026-12-06, Step 15.3 blocked at P6)
+- **Current Goal:** Step 15.3 "Pale Reach shell and Frostfall Pass" is built and pushed, but the Rimefang Alpha cannot be tuned inside the plan's ranges (stop rule). The step is `blocked`; 0.32.0 is NOT released (changelog lines stay under `## Unreleased`).
 - **Recent Changes & Files Touched:**
-  - Class: `sim/classes/spellblade.ts`, `spellbladeAdjust.ts`, the `ClassModule.followUp` hook (rider as a second strike), `DamageEffect.noCrit`, the `imbue` rule condition; web, skills, heroes, Guide, harness (30 pairs; the 25 legacy pairs keep their seed index), Imbue pips on the combat card.
-  - Final numbers: rider 120% Magical Power, Runic Strike 180%, Arcane Edge 225%, Resonance 20 per weapon hit, Imbue 3 charges (Twin Edge 4), Resonant Guard 5%, reference Str 20 / Vit 22. Reference rows use `lowestArmor` on Runic Strike and Arcane Edge; the harness rows for Frost Brand and Sundering Rune do too.
-  - Docs: GAME_DESIGN "Sixth class: Spellblade (Step 15.2)" has the three tuning rounds, the acceptance table and the exceptions.
-- **Results (rules):** reference pass; capstone 23.3 / 65.3 / 98.3; Reaver prepared 64, Matriarch prepared 30.7 / over 87, Colossus prepared 53.7; combos 30 pairs, 0 errors. Five existing classes' rows byte-identical to 3ed7166 on every matrix, duel and expedition.
-- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (add the heading, never leave it empty). `npm test` rewrites the scenarios snapshot: restore it. Accepted Spellblade exceptions: Tyrant prepared 19 and over-levelled 80, Warden prepared about 76 (above the ceiling 51), uniques G1 +15 (gate +8). No number changes for them.
-- **Risks:** crafted-minus-plain gaps for Tyrant (+43) and Matriarch (+47) are record only; the Spellblade leads at the Warden and Colossus by a wide margin.
-- **Not verified:** nothing outstanding; Guide, live fight and 1280 view were browser-checked.
-- **Exact Next Step:** Region 2, The Pale Reach (plan steps renumbered 15.3 and on); the user picks the design questions.
+  - Docs: GAME_DESIGN "Second region: The Pale Reach" (all numbers, bands, ladder, measured BLOCKED record); IMPLEMENTATION_PLAN steps 15.3-15.7.
+  - Content: rimesteel (grade 7) in every material table; Rime Hound, Frostbound Sentinel, Rimecaller, Rimefang Alpha (`enemies.ts`, `encounters.ts`); node `frostfall-pass`, route `pale-pass`, `regions` table, `Leg.travelOnly` (`world.ts`); salvage, shop price, Guide.
+  - Persist: discovery skips `travelOnly` legs; Sovereign remembered for zone gates (+ save backfill); Alpha in Remembered Paths; Legacy +3 Alpha, +2 first Pass clear.
+  - Harness: `--matrix reach` (`harness/reach.ts`; tiers arrived 40 / prepared 42 / over 46, variants noward and notonic).
+  - UI: region tabs, placeholder cold Reach art, portals, grouped route list (`ui/map/*`), checked at 1280 and 375.
+- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot: restore it. The races test `Human core reproduces...` times out under heavy load (passes alone in 26 s). Mere, Barrow, Throne and Regent are Steps 15.4-15.6, not started. The Alpha keeps the plan's starting numbers (7,400 HP, Power 80, enrage 105 s, interrupt 5%, summon 40%).
+- **Blocked on a user decision:** at the allowed ranges the Alpha prepared win rates are 100 / 94 / 90 / 98 / 100 / 100 (W/A/R/M/C/S, band median 50-75); outside the ranges the curve is a cliff and the Ranger and Cleric fall under 30 while the Warrior and Mage stay near 100. Options: a class-differentiating lever, wider accepted misses, or other tiers. Emberward and the Warming Tonic show no effect (band c).
+- **Not verified:** guards (full set seed 1 x 100 against 2b51adc) were run only if listed in the report; the Reach map with a live marker; rimesteel in a browser crafting flow.
+- **Exact Next Step:** the user picks how to resolve the Alpha (see above); then P6 re-tune, close 0.32.0 and start 15.4.

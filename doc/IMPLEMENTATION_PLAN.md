@@ -1823,7 +1823,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-06: done. The user accepted the Spellblade G1 exception (+15 against +8, no number change). Released as 0.31.0 "Spellblade". Accepted exceptions: Tyrant prepared and over-levelled, Warden prepared overshoot, uniques G1.
 
 ### Step 15.3: The Pale Reach shell and Frostfall Pass
-- Status: `todo`
+- Status: `blocked` (P6: the Alpha cannot meet the bands inside the allowed ranges; the release 0.32.0 is not cut; see GAME_DESIGN "Second region: The Pale Reach")
 - Depends on: 15.2
 - Goal: add the second region's shell (regions table, region tabs, travel-only legs, remembered Sovereign gate) and its first node, the Frostfall Pass with the Rimefang Alpha, release 0.32.0 "The Pale Reach". Rules, numbers, bands, ladder and stop rule in GAME_DESIGN "Second region: The Pale Reach". The planner numbered this 15.2; it is shifted by one because 15.2 became the Spellblade. No save version bump.
 - Parts: P1 docs; P2 rimesteel tables, Pass enemies and encounters (not on the map yet); P3 `--matrix reach` (Pass cells); P4 node, legs (`travelOnly`), route, ids, gate with the remembered Sovereign; P5 region tabs, placeholder art, grouped route list, browser check; P6 tune the Alpha; P7 Legacy, first clear, salvage, Guide, close.
@@ -1832,6 +1832,8 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-06: P1 done (docs).
   - 2026-12-06: P2 done (rimesteel in every material table, Rime Hound, Frostbound Sentinel, Rimecaller, Rimefang Alpha at the plan's starting numbers, five encounters, `content/reach.test.ts`; the Alpha summon trigger starts at 40% because the plan's fallback ladder moves it to 50%). P3 done (`--matrix reach`, 7 fights, tiers arrived 40 / prepared 42 / over 46 with variants `prepared-noward` and `prepared-notonic`).
   - 2026-12-06: P4 done (node, `travelOnly` leg skipped by discovery, route `pale-pass`, expedition id, regions table, Sovereign remembered for zone gates with a save backfill, Alpha on the Remembered Paths list). P5 done and browser-checked at 1280 and 375 wide (region tabs 44 px, grouped route list, placeholder cold art, portals; no horizontal overflow).
+  - 2026-12-06: P6 BLOCKED (stop rule). Seed 1 x 50 prepared at the starting values: W / A / R / M / C / S = 100 / 94 / 90 / 98 / 100 / 100 (median 99, band 50-75). Top of both ranges (8,000 HP, Power 86) 100 / 92 / 70 / 98 / 98 / 100; with enrage 90 s, interrupt 8% and summon 50% 100 / 92 / 62 / 100 / 92 / 98. Outside the ranges the win curve is a cliff: Power 100 gives 100 / 50 / 20 / 92 / 60 / 74, 10,000 HP gives 26 / 10 / 8 / 8 / 0 / 8. Arrived fails (b) for every class, Emberward and the Warming Tonic add nothing (c fails), (e) and (f) pass. No band loosened, the Alpha in code keeps the starting values.
+  - 2026-12-06: P7 content done without the close: Legacy (+3 Alpha, +2 first Pass clear), first-clear row (1,320 g, 15 rimesteel), rimesteel Salvage (level 42), Guide paragraph. The changelog lines stay under `## Unreleased` and 0.32.0 is not cut until the Alpha is decided.
 
 ### Step 15.4: Shiverglass Mere and the Glass Hierophant
 - Status: `todo`

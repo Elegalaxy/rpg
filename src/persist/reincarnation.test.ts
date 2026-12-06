@@ -570,7 +570,7 @@ describe('Briar Matriarch Legacy bonus', () => {
 
   it('pays 2 Legacy for the first clear of the Bloodthorn Barrens, read from the safe-return record', () => {
     const base = veteran()
-    expect(LEGACY_ZONES).toEqual(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens'])
+    expect(LEGACY_ZONES).toEqual(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass'])
     const cleared = { ...base, heroes: base.heroes.map((h) => ({ ...h, firstClearIds: ['bloodthorn-barrens'] })) }
     expect(bonusesDue(hero(cleared)).find((bonus) => bonus.id === 'zone:bloodthorn-barrens')).toMatchObject({ amount: 2, text: 'First clear of the Bloodthorn Barrens' })
     expect(bonusesDue(hero(base)).some((bonus) => bonus.id === 'zone:bloodthorn-barrens')).toBe(false)

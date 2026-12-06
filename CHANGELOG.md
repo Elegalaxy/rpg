@@ -11,6 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: Clearing the Frostfall Pass for the first time pays 1,320 gold, 15 rimesteel, a free upgrade and +2 Legacy; the first Rimefang Alpha defeat pays +3 Legacy. [15.3]
+- New: Salvage contracts for rimesteel (5-10 units, paid in bloodstone) once the Pass is open. [15.3]
+- Improved: The Guide now explains the Pale Reach, the Frostfall Pass and rimesteel. [15.3]
 - New: The Frostfall Pass, the first place of a second region, The Pale Reach. It opens for any hero who has beaten the Sundered Sovereign (even in an earlier life) and appears on the map once the Frontier Breach is cleared. [15.3]
 - Improved: The Sovereign you beat in an earlier life now keeps the Frostfall Pass open in later lives. [15.3]
 - New: Rimesteel, a new top-grade material (craft quality 118-128%, upgrade +7 up to 128%, opens sockets, sells for 14 gold). It drops from the Frostfall Pass enemies once the Pass opens. [15.3]

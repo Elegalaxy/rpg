@@ -6,7 +6,7 @@ import type { ExpeditionState } from '../sim/expedition.ts'
 
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
-import { reincarnate } from './reincarnation.ts'
+import { bonusesDue, reincarnate } from './reincarnation.ts'
 import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS, unionElites } from './remembered.ts'
 import { createHero } from './roster.ts'
 import { assertSaveData, newSave, parseSave, serializeSave, type SaveData } from './save.ts'
@@ -122,5 +122,26 @@ describe('pale-pass route', () => {
     expect(started.opening.at(-1)?.id).toBe('rimefang-alpha')
     expect(started.opening.slice(0, 3).every((encounter) => encounter.enemies.every((enemy) => enemy.materialId === undefined))).toBe(true)
     expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('rimesteel')
+  })
+})
+
+describe('Frostfall Pass Legacy', () => {
+  it('pays +3 once for the first Alpha defeat and +2 for the first Pass clear', () => {
+    const base = heroSave()
+    expect(bonusesDue(hero(base)).some((bonus) => bonus.id.includes('rimefang') || bonus.id === 'zone:frostfall-pass')).toBe(false)
+    const beaten = withHero(base, { defeatedEnemyIds: ['rimefang-alpha'], firstClearIds: ['frostfall-pass'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:rimefang-alpha')).toMatchObject({ amount: 3, text: 'First defeat of the Rimefang Alpha' })
+    expect(due.find((bonus) => bonus.id === 'zone:frostfall-pass')).toMatchObject({ amount: 2, text: 'First clear of the Frostfall Pass' })
+    const claimed = withHero(base, { defeatedEnemyIds: ['rimefang-alpha'], firstClearIds: ['frostfall-pass'], claimedBonuses: ['elite:rimefang-alpha', 'zone:frostfall-pass'] })
+    expect(bonusesDue(hero(claimed))).toEqual([])
+  })
+
+  it('remembers the Alpha across lives', () => {
+    const save = withHero(heroSave(), { defeatedEnemyIds: ['sundered-sovereign', 'rimefang-alpha'], bossLossThisLife: true })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(hero(result.save).rememberedEnemyIds).toEqual(['sundered-sovereign', 'rimefang-alpha'])
+    expect(hero(result.save).claimedBonuses).toEqual(expect.arrayContaining(['elite:rimefang-alpha', 'boss:sundered-sovereign']))
   })
 })

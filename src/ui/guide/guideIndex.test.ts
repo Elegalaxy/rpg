@@ -127,7 +127,7 @@ describe('searchGuide', () => {
     expect(fact('First clear: Splintered Road')).toBe('210 g · 15 scrap · 1 free upgrade')
     expect(fact('First clear: Fracture Gate')).toBe('600 g · 1 free upgrade')
     expect(fact('First clear: The Frontier Breach')).toBe('1200 g · 1 free upgrade')
-    expect(fact('First clear: Frostfall Pass')).toBe('1320 g · 15 rimesteel · 1 free upgrade')
+    expect(fact('First clear: Frostfall Pass')).toBe('1320 g · 15 rimesteel · 1 free upgrade · +2 Legacy')
     expect(topic.facts).toHaveLength(12)
     expect(fact('Safe pouch')).toMatch(/kept on defeat/)
     expect(fact('Echo rank')).toMatch(/Fractured Warden/)
