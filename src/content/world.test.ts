@@ -20,12 +20,12 @@ import {
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the eleven decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'rift-hollows', 'splintered-road', 'withered-grove'])
+  it('has the twelve decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'rift-hollows', 'shiverglass-mere', 'splintered-road', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(11)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(12)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {
@@ -251,7 +251,22 @@ describe('Bloodthorn Barrens', () => {
       ['splintered-road', true],
       ['frontier-breach', false],
     ])
-    expect(legs.filter((leg) => leg.travelOnly === true)).toHaveLength(1)
+    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere'])
+  })
+
+  it('puts the Shiverglass Mere behind the Rimefang Alpha, with no resource and its own route', () => {
+    const mere = nodes['shiverglass-mere']
+    expect(mere).toMatchObject({ kind: 'zone', levels: { min: 43, max: 47 }, eliteEnemyId: 'glass-hierophant', discoveryId: 'node:shiverglass-mere' })
+    expect(mere?.gate?.defeatedEnemyIds).toEqual(['rimefang-alpha'])
+    expect(mere?.encounterIds).toEqual(['wisp-swarm', 'mere-mixed', 'glass-hierophant'])
+    expect(mere?.drawEncounterIds).toEqual(['mere-mixed', 'mere-deep'])
+    expect(mere?.resource).toBeUndefined()
+    expect(routes['shiverglass-mere']?.nodeIds).toEqual([GREYHAVEN_ID, 'splintered-road', 'shiverglass-mere'])
+    expect(legs.filter((leg) => leg.to === 'shiverglass-mere').map((leg) => [leg.from, leg.travelOnly === true])).toEqual([
+      ['splintered-road', true],
+      [FROSTFALL_PASS_NODE, false],
+    ])
+    expect(regionOf('shiverglass-mere')?.name).toBe('The Pale Reach')
   })
 
   it('assigns every node to exactly one region, and the Pass to the Pale Reach', () => {

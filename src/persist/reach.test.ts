@@ -145,3 +145,49 @@ describe('Frostfall Pass Legacy', () => {
     expect(hero(result.save).claimedBonuses).toEqual(expect.arrayContaining(['elite:rimefang-alpha', 'boss:sundered-sovereign']))
   })
 })
+
+describe('Shiverglass Mere', () => {
+  const mere = nodes['shiverglass-mere']!
+
+  it('opens for a hero who has beaten the Alpha, now or in an earlier life', () => {
+    const found = withDiscoveries(heroSave(), ['node:frostfall-pass', 'node:shiverglass-mere'])
+    expect(nodeStatus(mere, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Rimefang Alpha first.' })
+    const beaten = withHero(found, { defeatedEnemyIds: ['rimefang-alpha'] })
+    expect(nodeStatus(mere, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const save = withHero(found, { defeatedEnemyIds: ['sundered-sovereign', 'rimefang-alpha'], bossLossThisLife: true })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(mere, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(canStartRoute(result.save, 'shiverglass-mere').ok).toBe(true)
+  })
+
+  it('is revealed by clearing the Pass, not the Road', () => {
+    const base = heroSave()
+    const road: SaveData = { ...base, expedition: startExpedition(hero(base), 'splintered-road', 1) }
+    victoryFor(road.expedition!, 3)
+    expect(recordProgress(road).account.discoveries).not.toContain('node:shiverglass-mere')
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'pale-pass', 1) }
+    victoryFor(save.expedition!, save.expedition!.opening.length)
+    expect(recordProgress(save).account.discoveries).toContain('node:shiverglass-mere')
+  })
+
+  it('runs Greyhaven, the Road and the Mere with the elite last, and drops rimesteel only at the Mere', () => {
+    expect(fightNodeIds(routes['shiverglass-mere']!).slice(-3)).toEqual(['shiverglass-mere', 'shiverglass-mere', 'shiverglass-mere'])
+    const base = withDiscoveries(heroSave(), ['node:shiverglass-mere'])
+    const info = routeInfo('shiverglass-mere', base)
+    expect(info.levels).toEqual({ min: 1, max: 47 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Shiverglass Wisp', 'Mirror Shade', 'Rimecaller', 'Glass Hierophant']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['rimefang-alpha'] })), 'shiverglass-mere', 1)
+    expect(started.opening.at(-1)?.id).toBe('glass-hierophant')
+    expect(started.opening.slice(0, 3).every((encounter) => encounter.enemies.every((enemy) => enemy.materialId === undefined))).toBe(true)
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('rimesteel')
+  })
+
+  it('pays +3 once for the first Hierophant defeat, +2 for the first Mere clear, and remembers the Hierophant', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['glass-hierophant'], firstClearIds: ['shiverglass-mere'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:glass-hierophant')).toMatchObject({ amount: 3, text: 'First defeat of the Glass Hierophant' })
+    expect(due.find((bonus) => bonus.id === 'zone:shiverglass-mere')).toMatchObject({ amount: 2, text: 'First clear of the Shiverglass Mere' })
+    expect(ELITE_ENEMY_IDS).toContain('glass-hierophant')
+  })
+})

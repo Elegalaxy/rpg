@@ -67,6 +67,6 @@ describe('map layout', () => {
     expect(placeOf(layout, 'splintered-road')).toEqual(placeOf(layout, 'greyhaven'))
     expect(layout.portals['splintered-road']?.label).toBe('From Greyhaven')
     const drawn = legs.filter((leg) => leg.travelOnly !== true && placeOf(layout, leg.from) !== undefined && placeOf(layout, leg.to) !== undefined && placeOf(layout, leg.from) !== placeOf(layout, leg.to))
-    expect(drawn.map((leg) => `${leg.from}-${leg.to}`)).toEqual(['frontier-breach-frostfall-pass'])
+    expect(drawn.map((leg) => `${leg.from}-${leg.to}`)).toEqual(['frontier-breach-frostfall-pass', 'frostfall-pass-shiverglass-mere'])
   })
 })

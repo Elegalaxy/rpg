@@ -9,6 +9,7 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'emberwrought-tyrant',
   'briar-matriarch',
   'rimefang-alpha',
+  'glass-hierophant',
 ]
 
 /**

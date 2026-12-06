@@ -77,6 +77,7 @@ export const CINDER_SCAR_NODE = 'cinder-scar'
 export const BLOODTHORN_BARRENS_NODE = 'bloodthorn-barrens'
 export const FRONTIER_BREACH_NODE = 'frontier-breach'
 export const FROSTFALL_PASS_NODE = 'frostfall-pass'
+export const SHIVERGLASS_MERE_NODE = 'shiverglass-mere'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -178,6 +179,17 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['sundered-sovereign'] },
     discoveryId: 'node:frostfall-pass',
   },
+  [SHIVERGLASS_MERE_NODE]: {
+    id: SHIVERGLASS_MERE_NODE,
+    name: 'Shiverglass Mere',
+    kind: 'zone',
+    levels: { min: 43, max: 47 },
+    encounterIds: ['wisp-swarm', 'mere-mixed', 'glass-hierophant'],
+    drawEncounterIds: ['mere-mixed', 'mere-deep'],
+    eliteEnemyId: 'glass-hierophant',
+    gate: { defeatedEnemyIds: ['rimefang-alpha'] },
+    discoveryId: 'node:shiverglass-mere',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -214,6 +226,9 @@ export const legs: readonly Leg[] = [
   // The Pale Reach (Step 15.3). The Road legs are walkable only: a Reach node is found by clearing the Breach, not the Road.
   { from: SPLINTERED_ROAD_NODE, to: FROSTFALL_PASS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: FRONTIER_BREACH_NODE, to: FROSTFALL_PASS_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 15.4: the Mere is walked from the Road and found by clearing the Pass.
+  { from: SPLINTERED_ROAD_NODE, to: SHIVERGLASS_MERE_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: FROSTFALL_PASS_NODE, to: SHIVERGLASS_MERE_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -273,6 +288,11 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Frostfall Pass',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, FROSTFALL_PASS_NODE],
   },
+  'shiverglass-mere': {
+    id: 'shiverglass-mere',
+    name: 'Road to the Shiverglass Mere',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, SHIVERGLASS_MERE_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -296,7 +316,7 @@ export const regions: readonly Region[] = [
       FRONTIER_BREACH_NODE,
     ],
   },
-  { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE] },
+  { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

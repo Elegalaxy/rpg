@@ -43,6 +43,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     artClass: 'map-art--reach',
     positions: {
       'frostfall-pass': { x: 270, y: 160 },
+      'shiverglass-mere': { x: 430, y: 90 },
     },
     labelAbove: new Set<string>(),
     portals: {
