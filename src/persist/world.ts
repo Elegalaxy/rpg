@@ -8,7 +8,10 @@ import {
   gateBlock,
   legs,
   nodes,
+  regionOf,
+  regions,
   routes,
+  type Region,
   type Route,
   type WorldNode,
 } from '../content/world.ts'
@@ -56,6 +59,19 @@ export function nodeStatus(node: WorldNode, save: SaveData, hero: SavedHero | nu
   }
   if (node.kind === 'town') return { state: 'cleared', reason: null }
   return { state: 'discovered', reason: null }
+}
+
+/**
+ * The map regions this account can see (Step 15.3): the first region always, any other once one of its nodes has been
+ * discovered. The Pale Reach tab and its routes stay hidden until the Frostfall Pass is found.
+ */
+export function visibleRegions(save: SaveData): Region[] {
+  return regions.filter((region, index) => index === 0 || region.nodeIds.some((id) => nodes[id] !== undefined && save.account.discoveries.includes(nodes[id].discoveryId)))
+}
+
+/** The region a route belongs to: the region of its last node (a Reach route starts on the Frontier's Road). */
+export function routeRegion(route: Route): Region | undefined {
+  return regionOf(route.nodeIds[route.nodeIds.length - 1] ?? '')
 }
 
 export type RouteInfo = {
@@ -283,7 +299,7 @@ export function recordProgress(save: SaveData): SaveData {
     if (indices.every((index) => won.has(index))) {
       cleared = add(cleared, node.id)
       for (const leg of legs) {
-        if (leg.from !== node.id) continue
+        if (leg.from !== node.id || leg.travelOnly === true) continue
         const next = nodes[leg.to]
         if (next !== undefined) discoveries = add(discoveries, next.discoveryId)
       }

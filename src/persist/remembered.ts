@@ -8,22 +8,41 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'hollowmaw-reaver',
   'emberwrought-tyrant',
   'briar-matriarch',
+  'rimefang-alpha',
 ]
 
+/**
+ * Bosses a zone gate also remembers (Step 15.3, GAME_DESIGN "Second region: The Pale Reach"): the Sundered Sovereign, the gate of
+ * the Frostfall Pass. Fracture gates (the Breach, the Throne) still read this life only. Their claim ids start with `boss:`.
+ */
+export const REMEMBERED_BOSS_IDS: readonly string[] = ['sundered-sovereign']
+
 const ELITE_BONUS_PREFIX = 'elite:'
+const BOSS_BONUS_PREFIX = 'boss:'
 
 /** The elite ids an earlier life's `claimedBonuses` record, for a save from before `rememberedEnemyIds`. */
 export function elitesFromClaimed(claimedBonuses: readonly string[]): string[] {
+  return [
+    ...claimedBonuses
+      .filter((id) => id.startsWith(ELITE_BONUS_PREFIX))
+      .map((id) => id.slice(ELITE_BONUS_PREFIX.length))
+      .filter((id) => ELITE_ENEMY_IDS.includes(id)),
+    ...bossesFromClaimed(claimedBonuses),
+  ]
+}
+
+/** The remembered bosses an earlier life's `claimedBonuses` record (`boss:sundered-sovereign`). */
+export function bossesFromClaimed(claimedBonuses: readonly string[]): string[] {
   return claimedBonuses
-    .filter((id) => id.startsWith(ELITE_BONUS_PREFIX))
-    .map((id) => id.slice(ELITE_BONUS_PREFIX.length))
-    .filter((id) => ELITE_ENEMY_IDS.includes(id))
+    .filter((id) => id.startsWith(BOSS_BONUS_PREFIX))
+    .map((id) => id.slice(BOSS_BONUS_PREFIX.length))
+    .filter((id) => REMEMBERED_BOSS_IDS.includes(id))
 }
 
 /** `remembered` plus the elites in `defeated`, without repeats. */
 export function unionElites(remembered: readonly string[] | undefined, defeated: readonly string[]): string[] {
   const result = [...(remembered ?? [])]
-  for (const id of defeated) if (ELITE_ENEMY_IDS.includes(id) && !result.includes(id)) result.push(id)
+  for (const id of defeated) if ((ELITE_ENEMY_IDS.includes(id) || REMEMBERED_BOSS_IDS.includes(id)) && !result.includes(id)) result.push(id)
   return result
 }
 

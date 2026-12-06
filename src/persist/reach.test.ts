@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest'
+
+import { nodes, routes } from '../content/world.ts'
+import { SOVEREIGN_BONUS } from './reincarnation.ts'
+import type { ExpeditionState } from '../sim/expedition.ts'
+
+import { selectedHero } from './character.ts'
+import { startExpedition } from './expeditionSetup.ts'
+import { reincarnate } from './reincarnation.ts'
+import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS, unionElites } from './remembered.ts'
+import { createHero } from './roster.ts'
+import { assertSaveData, newSave, parseSave, serializeSave, type SaveData } from './save.ts'
+import { canStartRoute, fightNodeIds, nodeStatus, recordProgress, routeInfo } from './world.ts'
+
+function heroSave(): SaveData {
+  const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+  if (!made.ok) throw new Error(made.reason)
+  return made.save
+}
+
+function hero(save: SaveData) {
+  const found = selectedHero(save)
+  if (found === null) throw new Error('no hero')
+  return found
+}
+
+function withHero(save: SaveData, patch: Partial<ReturnType<typeof hero>>): SaveData {
+  return { ...save, heroes: save.heroes.map((entry, index) => (index === 0 ? { ...entry, ...patch } : entry)) }
+}
+
+function withDiscoveries(save: SaveData, ids: string[]): SaveData {
+  return { ...save, account: { ...save.account, discoveries: [...save.account.discoveries, ...ids] } }
+}
+
+function victoryFor(expedition: ExpeditionState, count: number): void {
+  expedition.history = expedition.opening.slice(0, count).map((encounter, index) => ({
+    index,
+    encounterId: encounter.id,
+    seed: index,
+    outcome: 'victory' as const,
+    durationMs: 1000,
+  }))
+}
+
+const pass = nodes['frostfall-pass']!
+
+describe('Frostfall Pass gate', () => {
+  it('is hidden until discovered, then open only for a hero who has beaten the Sovereign', () => {
+    const base = heroSave()
+    expect(nodeStatus(pass, base, hero(base))).toEqual({ state: 'locked', reason: 'Not discovered yet.' })
+    const found = withDiscoveries(base, ['node:frostfall-pass'])
+    expect(nodeStatus(pass, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Sundered Sovereign first.' })
+    const beaten = withHero(found, { defeatedEnemyIds: ['sundered-sovereign'] })
+    expect(nodeStatus(pass, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+  })
+
+  it('stays open in life 2 by memory of the Sovereign, while the Breach (a fracture gate) does not', () => {
+    const save = withDiscoveries(withHero(heroSave(), { defeatedEnemyIds: ['sundered-sovereign'], bossLossThisLife: true }), ['node:frostfall-pass', 'node:frontier-breach'])
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    const next = result.save
+    expect(hero(next).defeatedEnemyIds).toEqual([])
+    expect(hero(next).rememberedEnemyIds).toEqual(['sundered-sovereign'])
+    expect(nodeStatus(pass, next, hero(next))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(nodeStatus(nodes['frontier-breach']!, next, hero(next)).state).toBe('locked')
+    expect(canStartRoute(next, 'pale-pass').ok).toBe(true)
+  })
+
+  it('remembers the Sovereign and the Alpha in the lists', () => {
+    expect(REMEMBERED_BOSS_IDS).toEqual(['sundered-sovereign'])
+    expect(ELITE_ENEMY_IDS).toContain('rimefang-alpha')
+    expect(unionElites(undefined, ['sundered-sovereign', 'fractured-warden', 'rimefang-alpha'])).toEqual(['sundered-sovereign', 'rimefang-alpha'])
+  })
+
+  it('backfills the Sovereign from an earlier life for a save that already has a remembered list', () => {
+    const old = withHero(heroSave(), { lives: 1, claimedBonuses: ['elite:rootmaw-stalker', 'boss:sundered-sovereign'], rememberedEnemyIds: ['rootmaw-stalker'] })
+    const parsed = parseSave(serializeSave(old))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(hero(parsed.data).rememberedEnemyIds).toEqual(['rootmaw-stalker', 'sundered-sovereign'])
+    expect(() => assertSaveData(parsed.data)).not.toThrow()
+    const fresh = withHero(heroSave(), { lives: 0, claimedBonuses: [], rememberedEnemyIds: ['rootmaw-stalker'] })
+    const again = parseSave(serializeSave(fresh))
+    expect(again.ok && hero(again.data).rememberedEnemyIds).toEqual(['rootmaw-stalker'])
+    expect(SOVEREIGN_BONUS).toBe(30)
+  })
+})
+
+describe('travel-only legs', () => {
+  it('clearing the Road does not reveal the Pass', () => {
+    const base = heroSave()
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'splintered-road', 1) }
+    victoryFor(save.expedition!, 3)
+    const next = recordProgress(save)
+    expect(hero(next).clearedNodeIds).toEqual(['splintered-road'])
+    expect(next.account.discoveries).not.toContain('node:frostfall-pass')
+    expect(next.account.discoveries).toContain('node:withered-grove')
+  })
+
+  it('clearing the Frontier Breach reveals the Pass', () => {
+    const base = heroSave()
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'frontier-breach', 1) }
+    victoryFor(save.expedition!, save.expedition!.opening.length)
+    const next = recordProgress(save)
+    expect(hero(next).defeatedEnemyIds).toContain('sundered-sovereign')
+    expect(next.account.discoveries).toContain('node:frostfall-pass')
+  })
+})
+
+describe('pale-pass route', () => {
+  it('runs Greyhaven, the Road and the Pass with the Pass elite last, and drops only at the Pass', () => {
+    const route = routes['pale-pass']!
+    expect(route.nodeIds).toEqual(['greyhaven', 'splintered-road', 'frostfall-pass'])
+    const fights = fightNodeIds(route)
+    expect(fights.slice(-4)).toEqual(['frostfall-pass', 'frostfall-pass', 'frostfall-pass', 'frostfall-pass'])
+    const base = withDiscoveries(heroSave(), ['node:frostfall-pass'])
+    const info = routeInfo('pale-pass', base)
+    expect(info.levels).toEqual({ min: 1, max: 44 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Rime Hound', 'Frostbound Sentinel', 'Rimecaller', 'Rimefang Alpha']))
+    expect(info.resources).toContainEqual({ name: 'Rime Vein', materialId: 'rimesteel', quantity: 3 })
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['sundered-sovereign'] })), 'pale-pass', 1)
+    expect(started.opening.at(-1)?.id).toBe('rimefang-alpha')
+    expect(started.opening.slice(0, 3).every((encounter) => encounter.enemies.every((enemy) => enemy.materialId === undefined))).toBe(true)
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('rimesteel')
+  })
+})

@@ -10,7 +10,7 @@ import { EQUIPMENT_SLOT_IDS, ITEM_MODIFIERS, MAX_ITEM_MODIFIERS, MODIFIER_RANK_M
 import { SUPPLY_STACK_LIMIT, assertExpedition, type ExpeditionState } from '../sim/expedition.ts'
 import { MAX_LOADOUT_SLOTS, assertProgress, type HeroProgress } from '../sim/progression.ts'
 import { isPackId, overStacked, packSlots, type PackId } from './pack.ts'
-import { elitesFromClaimed } from './remembered.ts'
+import { bossesFromClaimed, elitesFromClaimed } from './remembered.ts'
 import { MAX_PAST_SETUPS, loadoutSlots } from './skillSlots.ts'
 import { parseRuleStacks } from '../sim/automation.ts'
 import type { PriorityRow, RuleStack } from '../sim/types.ts'
@@ -780,6 +780,12 @@ function fillWorldFields(parsed: unknown): void {
     if (isRecord(hero.purchases) && hero.purchases.headStart === undefined) hero.purchases.headStart = 0
     if (hero.rememberedEnemyIds === undefined && typeof hero.lives === 'number' && hero.lives > 0 && Array.isArray(hero.claimedBonuses)) {
       hero.rememberedEnemyIds = elitesFromClaimed(hero.claimedBonuses.filter((id): id is string => typeof id === 'string'))
+    }
+    // The Sovereign joined the remembered list in Step 15.3: a hero who claimed it in an earlier life remembers it.
+    if (Array.isArray(hero.rememberedEnemyIds) && typeof hero.lives === 'number' && hero.lives > 0 && Array.isArray(hero.claimedBonuses)) {
+      for (const id of bossesFromClaimed(hero.claimedBonuses.filter((entry): entry is string => typeof entry === 'string'))) {
+        if (!hero.rememberedEnemyIds.includes(id)) hero.rememberedEnemyIds.push(id)
+      }
     }
     if (hero.echoRank === undefined) hero.echoRank = 0
     if (hero.fightRank === undefined) hero.fightRank = 0

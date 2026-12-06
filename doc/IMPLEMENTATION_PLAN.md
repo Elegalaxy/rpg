@@ -1830,6 +1830,8 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test, build pass; guards byte-identical to 2b51adc; the Reach tab is hidden until discovery; the Sovereign gate is remembered in life 2.
 - Progress:
   - 2026-12-06: P1 done (docs).
+  - 2026-12-06: P2 done (rimesteel in every material table, Rime Hound, Frostbound Sentinel, Rimecaller, Rimefang Alpha at the plan's starting numbers, five encounters, `content/reach.test.ts`; the Alpha summon trigger starts at 40% because the plan's fallback ladder moves it to 50%). P3 done (`--matrix reach`, 7 fights, tiers arrived 40 / prepared 42 / over 46 with variants `prepared-noward` and `prepared-notonic`).
+  - 2026-12-06: P4 done (node, `travelOnly` leg skipped by discovery, route `pale-pass`, expedition id, regions table, Sovereign remembered for zone gates with a save backfill, Alpha on the Remembered Paths list). P5 done and browser-checked at 1280 and 375 wide (region tabs 44 px, grouped route list, placeholder cold art, portals; no horizontal overflow).
 
 ### Step 15.4: Shiverglass Mere and the Glass Hierophant
 - Status: `todo`

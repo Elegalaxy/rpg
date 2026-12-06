@@ -45,6 +45,15 @@ export type Leg = {
   from: string
   to: string
   travelMs: number
+  /** Walkable by routes but never drawn on the map and never a discovery link (Road to Reach legs, Step 15.3). */
+  travelOnly?: boolean
+}
+
+/** A map region: a named set of nodes with its own painted map (Step 15.3). */
+export type Region = {
+  id: string
+  name: string
+  nodeIds: readonly string[]
 }
 
 export type Route = {
@@ -67,6 +76,7 @@ export const RIFT_HOLLOWS_NODE = 'rift-hollows'
 export const CINDER_SCAR_NODE = 'cinder-scar'
 export const BLOODTHORN_BARRENS_NODE = 'bloodthorn-barrens'
 export const FRONTIER_BREACH_NODE = 'frontier-breach'
+export const FROSTFALL_PASS_NODE = 'frostfall-pass'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -156,6 +166,18 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['emberwrought-tyrant'] },
     discoveryId: 'node:bloodthorn-barrens',
   },
+  [FROSTFALL_PASS_NODE]: {
+    id: FROSTFALL_PASS_NODE,
+    name: 'Frostfall Pass',
+    kind: 'zone',
+    levels: { min: 40, max: 44 },
+    encounterIds: ['hound-pair', 'sentinel', 'pass-mixed', 'rimefang-alpha'],
+    drawEncounterIds: ['pass-mixed', 'pass-deep', 'hound-pair'],
+    resource: { id: 'rime-vein', name: 'Rime Vein', materialId: 'rimesteel', quantity: 3 },
+    eliteEnemyId: 'rimefang-alpha',
+    gate: { defeatedEnemyIds: ['sundered-sovereign'] },
+    discoveryId: 'node:frostfall-pass',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -189,6 +211,9 @@ export const legs: readonly Leg[] = [
   { from: SPLINTERED_ROAD_NODE, to: CINDER_SCAR_NODE, travelMs: LEG_TRAVEL_MS },
   { from: SPLINTERED_ROAD_NODE, to: BLOODTHORN_BARRENS_NODE, travelMs: LEG_TRAVEL_MS },
   { from: BLOODTHORN_BARRENS_NODE, to: FRONTIER_BREACH_NODE, travelMs: LEG_TRAVEL_MS },
+  // The Pale Reach (Step 15.3). The Road legs are walkable only: a Reach node is found by clearing the Breach, not the Road.
+  { from: SPLINTERED_ROAD_NODE, to: FROSTFALL_PASS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: FRONTIER_BREACH_NODE, to: FROSTFALL_PASS_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -243,6 +268,40 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Frontier Breach',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, BLOODTHORN_BARRENS_NODE, FRONTIER_BREACH_NODE],
   },
+  'pale-pass': {
+    id: 'pale-pass',
+    name: 'Road to the Frostfall Pass',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, FROSTFALL_PASS_NODE],
+  },
+}
+
+export const FRONTIER_REGION_ID = 'fractured-frontier'
+export const PALE_REACH_REGION_ID = 'pale-reach'
+
+/** The map regions in display order. Every node except Greyhaven and the Road (the Reach's portal) belongs to one. */
+export const regions: readonly Region[] = [
+  {
+    id: FRONTIER_REGION_ID,
+    name: 'Fractured Frontier',
+    nodeIds: [
+      GREYHAVEN_ID,
+      SPLINTERED_ROAD_NODE,
+      WITHERED_GROVE_NODE,
+      FALLEN_BASTION_NODE,
+      FRACTURE_GATE_NODE,
+      DROWNED_CAUSEWAY_NODE,
+      RIFT_HOLLOWS_NODE,
+      CINDER_SCAR_NODE,
+      BLOODTHORN_BARRENS_NODE,
+      FRONTIER_BREACH_NODE,
+    ],
+  },
+  { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE] },
+]
+
+/** The region a node belongs to, or undefined for an unknown id. */
+export function regionOf(nodeId: string): Region | undefined {
+  return regions.find((region) => region.nodeIds.includes(nodeId))
 }
 
 /** What a hero's record says about the Gate. Personal to the hero. */

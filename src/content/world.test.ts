@@ -8,21 +8,24 @@ import {
   FRACTURE_GATE_NODE,
   GREYHAVEN_ID,
   LEG_TRAVEL_MS,
+  FROSTFALL_PASS_NODE,
   bossRevealed,
   gateBlock,
   legs,
   nodes,
+  regionOf,
+  regions,
   routeEncounterIds,
   routes,
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the nine decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'greyhaven', 'rift-hollows', 'splintered-road', 'withered-grove'])
+  it('has the eleven decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'rift-hollows', 'splintered-road', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(10)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(11)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {
@@ -43,9 +46,9 @@ describe('Fractured Frontier content', () => {
     for (const node of Object.values(nodes)) {
       if (node.resource === undefined) continue
       expect(dropped.has(node.resource.materialId), node.resource.id).toBe(true)
-      expect(node.resource.quantity).toBe(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens'].includes(node.id) ? 3 : 4)
+      expect(node.resource.quantity).toBe(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass'].includes(node.id) ? 3 : 4)
     }
-    expect(Object.values(nodes).filter((node) => node.resource !== undefined)).toHaveLength(7)
+    expect(Object.values(nodes).filter((node) => node.resource !== undefined)).toHaveLength(8)
   })
 
   it('walks each route over real legs, and matches the expedition ids', () => {
@@ -234,5 +237,29 @@ describe('Bloodthorn Barrens', () => {
     expect(gateBlock(node, { defeatedEnemyIds: [] })).toBe('Defeat Emberwrought Tyrant first.')
     expect(gateBlock(node, { defeatedEnemyIds: ['hollowmaw-reaver'] })).toBe('Defeat Emberwrought Tyrant first.')
     expect(gateBlock(node, { defeatedEnemyIds: ['emberwrought-tyrant'] })).toBeNull()
+  })
+
+  it('puts the Frostfall Pass in the Pale Reach behind the Sovereign, with travel-only Road legs', () => {
+    const pass = nodes[FROSTFALL_PASS_NODE]
+    expect(pass).toMatchObject({ kind: 'zone', levels: { min: 40, max: 44 }, eliteEnemyId: 'rimefang-alpha', discoveryId: 'node:frostfall-pass' })
+    expect(pass?.gate?.defeatedEnemyIds).toEqual(['sundered-sovereign'])
+    expect(pass?.encounterIds).toEqual(['hound-pair', 'sentinel', 'pass-mixed', 'rimefang-alpha'])
+    expect(pass?.drawEncounterIds).toEqual(['pass-mixed', 'pass-deep', 'hound-pair'])
+    expect(pass?.resource).toEqual({ id: 'rime-vein', name: 'Rime Vein', materialId: 'rimesteel', quantity: 3 })
+    expect(routes['pale-pass']?.nodeIds).toEqual([GREYHAVEN_ID, 'splintered-road', FROSTFALL_PASS_NODE])
+    expect(legs.filter((leg) => leg.to === FROSTFALL_PASS_NODE).map((leg) => [leg.from, leg.travelOnly === true])).toEqual([
+      ['splintered-road', true],
+      ['frontier-breach', false],
+    ])
+    expect(legs.filter((leg) => leg.travelOnly === true)).toHaveLength(1)
+  })
+
+  it('assigns every node to exactly one region, and the Pass to the Pale Reach', () => {
+    expect(regions.map((region) => region.id)).toEqual(['fractured-frontier', 'pale-reach'])
+    const assigned = regions.flatMap((region) => region.nodeIds)
+    expect([...assigned].sort()).toEqual(Object.keys(nodes).sort())
+    expect(regionOf(FROSTFALL_PASS_NODE)?.name).toBe('The Pale Reach')
+    expect(regionOf('splintered-road')?.name).toBe('Fractured Frontier')
+    expect(regionOf('nowhere')).toBeUndefined()
   })
 })
