@@ -317,6 +317,51 @@ export const sovereignEncounter: EncounterDef = {
   members: [{ enemyId: 'sundered-sovereign', slot: 0, level: 40 }],
 }
 
+/** Two level-40 Rime Hounds. */
+export const houndPair: EncounterDef = {
+  id: 'hound-pair',
+  name: 'Rime Hound Pair',
+  members: [
+    { enemyId: 'rime-hound', slot: 0, level: 40 },
+    { enemyId: 'rime-hound', slot: 1, level: 40 },
+  ],
+}
+
+/** One level-41 Frostbound Sentinel. */
+export const sentinelEncounter: EncounterDef = {
+  id: 'sentinel',
+  name: 'Frostbound Sentinel',
+  members: [{ enemyId: 'frostbound-sentinel', slot: 0, level: 41 }],
+}
+
+/** Level-42 Frostbound Sentinel and Rimecaller. */
+export const passMixed: EncounterDef = {
+  id: 'pass-mixed',
+  name: 'Frostfall Pass Mixed',
+  members: [
+    { enemyId: 'frostbound-sentinel', slot: 0, level: 42 },
+    { enemyId: 'rimecaller', slot: 1, level: 42 },
+  ],
+}
+
+/** Level-43 Rime Hound, Frostbound Sentinel and Rimecaller. */
+export const passDeep: EncounterDef = {
+  id: 'pass-deep',
+  name: 'Frostfall Pass Deep',
+  members: [
+    { enemyId: 'rime-hound', slot: 0, level: 43 },
+    { enemyId: 'frostbound-sentinel', slot: 1, level: 43 },
+    { enemyId: 'rimecaller', slot: 2, level: 43 },
+  ],
+}
+
+/** The Frostfall Pass elite, level 43. */
+export const alphaEncounter: EncounterDef = {
+  id: 'rimefang-alpha',
+  name: 'Rimefang Alpha',
+  members: [{ enemyId: 'rimefang-alpha', slot: 0, level: 43 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -350,6 +395,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [barrensDeep.id]: barrensDeep,
   [matriarchEncounter.id]: matriarchEncounter,
   [sovereignEncounter.id]: sovereignEncounter,
+  [houndPair.id]: houndPair,
+  [sentinelEncounter.id]: sentinelEncounter,
+  [passMixed.id]: passMixed,
+  [passDeep.id]: passDeep,
+  [alphaEncounter.id]: alphaEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

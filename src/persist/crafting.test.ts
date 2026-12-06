@@ -498,7 +498,7 @@ describe('riftglass', () => {
     expect(qualityRange('riftglass', 5)?.low).toBeCloseTo(1.07, 10)
     expect(qualityRange('riftglass', 10)?.low).toBeCloseTo(1.12, 10)
     expect(qualityRange('riftglass', 10)?.high).toBe(1.12)
-    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone'])
+    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel'])
   })
 
   it('adds 3 upgrade points up to 112%, while other materials keep 110% and never lower quality', () => {
@@ -513,7 +513,7 @@ describe('riftglass', () => {
   })
 
   it('lists every material in the pick-a-material message, from the table', () => {
-    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, or bloodstone.')
+    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, or rimesteel.')
     const save = stocked()
     expect(craftCheck(save, hero(save), { ...bow, materialId: 'iron' })).toBe(pickMaterialText())
     expect(upgradeCheckText(save)).toBe(pickMaterialText())
@@ -660,12 +660,43 @@ describe('bloodstone', () => {
 
   it('opens sockets and names every rare material in the reason', () => {
     expect(SOCKET_MATERIALS).toContain('bloodstone')
-    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite or bloodstone')
+    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone or rimesteel')
   })
 
   it('a hero with none sees it as 0 and cannot craft', () => {
     const none = updatePurse(stocked(), { materials: { shard: 20 } })
     expect(craftCheck(none, hero(none), { ...bow, materialId: 'bloodstone' })).toBe('That needs 6 bloodstone. You have 0.')
+  })
+})
+
+describe('rimesteel', () => {
+  it('is the best craft material: 118% to 128%, rank raises the minimum up to the maximum', () => {
+    expect(qualityRange('rimesteel', 0)).toEqual({ low: 1.18, high: 1.28 })
+    expect(qualityRange('rimesteel', 5)?.low).toBeCloseTo(1.23, 10)
+    expect(qualityRange('rimesteel', 10)?.low).toBeCloseTo(1.28, 10)
+    expect(qualityRange('rimesteel', 10)?.high).toBe(1.28)
+  })
+
+  it('adds 7 upgrade points up to 128%, and costs 3 like most materials', () => {
+    expect(UPGRADE_QUALITY_POINTS.rimesteel).toBe(7)
+    expect(upgradedQuality(1, 'rimesteel')).toBeCloseTo(1.07)
+    expect(upgradedQuality(1.24, 'rimesteel')).toBe(1.28)
+    expect(upgradedQuality(1.28, 'rimesteel')).toBe(1.28)
+    expect(upgradedQuality(1.29, 'rimesteel')).toBe(1.29)
+    expect(upgradeCapFor('rimesteel')).toBe(1.28)
+    expect(upgradeMaterialCost('rimesteel')).toBe(3)
+  })
+
+  it('binds temper 5, never 7, and opens sockets', () => {
+    expect(materialTemper('rimesteel')).toBe(5)
+    expect(temperGrade('keen', 'rimesteel')).toBe(5)
+    expect(temperGrade('hauler', 'rimesteel')).toBe(0)
+    expect(SOCKET_MATERIALS).toContain('rimesteel')
+    const save = updatePurse(stocked(1), { materials: { rimesteel: 6 } })
+    const done = finish(ok(queueCraft(save, 'hero-1', { ...bow, baseId: 'weapon-one-handed', itemLevel: 1, materialId: 'rimesteel', modifierId: 'keen' })))
+    expect(purseOf(done).archive.at(-1)?.modifierTempers).toEqual([5])
+    expect(purseOf(done).archive.at(-1)?.quality).toBeGreaterThanOrEqual(1.18)
+    expect(purseOf(done).archive.at(-1)?.quality).toBeLessThanOrEqual(1.28)
   })
 })
 

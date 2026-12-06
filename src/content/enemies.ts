@@ -1447,6 +1447,181 @@ export const sunderedSovereign: EnemyDef = {
   drop: { materialId: 'bloodstone', baseQuantity: 12 },
 }
 
+const frostbite: EnemySkillDef = {
+  id: 'frostbite',
+  name: 'Frostbite',
+  coefficient: 0.9,
+  school: 'physical',
+  cooldownSeconds: 4,
+  tag: 'frostbite',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 0.9 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.5 },
+  ],
+}
+
+/** Levels 40-44. Skirmisher, in pairs, with the pack hunter trait. Frostbite chills. Drops 2 rimesteel. */
+export const rimeHound: EnemyDef = {
+  id: 'rime-hound',
+  name: 'Rime Hound',
+  level: 40,
+  levelMin: 40,
+  levelMax: 44,
+  archetype: 'skirmisher',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 2.8 },
+  traitIds: [PACK_HUNTER_TRAIT],
+  skills: [frostbite],
+  drop: { materialId: 'rimesteel', baseQuantity: 2 },
+}
+
+const glacierSlam: EnemySkillDef = {
+  id: 'glacier-slam',
+  name: 'Glacier Slam',
+  coefficient: 2,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2000,
+  tag: 'glacier-slam',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.2,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.6 },
+  ],
+}
+
+/** Levels 41-44. Standard with guard and assault stances. Glacier Slam is a 2.0 s interruptible wind-up that can stun. Drops 4 rimesteel. */
+export const frostboundSentinel: EnemyDef = {
+  id: 'frostbound-sentinel',
+  name: 'Frostbound Sentinel',
+  level: 41,
+  levelMin: 41,
+  levelMax: 44,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 2.8 },
+  traitIds: [STANCE_TRAIT],
+  skills: [glacierSlam],
+  drop: { materialId: 'rimesteel', baseQuantity: 4 },
+}
+
+const rimeWard: EnemySkillDef = {
+  id: 'rime-ward',
+  name: 'Rime Ward',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 8,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1, durationSeconds: 8 }],
+}
+
+const frostBolt: EnemySkillDef = {
+  id: 'frost-bolt',
+  name: 'Frost Bolt',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 0,
+  tag: 'frost-bolt',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.5 },
+  ],
+}
+
+/** Levels 40-44. Support defense is replaced by 0.5x Armor and 1.5x Resistance. Rime Ward shields an ally, then Frost Bolt chills. Drops 3 rimesteel. */
+export const rimecaller: EnemyDef = {
+  id: 'rimecaller',
+  name: 'Rimecaller',
+  level: 40,
+  levelMin: 40,
+  levelMax: 44,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.5, resistanceMultiplier: 1.5, xpMultiplier: 2.8 },
+  skills: [rimeWard, frostBolt],
+  drop: { materialId: 'rimesteel', baseQuantity: 3 },
+}
+
+const rimefangRend: EnemySkillDef = {
+  id: 'rimefang-rend',
+  name: 'Rend',
+  coefficient: 1.2,
+  school: 'physical',
+  cooldownSeconds: 6,
+  tag: 'rimefang-rend',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.2 }],
+}
+
+const howl: EnemySkillDef = {
+  id: 'howl',
+  name: 'Howl',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 10,
+  telegraphMs: 2000,
+  tag: 'howl',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.05,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+}
+
+const summonRimeHounds: EnemySkillDef = {
+  id: 'summon-rime-hounds',
+  name: 'Summon Rime Hounds',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-hounds',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'rime-hound', level: 43 },
+    { kind: 'summon', enemyId: 'rime-hound', level: 43 },
+  ],
+}
+
+/**
+ * Level 43 standard elite, the Frostfall Pass (Step 15.3). Rend hits hard, Howl is a 2.0 s wind-up that chills twice and can be
+ * interrupted by a small hit (5%). At 40% HP it summons 2 level-43 Rime Hounds. No stance. Late enrage. Drops 10 rimesteel.
+ * Numbers in GAME_DESIGN "Second region: The Pale Reach".
+ */
+export const rimefangAlpha: EnemyDef = {
+  id: 'rimefang-alpha',
+  name: 'Rimefang Alpha',
+  level: 43,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { maxHp: 7400, power: 80, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(105_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [rimefangRend, howl, summonRimeHounds],
+  drop: { materialId: 'rimesteel', baseQuantity: 10 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -1480,4 +1655,8 @@ export const enemies: { [id: string]: EnemyDef } = {
   [thornwitch.id]: thornwitch,
   [briarMatriarch.id]: briarMatriarch,
   [sunderedSovereign.id]: sunderedSovereign,
+  [rimeHound.id]: rimeHound,
+  [frostboundSentinel.id]: frostboundSentinel,
+  [rimecaller.id]: rimecaller,
+  [rimefangAlpha.id]: rimefangAlpha,
 }
