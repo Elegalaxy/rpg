@@ -23,7 +23,7 @@ import {
 import { PACKS, STACK_LIMIT_REASON, packSlots } from '../../persist/pack.ts'
 import { REPEAT_LIMITS, purseOf, type SavedHero } from '../../persist/save.ts'
 import { firstClearRewardText } from '../../content/firstClear.ts'
-import { routeCleared } from '../../persist/world.ts'
+import { routeCleared, routeRegion, visibleRegions } from '../../persist/world.ts'
 import { echoRewardId, echoRewardText } from '../../persist/firstClear.ts'
 import { routes } from '../../content/world.ts'
 import { supplyLock } from '../../persist/crafting.ts'
@@ -546,12 +546,22 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
             If I have no run, start{' '}
             <select aria-label="Away route" value={draft.awayRouteId} onChange={(event) => patch({ awayRouteId: event.target.value })}>
               <option value="">Never</option>
-              {Object.values(routes).map((route) => (
-                <option key={route.id} value={route.id}>
-                  {route.name}
-                  {route.nodeIds.every((id) => id === 'greyhaven' || hero.clearedNodeIds.includes(id)) ? '' : ' (not cleared yet)'}
-                </option>
-              ))}
+              {visibleRegions(status.save).map((region) => {
+                const group = Object.values(routes).filter((route) => routeRegion(route) === region)
+                const options = group.map((route) => (
+                  <option key={route.id} value={route.id}>
+                    {route.name}
+                    {route.nodeIds.every((id) => id === 'greyhaven' || hero.clearedNodeIds.includes(id)) ? '' : ' (not cleared yet)'}
+                  </option>
+                ))
+                return visibleRegions(status.save).length > 1 ? (
+                  <optgroup key={region.id} label={region.name}>
+                    {options}
+                  </optgroup>
+                ) : (
+                  options
+                )
+              })}
             </select>
           </label>
           <Help label="About starting while away">

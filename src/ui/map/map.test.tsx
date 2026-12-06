@@ -126,3 +126,51 @@ describe('route Unique KPI', () => {
     expect(renderToStaticMarkup(<MapView />)).not.toContain('data-testid="route-unique"')
   })
 })
+
+describe('map regions (Step 15.3)', () => {
+  afterEach(() => {
+    pinned.route = null
+    commitSave(newSave(), 'test', false)
+  })
+
+  function withDiscoveries(ids: string[]) {
+    const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+    if (!made.ok) throw new Error(made.reason)
+    commitSave({ ...made.save, account: { ...made.save.account, discoveries: [...made.save.account.discoveries, ...ids] } }, 'test', false)
+  }
+
+  it('hides the Reach tab, its routes and its node until the Frostfall Pass is discovered', () => {
+    withDiscoveries([])
+    const html = renderToStaticMarkup(<MapView />)
+    expect(html).toContain('<h2>Fractured Frontier</h2>')
+    expect(html).not.toContain('role="tablist"')
+    expect(html).not.toContain('Pale Reach')
+    expect(html).not.toContain('Frostfall Pass')
+    expect(html).not.toContain('route-group')
+  })
+
+  it('shows region tabs and grouped routes once the Pass is discovered, with the Frontier map first', () => {
+    withDiscoveries(['node:frostfall-pass'])
+    const html = renderToStaticMarkup(<MapView />)
+    expect(html).toContain('role="tablist"')
+    expect(html).toMatch(/role="tab"[^>]*aria-selected="true"[^>]*>Fractured Frontier</)
+    expect(html).toMatch(/role="tab"[^>]*aria-selected="false"[^>]*>The Pale Reach</)
+    expect(html).toContain('aria-label="Fractured Frontier"')
+    expect(html).toContain('aria-label="The Pale Reach"')
+    expect(html).toContain('Road to the Frostfall Pass')
+    expect(html).not.toContain('map-art--reach')
+  })
+
+  it('follows the chosen Reach route to the Reach map with the portal, the cold art and no Road legs', () => {
+    withDiscoveries(['node:frostfall-pass'])
+    pinned.route = 'pale-pass'
+    const html = renderToStaticMarkup(<MapView />)
+    expect(html).toContain('<h2>The Pale Reach</h2>')
+    expect(html).toContain('map-art map-art--reach')
+    expect(html).toContain('From Greyhaven')
+    expect(html).toContain('From the Breach')
+    expect(html).toContain('Frostfall Pass, locked. Defeat Sundered Sovereign first.')
+    expect(html).not.toContain('aria-label="Withered Grove')
+    expect(html.match(/class="map-leg/g)).toHaveLength(1)
+  })
+})

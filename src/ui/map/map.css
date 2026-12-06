@@ -216,3 +216,61 @@
 .prep-toggle[aria-expanded='true']::after {
   content: '▴';
 }
+
+/* ---- Regions (Step 15.3): tabs above the map, grouped route list, placeholder Reach art ---- */
+
+.region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s2) 0;
+}
+
+.region-tabs button {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font-weight: 600;
+}
+
+.region-tabs button[aria-selected='true'] {
+  border-color: #f0c040;
+  background: var(--panel);
+  color: var(--fg);
+}
+
+.region-tabs button:focus-visible {
+  outline: 2px solid #f0c040;
+  outline-offset: 2px;
+}
+
+/* The placeholder Reach painting is the Frontier painting turned cold, until real art is made. */
+.map-art--reach {
+  filter: hue-rotate(150deg) saturate(0.45) brightness(1.15);
+}
+
+.map-portal {
+  fill: #cfe3ff;
+  stroke: #14110e;
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.route-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.route-group-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

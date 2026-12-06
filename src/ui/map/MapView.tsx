@@ -7,13 +7,15 @@ import {
   MASTERY_RETURNS,
   routeInfo,
   routeMastery,
+  routeRegion,
+  visibleRegions,
   type MarkerPosition,
   type NodeState,
 } from '../../persist/world.ts'
 import { firstClearReward, firstClearRewardText } from '../../content/firstClear.ts'
 import { UNIQUE_ITEMS } from '../../sim/uniques.ts'
 import { uniqueRewardId } from '../../persist/uniques.ts'
-import { legs, nodes, routes, type Route } from '../../content/world.ts'
+import { legs, nodes, regions, routes, type Route } from '../../content/world.ts'
 import { useNarrow } from '../useNarrow.ts'
 import { canStartRouteNow, getLastRouteId, startExpeditionFromUi, useSaveStatus } from '../store.ts'
 import { Help } from '../Help.tsx'
@@ -22,17 +24,18 @@ import { MASTERY_HELP } from '../masteryHelp.ts'
 import { ContractTrack } from './ContractTrack.tsx'
 import { GoingIn } from './GoingIn.tsx'
 import type { GoTo } from './goingInLines.ts'
-import { LABEL_ABOVE, MAP_HEIGHT, MAP_WIDTH, NODE_POSITIONS } from './layout.ts'
+import { MAP_HEIGHT, MAP_WIDTH, layoutFor, placeOf, type RegionLayout } from './layout.ts'
 
 import './map.css'
 
 const WIDTH = MAP_WIDTH
 const HEIGHT = MAP_HEIGHT
 
-function point(position: MarkerPosition): { x: number; y: number } {
-  if (position.kind === 'at') return NODE_POSITIONS[position.nodeId] ?? { x: 0, y: 0 }
-  const from = NODE_POSITIONS[position.fromId] ?? { x: 0, y: 0 }
-  const to = NODE_POSITIONS[position.toId] ?? { x: 0, y: 0 }
+function point(layout: RegionLayout, position: MarkerPosition): { x: number; y: number } {
+  const fallback = { x: 0, y: 0 }
+  if (position.kind === 'at') return placeOf(layout, position.nodeId) ?? fallback
+  const from = placeOf(layout, position.fromId) ?? fallback
+  const to = placeOf(layout, position.toId) ?? fallback
   return { x: from.x + (to.x - from.x) * position.fraction, y: from.y + (to.y - from.y) * position.fraction }
 }
 
@@ -41,6 +44,8 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const hero = selectedHero(save)
   const [routeId, setRouteId] = useState<string>(() => getLastRouteId() ?? 'splintered-road')
   const [error, setError] = useState<string | null>(null)
+  // The tab the player picked. Null follows the chosen route, or the running expedition.
+  const [tab, setTab] = useState<string | null>(null)
   const expedition = save.expedition
   // Echo climb ignores the route picked on the map and takes the Bastion gate at the highest unlocked rank.
   const echoClimb = hero?.autoRun === true && hero.autoRunMode === 'echo'
@@ -57,8 +62,12 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const routeUniqueClaimed = routeUnique !== undefined && hero?.firstClearIds?.includes(uniqueRewardId(routeUnique.id)) === true
   const chosen = new Set(routes[picked]?.nodeIds ?? [])
   const position = expedition === null ? null : markerPosition(expedition)
-  const marker = position === null ? null : point(position)
   const shownRoute = expedition === null ? routeId : expedition.id
+  const shownRegions = visibleRegions(save)
+  const followed = routes[shownRoute] === undefined ? undefined : routeRegion(routes[shownRoute])
+  const activeRegion = (expedition === null && tab !== null ? shownRegions.find((region) => region.id === tab) : undefined) ?? followed ?? regions[0]!
+  const layout = layoutFor(activeRegion.id)
+  const marker = position === null || followed?.id !== activeRegion.id ? null : point(layout, position)
   const onRoute = new Set(routes[shownRoute]?.nodeIds ?? [])
   const remembered = Object.values(nodes).filter((node) => nodeStatus(node, save, hero).remembered === true).map((node) => node.name)
   const narrow = useNarrow()
@@ -68,19 +77,23 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
       const node = nodes[id]
       return node !== undefined && node.kind !== 'town' && nodeStatus(node, save, hero).state === 'locked'
     })
-  const allRoutes = Object.values(routes)
+  const allRoutes = Object.values(routes).filter((route) => {
+    const region = routeRegion(route)
+    return region === undefined || shownRegions.includes(region) || route.id === routeId
+  })
   const shownRoutes = narrow && !showLocked ? allRoutes.filter((route) => route.id === routeId || !isLocked(route)) : allRoutes
   const hiddenRoutes = allRoutes.length - shownRoutes.length
 
   const mapArt = (
     <>
       <div className="map-frame">
-        <img className="map-art" src={`${import.meta.env.BASE_URL}map/frontier.png`} alt="" />
+        <img className={`map-art${layout.artClass === '' ? '' : ` ${layout.artClass}`}`} src={`${import.meta.env.BASE_URL}${layout.art}`} alt="" />
         <svg className="world-map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="Map nodes">
           {legs.map((leg) => {
-          const from = NODE_POSITIONS[leg.from]
-          const to = NODE_POSITIONS[leg.to]
-          if (from === undefined || to === undefined) return null
+          if (leg.travelOnly === true) return null
+          const from = placeOf(layout, leg.from)
+          const to = placeOf(layout, leg.to)
+          if (from === undefined || to === undefined || (from.x === to.x && from.y === to.y)) return null
           const used = onRoute.has(leg.from) && onRoute.has(leg.to)
           return (
             <line
@@ -93,8 +106,13 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
             />
           )
         })}
+        {[...new Set(Object.values(layout.portals))].map((portal) => (
+          <text key={portal.label} className="map-portal" x={portal.x} y={portal.y} textAnchor="start" data-testid="map-portal">
+            {portal.label}
+          </text>
+        ))}
         {Object.values(nodes).map((node) => {
-          const position = NODE_POSITIONS[node.id]
+          const position = layout.positions[node.id]
           if (position === undefined) return null
           const status = nodeStatus(node, save, hero)
           const state: NodeState = status.state
@@ -106,7 +124,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               role="img"
             >
               <circle cx={position.x} cy={position.y} r={node.kind === 'town' ? 18 : 15} />
-              <text x={position.x} y={position.y + (LABEL_ABOVE.has(node.id) ? -22 : 32)} textAnchor="middle">
+              <text x={position.x} y={position.y + (layout.labelAbove.has(node.id) ? -22 : 32)} textAnchor="middle">
                 {node.name}
               </text>
             </g>
@@ -129,23 +147,55 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
 
   return (
     <section aria-label="World map">
-      <h2>Fractured Frontier</h2>
-      {narrow ? (
-        <details className="map-fold">
-          <summary>World map</summary>
-          {mapArt}
-        </details>
-      ) : (
-        mapArt
-      )}
+      <h2>{activeRegion.name}</h2>
+      {shownRegions.length > 1 ? (
+        <div className="region-tabs" role="tablist" aria-label="Map regions">
+          {shownRegions.map((region) => (
+            <button
+              key={region.id}
+              type="button"
+              role="tab"
+              id={`region-tab-${region.id}`}
+              aria-selected={region.id === activeRegion.id}
+              aria-controls="region-map"
+              disabled={expedition !== null && region.id !== activeRegion.id}
+              onClick={() => setTab(region.id)}
+            >
+              {region.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div id="region-map" role={shownRegions.length > 1 ? 'tabpanel' : undefined} aria-labelledby={shownRegions.length > 1 ? `region-tab-${activeRegion.id}` : undefined}>
+        {narrow ? (
+          <details className="map-fold">
+            <summary>World map</summary>
+            {mapArt}
+          </details>
+        ) : (
+          mapArt
+        )}
+      </div>
       <fieldset className="choices" disabled={expedition !== null}>
         <legend>Route</legend>
-        {shownRoutes.map((route) => (
-          <label key={route.id}>
-            <input type="radio" name="rpg-route" checked={picked === route.id} disabled={echoClimb && route.id !== 'fracture-via-bastion'} onChange={() => setRouteId(route.id)} />
-            {route.name}
-          </label>
-        ))}
+        {shownRegions.map((region) => {
+          const group = shownRoutes.filter((route) => routeRegion(route) === region)
+          if (group.length === 0) return null
+          const routeLabels = group.map((route) => (
+            <label key={route.id}>
+              <input type="radio" name="rpg-route" checked={picked === route.id} disabled={echoClimb && route.id !== 'fracture-via-bastion'} onChange={() => { setRouteId(route.id); setTab(null) }} />
+              {route.name}
+            </label>
+          ))
+          // One region needs no heading.
+          if (shownRegions.length === 1) return routeLabels
+          return (
+            <div key={region.id} className="route-group" role="group" aria-label={region.name}>
+              <p className="route-group-title">{region.name}</p>
+              {routeLabels}
+            </div>
+          )
+        })}
         {hiddenRoutes > 0 ? (
           <button type="button" className="link-button" data-testid="show-locked-routes" onClick={() => setShowLocked(true)}>
             Show {hiddenRoutes} locked {hiddenRoutes === 1 ? 'route' : 'routes'}
