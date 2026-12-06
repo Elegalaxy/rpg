@@ -1893,6 +1893,84 @@ Residual miss: only the Warden core (Warrior +20, mean +10.2). Nothing else is o
 
 Status: DONE with an accepted deviation (decided 2026-12-03, user chose "Accept and ship"). Band (a) at the Warden core is recorded as an exception, like the Cleric Sovereign exception: Warrior +20 (Human 45%, Dwarf 65%) and five-class mean +10.2 (above +8). Reason: Warden fights end with the hero at 3-8% HP, so even 3% less damage sits on the steepest part of the win curve; the reduction per Grit is already at the floor of the allowed range (0.03%), and the cap, Grit rate and branch values do not move the Warrior. A reduction of 0 gave identical Human and Dwarf results, so the lift is the Grit effect itself. Every other band passes (Matriarch and Sovereign core, Matriarch branch, c, d, e, f). No other band was loosened.
 
+### Second region: The Pale Reach (Steps 15.3-15.7)
+
+Decided 2026-12-06 (user approved the planner's recommendations D1-D7 as option (a)). A second map region past the Frontier Breach for heroes at levels 40-50: four nodes, five routes, three elites and a capstone boss, plus one material (rimesteel). No sim mechanic changes: it reuses Chill, Stun, Expose, telegraphs, the HP summon trait, stances, regeneration, boss phases and `eliteEnrage`. If any skill seems to need a new effect, the step stops and asks. All numbers below are proposals until measured; the measurement gates decide them. The step split (the planner's 15.2-15.6 shifted by one, because 15.2 became the Spellblade):
+
+| Step | Content | Release |
+| --- | --- | --- |
+| 15.3 | Region shell (regions table, tabs, travel-only legs, remembered Sovereign gate) and Frostfall Pass | 0.32.0 "The Pale Reach" |
+| 15.4 | Shiverglass Mere and the Glass Hierophant | later |
+| 15.5 | Hailstone Barrow and the Cairn Thane | later |
+| 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | later |
+| 15.7 | Optional: Reach uniques | later |
+
+Decisions: D1 name "The Pale Reach" (a frozen land past the Breach where the Sovereign's court sleeps in rime); D2 the entry gate is the Sundered Sovereign beaten in any life, so Remembered Paths apply to the Reach's zone gates; D3 rimesteel is grade 7 (below); D4 the map art is a placeholder (`frontier.png` with a cold CSS filter and its own position table), swapped for painted art later; D5 uniques are deferred to Step 15.7; D6 harness tiers use 12 nodes and no keystone; D7 the Barrens rule "each class at most its previous elite +5" is dropped in favour of fixed bands plus named accepted misses.
+
+World (the whole region; only the Pass exists in Step 15.3):
+
+| Node (kind) | Levels | Fixed fights, then draws | Resource | Gate |
+| --- | --- | --- | --- | --- |
+| Frostfall Pass (zone) | 40-44 | `hound-pair`, `sentinel`, `pass-mixed`, elite `rimefang-alpha`; draws `pass-mixed`, `pass-deep`, `hound-pair` | Rime Vein, 3 rimesteel | Sundered Sovereign defeated (zone gate, remembered) |
+| Shiverglass Mere (zone, 15.4) | 43-47 | Wisps, mixed, Glass Hierophant | none | Rimefang Alpha |
+| Hailstone Barrow (zone, 15.5) | 44-48 | Wight, mixed, Cairn Thane | none | Rimefang Alpha |
+| The Rime Throne (fracture, 15.6) | 49-50 | Pale Regent, revealed on arrival | none | Hierophant and Thane, this life only |
+
+- Routes (five when complete): `pale-pass` (Step 15.3), `shiverglass-mere`, `hailstone-barrow`, `throne-via-mere`, `throne-via-barrow`. Each starts Greyhaven, Splintered Road, then its node (a Throne route adds the Throne after the Mere or the Barrow). Reach routes go through the Road, not the Breach, because a route replays the fixed fights of every node on it and a Breach route would replay the Matriarch and the Sovereign every run.
+- Legs: all 20 s. Road to Pass, Road to Mere and Road to Barrow carry a new flag `travelOnly`: walkable by routes, never drawn on the map, and never a discovery link. The drawn legs Breach to Pass, Pass to Mere, Pass to Barrow, Mere to Throne and Barrow to Throne discover as the other legs do (from a cleared node). Without the flag the Pass would be revealed the moment the Road is cleared.
+- Discovery: `node:frostfall-pass` is set when a hero clears the Frontier Breach (the Breach to Pass leg) and shows the Reach tab. Gate: the Sovereign defeated; the gate message reads "Defeat Sundered Sovereign first."
+- Pass-through rule (Step 13.2): only the Pass's own fights drop materials. No new town.
+
+Map and UI:
+
+- A `regions` table in `content/world.ts`: `{ id, name, nodeIds }` for the Fractured Frontier and The Pale Reach. `ui/map/layout.ts` carries positions, art, label-above set and portals per region; the Splintered Road shows as an edge portal labelled "From Greyhaven" on the Reach map. The existing exports stay as the Frontier entry.
+- `MapView` shows region tabs (role tablist, 44 px targets, visible focus ring). The Reach tab appears once `node:frostfall-pass` is discovered. The h2 shows the region name. The selected tab follows a running expedition's node or the chosen route.
+- `ExpeditionPanel` groups the route list under region headings; the phone filter for locked routes stays.
+- Checked at 1280 and 375 wide: no horizontal overflow, labels do not collide.
+
+Level framework at Pass levels (Standard L42: HP 920, Power 50, Armor and Resistance 89; L43: 940, 51, 91).
+
+Regular enemies (Pass):
+
+| Enemy | Levels | Archetype | Skills | Drop |
+| --- | --- | --- | --- | --- |
+| Rime Hound | 40-44 | Skirmisher (pairs), `PACK_HUNTER_TRAIT` | Frostbite: 90% Physical Power, 50% base chance to apply Chill, 4 s cooldown | 2 rimesteel |
+| Frostbound Sentinel | 41-44 | Standard, `STANCE_TRAIT` | Glacier Slam: 2.0 s telegraph, 200% Physical Power, 60% chance to Stun, interruptible at 20% of max HP, 10 s cooldown | 4 rimesteel |
+| Rimecaller | 40-44 | Support (0.5x Armor, 1.5x Resistance: Kindle inverted for magic) | Rime Ward: ally barrier worth 100% of its Magical Power, 8 s cooldown, lowest barrier (a copy of Kindle). Frost Bolt: 100% Magical Power, 50% chance to apply Chill, no cooldown | 3 rimesteel |
+
+XP multipliers start at 2.8 for all three and are scaled by one factor to reach band (f) (about 40 `pass-mixed` fights per level at hero level 43 against level-42 enemies).
+
+Elite Rimefang Alpha (level 43; starting values, ranges are the tuning space):
+
+- Standard elite. 7,400 HP (6,800-8,000), Power 80 (74-86), Consistency 25, action time 2.2 s. No stance. Filler Rimefang Bite, 100% Physical Power.
+- Rend: 120% Physical Power, 6 s cooldown. Howl: 2.0 s telegraph, 100% Magical Power, two Chill applications at 100%, cannot crit, interruptible at 5% of max HP (4-8%), 10 s cooldown.
+- At 40% HP a 2 s telegraph summons 2 Rime Hounds (level 43) through the HP summon trait (fallback 50%).
+- Late enrage `eliteEnrage(105_000)` (range 90-120 s).
+- Drops 10 rimesteel. Gold is the elite rate. Its first defeat records `defeated:rimefang-alpha` and gives Legacy. XP multiplier 1.
+
+Rimesteel (new material): grade 7. Sells for 14 gold, not buyable. A craft rolls quality 118% to 128%. As an upgrade material it adds +7 points, up to 128%, cost 3. Last in `MATERIAL_RARITY`, the quality tables and the socket materials. Tempering with rimesteel is capped at 5 (the modifier temper maximum), as with bloodstone. The Salvage contract gains a rimesteel entry: N 5-10, contract level 42 (the planner's 47 was the whole Reach; the Pass alone is 40-44), paid in bloodstone. Bounty, Patrol and Elite contracts derive from the nodes. Material sources and the Guide gain a rimesteel line.
+
+First clear and Legacy: the first-clear table is automatic (30 x the node's max level gold plus 15 of its material and one free upgrade): the Pass pays 1,320 gold and 15 rimesteel. The first Alpha defeat gives +3 Legacy once (`elite:rimefang-alpha`), and a hero who has entered the Pass counts as one more late zone for the zone bonus (+2, `LEGACY_ZONES`). The Alpha joins the Remembered Paths list (`ELITE_ENEMY_IDS`). Under D2 the Sovereign is added to what reincarnation remembers for zone gates, and old saves are backfilled from `boss:sundered-sovereign`. Fracture gates (the Breach, later the Throne) still read this life only. Everything new is an additive string id, so no save version bump.
+
+Harness (`--matrix reach`, filters `--classes`, `--tiers`, `--modes`, `--fights`; `--matrix elites` is untouched so it stays a clean guard). Tiers have 12 nodes and no keystone, built on `wardenSetup`: Arrived (level 40, quality 1.24, the capstone prepared set, 3 Healing Draughts), Prepared (level 42, quality 1.26, Emberward on hands and feet, 2 Draughts, 1 Warming Tonic, 1 Ward Charm), Over-levelled (level 46, quality 1.28, as Prepared). Variants: `prepared-noward` (Nimble instead of Emberward) and `prepared-notonic` (a Draught instead of the Tonic, record only). Fights: `hound` (L42), `hound-pair` (L40), `sentinel` (L41), `rimecaller` (L42), `pass-mixed` (Sentinel and Rimecaller, L42), `pass-deep` (Hound, Sentinel and Rimecaller, L43), `rimefang-alpha` (L43, blind variant). The roster is six classes (the Spellblade joined in 15.2), so the bands below are read over six classes.
+
+Acceptance bands, Alpha (mean of seeds 1-3 x 100 runs, rules mode):
+
+- (a) Prepared: median of the six classes 50-75%, every class at least 30%, at most 2 classes above 85%.
+- (b) Arrived at most 25% for at least 4 classes; over-levelled at least 85% for all.
+- (c) Warding check: prepared minus `prepared-noward` at least +8 for at least 3 classes.
+- (d) Telegraph check: rules minus blind at least +10 for the Warrior and Ranger.
+- (e) Regular fights, prepared: at least 95% wins for every class; `pass-mixed` and `pass-deep` lose 15-40% of maximum HP in at least 6 of the 12 cells (the five-class rule was 5 of 10).
+- (f) About 35-45 `pass-mixed` fights per level at hero level 43.
+- (g) `--expedition pale-pass` seeds 1-5 run cleanly (record only; the CLI hero is level 20).
+- (h) Guards: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic and `--expedition frontier-breach --seed 5` at seed 1 x 100 byte-identical to the pre-step commit 2b51adc.
+
+Accepted misses, named in advance (recorded, not a stall): the Cleric at 85% or more; the Ranger and Mage over-levelled down to 80; the Ranger failing (d). No other miss is accepted; the Spellblade carries no pre-accepted miss.
+
+Tuning order (screens seed 1 x 50, prepared, rules, at most 9 points each): HP {-10%, 0, +10%} x Power {-8%, 0, +8%} inside the ranges above. Then one-time fallbacks in this order: enrage plus or minus 15 s; the interrupt fraction; the Chill and Stun chances (for (c)); one XP factor for all regulars (for (f)); the summon trigger 40% to 50% (for over-levelled). A miss outside the accepted list after that, or a number outside its range, stops the step: record it here, mark the step blocked, report. Never loosen a band.
+
+Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

@@ -1821,3 +1821,32 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-05: user approved "Accept D, ship": point D applied in code with two accepted exceptions (Tyrant, Matriarch prepared). Acceptance at seeds 1-3 x 100 passes the reference, capstone and Reaver cells but misses the Warden (prepared 0 against 14-51, causeway 0 against at least 85) and Colossus prepared (6-9 against 40-85). Stopped again, blocked; hollows, cinder, barrens, late, uniques, races and combos not rerun. Details in GAME_DESIGN.
   - 2026-12-06: round 3 (targeting): lowestArmor on the Spellblade rows and Resonant Guard 5% (06d6b0e, 6378a2e). Acceptance passes every band (reference, warden causeway, regular fights, elites, capstone, races, combos, five-class guards byte-identical) except the Tyrant, Matriarch-exception removal and Warden-prepared overshoot now accepted, and the uniques gate G1: Spellblade +13 / +15 / +17 (mean +15) against +8. Blocked on G1; the user picks. Details in GAME_DESIGN.
   - 2026-12-06: done. The user accepted the Spellblade G1 exception (+15 against +8, no number change). Released as 0.31.0 "Spellblade". Accepted exceptions: Tyrant prepared and over-levelled, Warden prepared overshoot, uniques G1.
+
+### Step 15.3: The Pale Reach shell and Frostfall Pass
+- Status: `todo`
+- Depends on: 15.2
+- Goal: add the second region's shell (regions table, region tabs, travel-only legs, remembered Sovereign gate) and its first node, the Frostfall Pass with the Rimefang Alpha, release 0.32.0 "The Pale Reach". Rules, numbers, bands, ladder and stop rule in GAME_DESIGN "Second region: The Pale Reach". The planner numbered this 15.2; it is shifted by one because 15.2 became the Spellblade. No save version bump.
+- Parts: P1 docs; P2 rimesteel tables, Pass enemies and encounters (not on the map yet); P3 `--matrix reach` (Pass cells); P4 node, legs (`travelOnly`), route, ids, gate with the remembered Sovereign; P5 region tabs, placeholder art, grouped route list, browser check; P6 tune the Alpha; P7 Legacy, first clear, salvage, Guide, close.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test, build pass; guards byte-identical to 2b51adc; the Reach tab is hidden until discovery; the Sovereign gate is remembered in life 2.
+- Progress:
+  - 2026-12-06: P1 done (docs).
+
+### Step 15.4: Shiverglass Mere and the Glass Hierophant
+- Status: `todo`
+- Depends on: 15.3
+- Goal: the Mere zone node (levels 43-47), Shiverglass Wisp, Mirror Shade, elite Glass Hierophant, route `shiverglass-mere`, harness cells, tuning, close. Gate: Rimefang Alpha.
+
+### Step 15.5: Hailstone Barrow and the Cairn Thane
+- Status: `todo`
+- Depends on: 15.4
+- Goal: the Barrow zone node (levels 44-48), Barrow Wight, Cairn Archer, elite Cairn Thane, route `hailstone-barrow`, harness cells, tuning, close. Gate: Rimefang Alpha.
+
+### Step 15.6: The Rime Throne and the Pale Regent
+- Status: `todo`
+- Depends on: 15.5
+- Goal: the Throne fracture node, the Pale Regent (boss phases, no Echo ranks), routes `throne-via-mere` and `throne-via-barrow`, boss faced, +40 Legacy, Blade Echo `levelMax` 50 (a deliberate snapshot change).
+
+### Step 15.7: Reach uniques (optional)
+- Status: `todo`
+- Depends on: 15.6
+- Goal: Reach elite and Regent uniques, following the 14.6 and 15.0 pattern.

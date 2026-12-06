@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Design record for The Pale Reach, a second region (the Frostfall Pass first). [15.3]
 - Tech: Spellblade harness rows steer to the lowest-Armor enemy and the balance record (three tuning rounds, accepted exceptions) is in the design doc. [15.2]
 
 ## 0.31.0 · 2026-12-06 · Spellblade
