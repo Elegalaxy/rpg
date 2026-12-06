@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { HERO_CLASSES } from '../sim/constants.ts'
 
-import { REACH_FIGHTS, REACH_TIERS, REACH_TIER_IDS, formatReachTable, reachSetup, runReachMatrix } from './reach.ts'
+import { REACH_FIGHTS, REACH_TIERS, REACH_TIER_IDS, REACH_VARIANTS, formatReachTable, reachSetup, runReachMatrix, tierFor } from './reach.ts'
 
 describe('reach matrix', () => {
   it('uses the planned tiers and variants', () => {
@@ -18,12 +18,12 @@ describe('reach matrix', () => {
     expect(REACH_TIER_IDS).toEqual(['arrived', 'prepared', 'over', 'prepared-noward', 'prepared-notonic'])
   })
 
-  it('builds every class and tier against every Pass fight and stays inside 12 rows', () => {
+  it('builds every class and tier against every Reach fight and stays inside 12 rows', () => {
     for (const classId of HERO_CLASSES) {
       for (const tier of REACH_TIERS) {
         for (const fight of REACH_FIGHTS) {
           const rules = reachSetup(classId, tier, fight)
-          expect(rules.hero.level).toBe(tier.level)
+          expect(rules.hero.level).toBe(tierFor(tier, fight).level)
           expect(rules.enemies).toEqual(fight.enemies)
           expect(rules.hero.priorityRows?.length ?? 0, `${classId} ${tier.id}`).toBeLessThanOrEqual(12)
           if (!fight.blind) continue
@@ -35,6 +35,14 @@ describe('reach matrix', () => {
         }
       }
     }
+  })
+
+  it('measures Mere fights at Mere levels and leaves the Pass levels alone', () => {
+    const mere = REACH_FIGHTS.find((fight) => fight.id === 'glass-hierophant')!
+    const pass = REACH_FIGHTS.find((fight) => fight.id === 'rimefang-alpha')!
+    expect([...REACH_TIERS, ...REACH_VARIANTS].map((tier) => tierFor(tier, mere).level)).toEqual([43, 45, 49, 45, 45])
+    expect([...REACH_TIERS, ...REACH_VARIANTS].map((tier) => tierFor(tier, pass).level)).toEqual([40, 42, 46, 42, 42])
+    expect(reachSetup('mage', REACH_TIERS[1]!, mere).hero.level).toBe(45)
   })
 
   it('filters by class, tier, fight and mode', () => {

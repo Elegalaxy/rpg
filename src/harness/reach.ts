@@ -10,7 +10,7 @@ import { blindSetup } from './telegraph.ts'
 import { wardenSetup, type WardenTier } from './warden.ts'
 
 /**
- * Realistic heroes in the Pale Reach (Step 15.3, GAME_DESIGN "Second region: The Pale Reach"). Tiers have 12 nodes and no
+ * Realistic heroes in the Pale Reach (Steps 15.3-15.4, GAME_DESIGN "Second region: The Pale Reach"). Tiers have 12 nodes and no
  * keystone. Arrived wears the capstone prepared set (Nimble on hands and feet), Prepared and Over-levelled swap in Emberward
  * (a magical status resistance, the answer to Chill) and carry a Warming Tonic. Measurements only.
  */
@@ -64,6 +64,17 @@ export type ReachFight = {
   enemies: CombatSetup['enemies']
   /** Fights with a telegraph or interruptible wind-up also run without the hero's telegraph rows. */
   blind: boolean
+  /** The node's tier levels, where they differ from the Pass's (the Shiverglass Mere, Step 15.4). */
+  levels?: { readonly [tierId: string]: number }
+}
+
+/** Mere hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
+export const MERE_LEVELS: { readonly [tierId: string]: number } = { arrived: 43, prepared: 45, over: 49 }
+
+/** The tier a fight is measured at: the fight's own level for the base tier (a variant follows its base), else the tier as it is. */
+export function tierFor(tier: WardenTier, fight: ReachFight): WardenTier {
+  const level = fight.levels?.[tier.id.split('-')[0]!]
+  return level === undefined ? tier : { ...tier, level }
 }
 
 export const REACH_FIGHTS: readonly ReachFight[] = [
@@ -96,6 +107,34 @@ export const REACH_FIGHTS: readonly ReachFight[] = [
     blind: false,
   },
   { id: 'rimefang-alpha', enemies: [{ defId: 'rimefang-alpha', slot: 0, level: 43 }], blind: true },
+  {
+    id: 'wisp-swarm',
+    enemies: [0, 1, 2, 3].map((slot) => ({ defId: 'shiverglass-wisp', slot, level: 43 })),
+    blind: false,
+    levels: MERE_LEVELS,
+  },
+  { id: 'mirror-shade', enemies: [{ defId: 'mirror-shade', slot: 0, level: 44 }], blind: true, levels: MERE_LEVELS },
+  {
+    id: 'mere-mixed',
+    enemies: [
+      { defId: 'mirror-shade', slot: 0, level: 45 },
+      { defId: 'rimecaller', slot: 1, level: 45 },
+    ],
+    blind: false,
+    levels: MERE_LEVELS,
+  },
+  {
+    id: 'mere-deep',
+    enemies: [
+      { defId: 'shiverglass-wisp', slot: 0, level: 46 },
+      { defId: 'shiverglass-wisp', slot: 1, level: 46 },
+      { defId: 'mirror-shade', slot: 2, level: 46 },
+      { defId: 'rimecaller', slot: 3, level: 46 },
+    ],
+    blind: false,
+    levels: MERE_LEVELS,
+  },
+  { id: 'glass-hierophant', enemies: [{ defId: 'glass-hierophant', slot: 0, level: 46 }], blind: true, levels: MERE_LEVELS },
 ]
 
 export const REACH_FIGHT_IDS: readonly string[] = REACH_FIGHTS.map((fight) => fight.id)
@@ -117,7 +156,7 @@ export type ReachRow = {
 
 /** The fight for a class at a tier: the Warden-style hero against the fight's enemies. */
 export function reachSetup(classId: HeroClass, tier: WardenTier, fight: ReachFight, mode: ReachMode = 'rules'): CombatSetup {
-  const base = { ...wardenSetup(classId, tier), enemies: fight.enemies }
+  const base = { ...wardenSetup(classId, tierFor(tier, fight)), enemies: fight.enemies }
   return mode === 'blind' ? blindSetup(base) : base
 }
 
@@ -128,7 +167,7 @@ export type ReachFilter = {
   modes?: readonly ReachMode[]
 }
 
-/** Every class at every tier (and the variants) against every Pass fight, with and without telegraph rules where they matter. */
+/** Every class at every tier (and the variants) against every Reach fight, with and without telegraph rules where they matter. */
 export function runReachMatrix(seed: number, runs: number, filter: ReachFilter = {}): ReachRow[] {
   if (!Number.isInteger(runs) || runs < 1 || runs > MAX_BATCH_RUNS) throw new Error(`runs must be an integer from 1 to ${MAX_BATCH_RUNS}, received ${runs}`)
   const defs = gameDefs()
