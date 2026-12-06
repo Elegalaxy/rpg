@@ -2014,6 +2014,62 @@ Guards (band (h)), seed 1 x 100 against the pre-step commit 2b51adc, runs/sec li
 
 
 
+#### Step 15.4: Shiverglass Mere and the Glass Hierophant
+
+Recorded 2026-12-07, before any code. No new sim mechanic: the Wisp's death burst applies Chill through the ordinary `applyStatus` effect, which a death-triggered skill already resolves, and Shatter Ray uses the existing Expose with a Resistance magnitude. No Barrow or Throne content.
+
+World: node `shiverglass-mere` (zone, levels 43-47, name "Shiverglass Mere"), fixed fights `wisp-swarm`, `mere-mixed`, `glass-hierophant`, draws `mere-mixed`, `mere-deep`, no resource node, gate Rimefang Alpha (an elite, so Remembered Paths apply). Legs, 20 s: Road to Mere (`travelOnly`) and Pass to Mere (drawn, so clearing the Pass reveals the Mere). Route `shiverglass-mere` ("Road to the Shiverglass Mere"): Greyhaven, Splintered Road, Mere.
+
+Level framework at Mere levels (Standard L45: HP 980, Power 53, Armor and Resistance 95; elite Standard L46 base: HP 3,000, Power 70).
+
+| Enemy | Levels | Archetype | Skills | Drop |
+| --- | --- | --- | --- | --- |
+| Shiverglass Wisp | 43-47 | Swarm, `FRACTURE_BURST_TRAIT`, magical filler | Glass Burst on death: 1.0 s telegraph, 60% Magical Power, 50% base chance to apply Chill | 1 rimesteel |
+| Mirror Shade | 43-47 | Skirmisher, magical filler | Shatter Ray: 2.0 s telegraph, 180% Magical Power, Expose 20% of Resistance (100% base chance), 9 s cooldown | 3 rimesteel |
+| Rimecaller (reused) | 40-47 | as in the Pass; only its `levelMax` goes from 44 to 47 (a deliberate snapshot change; no existing fight changes) | unchanged | 3 rimesteel |
+
+Encounters: `wisp-swarm` (4 Wisps, L43), `mere-mixed` (Mirror Shade and Rimecaller, L45), `mere-deep` (2 Wisps, Mirror Shade and Rimecaller, L46), `glass-hierophant` (L46). XP multipliers start at 2.8 for the Wisp and Shade (the Rimecaller keeps 2.8) and are scaled by one factor for the Wisp and Shade only to reach band (f).
+
+Elite Glass Hierophant (level 46, standard, magical, consistency 25, action time 2.2 s, no stance; carry-forward from the Alpha: most of its damage is the telegraphed heavy hit, and the enrage comes from the Cleric's prepared kill time):
+
+| Number | Start | Tuning range |
+| --- | --- | --- |
+| Max HP | 8,000 | 6,500-9,500 |
+| Power | 110 | 80-180 |
+| Filler Glass Shard | 70% Magical Power | fixed |
+| Shatterstorm (heavy hit): Magical Power, plus two Chill applications at 100%, cannot crit, 7 s cooldown | 280% | fixed |
+| Shatterstorm telegraph | 2.5 s | 2.0-3.0 s |
+| Shatterstorm interrupt (share of max HP) | 5% | 4-8% |
+| Summon (2 s telegraph, 3 Shiverglass Wisps, L46) at HP | 60% | fallback 50% |
+| Enrage `eliteEnrage` | 130 s | 90-160 s |
+
+Drops 12 rimesteel. First defeat: `defeated:glass-hierophant`, +3 Legacy once (`elite:glass-hierophant`), and it joins `ELITE_ENEMY_IDS`.
+
+First clear and Legacy: 1,410 gold (30 x 47) and one free upgrade, no material (no resource node); the Mere is one more `LEGACY_ZONES` entry (+2). Its Bounties pay rimesteel (the enemies' drop); its Patrol and Elite contracts pay scrap, the existing fallback for a zone without a resource node. No Salvage contract of its own.
+
+Harness: `--matrix reach` gains the fights `wisp-swarm`, `mirror-shade` (L44), `mere-mixed`, `mere-deep`, `glass-hierophant` (blind variant). Mere fights use the same tiers and variants at Mere levels: Arrived 43 (zone minimum), Prepared 45 (elite level - 1), Over-levelled 49 (elite level + 3). Every existing Pass cell stays byte-identical.
+
+Acceptance bands, Hierophant (mean of seeds 1-3 x 100, rules; six classes):
+
+- (a) Prepared: median 50-75%, every class at least 30%, at most 2 classes above 85%.
+- (b) Arrived at most 25% for at least 4 classes; over-levelled at least 85% for all.
+- (c) Warding check: prepared minus `prepared-noward` at least +8 for at least 3 classes.
+- (d) Telegraph check: rules minus blind at least +10 for the Warrior and Ranger.
+- (e) Regular Mere fights, prepared: at least 95% for every class; `mere-mixed` and `mere-deep` lose 15-40% of maximum HP in at least 5 of the 12 cells.
+- (f) About 35-45 `mere-mixed` fights per level at hero level 46.
+- (g) `--expedition shiverglass-mere` seeds 1-5 run cleanly (record only).
+- (h) Guards at seed 1 x 100 byte-identical to 3208d21: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, and every existing Pass cell of `--matrix reach`.
+
+Accepted misses, named in advance: the Cleric at 85% or more (its miss; it does not count toward "at most 2 above 85"); band (b) "arrived at most 25 for 4 classes" (a tier gap); band (c); the Ranger and Mage over-levelled down to 80; the Ranger failing (d). Expected shape: the Mere is magical, so the Mage up and the Warrior down. Any other miss, or a number outside its range, stops the step: record it here, mark the step blocked, report. Never loosen a band.
+
+Measurement ladder (screens seed 1 x 50, prepared, rules, the Hierophant only):
+
+1. Start values. Read the Cleric's median kill time with the enrage set out of the way (160 s).
+2. Set the enrage to that time plus about 10%, rounded to 5 s, inside its range.
+3. Power ladder with the telegraph in place (steps of 10, bisected if the band is jumped over) until band (a) passes.
+4. If no Power passes: HP -10% / +10% and repeat step 3 once; then one-time fallbacks in order: telegraph length, interrupt share, summon at 50%.
+5. Full matrix: seeds 1-3 x 100 prepared, seed 1-3 arrived, over, blind and no-ward.
+
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 
 ### Events

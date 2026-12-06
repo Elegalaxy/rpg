@@ -1838,9 +1838,13 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P7 closed, released as 0.32.0 "The Pale Reach". Guards at seed 1 x 100 byte-identical to 2b51adc (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5). `--expedition pale-pass` seeds 1-5 run cleanly (the level-20 CLI hero retreats or is defeated at the hound pair). Browser-checked at 1280 and 375 wide (Reach tab, Frostfall Pass marker, portals, no overflow). Carry-forward for 15.4-15.6: most damage in a telegraphed heavy hit; enrage from the Cleric prepared kill time plus 10%; the Mere is magical, so expect the Mage up and the Warrior down.
 
 ### Step 15.4: Shiverglass Mere and the Glass Hierophant
-- Status: `todo`
+- Status: `in progress`
 - Depends on: 15.3
 - Goal: the Mere zone node (levels 43-47), Shiverglass Wisp, Mirror Shade, elite Glass Hierophant, route `shiverglass-mere`, harness cells, tuning, close. Gate: Rimefang Alpha.
+- Parts: P1 docs; P2 Mere enemies and encounters (not on the map yet); P3 harness cells; P4 node, legs, route, ids, gate, Legacy, first clear, map position; P5 tune the Hierophant; P6 Guide, browser check, guards, close.
+- Acceptance: the bands in GAME_DESIGN "Step 15.4"; guards byte-identical to 3208d21.
+- Progress:
+  - 2026-12-07: P1 done (docs).
 
 ### Step 15.5: Hailstone Barrow and the Cairn Thane
 - Status: `todo`
