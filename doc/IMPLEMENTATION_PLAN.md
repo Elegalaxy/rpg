@@ -1838,7 +1838,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P7 closed, released as 0.32.0 "The Pale Reach". Guards at seed 1 x 100 byte-identical to 2b51adc (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5). `--expedition pale-pass` seeds 1-5 run cleanly (the level-20 CLI hero retreats or is defeated at the hound pair). Browser-checked at 1280 and 375 wide (Reach tab, Frostfall Pass marker, portals, no overflow). Carry-forward for 15.4-15.6: most damage in a telegraphed heavy hit; enrage from the Cleric prepared kill time plus 10%; the Mere is magical, so expect the Mage up and the Warrior down.
 
 ### Step 15.4: Shiverglass Mere and the Glass Hierophant
-- Status: `in progress`
+- Status: `done` (0.33.0 "Shiverglass Mere", 2026-12-07; accepted misses (b) arrived and (c) Emberward, Cleric at 100; see GAME_DESIGN "Step 15.4")
 - Depends on: 15.3
 - Goal: the Mere zone node (levels 43-47), Shiverglass Wisp, Mirror Shade, elite Glass Hierophant, route `shiverglass-mere`, harness cells, tuning, close. Gate: Rimefang Alpha.
 - Parts: P1 docs; P2 Mere enemies and encounters (not on the map yet); P3 harness cells; P4 node, legs, route, ids, gate, Legacy, first clear, map position; P5 tune the Hierophant; P6 Guide, browser check, guards, close.
@@ -1847,6 +1847,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P1 done (docs).
   - 2026-12-07: P2-P4 done (enemies and encounters; `--matrix reach` Mere cells at levels 43 / 45 / 49; node, legs, route, Legacy, first clear, remembered Hierophant). The Wisp burst chills with the existing `applyStatus` effect. The Rimecaller's `levelMax` went from 44 to 47.
   - 2026-12-07: P5 passes: 9,500 HP, Power 94, telegraph 3.0 s, interrupt 8%, enrage 150 s; prepared W / A / R / M / C / S = 63 / 84 / 61 / 100 / 100 / 33 (median 73.3). Accepted misses (b) arrived and (c) Emberward, Cleric at 100. Details in GAME_DESIGN.
+  - 2026-12-07: P6 closed, released as 0.33.0. Guards at seed 1 x 100 byte-identical to 3208d21 (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Mere node, Reach tab, route list, no map overflow, live map marker at the Mere during a run, a rimesteel craft).
 
 ### Step 15.5: Hailstone Barrow and the Cairn Thane
 - Status: `todo`

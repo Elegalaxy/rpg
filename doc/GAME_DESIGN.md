@@ -1900,7 +1900,7 @@ Decided 2026-12-06 (user approved the planner's recommendations D1-D7 as option 
 | Step | Content | Release |
 | --- | --- | --- |
 | 15.3 | Region shell (regions table, tabs, travel-only legs, remembered Sovereign gate) and Frostfall Pass | 0.32.0 "The Pale Reach" |
-| 15.4 | Shiverglass Mere and the Glass Hierophant | later |
+| 15.4 | Shiverglass Mere and the Glass Hierophant | 0.33.0 "Shiverglass Mere" |
 | 15.5 | Hailstone Barrow and the Cairn Thane | later |
 | 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | later |
 | 15.7 | Optional: Reach uniques | later |
@@ -2095,7 +2095,9 @@ Full matrix, mean of seeds 1-3 x 100, Hierophant win %:
 | Prepared, blind | 0.0 | 77.7 | 2.3 | 100 | 100 | 11.3 | 44.5 |
 | Prepared, Nimble instead of Emberward | 46.7 | 86.7 | 72.0 | 100 | 100 | 27.0 | 79.3 |
 
-Bands: (a) passes (median 73.3, lowest class the Spellblade 33.0, above 85: the Mage, plus the Cleric as its accepted miss; the Spellblade's single seeds were 35 / 40 / 24, so it sits close to the floor). (b) over-levelled passes (all at least 96.7); arrived at most 25 holds for the Warrior and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W +16.3, A -3.0, R -11.0, M 0, C 0, S +6.0, only the Warrior reaches +8: ACCEPTED MISS. (d) Warrior +63.0, Ranger +58.7: passes. (e) every regular Mere fight 100% for every class at prepared; `mere-mixed` and `mere-deep` lose 15-40% in 5 of 12 cells (W mixed 17, A mixed 19, R deep 30, C mixed 20, C deep 37; `mere-deep` costs W 44, A 44 and S 45, just above): passes at the 5 recorded (the Pass used 6). (f) passes (the content test: 35-45 `mere-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition shiverglass-mere` seeds 1-5 run cleanly (the level-20 CLI hero retreats or is defeated at the wisp swarm).
+Bands: (a) passes (median 73.3, lowest class the Spellblade 33.0, above 85: the Mage, plus the Cleric as its accepted miss; the Spellblade's single seeds were 35 / 40 / 24, so it sits close to the floor). (b) over-levelled passes (all at least 96.7); arrived at most 25 holds for the Warrior and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W +16.3, A -3.0, R -11.0, M 0, C 0, S +6.0, only the Warrior reaches +8: ACCEPTED MISS. (d) Warrior +63.0, Ranger +58.7: passes. (e) every regular Mere fight 100% for every class at prepared; `mere-mixed` and `mere-deep` lose 15-40% in 5 of 12 cells (W mixed 17, A mixed 19, R deep 30, C mixed 20, C deep 37; `mere-deep` costs W 44, A 44 and S 45, just above): passes at the 5 recorded (the Pass used 6). (f) passes (the content test: 35-45 `mere-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition shiverglass-mere` seeds 1-5 run cleanly (the level-20 CLI hero retreats or is defeated at the wisp swarm). (h) Guards at seed 1 x 100 against 3208d21, runs/sec line ignored: all listed matrices and runs byte-identical, including every Pass cell of `--matrix reach`.
+
+Carried forward to the Barrow and Regent: the telegraph length is the strongest class lever (3.0 s let the Warrior and Spellblade ready their answer), a magical elite pushes the Mage and Cleric to 100%, and `mere-deep`-sized groups of four cost about 45% HP.
 
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 

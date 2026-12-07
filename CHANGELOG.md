@@ -11,6 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
+
+## 0.33.0 · 2026-12-07 · Shiverglass Mere
 - Tech: The Pale Reach acceptance record (Alpha lever, bands, accepted misses) is in the design doc. [15.3]
 - Tech: Shiverglass Mere enemies and encounters are in the content tables (not on the map yet). [15.4]
 - New: The Pale Reach has a second place, the Shiverglass Mere, found by clearing the Frostfall Pass and open to a hero who has beaten the Rimefang Alpha, with the elite Glass Hierophant at its heart. [15.4]
