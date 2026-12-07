@@ -15,6 +15,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: Shiverglass Mere enemies and encounters are in the content tables (not on the map yet). [15.4]
 - New: The Pale Reach has a second place, the Shiverglass Mere, found by clearing the Frostfall Pass and open to a hero who has beaten the Rimefang Alpha, with the elite Glass Hierophant at its heart. [15.4]
 - New: Clearing the Mere for the first time pays 1,410 gold, a free upgrade and +2 Legacy; the first Glass Hierophant defeat pays +3 Legacy. [15.4]
+- Balance: The Glass Hierophant's Shatterstorm warns for 3 s and takes a heavier hit to interrupt, and the Hierophant has more health, hits a little softer and enrages later. [15.4]
+- Improved: The Guide now explains the Shiverglass Mere and the Glass Hierophant. [15.4]
 
 ## 0.32.0 · 2026-12-07 · The Pale Reach
 - Balance: The Rimefang Alpha's Rend now shows a 1.5 s warning before it lands, and the Alpha hits harder, has more health and enrages later. [15.3]

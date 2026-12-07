@@ -2070,6 +2070,33 @@ Measurement ladder (screens seed 1 x 50, prepared, rules, the Hierophant only):
 4. If no Power passes: HP -10% / +10% and repeat step 3 once; then one-time fallbacks in order: telegraph length, interrupt share, summon at 50%.
 5. Full matrix: seeds 1-3 x 100 prepared, seed 1-3 arrived, over, blind and no-ward.
 
+**Measured 2026-12-07 (PASSES).** Final values, all inside the recorded ranges: 9,500 HP, Power 94, Shatterstorm telegraph 3.0 s, interrupt 8% of max HP, summon at 60%, enrage 150 s. HP, telegraph and interrupt sit at the top of their ranges. The enrage is the Cleric's 135 s at the deciding screen plus 10% (the final measured Cleric median is 133-134 s).
+
+Screens (seed 1 x 50, prepared, rules; wins W / A / R / M / C / S):
+
+| Point | Wins | Note |
+| --- | --- | --- |
+| 8,000 HP, Power 110, 2.5 s, 5%, enrage 160 s (start) | 4 / 70 / 56 / 100 / 100 / 16 | Cleric kill 123 s, so enrage 135 s |
+| Power 100 / 90 / 80 | 18/76/74/100/100/22, 60/94/88/100/100/66, 90/100/96/100/100/92 | no Power passes (a) |
+| 7,200 and 8,800 HP, Power 90-110 | no pass | HP -10% / +10% fallback |
+| telegraph 2.0 s / 3.0 s at Power 97 | 12/78/58/100/100/18, 88/100/92/100/100/82 | the telegraph is the lever that covers the Warrior and Spellblade |
+| 9,500 HP, 3.0 s, 8%, Power 95 | 50 / 78 / 54 / 100 / 100 / 26 | |
+| 9,500 HP, 3.0 s, 8%, Power 92 | 68 / 78 / 58 / 100 / 100 / 46 | enrage 145 s; fails (a) at 3 seeds x 100 (median 80.7) |
+
+The one-lever-at-a-time order of the ladder found no passing point; a combined search inside the recorded ranges followed (about 45 points). No range was exceeded. The finding: the Warrior and Spellblade (magic ignores their armor) fall with Power, while the Assassin and Ranger stay high; a longer telegraph, more HP and a harder interrupt together close the gap.
+
+Full matrix, mean of seeds 1-3 x 100, Hierophant win %:
+
+| Tier | W | A | R | M | C | S | Median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arrived | 10.7 | 69.3 | 47.7 | 100 | 100 | 2.0 | 58.5 |
+| Prepared | 63.0 | 83.7 | 61.0 | 100 | 100 | 33.0 | 73.3 |
+| Over-levelled | 99.3 | 99.7 | 99.7 | 100 | 100 | 96.7 | 99.7 |
+| Prepared, blind | 0.0 | 77.7 | 2.3 | 100 | 100 | 11.3 | 44.5 |
+| Prepared, Nimble instead of Emberward | 46.7 | 86.7 | 72.0 | 100 | 100 | 27.0 | 79.3 |
+
+Bands: (a) passes (median 73.3, lowest class the Spellblade 33.0, above 85: the Mage, plus the Cleric as its accepted miss; the Spellblade's single seeds were 35 / 40 / 24, so it sits close to the floor). (b) over-levelled passes (all at least 96.7); arrived at most 25 holds for the Warrior and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W +16.3, A -3.0, R -11.0, M 0, C 0, S +6.0, only the Warrior reaches +8: ACCEPTED MISS. (d) Warrior +63.0, Ranger +58.7: passes. (e) every regular Mere fight 100% for every class at prepared; `mere-mixed` and `mere-deep` lose 15-40% in 5 of 12 cells (W mixed 17, A mixed 19, R deep 30, C mixed 20, C deep 37; `mere-deep` costs W 44, A 44 and S 45, just above): passes at the 5 recorded (the Pass used 6). (f) passes (the content test: 35-45 `mere-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition shiverglass-mere` seeds 1-5 run cleanly (the level-20 CLI hero retreats or is defeated at the wisp swarm).
+
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 
 ### Events

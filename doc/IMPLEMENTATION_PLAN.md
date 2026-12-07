@@ -1845,6 +1845,8 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the bands in GAME_DESIGN "Step 15.4"; guards byte-identical to 3208d21.
 - Progress:
   - 2026-12-07: P1 done (docs).
+  - 2026-12-07: P2-P4 done (enemies and encounters; `--matrix reach` Mere cells at levels 43 / 45 / 49; node, legs, route, Legacy, first clear, remembered Hierophant). The Wisp burst chills with the existing `applyStatus` effect. The Rimecaller's `levelMax` went from 44 to 47.
+  - 2026-12-07: P5 passes: 9,500 HP, Power 94, telegraph 3.0 s, interrupt 8%, enrage 150 s; prepared W / A / R / M / C / S = 63 / 84 / 61 / 100 / 100 / 33 (median 73.3). Accepted misses (b) arrived and (c) Emberward, Cleric at 100. Details in GAME_DESIGN.
 
 ### Step 15.5: Hailstone Barrow and the Cairn Thane
 - Status: `todo`

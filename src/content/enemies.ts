@@ -1693,11 +1693,11 @@ const shatterstorm: EnemySkillDef = {
   coefficient: 2.8,
   school: 'magical',
   cooldownSeconds: 7,
-  telegraphMs: 2500,
+  telegraphMs: 3000,
   tag: 'shatterstorm',
   tags: ['magical', 'attack'],
   canCrit: false,
-  interruptMaxHpFraction: 0.05,
+  interruptMaxHpFraction: 0.08,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 2.8 },
     { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
@@ -1726,7 +1726,7 @@ const summonShiverglassWisps: EnemySkillDef = {
 
 /**
  * Level 46 standard elite, the Shiverglass Mere (Step 15.4). Most of its damage is Shatterstorm, a telegraphed heavy hit that
- * chills twice and can be interrupted by a small hit. At 60% HP it summons 3 level-46 Shiverglass Wisps. No stance. Late enrage.
+ * chills twice and can be interrupted by a heavy hit. At 60% HP it summons 3 level-46 Shiverglass Wisps. No stance. Late enrage.
  * Drops 12 rimesteel. Numbers in GAME_DESIGN "Step 15.4".
  */
 export const glassHierophant: EnemyDef = {
@@ -1737,8 +1737,8 @@ export const glassHierophant: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 8000, power: 110, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(130_000),
+  overrides: { maxHp: 9500, power: 94, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(150_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [shatterstorm, summonShiverglassWisps],
   drop: { materialId: 'rimesteel', baseQuantity: 12 },
