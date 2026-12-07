@@ -44,6 +44,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     positions: {
       'frostfall-pass': { x: 270, y: 160 },
       'shiverglass-mere': { x: 430, y: 90 },
+      'hailstone-barrow': { x: 430, y: 235 },
     },
     labelAbove: new Set<string>(),
     portals: {

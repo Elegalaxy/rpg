@@ -13,6 +13,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
 - Tech: Hailstone Barrow enemies and encounters are in the content tables (not on the map yet). [15.5]
+- New: The Pale Reach has a third place, the Hailstone Barrow, found by clearing the Frostfall Pass and open to a hero who has beaten the Rimefang Alpha, with the elite Cairn Thane at its heart. [15.5]
+- New: Clearing the Barrow for the first time pays 1,440 gold, a free upgrade and +2 Legacy; the first Cairn Thane defeat pays +3 Legacy. [15.5]
 
 ## 0.33.0 · 2026-12-07 · Shiverglass Mere
 - Tech: The Pale Reach acceptance record (Alpha lever, bands, accepted misses) is in the design doc. [15.3]

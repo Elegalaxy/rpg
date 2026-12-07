@@ -171,6 +171,6 @@ describe('map regions (Step 15.3)', () => {
     expect(html).toContain('From the Breach')
     expect(html).toContain('Frostfall Pass, locked. Defeat Sundered Sovereign first.')
     expect(html).not.toContain('aria-label="Withered Grove')
-    expect(html.match(/class="map-leg/g)).toHaveLength(2)
+    expect(html.match(/class="map-leg/g)).toHaveLength(3)
   })
 })

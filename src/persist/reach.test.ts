@@ -191,3 +191,49 @@ describe('Shiverglass Mere', () => {
     expect(ELITE_ENEMY_IDS).toContain('glass-hierophant')
   })
 })
+
+describe('Hailstone Barrow', () => {
+  const barrow = nodes['hailstone-barrow']!
+
+  it('opens for a hero who has beaten the Alpha, now or in an earlier life', () => {
+    const found = withDiscoveries(heroSave(), ['node:frostfall-pass', 'node:hailstone-barrow'])
+    expect(nodeStatus(barrow, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Rimefang Alpha first.' })
+    const beaten = withHero(found, { defeatedEnemyIds: ['rimefang-alpha'] })
+    expect(nodeStatus(barrow, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const save = withHero(found, { defeatedEnemyIds: ['sundered-sovereign', 'rimefang-alpha'], bossLossThisLife: true })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(barrow, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(canStartRoute(result.save, 'hailstone-barrow').ok).toBe(true)
+  })
+
+  it('is revealed by clearing the Pass, not the Road', () => {
+    const base = heroSave()
+    const road: SaveData = { ...base, expedition: startExpedition(hero(base), 'splintered-road', 1) }
+    victoryFor(road.expedition!, 3)
+    expect(recordProgress(road).account.discoveries).not.toContain('node:hailstone-barrow')
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'pale-pass', 1) }
+    victoryFor(save.expedition!, save.expedition!.opening.length)
+    expect(recordProgress(save).account.discoveries).toContain('node:hailstone-barrow')
+  })
+
+  it('runs Greyhaven, the Road and the Barrow with the elite last, and drops rimesteel only at the Barrow', () => {
+    expect(fightNodeIds(routes['hailstone-barrow']!).slice(-3)).toEqual(['hailstone-barrow', 'hailstone-barrow', 'hailstone-barrow'])
+    const base = withDiscoveries(heroSave(), ['node:hailstone-barrow'])
+    const info = routeInfo('hailstone-barrow', base)
+    expect(info.levels).toEqual({ min: 1, max: 48 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Barrow Wight', 'Cairn Archer', 'Cairn Thane']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['rimefang-alpha'] })), 'hailstone-barrow', 1)
+    expect(started.opening.at(-1)?.id).toBe('cairn-thane')
+    expect(started.opening.slice(0, 3).every((encounter) => encounter.enemies.every((enemy) => enemy.materialId === undefined))).toBe(true)
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('rimesteel')
+  })
+
+  it('pays +3 once for the first Thane defeat, +2 for the first Barrow clear, and remembers the Thane', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['cairn-thane'], firstClearIds: ['hailstone-barrow'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:cairn-thane')).toMatchObject({ amount: 3, text: 'First defeat of the Cairn Thane' })
+    expect(due.find((bonus) => bonus.id === 'zone:hailstone-barrow')).toMatchObject({ amount: 2, text: 'First clear of the Hailstone Barrow' })
+    expect(ELITE_ENEMY_IDS).toContain('cairn-thane')
+  })
+})

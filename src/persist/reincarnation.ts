@@ -26,10 +26,10 @@ export const SOVEREIGN_BONUS = 30
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
-/** Legacy for the first clear of each of the six late zones (Step 13.24, Step 14.5, Steps 15.3-15.4). */
+/** Legacy for the first clear of each of the seven late zones (Step 13.24, Step 14.5, Steps 15.3-15.5). */
 export const ZONE_CLEAR_BONUS = 2
 /** The zones that pay `ZONE_CLEAR_BONUS`, each read from `firstClearIds`. */
-export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere']
+export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow']
 
 export const ATTRIBUTE_SEED_COST = 3
 export const ATTRIBUTE_SEED_MAX = 10
@@ -101,6 +101,7 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('briar-matriarch')) add('elite:briar-matriarch', 'First defeat of the Briar Matriarch', ELITE_BONUS)
   if (reached('rimefang-alpha')) add('elite:rimefang-alpha', 'First defeat of the Rimefang Alpha', ELITE_BONUS)
   if (reached('glass-hierophant')) add('elite:glass-hierophant', 'First defeat of the Glass Hierophant', ELITE_BONUS)
+  if (reached('cairn-thane')) add('elite:cairn-thane', 'First defeat of the Cairn Thane', ELITE_BONUS)
   if (reached('fractured-warden')) add('boss:fractured-warden', 'First defeat of the Fractured Warden', BOSS_BONUS)
   if (reached('sundered-sovereign')) add('boss:sundered-sovereign', 'First defeat of the Sundered Sovereign', SOVEREIGN_BONUS)
   for (const nodeId of LEGACY_ZONES) {

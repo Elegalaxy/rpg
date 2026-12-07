@@ -20,12 +20,12 @@ import {
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the twelve decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'rift-hollows', 'shiverglass-mere', 'splintered-road', 'withered-grove'])
+  it('has the thirteen decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'rift-hollows', 'shiverglass-mere', 'splintered-road', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(12)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(13)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {
@@ -251,7 +251,7 @@ describe('Bloodthorn Barrens', () => {
       ['splintered-road', true],
       ['frontier-breach', false],
     ])
-    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere'])
+    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere', 'hailstone-barrow'])
   })
 
   it('puts the Shiverglass Mere behind the Rimefang Alpha, with no resource and its own route', () => {
@@ -267,6 +267,21 @@ describe('Bloodthorn Barrens', () => {
       [FROSTFALL_PASS_NODE, false],
     ])
     expect(regionOf('shiverglass-mere')?.name).toBe('The Pale Reach')
+  })
+
+  it('puts the Hailstone Barrow behind the Rimefang Alpha, with no resource and its own route', () => {
+    const barrow = nodes['hailstone-barrow']
+    expect(barrow).toMatchObject({ kind: 'zone', levels: { min: 44, max: 48 }, eliteEnemyId: 'cairn-thane', discoveryId: 'node:hailstone-barrow' })
+    expect(barrow?.gate?.defeatedEnemyIds).toEqual(['rimefang-alpha'])
+    expect(barrow?.encounterIds).toEqual(['wight', 'barrow-mixed', 'cairn-thane'])
+    expect(barrow?.drawEncounterIds).toEqual(['barrow-mixed', 'barrow-deep'])
+    expect(barrow?.resource).toBeUndefined()
+    expect(routes['hailstone-barrow']?.nodeIds).toEqual([GREYHAVEN_ID, 'splintered-road', 'hailstone-barrow'])
+    expect(legs.filter((leg) => leg.to === 'hailstone-barrow').map((leg) => [leg.from, leg.travelOnly === true])).toEqual([
+      ['splintered-road', true],
+      [FROSTFALL_PASS_NODE, false],
+    ])
+    expect(regionOf('hailstone-barrow')?.name).toBe('The Pale Reach')
   })
 
   it('assigns every node to exactly one region, and the Pass to the Pale Reach', () => {
