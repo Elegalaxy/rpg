@@ -2156,6 +2156,37 @@ Measurement ladder (screens seed 1 x 50, prepared, rules, the Thane only; budget
 4. If no Power passes: the levers are HP, the telegraph lengths, the Rend coefficient, the interrupt share, the Stun chance and the summon at 50%. Combinations of them inside the ranges are allowed (the Mere showed one lever at a time can miss a passing point), within the point budget.
 5. Full matrix: seeds 1-3 x 100 prepared, arrived, over, blind and no-ward. If the three-seed mean misses (a) where the screen passed, further points count against the same budget.
 
+**Measured 2026-12-07 (PASSES).** Final values, all inside the recorded ranges: 8,400 HP, Power 99, Avalanche Slam telegraph 3.0 s, interrupt 6% of max HP, Stun chance 40%, Rend 80% with a 1.5 s telegraph, summon at 40%, enrage 140 s (the final Cleric kill time is 124-125 s). The Stun chance and the Rend coefficient sit at the bottom of their ranges. 49 of the 60 budgeted points were used.
+
+Screens (prepared, rules; wins W / A / R / M / C / S; "3 x 100" is the mean of seeds 1-3):
+
+| Point (Power, interrupt, other) | Runs | Wins | Note |
+| --- | --- | --- | --- |
+| 120, 8% (start, 8,500 HP, enrage 180 s) | 1 x 50 | 4 / 68 / 22 / 0 / 8 / 0 | Cleric kill 134 s, so enrage 150 s |
+| 100 / 90 / 80 / 70, 8% | 1 x 50 | 18/80/42/0/64/2, 46/90/60/12/84/12, 90/98/76/68/100/14, 100/98/80/96/100/62 | no Power passes (a) |
+| 100, 4% | 1 x 50 | 66 / 100 / 74 / 56 / 86 / 48 | passes (a), but (d) fails at 2 x 100: the Warrior wins more blind (about 85 against 61), because blind he spends his actions on blows that interrupt the Slam |
+| 87, 6% (enrage 140 s from here on) | 2 x 100 | Spellblade 25-27 | misses the floor |
+| 90, 6%, Rend 80% | 1 x 100 | seed 1 median 80 | too easy |
+| 97, 6%, Stun 40%, Rend 80% | 3 x 100 | 73 / 99 / 78 / 48 / 96 / 34 (median 75.5) | median just over |
+| 98 / 99, 6%, Stun 40%, Rend 80% | 3 x 100 | 99: 64 / 99 / 75 / 39 / 93 / 32 (median 69.5) | passes (a), but the over-levelled Spellblade is 83.3, under 85 |
+| **99, 6%, Stun 40%, Rend 80%, 8,400 HP** | 3 x 100 | below | passes |
+
+The levers: the interrupt share moves the Mage and Spellblade most, a higher Stun chance sinks the Spellblade (10 at 100%), and a little less HP lifts the over-levelled Spellblade (the summon at 50% lowers it, 78.7).
+
+Full matrix, mean of seeds 1-3 x 100, Cairn Thane win %:
+
+| Tier | W | A | R | M | C | S | Median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arrived | 34.3 | 97.0 | 73.7 | 18.3 | 90.7 | 11.7 | 54.0 |
+| Prepared | 66.7 | 98.7 | 75.7 | 38.7 | 93.7 | 34.0 | 71.2 |
+| Over-levelled | 100 | 100 | 98.7 | 97.3 | 100 | 87.7 | 99.3 |
+| Prepared, blind | 36.3 | 96.7 | 38.3 | 6.0 | 83.7 | 13.0 | 37.3 |
+| Prepared, Nimble instead of Emberward | 66.7 | 99.0 | 84.7 | 38.7 | 93.7 | 34.0 | 75.7 |
+
+Bands: (a) passes (median 71.2, lowest the Spellblade 34.0, above 85: the Assassin, plus the Cleric as its accepted miss). (b) over-levelled passes (all at least 87.7; the Spellblade's single seeds were 84 / 92 / 87); arrived at most 25 holds for the Mage and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W 0, A -0.3, R -9.0, M 0, C 0, S 0: ACCEPTED MISS (Emberward answers magic). (d) Warrior +30.3, Ranger +37.3: passes. (e) every regular Barrow fight 100% for every class at prepared; `barrow-mixed` and `barrow-deep` lose 15-40% of maximum HP in 7 of 12 cells (W mixed 16, A mixed 22, A deep 39, R deep 30, C mixed 28, C deep 38, S mixed 15; `barrow-deep` costs W 42, M 41 and S 41, just above): passes, with no change to the regulars. (f) passes (the content test: 35-45 `barrow-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition hailstone-barrow` seeds 1-5 run cleanly (the level-20 CLI hero retreats at the Wight or the mixed fight). Expected shape check: the Warrior is not the strongest class here; the Assassin is.
+
+Carried forward to the Regent: an interrupt share low enough for ordinary blows to trigger it turns the telegraph rules into a handicap for the Warrior (band (d)), and a higher Stun chance on the heavy hit mostly punishes the Spellblade.
+
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 
 ### Events

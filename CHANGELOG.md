@@ -16,6 +16,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - New: The Pale Reach has a third place, the Hailstone Barrow, found by clearing the Frostfall Pass and open to a hero who has beaten the Rimefang Alpha, with the elite Cairn Thane at its heart. [15.5]
 - New: Clearing the Barrow for the first time pays 1,440 gold, a free upgrade and +2 Legacy; the first Cairn Thane defeat pays +3 Legacy. [15.5]
 - Fixed: On narrow phones the run bar's buttons now wrap onto a second row instead of making the page scroll sideways. [15.5]
+- Balance: The Cairn Thane warns before both its blows; Avalanche Slam stuns less often and is easier to interrupt, Rend hits softer, and the Thane hits less hard overall and enrages a little sooner. [15.5]
+- Improved: The Guide now explains the Hailstone Barrow and the Cairn Thane. [15.5]
 
 ## 0.33.0 · 2026-12-07 · Shiverglass Mere
 - Tech: The Pale Reach acceptance record (Alpha lever, bands, accepted misses) is in the design doc. [15.3]

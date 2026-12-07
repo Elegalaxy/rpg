@@ -1800,17 +1800,17 @@ const avalancheSlam: EnemySkillDef = {
   tag: 'avalanche-slam',
   tags: ['physical', 'attack'],
   canCrit: false,
-  interruptMaxHpFraction: 0.08,
+  interruptMaxHpFraction: 0.06,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.8 },
-    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.6 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
   ],
 }
 
 const cairnRend: EnemySkillDef = {
   id: 'cairn-rend',
   name: 'Rend',
-  coefficient: 1.2,
+  coefficient: 0.8,
   school: 'physical',
   cooldownSeconds: 6,
   telegraphMs: 1500,
@@ -1818,7 +1818,7 @@ const cairnRend: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   effects: [
-    { kind: 'damage', school: 'physical', coefficient: 1.2 },
+    { kind: 'damage', school: 'physical', coefficient: 0.8 },
     { kind: 'applyStatus', statusId: 'expose', baseChance: 1, armorMagnitude: 0.2 },
   ],
 }
@@ -1854,8 +1854,8 @@ export const cairnThane: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
-  overrides: { maxHp: 8500, power: 120, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(150_000),
+  overrides: { maxHp: 8400, power: 99, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(140_000),
   traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
   skills: [avalancheSlam, cairnRend, summonBarrowWights],
   drop: { materialId: 'rimesteel', baseQuantity: 12 },

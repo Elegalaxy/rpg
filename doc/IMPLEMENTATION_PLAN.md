@@ -1857,6 +1857,8 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the bands in GAME_DESIGN "Step 15.5"; guards byte-identical to 4eea4bb.
 - Progress:
   - 2026-12-07: P1 done (docs).
+  - 2026-12-07: P2-P4 done (enemies and encounters; `--matrix reach` Barrow cells at levels 44 / 46 / 50; node, legs, route, Legacy, first clear, remembered Thane). Separately fixed: the run bar overflowed a 375 px phone.
+  - 2026-12-07: P5 passes: 8,400 HP, Power 99, telegraph 3.0 s, interrupt 6%, Stun 40%, Rend 80%, enrage 140 s; prepared W / A / R / M / C / S = 67 / 99 / 76 / 39 / 94 / 34 (median 71.2). Accepted misses (b) arrived and (c) Emberward, Cleric at 94. Details in GAME_DESIGN.
 
 ### Step 15.6: The Rime Throne and the Pale Regent
 - Status: `todo`
