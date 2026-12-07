@@ -403,6 +403,41 @@ export const hierophantEncounter: EncounterDef = {
   members: [{ enemyId: 'glass-hierophant', slot: 0, level: 46 }],
 }
 
+/** A lone level-44 Barrow Wight. */
+export const wightEncounter: EncounterDef = {
+  id: 'wight',
+  name: 'Barrow Wight',
+  members: [{ enemyId: 'barrow-wight', slot: 0, level: 44 }],
+}
+
+/** Level-46 Barrow Wight and Cairn Archer. */
+export const barrowMixed: EncounterDef = {
+  id: 'barrow-mixed',
+  name: 'Hailstone Barrow Mixed',
+  members: [
+    { enemyId: 'barrow-wight', slot: 0, level: 46 },
+    { enemyId: 'cairn-archer', slot: 1, level: 46 },
+  ],
+}
+
+/** Two level-47 Barrow Wights and a Cairn Archer. */
+export const barrowDeep: EncounterDef = {
+  id: 'barrow-deep',
+  name: 'Hailstone Barrow Deep',
+  members: [
+    { enemyId: 'barrow-wight', slot: 0, level: 47 },
+    { enemyId: 'barrow-wight', slot: 1, level: 47 },
+    { enemyId: 'cairn-archer', slot: 2, level: 47 },
+  ],
+}
+
+/** The Hailstone Barrow elite, level 47. */
+export const thaneEncounter: EncounterDef = {
+  id: 'cairn-thane',
+  name: 'Cairn Thane',
+  members: [{ enemyId: 'cairn-thane', slot: 0, level: 47 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -445,6 +480,10 @@ export const encounters: { [id: string]: EncounterDef } = {
   [mereMixed.id]: mereMixed,
   [mereDeep.id]: mereDeep,
   [hierophantEncounter.id]: hierophantEncounter,
+  [wightEncounter.id]: wightEncounter,
+  [barrowMixed.id]: barrowMixed,
+  [barrowDeep.id]: barrowDeep,
+  [thaneEncounter.id]: thaneEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

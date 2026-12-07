@@ -1744,6 +1744,123 @@ export const glassHierophant: EnemyDef = {
   drop: { materialId: 'rimesteel', baseQuantity: 12 },
 }
 
+const BARROW_REGULAR = { xpMultiplier: 2.8 }
+
+/** Levels 44-48. Standard with a physical filler and regeneration. Drops 4 rimesteel. */
+export const barrowWight: EnemyDef = {
+  id: 'barrow-wight',
+  name: 'Barrow Wight',
+  level: 44,
+  levelMin: 44,
+  levelMax: 48,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: BARROW_REGULAR,
+  traitIds: [REGENERATION_TRAIT],
+  drop: { materialId: 'rimesteel', baseQuantity: 4 },
+}
+
+const cairnBolt: EnemySkillDef = {
+  id: 'cairn-bolt',
+  name: 'Cairn Bolt',
+  coefficient: 2.2,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2500,
+  tag: 'cairn-bolt',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'reload', name: 'Reload', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+}
+
+/** Levels 44-48. Burst, a copy of the Fallen Arbalist: Cairn Bolt is followed by Reload. Drops 3 rimesteel. */
+export const cairnArcher: EnemyDef = {
+  id: 'cairn-archer',
+  name: 'Cairn Archer',
+  level: 44,
+  levelMin: 44,
+  levelMax: 48,
+  archetype: 'burst',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: BARROW_REGULAR,
+  skills: [cairnBolt],
+  drop: { materialId: 'rimesteel', baseQuantity: 3 },
+}
+
+const avalancheSlam: EnemySkillDef = {
+  id: 'avalanche-slam',
+  name: 'Avalanche Slam',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  telegraphMs: 3000,
+  tag: 'avalanche-slam',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.08,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.6 },
+  ],
+}
+
+const cairnRend: EnemySkillDef = {
+  id: 'cairn-rend',
+  name: 'Rend',
+  coefficient: 1.2,
+  school: 'physical',
+  cooldownSeconds: 6,
+  telegraphMs: 1500,
+  tag: 'cairn-rend',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 1.2 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, armorMagnitude: 0.2 },
+  ],
+}
+
+const summonBarrowWights: EnemySkillDef = {
+  id: 'summon-barrow-wights',
+  name: 'Summon Barrow Wights',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-wights',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'barrow-wight', level: 47 },
+    { kind: 'summon', enemyId: 'barrow-wight', level: 47 },
+  ],
+}
+
+/**
+ * Level 47 standard elite, the Hailstone Barrow (Step 15.5). It cycles guard and assault stances. Avalanche Slam is a telegraphed
+ * heavy hit that can stun and can be interrupted by a heavy hit; Rend is a telegraphed, uninterruptible blow that exposes Armor.
+ * At 40% HP it summons 2 level-47 Barrow Wights. Late enrage. Drops 12 rimesteel. Numbers in GAME_DESIGN "Step 15.5".
+ */
+export const cairnThane: EnemyDef = {
+  id: 'cairn-thane',
+  name: 'Cairn Thane',
+  level: 47,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 8500, power: 120, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(150_000),
+  traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
+  skills: [avalancheSlam, cairnRend, summonBarrowWights],
+  drop: { materialId: 'rimesteel', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -1784,4 +1901,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [shiverglassWisp.id]: shiverglassWisp,
   [mirrorShade.id]: mirrorShade,
   [glassHierophant.id]: glassHierophant,
+  [barrowWight.id]: barrowWight,
+  [cairnArcher.id]: cairnArcher,
+  [cairnThane.id]: cairnThane,
 }

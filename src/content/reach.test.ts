@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatActor, CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
 
-import { alphaEncounter, encounters, hierophantEncounter, houndPair, mereDeep, mereMixed, passDeep, passMixed, sentinelEncounter, toExpeditionEncounter, wispSwarm } from './encounters.ts'
-import { enemies, frostboundSentinel, glassHierophant, mirrorShade, rimecaller, rimefangAlpha, rimeHound, shiverglassWisp } from './enemies.ts'
+import { alphaEncounter, barrowDeep, barrowMixed, encounters, hierophantEncounter, houndPair, mereDeep, mereMixed, passDeep, passMixed, sentinelEncounter, thaneEncounter, toExpeditionEncounter, wightEncounter, wispSwarm } from './encounters.ts'
+import { barrowWight, cairnArcher, cairnThane, enemies, fallenArbalist, frostboundSentinel, glassHierophant, mirrorShade, rimecaller, rimefangAlpha, rimeHound, shiverglassWisp } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -271,6 +271,98 @@ describe('Shiverglass Mere enemies', () => {
       level,
       hero.attributes.spirit,
       mereMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = perLevel / xp
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Hailstone Barrow enemies', () => {
+  it('registers the three new enemies', () => {
+    expect(enemies['barrow-wight']).toBe(barrowWight)
+    expect(enemies['cairn-archer']).toBe(cairnArcher)
+    expect(enemies['cairn-thane']).toBe(cairnThane)
+  })
+
+  it('gives the Wight regeneration and the Archer a copy of the Arbalist bolt', () => {
+    expect(barrowWight).toMatchObject({ archetype: 'standard', levelMin: 44, levelMax: 48, school: 'physical', traitIds: ['regeneration'] })
+    expect(barrowWight.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 4 })
+    expect(cairnArcher).toMatchObject({ archetype: 'burst', levelMin: 44, levelMax: 48, school: 'physical' })
+    expect(cairnArcher.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 3 })
+    const bolt = cairnArcher.skills?.[0]
+    const aimed = fallenArbalist.skills?.[0]
+    expect(bolt).toEqual({ ...aimed, id: 'cairn-bolt', name: 'Cairn Bolt', tag: 'cairn-bolt' })
+  })
+
+  it('spawns the Thane as a level-47 elite that cycles stances, with two telegraphed attacks inside their ranges', () => {
+    const { state } = open([{ defId: 'cairn-thane', slot: 0 }])
+    const thane = actorAt(state, 0)
+    expect(thane.level).toBe(47)
+    expect(thane.elite).toBe(true)
+    expect(thane.stance).not.toBeNull()
+    expect(thane.maxHp).toBe(cairnThane.overrides?.maxHp)
+    expect(cairnThane.overrides).toMatchObject({ consistency: 25, actionTime: 2.2 })
+    expect(cairnThane.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 12 })
+    const [slam, rend, summon] = cairnThane.skills ?? []
+    expect(slam).toMatchObject({ id: 'avalanche-slam', coefficient: 2.8, school: 'physical', canCrit: false, cooldownSeconds: 7 })
+    expect(slam?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(slam?.telegraphMs).toBeLessThanOrEqual(3000)
+    expect(slam?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(slam?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(slam?.effects[1]).toMatchObject({ kind: 'applyStatus', statusId: 'stun' })
+    expect(rend?.telegraphMs).toBeGreaterThanOrEqual(1200)
+    expect(rend?.telegraphMs).toBeLessThanOrEqual(2000)
+    expect(rend?.interruptMaxHpFraction).toBeUndefined()
+    expect(rend?.effects[1]).toEqual({ kind: 'applyStatus', statusId: 'expose', baseChance: 1, armorMagnitude: 0.2 })
+    expect(summon).toMatchObject({ trigger: 'hp', telegraphMs: 2000 })
+    expect(summon?.effects).toHaveLength(2)
+  })
+
+  it('summons two Wights when the Thane falls below the summon line', () => {
+    const { state, defs } = open([{ defId: 'cairn-thane', slot: 0 }])
+    const thane = actorAt(state, 0)
+    state.hero.hp = 1_000_000
+    state.hero.maxHp = 1_000_000
+    state.hero.nextReadyMs = 1_000_000
+    thane.cooldowns['avalanche-slam'] = 1_000_000
+    thane.cooldowns['cairn-rend'] = 1_000_000
+    thane.nextReadyMs = 10
+    thane.hp = thane.maxHp * 0.3
+    onEnemyHpChanged(state, thane, state.timeMs)
+    stepUntil(state, defs, () => state.enemies.filter((enemy) => enemy.defId === 'barrow-wight').length >= 2, 10_000)
+    const wights = state.enemies.filter((enemy) => enemy.defId === 'barrow-wight')
+    expect(wights).toHaveLength(2)
+    expect(wights.every((wight) => wight.summon && wight.xp === 0 && wight.level === 47)).toBe(true)
+  })
+
+  it('lays out the encounters, their drops and their gold', () => {
+    expect(wightEncounter.members).toEqual([{ enemyId: 'barrow-wight', slot: 0, level: 44 }])
+    expect(barrowMixed.members.map((member) => [member.enemyId, member.level])).toEqual([
+      ['barrow-wight', 46],
+      ['cairn-archer', 46],
+    ])
+    expect(barrowDeep.members.map((member) => [member.enemyId, member.level])).toEqual([
+      ['barrow-wight', 47],
+      ['barrow-wight', 47],
+      ['cairn-archer', 47],
+    ])
+    expect(thaneEncounter.members).toEqual([{ enemyId: 'cairn-thane', slot: 0, level: 47 }])
+    for (const id of ['wight', 'barrow-mixed', 'barrow-deep', 'cairn-thane']) expect(encounters[id], id).toBeDefined()
+    expect(toExpeditionEncounter(thaneEncounter).enemies[0]).toMatchObject({ materialId: 'rimesteel', baseQuantity: 12, gold: 141 })
+  })
+
+  it('pays about 35-45 barrow-mixed fights per level at level 47', () => {
+    const level = 47
+    const hero = referenceHeroAtLevel('warrior', level)
+    const perLevel = Math.round(50 * level ** 1.5)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      barrowMixed.members.map((member) => {
         const def = enemies[member.enemyId]!
         return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
       }),

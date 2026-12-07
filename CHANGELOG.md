@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
+- Tech: Hailstone Barrow enemies and encounters are in the content tables (not on the map yet). [15.5]
 
 ## 0.33.0 · 2026-12-07 · Shiverglass Mere
 - Tech: The Pale Reach acceptance record (Alpha lever, bands, accepted misses) is in the design doc. [15.3]
