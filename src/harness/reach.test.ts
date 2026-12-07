@@ -45,6 +45,13 @@ describe('reach matrix', () => {
     expect(reachSetup('mage', REACH_TIERS[1]!, mere).hero.level).toBe(45)
   })
 
+  it('measures Barrow fights at Barrow levels', () => {
+    for (const id of ['wight', 'cairn-archer', 'barrow-mixed', 'barrow-deep', 'cairn-thane']) {
+      const fight = REACH_FIGHTS.find((entry) => entry.id === id)!
+      expect([...REACH_TIERS, ...REACH_VARIANTS].map((tier) => tierFor(tier, fight).level), id).toEqual([44, 46, 50, 46, 46])
+    }
+  })
+
   it('filters by class, tier, fight and mode', () => {
     const rows = runReachMatrix(1, 1, { classes: ['mage'], tiers: ['prepared'], fights: ['rimefang-alpha'], modes: ['blind'] })
     expect(rows.map((row) => [row.classId, row.tier, row.fight, row.mode])).toEqual([['mage', 'prepared', 'rimefang-alpha', 'blind']])
