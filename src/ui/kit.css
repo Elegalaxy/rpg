@@ -1414,7 +1414,7 @@ dl.upgrade-facts dd {
   white-space: nowrap;
 }
 
-/* Phones: two rows. Status and counts on top, the four controls as equal buttons below. */
+/* Phones: status and counts on top, the controls as equal buttons below, wrapping when they do not fit one row. */
 @media (max-width: 899px) {
   .run-bar {
     top: var(--status-h);
@@ -1427,6 +1427,8 @@ dl.upgrade-facts dd {
 
   .run-bar-actions {
     grid-column: 1 / -1;
+    flex-wrap: wrap;
+    min-width: 0;
     gap: var(--s2);
   }
 
