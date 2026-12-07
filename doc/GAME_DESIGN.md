@@ -2099,6 +2099,63 @@ Bands: (a) passes (median 73.3, lowest class the Spellblade 33.0, above 85: the 
 
 Carried forward to the Barrow and Regent: the telegraph length is the strongest class lever (3.0 s let the Warrior and Spellblade ready their answer), a magical elite pushes the Mage and Cleric to 100%, and `mere-deep`-sized groups of four cost about 45% HP.
 
+#### Step 15.5: Hailstone Barrow and the Cairn Thane
+
+Recorded 2026-12-07, before any code. No new sim mechanic: the Wight uses the existing regeneration trait, the Archer is a copy of the Fallen Arbalist's telegraphed bolt, the Thane uses the existing stance cycle, HP summon, telegraphs, Stun and the Expose with an Armor magnitude. No Throne or Regent content.
+
+World: node `hailstone-barrow` (zone, levels 44-48, name "Hailstone Barrow"), fixed fights `wight`, `barrow-mixed`, `cairn-thane`, draws `barrow-mixed`, `barrow-deep`, no resource node, gate Rimefang Alpha (an elite, so Remembered Paths apply). Legs, 20 s: Road to Barrow (`travelOnly`) and Pass to Barrow (drawn, so clearing the Pass reveals the Barrow). Route `hailstone-barrow` ("Road to the Hailstone Barrow"): Greyhaven, Splintered Road, Barrow.
+
+Level framework at Barrow levels (Standard L46: HP 1,000, Power 54, Armor and Resistance 97).
+
+| Enemy | Levels | Archetype | Skills | Drop |
+| --- | --- | --- | --- | --- |
+| Barrow Wight | 44-48 | Standard, `REGENERATION_TRAIT` (the base 1% of max HP per second), physical filler | none beyond the filler | 4 rimesteel |
+| Cairn Archer | 44-48 | Burst, physical filler (a copy of the Fallen Arbalist) | Cairn Bolt: 2.5 s telegraph, 220% Physical Power, can crit, 10 s cooldown, followed by a 2 s Reload (Evasion -20) | 3 rimesteel |
+
+Encounters: `wight` (one Wight, L44), `barrow-mixed` (Wight and Cairn Archer, L46), `barrow-deep` (2 Wights and a Cairn Archer, L47), `cairn-thane` (L47). XP multipliers start at 2.8 for both regulars and are scaled by one factor to reach band (f). If band (e) misses, one fallback on the regulars: a shared Power multiplier on the Wight and Archer, 1.0-1.3 (start 1.0).
+
+Elite Cairn Thane (level 47, standard, physical, consistency 25, action time 2.2 s, the guard and assault stance cycle; carry-forward from the Alpha and the Hierophant: most of its damage is telegraphed, so both its attacks warn, and the enrage comes from the Cleric's prepared kill time):
+
+| Number | Start | Tuning range |
+| --- | --- | --- |
+| Max HP | 8,500 | 7,000-11,000 |
+| Power (before the stance multipliers) | 120 | 70-180 |
+| Filler Cairn Maul | 70% Physical Power | fixed |
+| Avalanche Slam (heavy hit): Physical Power plus Stun, cannot crit, 7 s cooldown | 280% | fixed |
+| Avalanche Slam Stun chance | 60% | 40-100% |
+| Avalanche Slam telegraph | 3.0 s | 2.0-3.0 s |
+| Avalanche Slam interrupt (share of max HP) | 8% | 4-8% |
+| Rend: 120% Physical Power, Expose 20% of Armor (100% base chance), uninterruptible, 6 s cooldown | telegraph 1.5 s | telegraph 1.2-2.0 s; coefficient 80-150% |
+| Summon (2 s telegraph, 2 Barrow Wights, L47) at HP | 40% | fallback 50% |
+| Enrage `eliteEnrage` | 150 s | 90-180 s |
+
+Drops 12 rimesteel. First defeat: `defeated:cairn-thane`, +3 Legacy once (`elite:cairn-thane`), and it joins `ELITE_ENEMY_IDS`.
+
+First clear and Legacy: 1,440 gold (30 x 48) and one free upgrade, no material (no resource node); the Barrow is one more `LEGACY_ZONES` entry (+2). Its Bounties pay rimesteel (the enemies' drop); its Patrol and Elite contracts pay scrap. No Salvage contract of its own.
+
+Harness: `--matrix reach` gains the fights `wight` (L44, a Wight alone), `cairn-archer` (L45, blind variant), `barrow-mixed`, `barrow-deep`, `cairn-thane` (blind variant). Same tiers and variants at Barrow levels: Arrived 44 (zone minimum), Prepared 46 (elite level - 1), Over-levelled 50 (elite level + 3). Every existing Pass and Mere cell stays byte-identical.
+
+Acceptance bands, Thane (mean of seeds 1-3 x 100, rules; six classes):
+
+- (a) Prepared: median 50-75%, every class at least 30%, at most 2 classes above 85%.
+- (b) Arrived at most 25% for at least 4 classes; over-levelled at least 85% for all.
+- (c) Warding check: prepared minus `prepared-noward` at least +8 for at least 3 classes.
+- (d) Telegraph check: rules minus blind at least +10 for the Warrior and Ranger.
+- (e) Regular Barrow fights, prepared: at least 95% for every class; `barrow-mixed` and `barrow-deep` lose 15-40% of maximum HP in at least 5 of the 12 cells.
+- (f) About 35-45 `barrow-mixed` fights per level at hero level 47.
+- (g) `--expedition hailstone-barrow` seeds 1-5 run cleanly (record only; the CLI hero is level 20).
+- (h) Guards at seed 1 x 100 byte-identical to 4eea4bb: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, and every existing Pass and Mere cell of `--matrix reach`.
+
+Accepted misses, named in advance: the Cleric at 85% or more (its miss; it does not count toward "at most 2 above 85"); band (b) "arrived at most 25 for 4 classes" (a tier gap); band (c) (Emberward answers magic, the Barrow is physical); the Ranger and Mage over-levelled down to 80; the Ranger failing (d). Expected shape: the Barrow is physical, so the Warrior up and the fragile classes down. Any other miss, or a number outside its range, stops the step: record it here, mark the step blocked, report. Never loosen a band.
+
+Measurement ladder (screens seed 1 x 50, prepared, rules, the Thane only; budget 60 screen points):
+
+1. Start values. Read the Cleric's median kill time with the enrage set out of the way (180 s).
+2. Set the enrage to that time plus about 10%, rounded to 5 s, inside its range.
+3. Power ladder with the telegraphs in place (steps of 10, bisected if the band is jumped over) until band (a) passes.
+4. If no Power passes: the levers are HP, the telegraph lengths, the Rend coefficient, the interrupt share, the Stun chance and the summon at 50%. Combinations of them inside the ranges are allowed (the Mere showed one lever at a time can miss a passing point), within the point budget.
+5. Full matrix: seeds 1-3 x 100 prepared, arrived, over, blind and no-ward. If the three-seed mean misses (a) where the screen passed, further points count against the same budget.
+
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
 
 ### Events
