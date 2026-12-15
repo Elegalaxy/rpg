@@ -1850,7 +1850,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P6 closed, released as 0.33.0. Guards at seed 1 x 100 byte-identical to 3208d21 (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Mere node, Reach tab, route list, no map overflow, live map marker at the Mere during a run, a rimesteel craft).
 
 ### Step 15.5: Hailstone Barrow and the Cairn Thane
-- Status: `in progress`
+- Status: `done` (0.34.0 "Hailstone Barrow", 2026-12-07; accepted misses (b) arrived and (c) Emberward, Cleric at 94; see GAME_DESIGN "Step 15.5")
 - Depends on: 15.4
 - Goal: the Barrow zone node (levels 44-48), Barrow Wight, Cairn Archer, elite Cairn Thane, route `hailstone-barrow`, harness cells, tuning, close. Gate: Rimefang Alpha.
 - Parts: P1 docs; P2 Barrow enemies and encounters (not on the map yet); P3 harness cells; P4 node, legs, route, ids, gate, Legacy, first clear, map position; P5 tune the Thane, Guide; P6 browser check, guards, close.
@@ -1859,6 +1859,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P1 done (docs).
   - 2026-12-07: P2-P4 done (enemies and encounters; `--matrix reach` Barrow cells at levels 44 / 46 / 50; node, legs, route, Legacy, first clear, remembered Thane). Separately fixed: the run bar overflowed a 375 px phone.
   - 2026-12-07: P5 passes: 8,400 HP, Power 99, telegraph 3.0 s, interrupt 6%, Stun 40%, Rend 80%, enrage 140 s; prepared W / A / R / M / C / S = 67 / 99 / 76 / 39 / 94 / 34 (median 71.2). Accepted misses (b) arrived and (c) Emberward, Cleric at 94. Details in GAME_DESIGN.
+  - 2026-12-07: P6 closed, released as 0.34.0. Guards at seed 1 x 100 byte-identical to 4eea4bb (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass and Mere cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Barrow node, Reach tab, route list, no overflow, run bar, Guide paragraph).
 
 ### Step 15.6: The Rime Throne and the Pale Regent
 - Status: `todo`

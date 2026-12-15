@@ -1901,7 +1901,7 @@ Decided 2026-12-06 (user approved the planner's recommendations D1-D7 as option 
 | --- | --- | --- |
 | 15.3 | Region shell (regions table, tabs, travel-only legs, remembered Sovereign gate) and Frostfall Pass | 0.32.0 "The Pale Reach" |
 | 15.4 | Shiverglass Mere and the Glass Hierophant | 0.33.0 "Shiverglass Mere" |
-| 15.5 | Hailstone Barrow and the Cairn Thane | later |
+| 15.5 | Hailstone Barrow and the Cairn Thane | 0.34.0 "Hailstone Barrow" |
 | 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | later |
 | 15.7 | Optional: Reach uniques | later |
 
@@ -2183,7 +2183,7 @@ Full matrix, mean of seeds 1-3 x 100, Cairn Thane win %:
 | Prepared, blind | 36.3 | 96.7 | 38.3 | 6.0 | 83.7 | 13.0 | 37.3 |
 | Prepared, Nimble instead of Emberward | 66.7 | 99.0 | 84.7 | 38.7 | 93.7 | 34.0 | 75.7 |
 
-Bands: (a) passes (median 71.2, lowest the Spellblade 34.0, above 85: the Assassin, plus the Cleric as its accepted miss). (b) over-levelled passes (all at least 87.7; the Spellblade's single seeds were 84 / 92 / 87); arrived at most 25 holds for the Mage and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W 0, A -0.3, R -9.0, M 0, C 0, S 0: ACCEPTED MISS (Emberward answers magic). (d) Warrior +30.3, Ranger +37.3: passes. (e) every regular Barrow fight 100% for every class at prepared; `barrow-mixed` and `barrow-deep` lose 15-40% of maximum HP in 7 of 12 cells (W mixed 16, A mixed 22, A deep 39, R deep 30, C mixed 28, C deep 38, S mixed 15; `barrow-deep` costs W 42, M 41 and S 41, just above): passes, with no change to the regulars. (f) passes (the content test: 35-45 `barrow-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition hailstone-barrow` seeds 1-5 run cleanly (the level-20 CLI hero retreats at the Wight or the mixed fight). Expected shape check: the Warrior is not the strongest class here; the Assassin is.
+Bands: (a) passes (median 71.2, lowest the Spellblade 34.0, above 85: the Assassin, plus the Cleric as its accepted miss). (b) over-levelled passes (all at least 87.7; the Spellblade's single seeds were 84 / 92 / 87); arrived at most 25 holds for the Mage and Spellblade only: ACCEPTED MISS. (c) prepared minus no-ward: W 0, A -0.3, R -9.0, M 0, C 0, S 0: ACCEPTED MISS (Emberward answers magic). (d) Warrior +30.3, Ranger +37.3: passes. (e) every regular Barrow fight 100% for every class at prepared; `barrow-mixed` and `barrow-deep` lose 15-40% of maximum HP in 7 of 12 cells (W mixed 16, A mixed 22, A deep 39, R deep 30, C mixed 28, C deep 38, S mixed 15; `barrow-deep` costs W 42, M 41 and S 41, just above): passes, with no change to the regulars. (f) passes (the content test: 35-45 `barrow-mixed` fights per level at the starting XP multiplier 2.8). (g) `--expedition hailstone-barrow` seeds 1-5 run cleanly (the level-20 CLI hero retreats at the Wight or the mixed fight). (h) Guards at seed 1 x 100 against 4eea4bb, runs/sec line ignored: all listed matrices and runs byte-identical, including every Pass and Mere cell of `--matrix reach`. Expected shape check: the Warrior is not the strongest class here; the Assassin is.
 
 Carried forward to the Regent: an interrupt share low enough for ordinary blows to trigger it turns the telegraph rules into a handicap for the Warrior (band (d)), and a higher Stun chance on the heavy hit mostly punishes the Spellblade.
 
