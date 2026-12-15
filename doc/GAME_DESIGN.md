@@ -2309,7 +2309,9 @@ Reading: the Ranger and the Cleric are the hard-to-lower end (their win rates fa
 
 Exploratory, over budget, not committed (seed 1 x 100, over-levelled, rules; the prepared row is in the table above): 11x, 1.6x, Armor 1.75x gives 93 / 100 / 100 / 87 / 100 / 94, so (e2) passes there, and that point misses only (a) (median 69 against 65). 9.75x, 1.85x gives 87 / 100 / 100 / 80 / 100 / 82 (the Spellblade under 85). A point between 11x and 11.5x HP at Power 1.55x-1.6x, Armor 1.75x may pass every band, but it needs about 8-12 more screen points.
 
-Guards (band (i)) and the expedition runs are listed in the step's close, if it closes. The Step 15.6 stop rule has triggered: (d) and (e2) miss outside the accepted list and the budget is spent. Needs a user decision: a budget extension of about 12 points around 11x-11.5x HP, Power 1.55x-1.6x, Armor 1.75x; or one more accepted miss (the Ranger in (d), the Mage and Spellblade in (e2)); or a band change.
+Guards (band (i)), seed 1 x 100, runs/sec line ignored, run on the P5 tree: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic and `--expedition frontier-breach --seed 5` are byte-identical to the baseline captured at 4eea4bb (the 15.5 close recorded e081e7e as byte-identical to it), and every Pass, Mere and Barrow cell of `--matrix reach` is byte-identical to a run of e081e7e itself. The Blade Echo `levelMax` change moved no capstone or races cell. Band (h), record only: `--expedition throne-via-mere` and `throne-via-barrow` seeds 1-5 run cleanly; the level-20 CLI hero retreats or is defeated at the Wisp swarm or the Wight, so none reaches the Regent.
+
+The Step 15.6 stop rule has triggered: (d) and (e2) miss outside the accepted list and the budget is spent. Needs a user decision: a budget extension of about 12 points around 11x-11.5x HP, Power 1.55x-1.6x, Armor 1.75x; or one more accepted miss (the Ranger in (d), the Mage and Spellblade in (e2)); or a band change.
 
 ### Events
 

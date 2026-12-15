@@ -1871,6 +1871,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-16: P1 done (docs).
   - 2026-12-16: P2-P4 done (Pale Regent, encounter and Blade Echo `levelMax` 50; `--matrix reach` Throne cells at levels 49 / 50 / 53; node `rime-throne`, drawn legs from the Mere and the Barrow, routes `throne-via-mere` and `throne-via-barrow`, boss faced, Legacy +40, first clear 1,500 gold, Guide). The Blade Echo `levelMax` change does not appear in the content snapshot.
   - 2026-12-16: P5 BLOCKED. Best measured point (12x HP, Power 1.55x, Armor 1.75x, Resistance 0.5x, interrupt 4%, Lance 3.0 s, Pulse 2.5 s): prepared W / A / R / M / C / S = 27 / 95 / 82 / 22 / 98 / 27 (median 54.7). Misses outside the accepted list: (d) spread 60.3 (limit 50, Cleric excepted) and (e2) over-levelled Mage 66 and Spellblade 83. 60 of 60 screen points used. Needs a decision: about 12 more points around 11x-11.5x HP, or one more accepted miss.
+  - 2026-12-16: Guards at seed 1 x 100 byte-identical (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass, Mere and Barrow cells of `--matrix reach`). Both Throne expedition routes run cleanly for seeds 1-5. Browser-checked at 1280 and 375 wide (Throne node, Reach tab, both routes, gate hint, no overflow); a Regent fight view was not played.
 
 ### Step 15.7: Reach uniques (optional)
 - Status: `todo`
