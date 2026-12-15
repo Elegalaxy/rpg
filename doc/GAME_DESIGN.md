@@ -2252,6 +2252,65 @@ Measurement ladder (screens seed 1 x 50, prepared, rules; budget 60 screen point
 6. Full matrix at the best point: seeds 1-3 x 100 prepared, arrived, over, blind and no-ward. If the three-seed mean misses a band where the screen passed, further points count against the same budget.
 
 
+**Measured 2026-12-16, Step 15.6 P5 (BLOCKED: no point inside the ranges and the 60-point budget passes every band).** The code keeps the best fully measured point (call it point C): HP 12x (12,960), Power 1.55x (90), Armor 1.75x (184), Resistance 0.5x (53), Verdict telegraph 3.0 s, interrupt 4%, Stun 40%, Lance telegraph 3.0 s, Pulse telegraph 2.5 s, phase 3 interval 3 s. Every value is inside its recorded range (the interrupt at the bottom, the Resistance, Stun and both telegraphs at the edge of theirs). 60 of the 60 budgeted screen points were used. Screens are seed 1, prepared, rules; wins W / A / R / M / C / S (Warrior, Assassin, Ranger, Mage, Cleric, Spellblade); a 50-run point costs 1, a 100-run point 2.
+
+| Point (HP, Power, Armor, Resistance, interrupt, other) | Runs | Wins | Median of six / note |
+| --- | --- | --- | --- |
+| 10x, 1.6x, 1.5x, 1.0x, 6% (start) | 50 | 72 / 98 / 90 / 0 / 96 / 28 | 81; the Mage never wins |
+| same, Resistance 0.5x | 50 | 72 / 98 / 90 / 12 / 98 / 38 | 81 |
+| 9x / 10x, 1.9x, 1.5x, 0.5x, 6% | 50 | 44/98/66/0/94/22, 16/84/56/0/88/4 | Mage 0 |
+| 10x / 8x, 1.6x, Armor 2.0x, 0.5x | 50 | 22/94/60/12/98/16, 96/100/96/82/100/78 | a cliff between 8x and 10x |
+| 9x / 9.5x / 9x, 1.6x / 1.6x / 1.75x, 1.5x, 0.5x | 50 | 94/100/94/58/100/84, 78/100/94/26/98/48, 78/98/82/18/98/46 | median 80-94 |
+| 9x, 1.75x, interrupt 8% | 50 | 72 / 76 / 74 / 14 / 98 / 38 | a higher share is harder for everyone |
+| 9x, 1.75x, Lance 3.0 s and Pulse 2.5 s | 50 | 76 / 98 / 96 / 20 / 100 / 68 | longer telegraphs help the Spellblade most |
+| 9x, 1.75x, phase 3 interval 4 s | 50 | 98 / 100 / 90 / 24 / 100 / 72 | the interval is a blunt, everyone-easier lever |
+| 9x, 1.75x, Verdict telegraph 2.0 s | 50 | 26 / 34 / 78 / 0 / 92 / 0 | the strongest class lever: hurts W, A, M, S; R and C barely move |
+| 9.25x, 1.8x, interrupt 4% | 50 | 54 / 100 / 92 / 56 / 100 / 48 | median 74; interrupt 4% is the Mage lever (12 at 6%) |
+| 9.25x, 1.8x, interrupt 4%, Stun 70% / 100% | 50 | 66/100/100/64/98/42, 64/100/96/58/98/32 | the Stun chance does almost nothing here |
+| 10x, 1.9x, interrupt 4% | 50 | 10 / 98 / 68 / 22 / 98 / 10 | W and S collapse before R moves |
+| 10x, 1.9x, Armor 1.0x, interrupt 4% | 50 | 76 / 100 / 100 / 22 / 98 / 34 | Armor lifts W and S, not M |
+| 9.5x, 1.85x, Armor 1.5x, 4% / 9.75x / 10x | 50 | 62/100/98/42/96/38, 74/100/100/30/98/42, 48/100/90/18/98/38 | the Ranger stays 90-100 |
+| 9.5x, 1.85x, Armor 1.75x, 4% | 100 | 49 / 100 / 92 / 45 / 97 / 27 | median 70.5, spread 47 |
+| 9.5x, 1.9x, Armor 1.75x | 100 | 30 / 100 / 89 / 34 / 94 / 32 | median 61.5, spread 59 |
+| 9.75x, 1.85x, Armor 1.75x | 100 | 37 / 100 / 87 / 35 / 97 / 31 | median 61, spread 52 |
+| 8.5x, 2.0x, Armor 1.75x | 100 | 61 / 98 / 100 / 60 / 99 / 50 | median 80 |
+| 11x, 1.6x, Armor 1.75x | 100 | 54 / 98 / 84 / 39 / 99 / 37 | median 69, spread 45 |
+| 11.5x, 1.6x, Armor 1.75x | 100 | 31 / 97 / 79 / 20 / 100 / 25 | median 55, spread 59 |
+| **12x, 1.55x, Armor 1.75x (point C)** | 100 | 32 / 97 / 79 / 28 / 98 / 27 | median 55.5, spread 51 |
+
+Full matrix at point C, mean of seeds 1-3 x 100, rules, win %:
+
+| Tier | W | A | R | M | C | S | Median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arrived | 7.3 | 96.0 | 75.7 | 7.3 | 96.3 | 23.0 | 49.3 |
+| Prepared (seeds 1 / 2 / 3: 32/97/79/28/98/27, 25/90/79/17/98/30, 24/99/88/20/99/25) | 27.0 | 95.3 | 82.0 | 21.7 | 98.3 | 27.3 | 54.7 |
+| Over-levelled | 87.0 | 100 | 98.7 | 66.3 | 100 | 83.3 | 92.8 |
+| Prepared, blind | 12.0 | 93.7 | 22.3 | 11.3 | 99.7 | 45.3 | 33.8 |
+| Prepared, Nimble instead of Emberward | 23.7 | 96.3 | 83.0 | 20.0 | 97.0 | 22.3 | 53.3 |
+
+Median fight, prepared, seconds: W 126, A 61, R 95, M 98, C 124, S 114 (the median of the six is 106 s; the Cleric's kill time is 124 s).
+
+Bands at point C:
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| (a) median 35-65 | 54.7 | pass |
+| (b) every class at least 20 | lowest 21.7 (Mage) | pass |
+| (c) at most 2 at 85 or more, Cleric and Assassin excluded | none (Ranger 82.0) | pass |
+| (d) spread of W, R, M, C at most 50, the Cleric's exception read over W, R, M | 60.3 (Ranger 82.0, Mage 21.7) | FAIL, outside the accepted list |
+| (e) arrived at most 30 for 3 classes; over-levelled at least 75 for 4 | W, M, S arrived (7.3 / 7.3 / 23.0); five classes over 75 | pass |
+| (e2) over-levelled at least 85 for all (Ranger and Mage down to 80) | W 87.0, S 83.3, M 66.3 | FAIL for the Mage (under 80) and the Spellblade (under 85), outside the accepted list |
+| (f) rules minus blind at least +5 for 2 classes | W +15.0, R +59.7, M +10.4 | pass |
+| (f2) rules minus blind at least +10 for W and R | W +15.0, R +59.7 | pass |
+| (c2) warding check | W +3.3, A -1.0, R -1.0, M +1.7, C +1.3, S +5.0 | accepted miss |
+| (g) median fight 60-150 s (record) | 106 s | record |
+
+Reading: the Ranger and the Cleric are the hard-to-lower end (their win rates fall only after the Warrior, Mage and Spellblade are already under 25), and every lever that treats classes differently (the Verdict telegraph, the interrupt share, Armor, Resistance, the Lance and Pulse telegraphs, the Stun chance, the interval) is at an edge of its range or shown above to be weak. The (a) median, the (d) spread and the (e2) over-levelled floor pull in different directions: a point that passes (a) and (d) at seed 1 (HP 11x, Power 1.6x, Armor 1.75x) is easy for the over-levelled tier, and the points that pass (a) have a Ranger about 80 points above the Mage.
+
+Exploratory, over budget, not committed (seed 1 x 100, over-levelled, rules; the prepared row is in the table above): 11x, 1.6x, Armor 1.75x gives 93 / 100 / 100 / 87 / 100 / 94, so (e2) passes there, and that point misses only (a) (median 69 against 65). 9.75x, 1.85x gives 87 / 100 / 100 / 80 / 100 / 82 (the Spellblade under 85). A point between 11x and 11.5x HP at Power 1.55x-1.6x, Armor 1.75x may pass every band, but it needs about 8-12 more screen points.
+
+Guards (band (i)) and the expedition runs are listed in the step's close, if it closes. The Step 15.6 stop rule has triggered: (d) and (e2) miss outside the accepted list and the budget is spent. Needs a user decision: a budget extension of about 12 points around 11x-11.5x HP, Power 1.55x-1.6x, Armor 1.75x; or one more accepted miss (the Ranger in (d), the Mage and Spellblade in (e2)); or a band change.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

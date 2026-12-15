@@ -19,6 +19,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - New: The Pale Regent waits at the Throne in three phases: Frozen Court, Court of Rime (it calls a Blade Echo) and Whiteout (it grows stronger over time). Facing it, win or lose, counts as facing a boss this life. [15.6]
 - New: Clearing the Throne for the first time pays 1,500 gold and a free upgrade; the first Pale Regent defeat pays +40 Legacy. [15.6]
 - Improved: The Guide now explains the Rime Throne and the Pale Regent. [15.6]
+- Tech: The Pale Regent's tuning record (60 screen points, the three-seed matrix, bands and the blocked verdict) is in the design doc. [15.6]
 
 ## 0.34.0 · 2026-12-07 · Hailstone Barrow
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]

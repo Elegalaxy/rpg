@@ -1862,13 +1862,15 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P6 closed, released as 0.34.0. Guards at seed 1 x 100 byte-identical to 4eea4bb (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass and Mere cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Barrow node, Reach tab, route list, no overflow, run bar, Guide paragraph).
 
 ### Step 15.6: The Rime Throne and the Pale Regent
-- Status: `in progress`
+- Status: `blocked` (P1-P4 shipped; P5 tuning stopped on the stop rule: band (d) and (e2) miss outside the accepted list and the 60-point budget is spent; see GAME_DESIGN "Step 15.6"; no release yet)
 - Depends on: 15.5
 - Goal: the Throne fracture node, the Pale Regent (boss phases, no Echo ranks), routes `throne-via-mere` and `throne-via-barrow`, boss faced, +40 Legacy, Blade Echo `levelMax` 50 (a deliberate snapshot change).
 - Parts: P1 docs; P2 Regent, Blade Echo `levelMax` 50 and encounter (not on the map yet); P3 harness cells; P4 node, legs, routes, ids, gate, boss faced, Legacy +40, first clear, map position; P5 tune the Regent, Guide; P6 browser check, guards, close (0.35.0 "The Pale Regent").
 - Acceptance: the bands in GAME_DESIGN "Step 15.6"; guards byte-identical to e081e7e.
 - Progress:
   - 2026-12-16: P1 done (docs).
+  - 2026-12-16: P2-P4 done (Pale Regent, encounter and Blade Echo `levelMax` 50; `--matrix reach` Throne cells at levels 49 / 50 / 53; node `rime-throne`, drawn legs from the Mere and the Barrow, routes `throne-via-mere` and `throne-via-barrow`, boss faced, Legacy +40, first clear 1,500 gold, Guide). The Blade Echo `levelMax` change does not appear in the content snapshot.
+  - 2026-12-16: P5 BLOCKED. Best measured point (12x HP, Power 1.55x, Armor 1.75x, Resistance 0.5x, interrupt 4%, Lance 3.0 s, Pulse 2.5 s): prepared W / A / R / M / C / S = 27 / 95 / 82 / 22 / 98 / 27 (median 54.7). Misses outside the accepted list: (d) spread 60.3 (limit 50, Cleric excepted) and (e2) over-levelled Mage 66 and Spellblade 83. 60 of 60 screen points used. Needs a decision: about 12 more points around 11x-11.5x HP, or one more accepted miss.
 
 ### Step 15.7: Reach uniques (optional)
 - Status: `todo`

@@ -1,18 +1,16 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code implementer (2026-12-07, Step 15.5 done, released)
-- **Current Goal:** Region 2 "The Pale Reach": Step 15.5 (Hailstone Barrow) shipped as 0.34.0. Next is Step 15.6 (the Rime Throne and the Pale Regent), not started.
+- **Last Updated By:** Claude Code implementer (2026-12-16, Step 15.6 P1-P4 shipped, P5 tuning BLOCKED, not released)
+- **Current Goal:** Step 15.6 (Rime Throne and Pale Regent, release 0.35.0 "The Pale Regent"). The content is live on `origin/main` but the Regent's balance stopped on the stop rule; no release yet.
 - **Recent Changes & Files Touched:**
-  - Content: Barrow Wight, Cairn Archer, elite Cairn Thane, four encounters, node `hailstone-barrow` (levels 44-48), legs, route, regions row, Guide paragraph.
-  - Persist: Thane Legacy +3, Barrow zone Legacy +2, remembered Thane, route order. UI: map position; the run bar wraps at 375 px (`ui/kit.css`).
-  - Harness: `--matrix reach` has the Barrow cells at hero levels 44 / 46 / 50.
-  - Docs: GAME_DESIGN "Step 15.5" (ranges, screens, results, guards), plan status, CHANGELOG 0.34.0.
-- **Results (seeds 1-3 x 100 prepared, W/A/R/M/C/S):** Thane 67 / 99 / 76 / 39 / 94 / 34 (median 71.2); over-levelled all at least 87.7; blind Warrior 36, Ranger 38.
-  - Thane: 8,400 HP, Power 99, Avalanche Slam 3 s telegraph, interrupt 6%, Stun 40%, Rend 80% with 1.5 s telegraph, summon at 40%, enrage 140 s.
-  - Accepted misses: (b) arrived, (c) Emberward, Cleric at 94.
-- **Guards (seed 1 x 100 against 4eea4bb):** byte-identical, including every Pass and Mere cell.
-- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (keep a Tech line there at releases: the parser test needs one). `npm test` rewrites the scenarios snapshot: restore it. The races test can time out under load; confirm it passes alone. No new sim mechanic in the Reach: ask first.
-- **Learned (carry forward to the Regent):** put damage in telegraphed hits; enrage = Cleric prepared kill time plus about 10%; a low interrupt share lets ordinary blows break the telegraph, so the Warrior does better blind (fails band (d)); a higher Stun chance mostly punishes the Spellblade; a harness run over about 10 minutes must be started without a Bash timeout.
-- **Risks:** the Assassin wins the Thane 99% even blind; the Spellblade sits near the 30 floor (34); the Thane Stun chance and Rend coefficient are at the bottom of their ranges. The Reach map still uses placeholder art; its two region tabs stack at 375 px.
-- **Not verified:** a full Barrow run played to the Thane in the browser.
-- **Exact Next Step:** Step 15.6 (user approval first): the Rime Throne fracture node and the Pale Regent (boss phases, routes `throne-via-mere` and `throne-via-barrow`, boss faced, Legacy +40, Blade Echo `levelMax` 50).
+  - Content: Pale Regent boss (level 50, three phases, Blade Echo summon through `fromSummoner`), encounter `pale-regent`, Blade Echo `levelMax` 50 (not in the content snapshot, so no snapshot change), node `rime-throne` (fracture, 49-50, gate Hierophant and Thane this life only), drawn legs Mere to Throne and Barrow to Throne, routes `throne-via-mere` and `throne-via-barrow`, Guide paragraph.
+  - Persist: `REGENT_BONUS` 40 (`boss:pale-regent`, no zone credit, not remembered), `bossFaced` counts a Regent win, route order. Sim: two new expedition ids. UI: map position, boss-faced texts, Guide fact.
+  - Harness: `--matrix reach --fights pale-regent` (hero levels 49 / 50 / 53, blind variant).
+  - Docs: GAME_DESIGN "Step 15.6" (record, ladder, bands, measurements), plan status `blocked`, CHANGELOG lines under Unreleased.
+- **Results (point C in code: HP 12x, Power 1.55x, Armor 1.75x, Resistance 0.5x, Verdict 3.0 s, interrupt 4%, Stun 40%, Lance 3.0 s, Pulse 2.5 s, interval 3 s; seeds 1-3 x 100, W/A/R/M/C/S):** prepared 27 / 95 / 82 / 22 / 98 / 27 (median 54.7); arrived 7 / 96 / 76 / 7 / 96 / 23; over-levelled 87 / 100 / 99 / 66 / 100 / 83; blind 12 / 94 / 22 / 11 / 100 / 45.
+  - Misses outside the accepted list: (d) spread of W, R, M 60.3 (limit 50, Cleric excepted); (e2) over-levelled Mage 66 (floor 80) and Spellblade 83 (floor 85). 60 of 60 screen points spent.
+  - Exploratory, not committed: 11x HP, Power 1.6x, Armor 1.75x passes (b), (c), (d), (e2) at seed 1 and misses only (a) (median 69 against 65).
+- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (keep a Tech line there at releases). `npm test` rewrites the scenarios snapshot (line endings only): restore it. The races test can time out under load. A harness run over about 10 minutes must be started in the background. No new sim mechanic in the Reach. A boss cannot combine time pressure with phase pressure, so the Regent's enrage is phase 3 pressure.
+- **Risks:** the Ranger stays 80-100 while the Warrior, Mage and Spellblade fall; the Verdict telegraph, interrupt share, Armor, Resistance and the Lance/Pulse telegraphs are all at an edge of their ranges; the Stun chance and the phase 3 interval barely help.
+- **Not verified:** a Regent fight played in the browser (the map, tabs, routes and gate hint were checked at 1280 and 375).
+- **Exact Next Step:** user decision on the Regent: (1) extend the screen budget by about 12 points around 11x-11.5x HP, Power 1.55x-1.6x, Armor 1.75x, then rerun seeds 1-3 and close as 0.35.0; or (2) accept more misses; or (3) change a band. Close then: move CHANGELOG lines under `## 0.35.0 · <date> · The Pale Regent`, run the guards, set plan status `done`.
