@@ -23,6 +23,8 @@ export const ELITE_BONUS = 3
 export const BOSS_BONUS = 20
 /** Legacy for the first defeat of the Sundered Sovereign, the Frontier capstone boss (Step 14.7). */
 export const SOVEREIGN_BONUS = 30
+/** Legacy for the first defeat of the Pale Regent, the Pale Reach capstone boss (Step 15.6; range 30-50). */
+export const REGENT_BONUS = 40
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
@@ -104,6 +106,7 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('cairn-thane')) add('elite:cairn-thane', 'First defeat of the Cairn Thane', ELITE_BONUS)
   if (reached('fractured-warden')) add('boss:fractured-warden', 'First defeat of the Fractured Warden', BOSS_BONUS)
   if (reached('sundered-sovereign')) add('boss:sundered-sovereign', 'First defeat of the Sundered Sovereign', SOVEREIGN_BONUS)
+  if (reached('pale-regent')) add('boss:pale-regent', 'First defeat of the Pale Regent', REGENT_BONUS)
   for (const nodeId of LEGACY_ZONES) {
     // Reads firstClearIds (paid on a safe return), not clearedNodeIds, so a defeated run cannot bank it early.
     if ((hero.firstClearIds ?? []).includes(nodeId)) add(`zone:${nodeId}`, `First clear of the ${nodes[nodeId]?.name ?? nodeId}`, ZONE_CLEAR_BONUS)
@@ -131,12 +134,12 @@ export type BossFaced = 'lost' | 'won' | 'both' | null
 
 /**
  * How the hero has faced a boss this life (Step 13.27, 14.7). A loss to either boss sets `bossLossThisLife`. A
- * Fractured Warden victory raises `echoRank` above 0, and a Sundered Sovereign victory is in this life's defeated
- * enemies (reincarnation resets all three), so no extra saved field is needed.
+ * Fractured Warden victory raises `echoRank` above 0, and a Sundered Sovereign or Pale Regent victory is in this life's
+ * defeated enemies (reincarnation resets all three), so no extra saved field is needed.
  */
 export function bossFaced(hero: Pick<SavedHero, 'bossLossThisLife' | 'echoRank' | 'defeatedEnemyIds'>): BossFaced {
   const lost = hero.bossLossThisLife
-  const won = hero.echoRank > 0 || hero.defeatedEnemyIds.includes('sundered-sovereign')
+  const won = hero.echoRank > 0 || hero.defeatedEnemyIds.includes('sundered-sovereign') || hero.defeatedEnemyIds.includes('pale-regent')
   return lost && won ? 'both' : lost ? 'lost' : won ? 'won' : null
 }
 
@@ -145,7 +148,7 @@ export function reincarnationBlock(save: SaveData, hero: SavedHero): string | nu
   if (save.expedition !== null) return 'Finish the expedition first.'
   if ((hero.training?.queue.length ?? 0) > 0) return 'Wait for the Trainer: drills are queued or running. They finish first.'
   if (hero.purse.craftQueue.length > 0) return 'Wait for the crafters: jobs are queued or running. They finish first.'
-  if (bossFaced(hero) === null) return 'Face a boss first. Reincarnation opens after you lose to or defeat the Fractured Warden or the Sundered Sovereign this life.'
+  if (bossFaced(hero) === null) return 'Face a boss first. Reincarnation opens after you lose to or defeat the Fractured Warden, the Sundered Sovereign or the Pale Regent this life.'
   return null
 }
 

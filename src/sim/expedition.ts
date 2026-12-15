@@ -133,6 +133,8 @@ export const EXPEDITION_IDS = [
   'pale-pass',
   'shiverglass-mere',
   'hailstone-barrow',
+  'throne-via-mere',
+  'throne-via-barrow',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 

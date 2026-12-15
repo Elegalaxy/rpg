@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { nodes, routes } from '../content/world.ts'
-import { SOVEREIGN_BONUS } from './reincarnation.ts'
+import { REGENT_BONUS, SOVEREIGN_BONUS, bossFaced } from './reincarnation.ts'
 import type { ExpeditionState } from '../sim/expedition.ts'
 
 import { selectedHero } from './character.ts'
@@ -235,5 +235,79 @@ describe('Hailstone Barrow', () => {
     expect(due.find((bonus) => bonus.id === 'elite:cairn-thane')).toMatchObject({ amount: 3, text: 'First defeat of the Cairn Thane' })
     expect(due.find((bonus) => bonus.id === 'zone:hailstone-barrow')).toMatchObject({ amount: 2, text: 'First clear of the Hailstone Barrow' })
     expect(ELITE_ENEMY_IDS).toContain('cairn-thane')
+  })
+})
+
+describe('The Rime Throne', () => {
+  const throne = nodes['rime-throne']!
+
+  it('opens only for a hero who has beaten the Hierophant and the Thane this life, and memory does not open it', () => {
+    const found = withDiscoveries(heroSave(), ['node:rime-throne'])
+    expect(nodeStatus(throne, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Glass Hierophant and Cairn Thane first.' })
+    const half = withHero(found, { defeatedEnemyIds: ['glass-hierophant'] })
+    expect(nodeStatus(throne, half, hero(half)).state).toBe('locked')
+    const both = withHero(found, { defeatedEnemyIds: ['glass-hierophant', 'cairn-thane'] })
+    expect(nodeStatus(throne, both, hero(both))).toEqual({ state: 'discovered', reason: null })
+    const save = withHero(found, { defeatedEnemyIds: ['sundered-sovereign', 'rimefang-alpha', 'glass-hierophant', 'cairn-thane'], bossLossThisLife: true })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(hero(result.save).rememberedEnemyIds).toEqual(expect.arrayContaining(['glass-hierophant', 'cairn-thane']))
+    expect(nodeStatus(throne, result.save, hero(result.save)).state).toBe('locked')
+    expect(canStartRoute(result.save, 'throne-via-mere').ok).toBe(false)
+  })
+
+  it('is revealed by clearing the Mere or the Barrow', () => {
+    for (const route of ['shiverglass-mere', 'hailstone-barrow']) {
+      const base = heroSave()
+      const save: SaveData = { ...base, expedition: startExpedition(hero(base), route, 1) }
+      victoryFor(save.expedition!, save.expedition!.opening.length)
+      expect(recordProgress(save).account.discoveries, route).toContain('node:rime-throne')
+    }
+  })
+
+  it('runs each Throne route through the Mere or the Barrow with the Regent last and its rimesteel drop', () => {
+    const base = withDiscoveries(heroSave(), ['node:rime-throne'])
+    for (const [id, via, elite, last] of [
+      ['throne-via-mere', 'shiverglass-mere', 'glass-hierophant', 'Glass Hierophant'],
+      ['throne-via-barrow', 'hailstone-barrow', 'cairn-thane', 'Cairn Thane'],
+    ] as const) {
+      const fights = fightNodeIds(routes[id]!)
+      expect(fights.at(-1), id).toBe('rime-throne')
+      expect(fights.filter((node) => node === via), id).toHaveLength(3)
+      const info = routeInfo(id, base)
+      expect(info.levels).toEqual({ min: 1, max: 50 })
+      expect(info.enemyNames).toEqual(expect.arrayContaining([last, 'Pale Regent']))
+      const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['rimefang-alpha', 'glass-hierophant', 'cairn-thane'] })), id, 1)
+      expect(started.opening.at(-1)?.id).toBe('pale-regent')
+      expect(started.opening.at(-2)?.id).toBe(elite)
+      expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('rimesteel')
+    }
+  })
+
+  it('pays +40 Legacy once for the first Regent defeat, with no zone credit, and does not remember the Regent', () => {
+    expect(REGENT_BONUS).toBe(40)
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'], firstClearIds: ['rime-throne'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'boss:pale-regent')).toMatchObject({ amount: 40, text: 'First defeat of the Pale Regent' })
+    expect(due.some((bonus) => bonus.id === 'zone:rime-throne')).toBe(false)
+    expect(REMEMBERED_BOSS_IDS).not.toContain('pale-regent')
+    const claimed = withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'], claimedBonuses: ['boss:pale-regent'] })
+    expect(bonusesDue(hero(claimed))).toEqual([])
+  })
+
+  it('counts a Regent win or loss as a boss faced this life', () => {
+    expect(bossFaced(hero(heroSave()))).toBeNull()
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'] })))).toBe('won')
+    expect(bossFaced(hero(withHero(heroSave(), { bossLossThisLife: true })))).toBe('lost')
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'], bossLossThisLife: true })))).toBe('both')
+  })
+
+  it('reincarnation resets the Regent win and keeps the claim', () => {
+    const save = withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'] })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(hero(result.save).defeatedEnemyIds).toEqual([])
+    expect(hero(result.save).claimedBonuses).toContain('boss:pale-regent')
+    expect(hero(result.save).rememberedEnemyIds ?? []).not.toContain('pale-regent')
   })
 })

@@ -79,6 +79,7 @@ export const FRONTIER_BREACH_NODE = 'frontier-breach'
 export const FROSTFALL_PASS_NODE = 'frostfall-pass'
 export const SHIVERGLASS_MERE_NODE = 'shiverglass-mere'
 export const HAILSTONE_BARROW_NODE = 'hailstone-barrow'
+export const RIME_THRONE_NODE = 'rime-throne'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -222,6 +223,16 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     bossRevealedOn: 'arrival',
     discoveryId: 'node:frontier-breach',
   },
+  [RIME_THRONE_NODE]: {
+    id: RIME_THRONE_NODE,
+    name: 'The Rime Throne',
+    kind: 'fracture',
+    levels: { min: 49, max: 50 },
+    encounterIds: ['pale-regent'],
+    gate: { defeatedEnemyIds: ['glass-hierophant', 'cairn-thane'] },
+    bossRevealedOn: 'arrival',
+    discoveryId: 'node:rime-throne',
+  },
 }
 
 export const legs: readonly Leg[] = [
@@ -244,6 +255,9 @@ export const legs: readonly Leg[] = [
   // Step 15.5: the Barrow is walked from the Road and found by clearing the Pass, like the Mere.
   { from: SPLINTERED_ROAD_NODE, to: HAILSTONE_BARROW_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: FROSTFALL_PASS_NODE, to: HAILSTONE_BARROW_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 15.6: the Throne is found by clearing the Mere or the Barrow (both legs are drawn and discover).
+  { from: SHIVERGLASS_MERE_NODE, to: RIME_THRONE_NODE, travelMs: LEG_TRAVEL_MS },
+  { from: HAILSTONE_BARROW_NODE, to: RIME_THRONE_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -313,6 +327,16 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Hailstone Barrow',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, HAILSTONE_BARROW_NODE],
   },
+  'throne-via-mere': {
+    id: 'throne-via-mere',
+    name: 'Rime Throne through the Mere',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, SHIVERGLASS_MERE_NODE, RIME_THRONE_NODE],
+  },
+  'throne-via-barrow': {
+    id: 'throne-via-barrow',
+    name: 'Rime Throne through the Barrow',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -336,7 +360,7 @@ export const regions: readonly Region[] = [
       FRONTIER_BREACH_NODE,
     ],
   },
-  { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE] },
+  { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

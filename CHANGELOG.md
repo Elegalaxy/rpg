@@ -15,6 +15,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: The Rime Throne and Pale Regent design record (numbers, ranges, bands, accepted misses) is in the design doc. [15.6]
 - Tech: The Pale Regent boss and its encounter are in the content tables (not on the map yet); the Blade Echo can now be summoned up to level 50. [15.6]
 - Tech: `--matrix reach` gains the Pale Regent cells at Throne levels (49 / 50 / 53). [15.6]
+- New: The Rime Throne, the last place in the Pale Reach, is found by clearing the Mere or the Barrow and opens only once the Glass Hierophant and the Cairn Thane have both fallen in the current life. Two routes lead there, through the Mere or through the Barrow. [15.6]
+- New: The Pale Regent waits at the Throne in three phases: Frozen Court, Court of Rime (it calls a Blade Echo) and Whiteout (it grows stronger over time). Facing it, win or lose, counts as facing a boss this life. [15.6]
+- New: Clearing the Throne for the first time pays 1,500 gold and a free upgrade; the first Pale Regent defeat pays +40 Legacy. [15.6]
+- Improved: The Guide now explains the Rime Throne and the Pale Regent. [15.6]
 
 ## 0.34.0 · 2026-12-07 · Hailstone Barrow
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
