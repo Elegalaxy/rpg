@@ -1862,9 +1862,13 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P6 closed, released as 0.34.0. Guards at seed 1 x 100 byte-identical to 4eea4bb (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass and Mere cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Barrow node, Reach tab, route list, no overflow, run bar, Guide paragraph).
 
 ### Step 15.6: The Rime Throne and the Pale Regent
-- Status: `todo`
+- Status: `in progress`
 - Depends on: 15.5
 - Goal: the Throne fracture node, the Pale Regent (boss phases, no Echo ranks), routes `throne-via-mere` and `throne-via-barrow`, boss faced, +40 Legacy, Blade Echo `levelMax` 50 (a deliberate snapshot change).
+- Parts: P1 docs; P2 Regent, Blade Echo `levelMax` 50 and encounter (not on the map yet); P3 harness cells; P4 node, legs, routes, ids, gate, boss faced, Legacy +40, first clear, map position; P5 tune the Regent, Guide; P6 browser check, guards, close (0.35.0 "The Pale Regent").
+- Acceptance: the bands in GAME_DESIGN "Step 15.6"; guards byte-identical to e081e7e.
+- Progress:
+  - 2026-12-16: P1 done (docs).
 
 ### Step 15.7: Reach uniques (optional)
 - Status: `todo`

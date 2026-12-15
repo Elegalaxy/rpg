@@ -1902,7 +1902,7 @@ Decided 2026-12-06 (user approved the planner's recommendations D1-D7 as option 
 | 15.3 | Region shell (regions table, tabs, travel-only legs, remembered Sovereign gate) and Frostfall Pass | 0.32.0 "The Pale Reach" |
 | 15.4 | Shiverglass Mere and the Glass Hierophant | 0.33.0 "Shiverglass Mere" |
 | 15.5 | Hailstone Barrow and the Cairn Thane | 0.34.0 "Hailstone Barrow" |
-| 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | later |
+| 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | 0.35.0 "The Pale Regent" |
 | 15.7 | Optional: Reach uniques | later |
 
 Decisions: D1 name "The Pale Reach" (a frozen land past the Breach where the Sovereign's court sleeps in rime); D2 the entry gate is the Sundered Sovereign beaten in any life, so Remembered Paths apply to the Reach's zone gates; D3 rimesteel is grade 7 (below); D4 the map art is a placeholder (`frontier.png` with a cold CSS filter and its own position table), swapped for painted art later; D5 uniques are deferred to Step 15.7; D6 harness tiers use 12 nodes and no keystone; D7 the Barrens rule "each class at most its previous elite +5" is dropped in favour of fixed bands plus named accepted misses.
@@ -2188,6 +2188,69 @@ Bands: (a) passes (median 71.2, lowest the Spellblade 34.0, above 85: the Assass
 Carried forward to the Regent: an interrupt share low enough for ordinary blows to trigger it turns the telegraph rules into a handicap for the Warrior (band (d)), and a higher Stun chance on the heavy hit mostly punishes the Spellblade.
 
 Risks: the web is full at level 40 (12 nodes), so tier differences come mostly from item level and quality; the Cleric's magical sustain may dominate again; Chill hits the Ranger's timing hardest; the placeholder art looks rough; the Reach Legacy adds about +20 per life at level 50 once complete.
+
+#### Step 15.6: The Rime Throne and the Pale Regent
+
+Recorded 2026-12-16, before any code (user approved building it). No new sim mechanic: the Regent reuses what the Sundered Sovereign uses (boss phases, phase-limited skills, a phase summon built from the summoner, `defenseBonus`, phase pressure, Stun, Chill, telegraphs with interrupt shares). No new skill effect.
+
+World: node `rime-throne` ("The Rime Throne"), kind fracture, levels 49-50, no resource node, fixed fight `pale-regent`, the boss revealed on arrival, discovery id `node:rime-throne`. Gate: the Glass Hierophant and the Cairn Thane both defeated this life (a fracture gate reads this life only, like the Breach; the message names what is missing). Legs, 20 s, both drawn so a clear of the Mere or the Barrow reveals the Throne: Mere to Throne, Barrow to Throne. Routes: `throne-via-mere` ("Road to the Rime Throne, by the Mere": Greyhaven, Splintered Road, Mere, Throne) and `throne-via-barrow` (the same by the Barrow). A route replays the fixed fights of every node on it, so each Throne route carries the Mere or Barrow elite before the Regent. The node joins the Pale Reach region as its last node (the map shows it on the Reach tab).
+
+Boss: Pale Regent (`pale-regent`), level 50, standard archetype, a boss without Echo ranks. Level framework (Standard L50: HP 1,080, Power 58, Armor and Resistance 105).
+
+| Number | Start | Tuning range |
+| --- | --- | --- |
+| HP | 10x Standard (10,800) | 8x-13x (8,640-14,040) |
+| Power | 1.6x (93) | 1.3x-2.0x (75-116) |
+| Armor | 1.5x (158) | 1.0x-2.0x |
+| Resistance | 1.0x (105) | 0.5x-1.5x |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed (the Sovereign's) |
+| Base action time | 2.2 s | fixed |
+| Filler Regent's Edge | 70% Physical Power | fixed |
+| Glacial Verdict (heavy hit, every phase): Physical Power, Stun chance, cannot crit, 8 s cooldown | 280% | fixed |
+| Glacial Verdict Stun chance | 40% | 40-100% |
+| Glacial Verdict telegraph | 3.0 s | 2.0-3.0 s |
+| Glacial Verdict interrupt (share of max HP) | 6% | 4-8% |
+| Rime Mantle (phase 1 only): `defenseBonus` x1.5 for 4 s, 10 s cooldown | as stated | fixed |
+| Hoarfrost Lance (phase 2 only): Magical Power, one Chill at 100%, cannot crit, 7 s cooldown | 200% | 160-240% |
+| Hoarfrost Lance telegraph | 2.5 s | 2.0-3.0 s |
+| Whiteout Pulse (phase 3 only): Magical Power, two Chill at 100%, cannot crit, 6 s cooldown | 160% | fixed |
+| Whiteout Pulse telegraph | 2.0 s | 1.5-2.5 s |
+| Phase 3 pressure interval (10 stacks, Power x1.1, defense x0.95, action speed x1.05 per stack) | 3 s | 2-4 s |
+
+Phases: 1 Frozen Court (100%-65% HP), 2 Court of Rime (65%-30%), 3 Whiteout (below 30%). Phase 2 entry summons one Blade Echo at level 50 through `fromSummoner` with the Warden's fractions (HP 15%, Armor and Resistance 75%, Power 70%, action time 1.65 s); a surviving Echo stays in phase 3. The Blade Echo definition's `levelMax` goes from 40 to 50, a deliberate content snapshot change (the Echo gains no other change; the Warden and Sovereign fights are unchanged). No Bleed or Poison. Drops 15 rimesteel (the Reach material). Gold uses the boss rate. Standard XP.
+
+Time pressure: the earlier elites used `eliteEnrage` (the Cleric's prepared kill time plus about 10%). The engine does not allow a boss to combine time pressure with phase pressure, and the Regent follows the Sovereign (phase 3 pressure is its only enrage), so the carry-forward rule becomes: the phase 3 interval is the lever, and the Cleric's prepared kill time is recorded beside the results.
+
+Rewards: first clear (automatic, first-clear table) 30 x 50 = 1,500 gold and one free upgrade, gold only. Legacy: a one-time +40 (`REGENT_BONUS`, range 30-50) for the first defeat (`boss:pale-regent`). The Throne is a fracture node, so it carries no zone credit (`LEGACY_ZONES` lists zones only; the Breach has none either). The Regent does not join the remembered list (`REMEMBERED_BOSS_IDS` stays the Sovereign only); fracture gates read this life only. Reincarnation: a Regent win counts as a boss faced this life (read from this life's defeated enemies), a loss sets `bossLossThisLife` through the generic boss check. No save version bump (additive string ids). No unique item (Step 15.7).
+
+Harness: `--matrix reach` gains the fight `pale-regent` (blind variant). Same tiers and variants (12 nodes, no keystone, quality 1.24 / 1.26 / 1.28, Emberward and a Warming Tonic when prepared) at Throne hero levels: Arrived 49 (the node minimum), Prepared 50 (the boss level), Over-levelled 53 (boss level plus 3). Every existing Pass, Mere and Barrow cell stays byte-identical.
+
+Acceptance bands, Regent (mean of seeds 1-3 x 100 runs, rules mode, six classes). The 14.7 set, read over six classes, plus the Reach checks:
+
+- (a) The median of the six prepared win rates is 35-65%.
+- (b) Every class is at least 20% prepared.
+- (c) At most 2 classes are at 85% or more prepared.
+- (d) The spread (best minus worst) of Warrior, Ranger, Mage and Cleric prepared is at most 50 points.
+- (e) Arrived is at most 30% for at least 3 classes, and over-levelled is at least 75% for at least 4. Reach addition (e2): over-levelled is at least 85% for every class.
+- (f) Rules minus blind (prepared) is at least +5 points for at least 2 classes. Reach addition (f2): at least +10 for the Warrior and the Ranger.
+- (c2) Warding check (record): prepared minus `prepared-noward` at least +8 for at least 3 classes.
+- (g) The median fight lasts 60-150 s (record only).
+- (h) `--expedition throne-via-mere` and `throne-via-barrow` seeds 1-5 run cleanly (record only; the CLI hero is level 20).
+- (i) Guards at seed 1 x 100 byte-identical to e081e7e: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, and every existing Pass, Mere and Barrow cell of `--matrix reach`. The Blade Echo `levelMax` change affects no fight below level 40; if a capstone or races cell moves, it is recorded here with the reason.
+
+Accepted misses, named in advance (recorded, not a stall): the Cleric at 85% or more (its miss; it does not count toward (c)); the Cleric's spread exception in (d) (the spread is then read over Warrior, Ranger and Mage); arrived at most 30 for 3 classes in (e) (a tier gap); (e2) for the Ranger and Mage down to 80%; (c2) the warding check (Emberward answers Chill only); (f2) for the Ranger (as at the Alpha); and the 14.7 exceptions: the Assassin at 85% or more (it does not count toward (c)), one class at 15%-19.9% in (b) if (a) holds, and the Ranger and Mage up to 10 points short of 75 in (e). Nothing else is accepted. Any other miss, or a number outside its recorded range, stops the step: record it here, mark the step blocked, report. Never loosen a band.
+
+Learned at the Alpha, Hierophant and Thane, applied from the start: most damage is in telegraphed heavy hits that class answers cover (the Regent's three heavy hits are all telegraphed, its filler is 70%); the telegraph length is the strongest class lever; a low interrupt share lets ordinary blows break the telegraph (the Warrior then does better blind and fails (f2)), so the interrupt starts at 6% and moves inside 4-8% only with a check on (f2); a higher Stun chance mostly punishes the Spellblade.
+
+Measurement ladder (screens seed 1 x 50, prepared, rules; budget 60 screen points; combinations of levers inside the ranges are allowed within the budget):
+
+1. Start values (1 point). Record each class's win rate, the median fight time and the Cleric's prepared kill time.
+2. Power ladder at the start HP: 1.3x, 1.45x, 1.6x, 1.75x, 1.9x, bisected if a band is jumped (at most 8 points).
+3. HP x Power grid {8x, 10x, 12x} x {1.3x, 1.6x, 1.9x} (at most 9 points), then the best point refined by single steps (at most 10 points).
+4. If (d) or (b) still fail, the Armor and Resistance multipliers (the 14.7 lever that treats physical and magical classes differently): Armor {1.0x, 2.0x} x Resistance {0.5x, 1.5x} at the best HP and Power (at most 8 points).
+5. Class levers, one at a time then combined: the Verdict telegraph, interrupt share and Stun chance; the Lance and Pulse telegraphs; the phase 3 interval 4 s (the Sovereign's fallback) (at most 25 points).
+6. Full matrix at the best point: seeds 1-3 x 100 prepared, arrived, over, blind and no-ward. If the three-seed mean misses a band where the screen passed, further points count against the same budget.
+
 
 ### Events
 
