@@ -10,7 +10,7 @@ import { blindSetup } from './telegraph.ts'
 import { wardenSetup, type WardenTier } from './warden.ts'
 
 /**
- * Realistic heroes in the Pale Reach (Steps 15.3-15.5, GAME_DESIGN "Second region: The Pale Reach"). Tiers have 12 nodes and no
+ * Realistic heroes in the Pale Reach (Steps 15.3-15.6, GAME_DESIGN "Second region: The Pale Reach"). Tiers have 12 nodes and no
  * keystone. Arrived wears the capstone prepared set (Nimble on hands and feet), Prepared and Over-levelled swap in Emberward
  * (a magical status resistance, the answer to Chill) and carry a Warming Tonic. Measurements only.
  */
@@ -73,6 +73,9 @@ export const MERE_LEVELS: { readonly [tierId: string]: number } = { arrived: 43,
 
 /** Barrow hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
 export const BARROW_LEVELS: { readonly [tierId: string]: number } = { arrived: 44, prepared: 46, over: 50 }
+
+/** Throne hero levels: Arrived is the node minimum, Prepared the boss level, Over-levelled the boss level plus 3. */
+export const THRONE_LEVELS: { readonly [tierId: string]: number } = { arrived: 49, prepared: 50, over: 53 }
 
 /** The tier a fight is measured at: the fight's own level for the base tier (a variant follows its base), else the tier as it is. */
 export function tierFor(tier: WardenTier, fight: ReachFight): WardenTier {
@@ -160,6 +163,7 @@ export const REACH_FIGHTS: readonly ReachFight[] = [
     levels: BARROW_LEVELS,
   },
   { id: 'cairn-thane', enemies: [{ defId: 'cairn-thane', slot: 0, level: 47 }], blind: true, levels: BARROW_LEVELS },
+  { id: 'pale-regent', enemies: [{ defId: 'pale-regent', slot: 0, level: 50 }], blind: true, levels: THRONE_LEVELS },
 ]
 
 export const REACH_FIGHT_IDS: readonly string[] = REACH_FIGHTS.map((fight) => fight.id)

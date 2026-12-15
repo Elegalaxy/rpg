@@ -52,6 +52,13 @@ describe('reach matrix', () => {
     }
   })
 
+  it('measures the Pale Regent at Throne levels, with a blind variant', () => {
+    const fight = REACH_FIGHTS.find((entry) => entry.id === 'pale-regent')!
+    expect(fight.blind).toBe(true)
+    expect(fight.enemies).toEqual([{ defId: 'pale-regent', slot: 0, level: 50 }])
+    expect([...REACH_TIERS, ...REACH_VARIANTS].map((tier) => tierFor(tier, fight).level)).toEqual([49, 50, 53, 50, 50])
+  })
+
   it('filters by class, tier, fight and mode', () => {
     const rows = runReachMatrix(1, 1, { classes: ['mage'], tiers: ['prepared'], fights: ['rimefang-alpha'], modes: ['blind'] })
     expect(rows.map((row) => [row.classId, row.tier, row.fight, row.mode])).toEqual([['mage', 'prepared', 'rimefang-alpha', 'blind']])

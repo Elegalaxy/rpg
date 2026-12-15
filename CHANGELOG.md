@@ -14,6 +14,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: The Hailstone Barrow acceptance record (Cairn Thane numbers, bands, accepted misses) is in the design doc. [15.5]
 - Tech: The Rime Throne and Pale Regent design record (numbers, ranges, bands, accepted misses) is in the design doc. [15.6]
 - Tech: The Pale Regent boss and its encounter are in the content tables (not on the map yet); the Blade Echo can now be summoned up to level 50. [15.6]
+- Tech: `--matrix reach` gains the Pale Regent cells at Throne levels (49 / 50 / 53). [15.6]
 
 ## 0.34.0 · 2026-12-07 · Hailstone Barrow
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
