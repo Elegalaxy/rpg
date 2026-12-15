@@ -438,6 +438,13 @@ export const thaneEncounter: EncounterDef = {
   members: [{ enemyId: 'cairn-thane', slot: 0, level: 47 }],
 }
 
+/** The Pale Reach capstone boss, level 50. */
+export const regentEncounter: EncounterDef = {
+  id: 'pale-regent',
+  name: 'Pale Regent',
+  members: [{ enemyId: 'pale-regent', slot: 0, level: 50 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -484,6 +491,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [barrowMixed.id]: barrowMixed,
   [barrowDeep.id]: barrowDeep,
   [thaneEncounter.id]: thaneEncounter,
+  [regentEncounter.id]: regentEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

@@ -611,9 +611,9 @@ export const bladeEcho: EnemyDef = {
   id: 'blade-echo',
   name: 'Blade Echo',
   level: 20,
-  // The Sundered Sovereign summons it at level 40 (Step 14.7).
+  // The Sundered Sovereign summons it at level 40 (Step 14.7), the Pale Regent at level 50 (Step 15.6).
   levelMin: 20,
-  levelMax: 40,
+  levelMax: 50,
   archetype: 'standard',
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
@@ -1861,6 +1861,141 @@ export const cairnThane: EnemyDef = {
   drop: { materialId: 'rimesteel', baseQuantity: 12 },
 }
 
+const glacialVerdict: EnemySkillDef = {
+  id: 'glacial-verdict',
+  name: 'Glacial Verdict',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 8,
+  telegraphMs: 3000,
+  tag: 'glacial-verdict',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.06,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
+  ],
+}
+
+const rimeMantle: EnemySkillDef = {
+  id: 'rime-mantle',
+  name: 'Rime Mantle',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'rime-mantle',
+  tags: ['defense'],
+  canCrit: false,
+  phases: [1],
+  effects: [{ kind: 'defenseBonus', multiplier: 1.5, durationSeconds: 4 }],
+}
+
+const hoarfrostLance: EnemySkillDef = {
+  id: 'hoarfrost-lance',
+  name: 'Hoarfrost Lance',
+  coefficient: 2,
+  school: 'magical',
+  cooldownSeconds: 7,
+  telegraphMs: 2500,
+  tag: 'hoarfrost-lance',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [2],
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 2 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+}
+
+const whiteoutPulse: EnemySkillDef = {
+  id: 'whiteout-pulse',
+  name: 'Whiteout Pulse',
+  coefficient: 1.6,
+  school: 'magical',
+  cooldownSeconds: 6,
+  telegraphMs: 2000,
+  tag: 'whiteout-pulse',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [3],
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+  ],
+}
+
+/** The Court of Rime: one Blade Echo at level 50, built from the Regent's stats with the Warden's fractions. */
+const summonRimeCourt: EnemySkillDef = {
+  id: 'summon-rime-court',
+  name: 'Call the Court',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  tag: 'summon-court',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'phase',
+  phase: 2,
+  effects: [
+    {
+      kind: 'summon',
+      enemyId: 'blade-echo',
+      level: 50,
+      fromSummoner: {
+        hpFraction: 0.15,
+        armorFraction: 0.75,
+        resistanceFraction: 0.75,
+        powerFraction: 0.7,
+        actionTime: 1.65,
+      },
+    },
+  ],
+}
+
+/**
+ * Level 50 Pale Reach boss (Step 15.6), without Echo ranks. Regent's Edge is the 70% Physical filler; most of its damage is in
+ * three telegraphed heavy hits (Glacial Verdict, Hoarfrost Lance, Whiteout Pulse). Phase 3's pressure is its only enrage (a boss
+ * cannot combine phase pressure with time pressure). Drops 15 rimesteel. Numbers in GAME_DESIGN "Step 15.6".
+ */
+export const paleRegent: EnemyDef = {
+  id: 'pale-regent',
+  name: 'Pale Regent',
+  level: 50,
+  archetype: 'standard',
+  boss: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: {
+    hpMultiplier: 10,
+    powerMultiplier: 1.6,
+    armorMultiplier: 1.5,
+    resistanceMultiplier: 1,
+    accuracy: 60,
+    evasion: 35,
+    consistency: 50,
+    actionTime: 2.2,
+  },
+  traitIds: [BOSS_PHASES_TRAIT],
+  phases: [
+    { phase: 1, name: 'Frozen Court' },
+    { phase: 2, name: 'Court of Rime', atOrBelowHpFraction: 0.65 },
+    {
+      phase: 3,
+      name: 'Whiteout',
+      atOrBelowHpFraction: 0.3,
+      pressureIntervalMs: 3000,
+      pressureMaxStacks: 10,
+      pressurePower: 1.1,
+      pressureDefense: 0.95,
+      pressureActionSpeed: 1.05,
+    },
+  ],
+  skills: [glacialVerdict, rimeMantle, hoarfrostLance, whiteoutPulse, summonRimeCourt],
+  drop: { materialId: 'rimesteel', baseQuantity: 15 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -1904,4 +2039,5 @@ export const enemies: { [id: string]: EnemyDef } = {
   [barrowWight.id]: barrowWight,
   [cairnArcher.id]: cairnArcher,
   [cairnThane.id]: cairnThane,
+  [paleRegent.id]: paleRegent,
 }

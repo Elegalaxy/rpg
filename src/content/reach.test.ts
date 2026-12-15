@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatActor, CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
 
-import { alphaEncounter, barrowDeep, barrowMixed, encounters, hierophantEncounter, houndPair, mereDeep, mereMixed, passDeep, passMixed, sentinelEncounter, thaneEncounter, toExpeditionEncounter, wightEncounter, wispSwarm } from './encounters.ts'
-import { barrowWight, cairnArcher, cairnThane, enemies, fallenArbalist, frostboundSentinel, glassHierophant, mirrorShade, rimecaller, rimefangAlpha, rimeHound, shiverglassWisp } from './enemies.ts'
+import { alphaEncounter, barrowDeep, barrowMixed, encounters, hierophantEncounter, houndPair, mereDeep, mereMixed, passDeep, passMixed, regentEncounter, sentinelEncounter, thaneEncounter, toExpeditionEncounter, wightEncounter, wispSwarm } from './encounters.ts'
+import { barrowWight, bladeEcho, cairnArcher, cairnThane, enemies, fallenArbalist, frostboundSentinel, glassHierophant, mirrorShade, paleRegent, rimecaller, rimefangAlpha, rimeHound, shiverglassWisp } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -370,5 +370,96 @@ describe('Hailstone Barrow enemies', () => {
     const fights = perLevel / xp
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Pale Regent', () => {
+  function openRegent(): { state: CombatState; defs: GameDefs } {
+    const { state, defs } = open([{ defId: 'pale-regent', slot: 0, level: 50 }])
+    state.hero.maxHp = 1_000_000
+    state.hero.hp = 1_000_000
+    return { state, defs }
+  }
+
+  function dropTo(state: CombatState, defs: GameDefs, fraction: number): void {
+    const boss = actorAt(state, 0)
+    boss.hp = Math.floor(boss.maxHp * fraction)
+    onEnemyHpChanged(state, boss, state.timeMs)
+    const until = state.timeMs + 100
+    while (state.outcome === 'ongoing' && state.timeMs < until) stepCombat(state, defs)
+  }
+
+  it('registers the boss, its level-50 encounter and the Blade Echo level range', () => {
+    expect(enemies['pale-regent']).toBe(paleRegent)
+    expect(encounters['pale-regent']).toBe(regentEncounter)
+    expect(regentEncounter.members).toEqual([{ enemyId: 'pale-regent', slot: 0, level: 50 }])
+    expect(paleRegent.boss).toBe(true)
+    expect(paleRegent.echoRank).toBeUndefined()
+    expect(paleRegent.timePressure).toBeUndefined()
+    expect(paleRegent.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 15 })
+    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 50])
+    expect(toExpeditionEncounter(regentEncounter).enemies[0]).toMatchObject({ gold: 150, materialId: 'rimesteel', baseQuantity: 15 })
+  })
+
+  it('has the designed starting stats at level 50 inside the recorded ranges', () => {
+    const stats = deriveEnemyStats({ level: 50, archetype: 'standard', overrides: paleRegent.overrides })
+    expect([stats.accuracy, stats.evasion, stats.consistency, stats.actionTime]).toEqual([60, 35, 50, 2.2])
+    expect(stats.maxHp).toBeGreaterThanOrEqual(8640)
+    expect(stats.maxHp).toBeLessThanOrEqual(14040)
+    expect(stats.power).toBeGreaterThanOrEqual(75)
+    expect(stats.power).toBeLessThanOrEqual(116)
+    expect(stats.armor).toBeGreaterThanOrEqual(105)
+    expect(stats.armor).toBeLessThanOrEqual(210)
+    expect(stats.resistance).toBeGreaterThanOrEqual(53)
+    expect(stats.resistance).toBeLessThanOrEqual(158)
+  })
+
+  it('limits its skills to their phases, keeps its heavy hits telegraphed and inside their ranges', () => {
+    expect(paleRegent.skills?.map((skill) => [skill.id, skill.phases ?? null])).toEqual([
+      ['glacial-verdict', null],
+      ['rime-mantle', [1]],
+      ['hoarfrost-lance', [2]],
+      ['whiteout-pulse', [3]],
+      ['summon-rime-court', null],
+    ])
+    const [verdict, , lance, pulse] = paleRegent.skills ?? []
+    expect(verdict?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(verdict?.telegraphMs).toBeLessThanOrEqual(3000)
+    expect(verdict?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(verdict?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    const stun = verdict?.effects[1]
+    expect(stun).toMatchObject({ kind: 'applyStatus', statusId: 'stun' })
+    expect(stun?.kind === 'applyStatus' ? stun.baseChance : 0).toBeGreaterThanOrEqual(0.4)
+    expect(lance?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(lance?.telegraphMs).toBeLessThanOrEqual(3000)
+    expect(pulse?.telegraphMs).toBeGreaterThanOrEqual(1500)
+    expect(pulse?.telegraphMs).toBeLessThanOrEqual(2500)
+    for (const skill of paleRegent.skills ?? []) {
+      for (const effect of skill.effects) {
+        if (effect.kind === 'applyStatus') expect(['stun', 'chill']).toContain(effect.statusId)
+      }
+    }
+    expect(paleRegent.phases?.map((phase) => [phase.phase, phase.atOrBelowHpFraction ?? 1])).toEqual([
+      [1, 1],
+      [2, 0.65],
+      [3, 0.3],
+    ])
+  })
+
+  it('summons one level-50 Blade Echo at phase 2, and phase 3 starts the pressure', () => {
+    const { state, defs } = openRegent()
+    dropTo(state, defs, 0.64)
+    const boss = actorAt(state, 0)
+    expect(boss.bossPhase).toBe(2)
+    const court = state.enemies.slice(1)
+    expect(court.map((actor) => [actor.defId, actor.level, actor.summon])).toEqual([['blade-echo', 50, true]])
+    expect(court[0]!.maxHp).toBe(Math.round(boss.maxHp * 0.15))
+    expect(court[0]!.actionTimeMs).toBe(1650)
+    dropTo(state, defs, 0.29)
+    expect(boss.bossPhase).toBe(3)
+    expect(boss.pressureMaxStacks).toBe(10)
+    expect(boss.pressureIntervalMs).toBeGreaterThanOrEqual(2000)
+    expect(boss.pressureIntervalMs).toBeLessThanOrEqual(4000)
+    expect(state.enemies).toHaveLength(2)
   })
 })
