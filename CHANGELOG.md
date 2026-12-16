@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: The Guide now explains the four Pale Reach uniques and the slots they share. [15.7]
 - Tech: `--matrix uniques` gains the Reach zones (alpha, hierophant, thane, regent) and the cells for the four Reach uniques (own tier, carried, combined, alone at the Sovereign). [15.7]
 - New: Four Pale Reach uniques, one per boss: Rimefang Striders (Rimefang Alpha), Shiverglass Prism (Glass Hierophant), Cairnstone Hauberk (Cairn Thane) and Regent's Rimebrand (Pale Regent). Each is paid once per hero on the first safe return after its source has fallen, and shares a slot with an older unique. [15.7]
 - Tech: The Reach uniques design record (four items, gates, ladder, pre-accepted misses) is in the design doc. [15.7]
