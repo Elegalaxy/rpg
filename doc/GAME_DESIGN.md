@@ -2315,6 +2315,34 @@ The Step 15.6 stop rule has triggered: (d) and (e2) miss outside the accepted li
 
 **Budget extension, decided 2026-12-16 (user chose to extend; bands and the accepted-miss list are unchanged, (e2) stays as read over six classes, so the Spellblade at 83 is a miss).** Up to 16 more screen points (seed 1 x 50, prepared, rules; at most 2 parallel runs), searched inside HP 11.0x-11.5x, Power 1.55x-1.6x, Armor 1.75x, with Resistance 0.5x, interrupt 4%, Verdict 3.0 s, Lance 3.0 s, Pulse 2.5 s, interval 3 s as at point C. Other levers move only one at a time, inside their ranges. Stop at the first point that passes (a)-(f2) at the screen, then run acceptance (seeds 1-3 x 100, every tier and variant) on it. Each screen must pick up the file values intended (the script reads them back before the run). If no point passes within 16 points, or acceptance fails, record it, keep the step blocked and report; no band is loosened and no range is left.
 
+**Measured 2026-12-16, budget extension (16 of 16 points used, STILL BLOCKED).** Seed 1 x 50 screens, prepared, rules, W / A / R / M / C / S (every screen was checked against the values read back from the file; Power is rounded to a whole number, so 1.58 and 1.59 are the same Power 92, which wasted one point). Armor 1.75x, Resistance 0.5x, interrupt 4%, Verdict 3.0 s, Lance 3.0 s, Pulse 2.5 s, interval 3 s, Stun 40% unless noted.
+
+| HP, Power | Wins | Reading |
+| --- | --- | --- |
+| 11.25x, 1.6x | 32 / 100 / 80 / 30 / 100 / 26 | (a)-(d) pass; over-levelled 88 / 100 / 100 / 72 / 100 / 90 fails (e2) for the Mage; blind 18 / 98 / 36 / 10 / 100 / 58 |
+| 11.5x, 1.55x | 34 / 98 / 86 / 24 / 100 / 36 | (d) 62 fails |
+| 11.25x, 1.55x | 56 / 100 / 86 / 44 / 100 / 50 | (a) 71 fails |
+| 11.1x, 1.6x | 34 / 100 / 86 / 32 / 100 / 40 | (d) 54 fails |
+| 11.0x, 1.6x | 50 / 100 / 82 / 40 / 100 / 32 | (a) 66 fails |
+| 11.15x, 1.58x | 32 / 100 / 84 / 36 / 100 / 42 | (d) 52 fails |
+| 11.05x, 1.6x | 30 / 100 / 90 / 34 / 100 / 26 | (d) 60 fails |
+| 11.1x, 1.58x | 42 / 100 / 86 / 36 / 100 / 48 | (a) 67 fails |
+| 11.0x, 1.58x (and 1.59x, same Power) | 44 / 100 / 80 / 42 / 100 / 52 | (a) 66 fails |
+| 11.0x, 1.58x, Armor 1.8x | 42 / 100 / 86 / 42 / 100 / 46 | (a) 66 fails |
+| 11.0x, 1.57x (Power 91) | 42 / 100 / 80 / 50 / 98 / 50 | (a)-(d) pass (median 65, spread 38); over-levelled 94 / 100 / 100 / 88 / 100 / 94 passes (e2); blind 34 / 100 / 46 / 30 / 100 / 60 gives Warrior +8, short of the (f2) +10 |
+
+The last point failed (f2) for the Warrior at the screen by 2 points (inside the noise of 50 runs), so by the recorded rule no point passed within the budget. Acceptance was still run on it as a measurement (not committed to code), seeds 1-3 x 100, rules, win %:
+
+| Tier | W | A | R | M | C | S | Median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arrived | 22.0 | 99.3 | 93.7 | 27.0 | 99.3 | 45.0 | 69.3 |
+| Prepared (seeds 1 / 2 / 3: 44/100/87/52/99/48, 53/100/90/61/99/50, 46/100/96/52/100/45) | 47.7 | 100 | 91.0 | 55.0 | 99.3 | 47.7 | 73.0 |
+| Over-levelled | 96.0 | 100 | 100 | 91.0 | 100 | 94.7 | 98.0 |
+| Prepared, blind | 31.0 | 98.3 | 44.7 | 25.7 | 100 | 68.0 | 56.3 |
+| Prepared, Nimble instead of Emberward | 46.3 | 99.7 | 93.0 | 49.0 | 99.0 | 39.3 | 71.0 |
+
+Bands: (a) FAILS (median 73.0 against 65); (b) pass; (c) pass (the Ranger at 91 is the only class at 85 or more besides the Assassin and Cleric); (d) pass (spread over W, R, M 43.3); (e) arrived at most 30 for W and M only, which is the named accepted miss, over-levelled passes; (e2) passes (all at least 91); (f) and (f2) pass (Warrior +16.7, Ranger +46.3); (c2) accepted miss. Only (a) misses, and it is outside the accepted list, so the stop rule holds: the step stays blocked, the code keeps point C, and no band or range was changed. The three-seed prepared mean is about 8 points above the 50-run screens' reading, so the passing region lies between this point and point C (HP 11.0x-12x, Power 90-91): for example HP 11.1x-11.25x at Power 91 (1.57x). A user decision is needed again: a second extension of about 10 points around HP 11.1x-11.25x with Power 1.57x, or accepting a median up to about 73.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
