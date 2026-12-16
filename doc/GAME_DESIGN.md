@@ -2313,6 +2313,8 @@ Guards (band (i)), seed 1 x 100, runs/sec line ignored, run on the P5 tree: refe
 
 The Step 15.6 stop rule has triggered: (d) and (e2) miss outside the accepted list and the budget is spent. Needs a user decision: a budget extension of about 12 points around 11x-11.5x HP, Power 1.55x-1.6x, Armor 1.75x; or one more accepted miss (the Ranger in (d), the Mage and Spellblade in (e2)); or a band change.
 
+**Budget extension, decided 2026-12-16 (user chose to extend; bands and the accepted-miss list are unchanged, (e2) stays as read over six classes, so the Spellblade at 83 is a miss).** Up to 16 more screen points (seed 1 x 50, prepared, rules; at most 2 parallel runs), searched inside HP 11.0x-11.5x, Power 1.55x-1.6x, Armor 1.75x, with Resistance 0.5x, interrupt 4%, Verdict 3.0 s, Lance 3.0 s, Pulse 2.5 s, interval 3 s as at point C. Other levers move only one at a time, inside their ranges. Stop at the first point that passes (a)-(f2) at the screen, then run acceptance (seeds 1-3 x 100, every tier and variant) on it. Each screen must pick up the file values intended (the script reads them back before the run). If no point passes within 16 points, or acceptance fails, record it, keep the step blocked and report; no band is loosened and no range is left.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
