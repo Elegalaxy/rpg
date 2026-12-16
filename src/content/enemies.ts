@@ -1968,9 +1968,9 @@ export const paleRegent: EnemyDef = {
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
-    hpMultiplier: 9.75,
-    powerMultiplier: 1.85,
-    armorMultiplier: 1.75,
+    hpMultiplier: 11.2,
+    powerMultiplier: 1.57,
+    armorMultiplier: 1.8,
     resistanceMultiplier: 0.5,
     accuracy: 60,
     evasion: 35,

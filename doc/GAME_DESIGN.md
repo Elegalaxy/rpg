@@ -2345,6 +2345,43 @@ Bands: (a) FAILS (median 73.0 against 65); (b) pass; (c) pass (the Ranger at 91 
 
 **Second budget extension, decided 2026-12-16 (user approved, up to 10 more screen points; bands, the six-class (e2) reading and the accepted-miss list unchanged).** Seed 1 x 50 screens, prepared, rules. Area: HP 11.05x-11.25x at Power 1.57x (Power 91; Power is a whole number, so equivalent multipliers are not re-run), Armor 1.75x, with at most 2 nudges of one other lever inside its range. First points: 11.1x, 11.2x, 11.15x at Power 91. The 50-run screens ran about 8 points below the three-seed means for the prepared median, so band (a) is judged with that bias, and any point within about 3 of passing the (a) or (f2) screen goes straight to acceptance (seeds 1-3 x 100, every tier and variant). Acceptance, not the screen, decides. If no point passes acceptance, the step stays blocked.
 
+**Measured 2026-12-16, Step 15.6 second extension (PASSES).** Final values, all inside the recorded ranges: HP 11.2x (12,096), Power 1.57x (91), Armor 1.8x (189), Resistance 0.5x (53), Verdict 3.0 s / 4% interrupt / 40% Stun, Lance 3.0 s, Pulse 2.5 s, phase 3 interval 3 s. 6 of the 10 extension points were screens; acceptance was run directly on three points, as the extension's stop rule allows. Correction: the commit b08f163 said point C (12x, 1.55x) was in code, but the file actually held the last exploratory values (9.75x, 1.85x, Armor 1.75x); this step puts the final values in code.
+
+Seed 1 x 50 screens (prepared, rules, W / A / R / M / C / S), HP at Power 91, Armor 1.75x: 11.1x = 38/100/86/38/100/46 (median 66); 11.2x = 42/100/84/44/100/42 (64); 11.15x = 32/100/84/36/100/38 (spread 52). Two screens at 11.35x (30/100/82/44/100/46) and 11.5x (46/98/84/20/100/32) were run outside the approved area HP 11.05x-11.25x (still inside the recorded range 8x-13x); neither was used. 11.25x = 40/100/84/40/98/48 (66).
+
+Acceptance, mean of seeds 1-3 x 100, rules, win %:
+
+| Point | W | A | R | M | C | S | Median | Spread W, R, M | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11.2x, Armor 1.75x | 43.7 | 99.0 | 87.7 | 39.0 | 100 | 42.7 | 65.7 | 48.7 | (a) misses by 0.7 |
+| 11.25x, Armor 1.75x | 40.7 | 99.0 | 88.7 | 34.3 | 99.3 | 40.0 | 64.7 | 54.4 | (d) fails |
+| **11.2x, Armor 1.8x** | 38.0 | 99.0 | 84.0 | 39.0 | 100 | 37.0 | 61.5 | 46.0 | passes |
+
+Full matrix at the passing point (11.2x, Power 91, Armor 1.8x), mean of seeds 1-3 x 100, rules, win %:
+
+| Tier | W | A | R | M | C | S | Median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arrived | 13.7 | 99.3 | 86.3 | 22.3 | 99.3 | 31.3 | 58.8 |
+| Prepared (seeds 1 / 2 / 3: 43/100/82/37/100/34, 37/98/85/47/100/29, 34/99/85/33/100/48) | 38.0 | 99.0 | 84.0 | 39.0 | 100 | 37.0 | 61.5 |
+| Over-levelled | 93.7 | 100 | 100 | 86.3 | 100 | 94.7 | 97.3 |
+| Prepared, blind | 26.0 | 97.3 | 35.3 | 22.0 | 100 | 66.3 | 50.8 |
+| Prepared, Nimble instead of Emberward | 38.0 | 99.3 | 90.0 | 37.7 | 99.3 | 35.3 | 64.0 |
+
+Median fight, prepared, seconds: W 120, A 57, R 90, M 94, C 115, S 109 (median of the six about 101 s; the Cleric's kill time is 115 s).
+
+| Band | Result | Verdict |
+| --- | --- | --- |
+| (a) median 35-65 | 61.5 | pass |
+| (b) every class at least 20 | lowest 37.0 | pass |
+| (c) at most 2 at 85 or more (Cleric and Assassin excluded) | none (Ranger 84.0) | pass |
+| (d) spread of W, R, M (Cleric exception) at most 50 | 46.0 | pass |
+| (e) arrived at most 30 for 3 classes; over-levelled at least 75 for 4 | arrived: Warrior and Mage only (Spellblade 31.3): ACCEPTED MISS; over-levelled all at least 86.3 | accepted |
+| (e2) over-levelled at least 85 for all | lowest 86.3 (Mage) | pass |
+| (f) rules minus blind at least +5 for 2 | W +12.0, R +48.7, M +17.0 | pass |
+| (f2) at least +10 for W and R | +12.0, +48.7 | pass |
+| (c2) warding check | W 0, A -0.3, R -6.0, M +1.3, C 0, S +1.7 | accepted miss |
+| (g) median fight 60-150 s (record) | about 101 s | record |
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
