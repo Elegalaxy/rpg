@@ -1862,7 +1862,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-07: P6 closed, released as 0.34.0. Guards at seed 1 x 100 byte-identical to 4eea4bb (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass and Mere cells of `--matrix reach`). Browser-checked at 1280 and 375 wide (Barrow node, Reach tab, route list, no overflow, run bar, Guide paragraph).
 
 ### Step 15.6: The Rime Throne and the Pale Regent
-- Status: `blocked` (P1-P4 shipped; P5 tuning stopped on the stop rule: band (d) and (e2) miss outside the accepted list and the 60-point budget is spent; see GAME_DESIGN "Step 15.6"; no release yet)
+- Status: `done` (0.35.0 "The Pale Regent", 2026-12-16; accepted misses: arrived tier, Emberward check; see GAME_DESIGN "Step 15.6")
 - Depends on: 15.5
 - Goal: the Throne fracture node, the Pale Regent (boss phases, no Echo ranks), routes `throne-via-mere` and `throne-via-barrow`, boss faced, +40 Legacy, Blade Echo `levelMax` 50 (a deliberate snapshot change).
 - Parts: P1 docs; P2 Regent, Blade Echo `levelMax` 50 and encounter (not on the map yet); P3 harness cells; P4 node, legs, routes, ids, gate, boss faced, Legacy +40, first clear, map position; P5 tune the Regent, Guide; P6 browser check, guards, close (0.35.0 "The Pale Regent").
@@ -1873,6 +1873,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-16: P5 BLOCKED. Best measured point (12x HP, Power 1.55x, Armor 1.75x, Resistance 0.5x, interrupt 4%, Lance 3.0 s, Pulse 2.5 s): prepared W / A / R / M / C / S = 27 / 95 / 82 / 22 / 98 / 27 (median 54.7). Misses outside the accepted list: (d) spread 60.3 (limit 50, Cleric excepted) and (e2) over-levelled Mage 66 and Spellblade 83. 60 of 60 screen points used. Needs a decision: about 12 more points around 11x-11.5x HP, or one more accepted miss.
   - 2026-12-16: Budget extension (16 points) spent without a pass. Best measured point HP 11.0x, Power 1.57x (not in code): three-seed prepared 48 / 100 / 91 / 55 / 99 / 48, median 73.0, the only miss being (a) (limit 65); (d), (e2), (f), (f2) pass. Still blocked; the passing region is probably HP 11.1x-11.25x at Power 1.57x.
   - 2026-12-16: Guards at seed 1 x 100 byte-identical (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, frontier-breach seed 5, the Pass, Mere and Barrow cells of `--matrix reach`). Both Throne expedition routes run cleanly for seeds 1-5. Browser-checked at 1280 and 375 wide (Throne node, Reach tab, both routes, gate hint, no overflow); a Regent fight view was not played.
+  - 2026-12-16: Second extension (10 points, 6 screens) found HP 11.2x, Power 91 (1.57x), Armor 1.8x: three-seed prepared W / A / R / M / C / S = 38 / 99 / 84 / 39 / 100 / 37 (median 61.5, spread 46), over-levelled all at least 86, blind Warrior -12 and Ranger -49. All bands pass except the named accepted misses (arrived tier, Emberward check). Guards re-run against a baseline checkout of e081e7e itself, byte-identical. Closed as 0.35.0. Note: b08f163 had left the last exploratory numbers in code, not point C; corrected here.
 
 ### Step 15.7: Reach uniques (optional)
 - Status: `todo`

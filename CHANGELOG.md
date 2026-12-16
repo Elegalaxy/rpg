@@ -11,6 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Pale Regent acceptance record (final numbers, three-seed matrix, bands, accepted misses) is in the design doc. [15.6]
+
+## 0.35.0 · 2026-12-16 · The Pale Regent
 - Tech: The Hailstone Barrow acceptance record (Cairn Thane numbers, bands, accepted misses) is in the design doc. [15.5]
 - Tech: The Rime Throne and Pale Regent design record (numbers, ranges, bands, accepted misses) is in the design doc. [15.6]
 - Tech: The Pale Regent boss and its encounter are in the content tables (not on the map yet); the Blade Echo can now be summoned up to level 50. [15.6]
@@ -21,6 +24,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Improved: The Guide now explains the Rime Throne and the Pale Regent. [15.6]
 - Tech: The Pale Regent's extended tuning record (16 more points, the closest point and its three-seed result) is in the design doc. [15.6]
 - Tech: The Pale Regent's tuning record (60 screen points, the three-seed matrix, bands and the blocked verdict) is in the design doc. [15.6]
+- Balance: The Pale Regent warns before each of its heavy blows, can be interrupted by a lighter hit, and is tuned so heroes at its level win about half the time (Warrior, Mage and Spellblade harder, Assassin and Cleric easier). [15.6]
 
 ## 0.34.0 · 2026-12-07 · Hailstone Barrow
 - Tech: The Shiverglass Mere acceptance record (Hierophant numbers, bands, accepted misses) is in the design doc. [15.4]
