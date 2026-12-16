@@ -4014,6 +4014,36 @@ Guards: `--matrix reference`, `warden`, `barrens`, `elites`, `capstone`, `races`
 
 Guards passed 2026-12-04 on the final code: all of the above are byte-identical to the pre-step tree 995b910, the capstone included.
 
+### Reach uniques (Step 15.7)
+
+Decided 2026-12-16 (user approved). The Rimefang Alpha, the Glass Hierophant, the Cairn Thane and the Pale Regent each pay one unique, with the elite-unique rules of Step 14.6 and the capstone rules of Step 15.0 (the boss or elite is the source). No sim mechanic changes beyond four more table rows; no RNG change and no save version bump. All seven slots already hold a unique, so each new item shares a slot with an older one (a hero wears one of the two). The fixed modifier of each is the one the Reach prepared tier already wears in that slot, so wearing it adds nothing beyond the signature.
+
+| Source (zone) | Unique | Slot (shares with) | Item level | Fixed modifier | Signature (tuning range) |
+|---|---|---|---|---|---|
+| Rimefang Alpha (Frostfall Pass) | Rimefang Striders (`rimefang-striders`) | feet (Rootmaw Treads) | 43 | Emberward | Pack Stride: +2 Evasion (1-3), +5 magical status resistance (2.5-10) |
+| Glass Hierophant (Shiverglass Mere) | Shiverglass Prism (`shiverglass-prism`) | off hand (Emberwrought Heart) | 46 | Precise | Refraction: +3 points magical penetration (2-4), +1 point cooldown reduction (0-1) |
+| Cairn Thane (Hailstone Barrow) | Cairnstone Hauberk (`cairnstone-hauberk`) | chest (Tidebound Carapace) | 47 | Stalwart | Cairnbreaker: +3 points armor penetration (2-4), +5 physical status resistance (2.5-10) |
+| Pale Regent (Rime Throne) | Regent's Rimebrand (`regents-rimebrand`) | main hand (Hollowmaw Fang) | 50 | Bloodbound | Whiteout: +1.5 points critical chance (1-2), +10 points critical damage (5-10) |
+
+Quality 1.10; the base follows the hero's class; sell price item level x 20 gold (860, 920, 940 and 1,000). Rules: once per hero ever, paid on the first returned run after the source is in this life's defeated enemies; a defeat keeps it due; the ledger id is `unique:<id>`; saves that already beat a source this life are paid retroactively; no chance roll. `persist/uniques.ts` needs no change (it reads the table). The signature scales by min(1, item level / table item level).
+
+Measurement (`--matrix uniques`). New zones `alpha`, `hierophant`, `thane` and `regent`: the Reach prepared tier measured at its fight's level (`tierFor`: 42, 45, 46, 50), against the matching Reach fight in rules mode, with the unique's slot modifier swapped in (for the Cleric the tier's own Kindled off hand stays, so the Prism modifier is not applied to it) and the signature added at the tier level. The baseline of each zone is the unchanged prepared tier of that fight (`alpha-prepared` and so on). The `ALL_IDS` and `sovereign-u-all` rows are frozen to the earlier id lists so existing rows do not move. Cells appended after the existing ones:
+- Own tier: `alpha-striders`, `hierophant-prism`, `thane-hauberk`, `regent-rimebrand` (gated, G1).
+- Carried: `hierophant-striders` (Striders at the Hierophant tier) and `thane-striders` (Striders at the Thane tier) (gated, G2).
+- Combined: `regent-reach3` (Striders, Prism and Hauberk at the Regent tier; gated, G3), `regent-reach4` (all four, record only).
+- `warden-reach-sig`: the four signatures at the Warden tier (record only).
+- Alone at the Sovereign: `sovereign-striders-sig`, `sovereign-prism-sig`, `sovereign-hauberk-sig` and `sovereign-rimebrand-sig`: the capstone prepared tier (level 40) with each signature alone, heirloom scaled (gated, G4).
+
+Gates (mean of seeds 1-3 x 100 runs, rules, win points over the matching prepared baseline, W/A/R/M/C/S):
+- G1: each own-tier cell is at most +8 for every class.
+- G2: the Alpha item carried to the Hierophant and the Thane tiers is at most +8.
+- G3: `regent-reach3` is at most +10.
+- G4: each signature alone at the Sovereign prepared tier is at most +8.
+
+Pre-accepted misses (decided before measuring): the Cleric on the Prism cells (the harness keeps the Cleric's Kindled off hand, so the cell cannot move its modifier); the Spellblade by up to +12 on G1, G2 and G4 (the class sits at the edge of its levers, as at 15.2). A band is never loosened.
+
+Ladder (recorded before running). Screen: 12 points at seed 1 x 50, then the three-seed matrix at the chosen values. For each failing unique: (1) halve its signature once (both figures, rounded inside the range where possible); (2) one in-range nudge that targets the failing figure (the larger lever first); then stop, record, mark the step blocked and report. Fallback numbers are recorded here before the code changes.
+
 ## 10. Reincarnation and Long-Term Progression
 
 ### Trigger

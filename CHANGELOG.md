@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Reach uniques design record (four items, gates, ladder, pre-accepted misses) is in the design doc. [15.7]
 - Tech: The Pale Regent acceptance record (final numbers, three-seed matrix, bands, accepted misses) is in the design doc. [15.6]
 
 ## 0.35.0 · 2026-12-16 · The Pale Regent
