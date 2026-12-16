@@ -70,8 +70,11 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   sovereign: 'sovereign-prepared',
 }
 
-/** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). */
-const ALL_IDS: readonly string[] = UNIQUE_ITEMS.filter((def) => def.enemyId !== 'sundered-sovereign').map((def) => def.id)
+/** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). Frozen so later table rows (Step 15.7) do not move them. */
+const ALL_IDS: readonly string[] = ['rootmaw-treads', 'echoing-visor', 'tidebound-carapace', 'hollowmaw-fang', 'emberwrought-heart', 'briarheart-talisman']
+
+/** The seven uniques before the Reach (Step 15.7): the `sovereign-u-all` row stays at these. */
+const SEVEN_IDS: readonly string[] = [...ALL_IDS, 'sovereigns-grasp']
 const ID_BY_ENEMY = (enemyId: string): string => UNIQUE_ITEMS.find((def) => def.enemyId === enemyId)!.id
 
 const variant = (id: string, zone: UniqueZone, uniques: readonly string[], recordOnly = false, part?: UniquePart): UniqueVariant => ({
@@ -130,7 +133,7 @@ export const UNIQUE_VARIANTS: readonly UniqueVariant[] = [
   variant('warden-grasp-sig', 'warden', [GRASP], false, 'signature'),
   variant('warden-grasp-mod', 'warden', [GRASP], true, 'modifier'),
   variant('matriarch-grasp-sig', 'matriarch', [GRASP], true, 'signature'),
-  variant('sovereign-u-all', 'sovereign', UNIQUE_ITEMS.map((def) => def.id), true),
+  variant('sovereign-u-all', 'sovereign', SEVEN_IDS, true),
 ]
 
 export type UniqueRow = {

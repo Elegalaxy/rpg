@@ -216,6 +216,30 @@ describe('moments and gains', () => {
   })
 })
 
+describe('Reach uniques (Step 15.7)', () => {
+  const REACH = ['rimefang-alpha', 'glass-hierophant', 'cairn-thane', 'pale-regent']
+  const ids = (h: SavedHero) => h.purse.archive.map((item) => item.uniqueId)
+
+  it('pays each on a safe return after its source was beaten, once, with a ledger id', () => {
+    for (const [index, id] of ['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand'].entries()) {
+      const home = settleExpedition(finished(withHero({ defeatedEnemyIds: [REACH[index]!] }), 'returned'), 1)
+      expect(ids(hero(home))).toEqual([id])
+      expect(hero(home).firstClearIds).toContain(`unique:${id}`)
+      expect(() => assertSaveData(home)).not.toThrow()
+      expect(ids(hero(settleExpedition(finished(home, 'returned'), 1)))).toEqual([id])
+    }
+  })
+
+  it('keeps one due after a defeat, and pays an old save retroactively in table order', () => {
+    const lost = settleExpedition(finished(withHero({ defeatedEnemyIds: ['pale-regent'] }), 'defeat'), 1)
+    expect(ids(hero(lost))).toEqual([])
+    expect(uniquesDue(hero(lost)).map((def) => def.id)).toEqual(['regents-rimebrand'])
+    expect(ids(hero(settleExpedition(finished(lost, 'returned'), 1)))).toEqual(['regents-rimebrand'])
+    const old = withHero({ defeatedEnemyIds: ['pale-regent', 'rimefang-alpha', 'sundered-sovereign'] })
+    expect(ids(hero(settleExpedition(finished(old, 'returned'), 1)))).toEqual(['sovereigns-grasp', 'rimefang-striders', 'regents-rimebrand'])
+  })
+})
+
 describe('away runs pay uniques like live runs', () => {
   it('banks the item and reports it apart from the first clears', () => {
     const save = withHero()

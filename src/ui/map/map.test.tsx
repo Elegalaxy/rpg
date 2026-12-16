@@ -120,6 +120,24 @@ describe('route Unique KPI', () => {
     expect(uniqueKpi(claimed)).not.toContain('kpi-gold')
   })
 
+  it('shows each Reach unique on its route (Step 15.7)', () => {
+    const cases = [
+      ['pale-pass', 'Rimefang Striders', 'rimefang-striders'],
+      ['shiverglass-mere', 'Shiverglass Prism', 'shiverglass-prism'],
+      ['hailstone-barrow', 'Cairnstone Hauberk', 'cairnstone-hauberk'],
+      ['throne-via-mere', 'Regent&#x27;s Rimebrand', 'regents-rimebrand'],
+    ] as const
+    for (const [route, name, id] of cases) {
+      pinned.route = route
+      commitSave(heroSave(), 'test', false)
+      const open = renderToStaticMarkup(<MapView />)
+      expect(uniqueKpi(open), route).toContain(name)
+      expect(uniqueKpi(open), route).toContain('Not claimed yet')
+      commitSave(heroSave({ firstClearIds: [`unique:${id}`] }), 'test', false)
+      expect(uniqueKpi(renderToStaticMarkup(<MapView />)), route).toContain('Claimed')
+    }
+  })
+
   it('shows nothing on a route whose last node holds no unique source', () => {
     pinned.route = 'splintered-road'
     commitSave(heroSave(), 'test', false)

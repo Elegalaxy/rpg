@@ -30,7 +30,7 @@ export type UniqueItemDef = {
   signatureText: string
 }
 
-/** The seven uniques: the six elites in order, then the capstone boss's (Step 15.0). */
+/** The eleven uniques: the six elites in order, the capstone boss's (Step 15.0), then the four of the Pale Reach (Step 15.7). Slots are shared: a hero wears one item per slot. */
 export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
   {
     id: 'rootmaw-treads',
@@ -109,6 +109,50 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     signatureName: 'Sunder',
     signature: { armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02, cooldownReductionBonus: 0.01 },
     signatureText: '+2 points armor and magical penetration, +1 point cooldown reduction',
+  },
+  {
+    id: 'rimefang-striders',
+    name: 'Rimefang Striders',
+    enemyId: 'rimefang-alpha',
+    itemLevel: 43,
+    slot: 'feet',
+    modifier: 'emberward',
+    signatureName: 'Pack Stride',
+    signature: { evasionBonus: 2, magicalStatusResistanceBonus: 5 },
+    signatureText: '+2 Evasion, +5 magical status resistance',
+  },
+  {
+    id: 'shiverglass-prism',
+    name: 'Shiverglass Prism',
+    enemyId: 'glass-hierophant',
+    itemLevel: 46,
+    slot: 'offHand',
+    modifier: 'precise',
+    signatureName: 'Refraction',
+    signature: { magicalPenetrationBonus: 0.03, cooldownReductionBonus: 0.01 },
+    signatureText: '+3 points magical penetration, +1 point cooldown reduction',
+  },
+  {
+    id: 'cairnstone-hauberk',
+    name: 'Cairnstone Hauberk',
+    enemyId: 'cairn-thane',
+    itemLevel: 47,
+    slot: 'chest',
+    modifier: 'stalwart',
+    signatureName: 'Cairnbreaker',
+    signature: { armorPenetrationBonus: 0.03, physicalStatusResistanceBonus: 5 },
+    signatureText: '+3 points armor penetration, +5 physical status resistance',
+  },
+  {
+    id: 'regents-rimebrand',
+    name: "Regent's Rimebrand",
+    enemyId: 'pale-regent',
+    itemLevel: 50,
+    slot: 'mainHand',
+    modifier: 'bloodbound',
+    signatureName: 'Whiteout',
+    signature: { critChanceBonus: 0.015, critDamageBonus: 0.1 },
+    signatureText: '+1.5 points critical chance, +10 points critical damage',
   },
 ]
 

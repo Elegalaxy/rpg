@@ -19,13 +19,15 @@ function unique(id: string, itemLevel: number, baseId = 'boots', extra: Partial<
 }
 
 describe('unique table', () => {
-  it('has seven rows with distinct slots, ids, enemies and a fixed modifier that fits and is unlocked at the item level', () => {
-    expect(UNIQUE_ITEMS).toHaveLength(7)
+  it('has eleven rows with distinct ids and enemies, seven slots shared by the Reach uniques, and a fixed modifier that unlocks at the item level', () => {
+    expect(UNIQUE_ITEMS).toHaveLength(11)
+    // Step 15.7: the four Reach uniques share a slot with an older unique (all seven slots were taken), so the slots are not distinct any more.
     expect(new Set(UNIQUE_ITEMS.map((def) => def.slot)).size).toBe(7)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(7)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(7)
-    expect(UNIQUE_ITEMS.at(-1)?.id).toBe('sovereigns-grasp')
-    expect(UNIQUE_ITEMS.at(-1)?.enemyId).toBe('sundered-sovereign')
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(11)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(11)
+    expect(UNIQUE_ITEMS[6]?.id).toBe('sovereigns-grasp')
+    expect(UNIQUE_ITEMS[6]?.enemyId).toBe('sundered-sovereign')
+    expect(UNIQUE_ITEMS.slice(7).map((def) => def.id)).toEqual(['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand'])
     for (const def of UNIQUE_ITEMS) {
       const modifier = ITEM_MODIFIERS[def.modifier]!
       expect(modifier.minLevel).toBeLessThanOrEqual(def.itemLevel)
@@ -126,5 +128,37 @@ describe('gearBonusesFor with uniques', () => {
     expect(total.maxHpBonus).toBe(0.015)
     expect(slotsFor(bases.talisman!)).toContain('accessory1')
     expect(modifierFits(ITEM_MODIFIERS.staunch!, bases.talisman!)).toBe(true)
+  })
+})
+
+describe('Reach uniques (Step 15.7)', () => {
+  const feet: ItemBase = { id: 'boots', name: 'Boots', type: 'armor', slot: 'feet', category: 'light' }
+  const rows = [
+    ['rimefang-striders', 'rimefang-alpha', 'feet', 43, 'emberward'],
+    ['shiverglass-prism', 'glass-hierophant', 'offHand', 46, 'precise'],
+    ['cairnstone-hauberk', 'cairn-thane', 'chest', 47, 'stalwart'],
+    ['regents-rimebrand', 'pale-regent', 'mainHand', 50, 'bloodbound'],
+  ] as const
+
+  it('has the four rows with their source, slot, item level and fixed modifier, which fits and is unlocked', () => {
+    for (const [id, enemyId, slot, itemLevel, modifier] of rows) {
+      const def = uniqueDef(id)!
+      expect([def.enemyId, def.slot, def.itemLevel, def.modifier]).toEqual([enemyId, slot, itemLevel, modifier])
+      expect(ITEM_MODIFIERS[modifier]!.minLevel).toBeLessThanOrEqual(itemLevel)
+    }
+    expect(modifierFits(ITEM_MODIFIERS.emberward!, feet)).toBe(true)
+  })
+
+  it('has the signatures at full strength at the table level', () => {
+    expect(uniqueSignature(unique('rimefang-striders', 43))).toEqual({ evasionBonus: 2, magicalStatusResistanceBonus: 5 })
+    expect(uniqueSignature(unique('shiverglass-prism', 46, 'shield'))).toEqual({ magicalPenetrationBonus: 0.03, cooldownReductionBonus: 0.01 })
+    expect(uniqueSignature(unique('cairnstone-hauberk', 47, 'chest'))).toEqual({ armorPenetrationBonus: 0.03, physicalStatusResistanceBonus: 5 })
+    expect(uniqueSignature(unique('regents-rimebrand', 50, 'sword'))).toEqual({ critChanceBonus: 0.015, critDamageBonus: 0.1 })
+    expect(uniqueSignatureText(unique('regents-rimebrand', 50, 'sword'))).toBe('+1.5 points critical chance, +10 points critical damage')
+  })
+
+  it('keeps a fraction of the signature below the table level', () => {
+    expect(uniqueScale(unique('regents-rimebrand', 25, 'sword'))).toBe(0.5)
+    expect(uniqueSignature(unique('regents-rimebrand', 25, 'sword'))).toEqual({ critChanceBonus: 0.0075, critDamageBonus: 0.05 })
   })
 })

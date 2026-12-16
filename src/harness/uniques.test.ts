@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 
 import { HERO_CLASSES } from '../sim/constants.ts'
 import { ITEM_MODIFIERS } from '../sim/economy.ts'
-import { UNIQUE_ITEMS } from '../sim/uniques.ts'
 
 import { UNIQUE_BASELINE_IDS, UNIQUE_MATRIX_IDS, UNIQUE_VARIANTS, formatUniquesTable, runUniquesMatrix, uniqueBonuses, uniqueSetup, uniqueTier } from './uniques.ts'
 
@@ -44,7 +43,7 @@ describe('the uniques matrix', () => {
 
   it('swaps each unique modifier into its slot and keeps the other slots', () => {
     const baseline = uniqueTier('warden', [], 'x')
-    const all = uniqueTier('warden', UNIQUE_ITEMS.map((def) => def.id), 'warden-u-all')
+    const all = uniqueTier('warden', UNIQUE_VARIANTS.find((entry) => entry.id === 'warden-u-all')!.uniques, 'warden-u-all')
     expect(all.modifiers.chest).toBe('stalwart')
     expect(all.modifiers.mainHand).toBe('bloodbound')
     expect(all.modifiers.offHand).toBe('kindled')
