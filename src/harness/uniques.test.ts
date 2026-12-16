@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { HERO_CLASSES } from '../sim/constants.ts'
 import { ITEM_MODIFIERS } from '../sim/economy.ts'
 
-import { UNIQUE_BASELINE_IDS, UNIQUE_MATRIX_IDS, UNIQUE_VARIANTS, formatUniquesTable, runUniquesMatrix, uniqueBonuses, uniqueSetup, uniqueTier } from './uniques.ts'
+import { UNIQUE_BASELINE_IDS, UNIQUE_BASELINE_TIERS, UNIQUE_MATRIX_IDS, UNIQUE_VARIANTS, formatUniquesTable, runUniquesMatrix, uniqueBonuses, uniqueSetup, uniqueTier } from './uniques.ts'
 
 describe('the uniques matrix', () => {
   it('gates the early uniques and the later-zone signatures at the Warden, and the later tiers; the rest is record only', () => {
@@ -19,6 +19,17 @@ describe('the uniques matrix', () => {
       'warden-matriarch-sig',
       'sovereign-grasp',
       'warden-grasp-sig',
+      'alpha-striders',
+      'hierophant-prism',
+      'thane-hauberk',
+      'regent-rimebrand',
+      'hierophant-striders',
+      'thane-striders',
+      'regent-reach3',
+      'sovereign-striders-sig',
+      'sovereign-prism-sig',
+      'sovereign-hauberk-sig',
+      'sovereign-rimebrand-sig',
     ])
     expect(UNIQUE_VARIANTS.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toContain('matriarch-u-all')
     for (const entry of UNIQUE_VARIANTS) expect(UNIQUE_BASELINE_IDS[entry.zone]).toBe(entry.baseline)
@@ -26,7 +37,8 @@ describe('the uniques matrix', () => {
 
   it("measures Sovereign's Grasp at the capstone prepared tier, the Warden and the Matriarch, and keeps the older u-all rows at six uniques", () => {
     const ids = UNIQUE_VARIANTS.map((entry) => entry.id)
-    expect(ids.slice(-8)).toEqual(['sovereign-grasp', 'sovereign-grasp-sig', 'sovereign-grasp-mod', 'warden-grasp', 'warden-grasp-sig', 'warden-grasp-mod', 'matriarch-grasp-sig', 'sovereign-u-all'])
+    const grasp = ids.indexOf('sovereign-grasp')
+    expect(ids.slice(grasp, grasp + 8)).toEqual(['sovereign-grasp', 'sovereign-grasp-sig', 'sovereign-grasp-mod', 'warden-grasp', 'warden-grasp-sig', 'warden-grasp-mod', 'matriarch-grasp-sig', 'sovereign-u-all'])
     expect(UNIQUE_BASELINE_IDS.sovereign).toBe('sovereign-prepared')
     expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'warden-u-all')?.uniques).toHaveLength(6)
     expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'sovereign-u-all')?.uniques).toHaveLength(7)
@@ -113,4 +125,61 @@ describe('the uniques matrix', () => {
     expect(modifier.hero.statBonuses?.maxHpBonus).toBeGreaterThan(plain.hero.statBonuses?.maxHpBonus ?? 0)
     expect(both.hero.statBonuses?.physicalStatusResistanceBonus).toBe(signature.hero.statBonuses?.physicalStatusResistanceBonus)
   })
+})
+
+describe('the Reach unique cells (Step 15.7)', () => {
+  it('appends the cells after the older ones and keeps the u-all rows at their earlier id lists', () => {
+    const ids = UNIQUE_VARIANTS.map((entry) => entry.id)
+    expect(ids.slice(-13)).toEqual([
+      'alpha-striders',
+      'hierophant-prism',
+      'thane-hauberk',
+      'regent-rimebrand',
+      'hierophant-striders',
+      'thane-striders',
+      'regent-reach3',
+      'regent-reach4',
+      'warden-reach-sig',
+      'sovereign-striders-sig',
+      'sovereign-prism-sig',
+      'sovereign-hauberk-sig',
+      'sovereign-rimebrand-sig',
+    ])
+    for (const id of ['regent-reach4', 'warden-reach-sig']) expect(UNIQUE_VARIANTS.find((entry) => entry.id === id)?.recordOnly).toBe(true)
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'warden-u-all')?.uniques).toHaveLength(6)
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'sovereign-u-all')?.uniques).toHaveLength(7)
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'regent-reach4')?.uniques).toHaveLength(4)
+    for (const entry of UNIQUE_VARIANTS) expect(UNIQUE_BASELINE_IDS[entry.zone]).toBe(entry.baseline)
+  })
+
+  it('measures each Reach zone at its fight level, and the fixed modifier equals what the prepared tier already wears', () => {
+    const levels = { alpha: 42, hierophant: 45, thane: 46, regent: 50 } as const
+    const fights = { alpha: 'rimefang-alpha', hierophant: 'glass-hierophant', thane: 'cairn-thane', regent: 'pale-regent' } as const
+    for (const zone of ['alpha', 'hierophant', 'thane', 'regent'] as const) {
+      expect(UNIQUE_BASELINE_TIERS[zone]().level).toBe(levels[zone])
+      for (const classId of HERO_CLASSES) {
+        const plain = uniqueSetup(classId, zone, [], 'p')
+        expect(plain.enemies[0]?.defId).toBe(fights[zone])
+        expect(plain.hero.level).toBe(levels[zone])
+      }
+    }
+    const all = ['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand']
+    const base = UNIQUE_BASELINE_TIERS.regent()
+    expect(uniqueTier('regent', all, 'x').modifiers).toEqual(base.modifiers)
+    const plain = uniqueSetup('warrior', 'regent', [], 'p')
+    const worn = uniqueSetup('warrior', 'regent', all, 'w')
+    expect(worn.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.1, 4)
+    expect(worn.hero.statBonuses?.evasionBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.evasionBonus ?? 0) + 2, 4)
+  })
+
+  it('scales the signature alone at the capstone prepared tier by level 40 over the item level', () => {
+    const plain = uniqueSetup('warrior', 'sovereign', [], 'p')
+    const sig = uniqueSetup('warrior', 'sovereign', ['regents-rimebrand'], 's', 1, 'signature')
+    expect(sig.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.08, 4)
+  })
+
+  it('runs a limited Reach cell', () => {
+    const rows = runUniquesMatrix(1, 1, ['warrior'], ['regent-reach3'])
+    expect(rows.map((row) => row.id)).toEqual(['regent-prepared', 'regent-reach3'])
+  }, 60_000)
 })

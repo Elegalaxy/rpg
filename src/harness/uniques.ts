@@ -12,6 +12,7 @@ import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAPSTONE_TIERS, capstoneSetup } from './capstone.ts'
 import { CINDER_FIGHTS, CINDER_TIERS, cinderSetup } from './cinder.ts'
 import { HOLLOWS_FIGHTS, HOLLOWS_TIERS, hollowsSetup } from './hollows.ts'
+import { REACH_FIGHTS, REACH_TIERS, reachSetup, tierFor, type ReachFight } from './reach.ts'
 import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
 
 /**
@@ -25,10 +26,13 @@ import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
  * replaces the hands modifier. Its cells come after the older ones, and the `*-u-all` rows of the older zones stay at the six
  * elite uniques so their numbers do not move.
  *
+ * Reach uniques (Step 15.7): the zones `alpha`, `hierophant`, `thane` and `regent` are the Reach prepared tier at the level of its fight
+ * (42, 45, 46, 50) against that fight in rules mode. Their cells come after the older ones.
+ *
  * Gates (decision 2026-11-25) apply at a unique's own zone tier and later. At the level 20 Warden tier a later-zone unique is
  * gated on its signature-only cell, and every Warden cell that carries a later-zone fixed modifier is record only.
  */
-export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign'
+export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign' | 'alpha' | 'hierophant' | 'thane' | 'regent'
 
 export type UniqueVariant = {
   id: string
@@ -53,6 +57,20 @@ const cinderPrepared = (): WardenTier => CINDER_TIERS.find((tier) => tier.id ===
 const barrensPrepared = (): WardenTier => BARRENS_TIERS.find((tier) => tier.id === 'prepared')!
 const sovereignPrepared = (): WardenTier => CAPSTONE_TIERS.find((tier) => tier.id === 'prepared')!
 
+/** The Reach fight of a Reach zone (Step 15.7). */
+const REACH_ZONE_FIGHTS = { alpha: 'rimefang-alpha', hierophant: 'glass-hierophant', thane: 'cairn-thane', regent: 'pale-regent' } as const
+type ReachZone = keyof typeof REACH_ZONE_FIGHTS
+
+const reachFight = (zone: ReachZone): ReachFight => REACH_FIGHTS.find((fight) => fight.id === REACH_ZONE_FIGHTS[zone])!
+
+/** The Reach prepared tier at the level of the zone's fight. */
+const reachPrepared =
+  (zone: ReachZone) =>
+  (): WardenTier =>
+    tierFor(REACH_TIERS.find((tier) => tier.id === 'prepared')!, reachFight(zone))
+
+const isReachZone = (zone: UniqueZone): zone is ReachZone => zone in REACH_ZONE_FIGHTS
+
 /** The prepared tier of each zone, which is the baseline of its cells. */
 export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => WardenTier } = {
   warden: wardenPrepared,
@@ -60,6 +78,10 @@ export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => Warde
   tyrant: cinderPrepared,
   matriarch: barrensPrepared,
   sovereign: sovereignPrepared,
+  alpha: reachPrepared('alpha'),
+  hierophant: reachPrepared('hierophant'),
+  thane: reachPrepared('thane'),
+  regent: reachPrepared('regent'),
 }
 
 export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
@@ -68,6 +90,10 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   tyrant: 'tyrant-prepared',
   matriarch: 'matriarch-prepared',
   sovereign: 'sovereign-prepared',
+  alpha: 'alpha-prepared',
+  hierophant: 'hierophant-prepared',
+  thane: 'thane-prepared',
+  regent: 'regent-prepared',
 }
 
 /** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). Frozen so later table rows (Step 15.7) do not move them. */
@@ -91,6 +117,10 @@ const REAVER = ID_BY_ENEMY('hollowmaw-reaver')
 const TYRANT = ID_BY_ENEMY('emberwrought-tyrant')
 const MATRIARCH = ID_BY_ENEMY('briar-matriarch')
 const GRASP = ID_BY_ENEMY('sundered-sovereign')
+const STRIDERS = ID_BY_ENEMY('rimefang-alpha')
+const PRISM = ID_BY_ENEMY('glass-hierophant')
+const HAUBERK = ID_BY_ENEMY('cairn-thane')
+const RIMEBRAND = ID_BY_ENEMY('pale-regent')
 
 /** The cells that also get a signature-only and a modifier-only split. */
 const SPLIT_CELLS: readonly { id: string; zone: UniqueZone; uniques: readonly string[] }[] = [
@@ -134,6 +164,21 @@ export const UNIQUE_VARIANTS: readonly UniqueVariant[] = [
   variant('warden-grasp-mod', 'warden', [GRASP], true, 'modifier'),
   variant('matriarch-grasp-sig', 'matriarch', [GRASP], true, 'signature'),
   variant('sovereign-u-all', 'sovereign', SEVEN_IDS, true),
+  // The Reach uniques (Step 15.7). G1: each at its own tier. G2: the Alpha item carried to the next two tiers. G3: three together at the Regent.
+  variant('alpha-striders', 'alpha', [STRIDERS]),
+  variant('hierophant-prism', 'hierophant', [PRISM]),
+  variant('thane-hauberk', 'thane', [HAUBERK]),
+  variant('regent-rimebrand', 'regent', [RIMEBRAND]),
+  variant('hierophant-striders', 'hierophant', [STRIDERS]),
+  variant('thane-striders', 'thane', [STRIDERS]),
+  variant('regent-reach3', 'regent', [STRIDERS, PRISM, HAUBERK]),
+  variant('regent-reach4', 'regent', [STRIDERS, PRISM, HAUBERK, RIMEBRAND], true),
+  variant('warden-reach-sig', 'warden', [STRIDERS, PRISM, HAUBERK, RIMEBRAND], true, 'signature'),
+  // G4: each signature alone at the capstone prepared tier (level 40, heirloom scaled).
+  variant('sovereign-striders-sig', 'sovereign', [STRIDERS], false, 'signature'),
+  variant('sovereign-prism-sig', 'sovereign', [PRISM], false, 'signature'),
+  variant('sovereign-hauberk-sig', 'sovereign', [HAUBERK], false, 'signature'),
+  variant('sovereign-rimebrand-sig', 'sovereign', [RIMEBRAND], false, 'signature'),
 ]
 
 export type UniqueRow = {
@@ -206,8 +251,9 @@ export function uniqueBonuses(uniqueIds: readonly string[], level: number, facto
 /** The fight of a zone for a class, with the uniques worn. An empty list is the plain prepared tier. */
 export function uniqueSetup(classId: HeroClass, zone: UniqueZone, uniqueIds: readonly string[], id: string, factor = 1, part?: UniquePart): CombatSetup {
   const tier = uniqueIds.length === 0 || part === 'signature' ? { ...UNIQUE_BASELINE_TIERS[zone](), id } : uniqueTier(zone, uniqueIds, id)
-  const setup =
-    zone === 'warden'
+  const setup = isReachZone(zone)
+    ? reachSetup(classId, tier, reachFight(zone), 'rules')
+    : zone === 'warden'
       ? wardenSetup(classId, tier)
       : zone === 'reaver'
         ? hollowsSetup(classId, tier, HOLLOWS_FIGHTS.find((fight) => fight.id === 'reaver')!, 'rules')
