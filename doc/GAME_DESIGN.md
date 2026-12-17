@@ -4044,6 +4044,28 @@ Pre-accepted misses (decided before measuring): the Cleric on the Prism cells (t
 
 Ladder (recorded before running). Screen: 12 points at seed 1 x 50, then the three-seed matrix at the chosen values. For each failing unique: (1) halve its signature once (both figures, rounded inside the range where possible); (2) one in-range nudge that targets the failing figure (the larger lever first); then stop, record, mark the step blocked and report. Fallback numbers are recorded here before the code changes.
 
+**Measured 2026-12-17, round 0 (as proposed)** (`--matrix uniques`, seeds 1-3 x 100, rules, mean; win points over the matching prepared baseline, W/A/R/M/C/S; a `*` marks a failing gate, a `~` a Spellblade value inside its pre-accepted +12). Baselines: Warden 40.7 / 24.0 / 48.3 / 37.3 / 46.3 / 75.3, Sovereign 32.0 / 53.3 / 57.0 / 42.3 / 99.3 / 65.3, Alpha 100.0 / 46.3 / 55.0 / 84.0 / 99.0 / 61.7, Hierophant 63.0 / 83.7 / 61.0 / 100.0 / 100.0 / 33.0, Thane 66.7 / 98.7 / 75.7 / 38.7 / 93.7 / 34.0, Regent 38.0 / 99.0 / 84.0 / 39.0 / 100.0 / 37.0.
+
+| Cell | Gate | Result |
+|---|---|---|
+| `alpha-striders` | G1 +8 | -0.3 / +5.7 / +2.0 / +2.7 / +1.0 / -1.0 |
+| `hierophant-prism` | G1 +8 | +1.3 / -0.3 / 0 / 0 / 0 / -0.3 (Cleric keeps Kindled) |
+| `thane-hauberk` | G1 +8 | +8.0 / 0 / +2.3 / +1.7 / +0.7 / +2.3 |
+| `regent-rimebrand` | G1 +8 | +11.3 \* / +0.3 / +5.7 / +9.0 \* / 0 / +12.7 \* |
+| `hierophant-striders` | G2 +8 | +6.0 / +0.7 / +2.7 / 0 / 0 / +2.7 |
+| `thane-striders` | G2 +8 | 0 / +0.3 / +6.3 / 0 / 0 / 0 |
+| `regent-reach3` | G3 +10 | +3.3 / -0.3 / +7.7 / +12.3 \* / -0.3 / +7.7 |
+| `sovereign-striders-sig` | G4 +8 | -1.0 / +3.3 / +2.3 / +1.3 / 0 / +1.3 |
+| `sovereign-prism-sig` | G4 +8 | -4.3 / +0.7 / -0.3 / +0.7 / +0.3 / +14.3 \* |
+| `sovereign-hauberk-sig` | G4 +8 | +6.3 / +1.3 / +6.0 / 0 / 0 / +0.3 |
+| `sovereign-rimebrand-sig` | G4 +8 | +15.0 \* / +7.3 / +11.0 \* / +9.3 \* / -0.3 / +6.3 |
+
+Record only: `regent-reach4` +16.7 / 0 / +10.3 / +19.0 / 0 / +17.0; `warden-reach-sig` +10.0 / +6.7 / +6.0 / +6.7 / +4.0 / +8.0.
+
+Failing: the Rimebrand (G1 Warrior, Mage and Spellblade +12.7 over the +12 allowance; G4 Warrior, Ranger, Mage), the Prism (G4 Spellblade +14.3, over the +12 allowance) and G3 (Mage +12.3). Striders and Hauberk pass every gate on their own.
+
+**Round 1 ladder step (recorded before running).** Halve the signature of each failing unique once, rounding a figure that falls outside its tuning range up to the range edge: Rimebrand Whiteout +1 point critical chance (0.75 would leave the range 1-2) and +5 points critical damage; Prism Refraction +2 points magical penetration (1.5 would leave 2-4) and +0.5 point cooldown reduction (range 0-1). Striders and Hauberk stay. Each round is measured on the full three seeds (cheaper than a screen at this size). If G3 still fails after round 1, round 2 halves the Hauberk's Cairnbreaker (+2 points armor penetration, +2.5 physical status resistance), then the Striders' Pack Stride (+1 Evasion, +2.5 magical status resistance); round 3 is one in-range nudge of the figure the split points at; then the stop rule.
+
 ## 10. Reincarnation and Long-Term Progression
 
 ### Trigger
