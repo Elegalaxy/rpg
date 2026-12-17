@@ -4066,6 +4066,20 @@ Failing: the Rimebrand (G1 Warrior, Mage and Spellblade +12.7 over the +12 allow
 
 **Round 1 ladder step (recorded before running).** Halve the signature of each failing unique once, rounding a figure that falls outside its tuning range up to the range edge: Rimebrand Whiteout +1 point critical chance (0.75 would leave the range 1-2) and +5 points critical damage; Prism Refraction +2 points magical penetration (1.5 would leave 2-4) and +0.5 point cooldown reduction (range 0-1). Striders and Hauberk stay. Each round is measured on the full three seeds (cheaper than a screen at this size). If G3 still fails after round 1, round 2 halves the Hauberk's Cairnbreaker (+2 points armor penetration, +2.5 physical status resistance), then the Striders' Pack Stride (+1 Evasion, +2.5 magical status resistance); round 3 is one in-range nudge of the figure the split points at; then the stop rule.
 
+**Measured 2026-12-17, round 1 (Rimebrand +1 / +5, Prism +2 / +0.5; Striders and Hauberk as proposed)**, seeds 1-3 x 100, same baselines (W/A/R/M/C/S):
+
+| Cell | Gate | Result |
+|---|---|---|
+| `hierophant-prism` | G1 +8 | 0 for every class |
+| `regent-rimebrand` | G1 +8 | +4.0 / +0.3 / +2.7 / +4.0 / 0 / +7.7 |
+| `regent-reach3` | G3 +10 | +3.7 / +0.3 / +5.3 / +7.0 / -0.3 / +7.3 |
+| `sovereign-prism-sig` | G4 +8 | 0 / +0.7 / 0 / +1.0 / +0.3 / +15.3 \* (Spellblade, allowance +12) |
+| `sovereign-rimebrand-sig` | G4 +8 | +10.0 \* / +6.7 / +3.7 / +6.0 / +0.3 / +1.7 |
+
+Record only: `regent-reach4` +13.0 / +0.7 / +8.3 / +9.3 / -1.0 / +13.3; `warden-reach-sig` +10.3 / +4.7 / +4.3 / +4.3 / +3.0 / +6.7. G1, G2 and G3 now pass. Two G4 cells still fail: the Rimebrand Warrior (+10.0 against +8) and the Prism Spellblade (+15.3 against +12; it was +14.3 at the full signature, so the size of the figures is not what moves it).
+
+**Round 2 ladder step (recorded before running).** One in-range nudge. Prism: cooldown reduction from +0.5 to 0 (range 0-1; magical penetration is already at its range edge of 2), measured on `sovereign-prism-sig` and `regent-reach3`. Rimebrand: both figures are at the bottom of their ranges (critical chance 1, critical damage 5), so it has no in-range move; its G4 Warrior miss goes straight to the stop rule.
+
 ## 10. Reincarnation and Long-Term Progression
 
 ### Trigger
