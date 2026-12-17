@@ -168,14 +168,14 @@ describe('the Reach unique cells (Step 15.7)', () => {
     expect(uniqueTier('regent', all, 'x').modifiers).toEqual(base.modifiers)
     const plain = uniqueSetup('warrior', 'regent', [], 'p')
     const worn = uniqueSetup('warrior', 'regent', all, 'w')
-    expect(worn.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.1, 4)
+    expect(worn.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.05, 4)
     expect(worn.hero.statBonuses?.evasionBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.evasionBonus ?? 0) + 2, 4)
   })
 
   it('scales the signature alone at the capstone prepared tier by level 40 over the item level', () => {
     const plain = uniqueSetup('warrior', 'sovereign', [], 'p')
     const sig = uniqueSetup('warrior', 'sovereign', ['regents-rimebrand'], 's', 1, 'signature')
-    expect(sig.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.08, 4)
+    expect(sig.hero.statBonuses?.critDamageBonus ?? 0).toBeCloseTo((plain.hero.statBonuses?.critDamageBonus ?? 0) + 0.04, 4)
   })
 
   it('runs a limited Reach cell', () => {

@@ -151,14 +151,14 @@ describe('Reach uniques (Step 15.7)', () => {
 
   it('has the signatures at full strength at the table level', () => {
     expect(uniqueSignature(unique('rimefang-striders', 43))).toEqual({ evasionBonus: 2, magicalStatusResistanceBonus: 5 })
-    expect(uniqueSignature(unique('shiverglass-prism', 46, 'shield'))).toEqual({ magicalPenetrationBonus: 0.03, cooldownReductionBonus: 0.01 })
+    expect(uniqueSignature(unique('shiverglass-prism', 46, 'shield'))).toEqual({ magicalPenetrationBonus: 0.02 })
     expect(uniqueSignature(unique('cairnstone-hauberk', 47, 'chest'))).toEqual({ armorPenetrationBonus: 0.03, physicalStatusResistanceBonus: 5 })
-    expect(uniqueSignature(unique('regents-rimebrand', 50, 'sword'))).toEqual({ critChanceBonus: 0.015, critDamageBonus: 0.1 })
-    expect(uniqueSignatureText(unique('regents-rimebrand', 50, 'sword'))).toBe('+1.5 points critical chance, +10 points critical damage')
+    expect(uniqueSignature(unique('regents-rimebrand', 50, 'sword'))).toEqual({ critChanceBonus: 0.01, critDamageBonus: 0.05 })
+    expect(uniqueSignatureText(unique('regents-rimebrand', 50, 'sword'))).toBe('+1 point critical chance, +5 points critical damage')
   })
 
   it('keeps a fraction of the signature below the table level', () => {
     expect(uniqueScale(unique('regents-rimebrand', 25, 'sword'))).toBe(0.5)
-    expect(uniqueSignature(unique('regents-rimebrand', 25, 'sword'))).toEqual({ critChanceBonus: 0.0075, critDamageBonus: 0.05 })
+    expect(uniqueSignature(unique('regents-rimebrand', 25, 'sword'))).toEqual({ critChanceBonus: 0.005, critDamageBonus: 0.025 })
   })
 })

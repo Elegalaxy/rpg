@@ -1876,10 +1876,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-16: Second extension (10 points, 6 screens) found HP 11.2x, Power 91 (1.57x), Armor 1.8x: three-seed prepared W / A / R / M / C / S = 38 / 99 / 84 / 39 / 100 / 37 (median 61.5, spread 46), over-levelled all at least 86, blind Warrior -12 and Ranger -49. All bands pass except the named accepted misses (arrived tier, Emberward check). Guards re-run against a baseline checkout of e081e7e itself, byte-identical. Closed as 0.35.0. Note: b08f163 had left the last exploratory numbers in code, not point C; corrected here.
 
 ### Step 15.7: Reach uniques
-- Status: `in progress`
+- Status: `blocked` (G4 `sovereign-rimebrand-sig` Warrior +10.0 against +8 after the halving; the user picks, see GAME_DESIGN "Reach uniques (Step 15.7)")
 - Depends on: 15.6
 - Goal: the Rimefang Alpha, Glass Hierophant, Cairn Thane and Pale Regent each pay one unique (Rimefang Striders, Shiverglass Prism, Cairnstone Hauberk, Regent's Rimebrand), release 0.36.0 "Reach Relics". Rules, numbers, gates, ladder and stop rule in GAME_DESIGN section 9 "Reach uniques (Step 15.7)". No save version bump.
 - Parts: P1 docs; P2 content and tests; P3 harness cells; P4 measure and tune; P5 Guide and browser check; P6 guards and close.
 - Acceptance: gates G1-G4 in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 0679387.
 - Progress:
   - 2026-12-16: P1 done (docs).
+  - 2026-12-17: P2 (table rows, tests), P3 (`--matrix uniques` Reach zones and cells, older u-all rows frozen) and P5 (Guide, browser-checked at 1280 and 375 wide: route Unique card, Gear rows) done.
+  - 2026-12-17: P4 measured. Round 0 (as proposed) failed G1/G3/G4 for the Rimebrand, G4 for the Prism Spellblade and G3 Mage. Round 1 halved the Rimebrand (+1 / +5) and Prism (+2 / +0.5); round 2 nudged the Prism to +2 only. G1, G2, G3 pass; G4 passes except the Rimebrand Warrior (+10.0 against +8, both figures at their range floor). BLOCKED by the stop rule; release 0.36.0 not cut.

@@ -129,8 +129,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'offHand',
     modifier: 'precise',
     signatureName: 'Refraction',
-    signature: { magicalPenetrationBonus: 0.03, cooldownReductionBonus: 0.01 },
-    signatureText: '+3 points magical penetration, +1 point cooldown reduction',
+    signature: { magicalPenetrationBonus: 0.02 },
+    signatureText: '+2 points magical penetration',
   },
   {
     id: 'cairnstone-hauberk',
@@ -151,8 +151,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'mainHand',
     modifier: 'bloodbound',
     signatureName: 'Whiteout',
-    signature: { critChanceBonus: 0.015, critDamageBonus: 0.1 },
-    signatureText: '+1.5 points critical chance, +10 points critical damage',
+    signature: { critChanceBonus: 0.01, critDamageBonus: 0.05 },
+    signatureText: '+1 point critical chance, +5 points critical damage',
   },
 ]
 

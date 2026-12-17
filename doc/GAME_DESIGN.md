@@ -4080,6 +4080,10 @@ Record only: `regent-reach4` +13.0 / +0.7 / +8.3 / +9.3 / -1.0 / +13.3; `warden-
 
 **Round 2 ladder step (recorded before running).** One in-range nudge. Prism: cooldown reduction from +0.5 to 0 (range 0-1; magical penetration is already at its range edge of 2), measured on `sovereign-prism-sig` and `regent-reach3`. Rimebrand: both figures are at the bottom of their ranges (critical chance 1, critical damage 5), so it has no in-range move; its G4 Warrior miss goes straight to the stop rule.
 
+**Measured 2026-12-17, round 2 (Prism +2 magical penetration only)**, seeds 1-3 x 100: `sovereign-prism-sig` (G4) 0 / 0 / 0 / +1.0 / +0.3 / -0.3, pass; `regent-reach3` (G3) +3.0 / +0.3 / +5.3 / +7.7 / -0.3 / +7.7, pass. The Spellblade swing at +15.3 came from the 0.5 point of cooldown reduction, not the penetration.
+
+**Result 2026-12-17: BLOCKED on one cell.** Shipped signatures: Striders +2 Evasion and +5 magical status resistance, Prism +2 points magical penetration, Hauberk +3 points armor penetration and +5 physical status resistance, Rimebrand +1 point critical chance and +5 points critical damage. G1, G2 and G3 pass for every class. G4 passes except `sovereign-rimebrand-sig` for the Warrior (+10.0 against +8; Assassin +6.7, Ranger +3.7, Mage +6.0, Cleric +0.3, Spellblade +1.7). Both Rimebrand figures are at the bottom of their tuning ranges, so the ladder has no further in-range move and the stop rule applies; no bound was loosened. Warrior Sovereign prepared is 32 and its win curve there is steep. Options for the user: (a) accept the Warrior +10.0 as a recorded exception (like the Warden Colossus cell at 14.6); (b) drop the Rimebrand's critical damage below its range (for example +2.5); (c) move the Rimebrand's item level up so heirloom scaling at level 40 cuts the signature (50 is already the top of the Reach). The release is not cut and the changelog lines stay under Unreleased until the user picks.
+
 ## 10. Reincarnation and Long-Term Progression
 
 ### Trigger
