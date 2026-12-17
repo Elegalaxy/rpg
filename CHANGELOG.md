@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: On a phone the two map region tabs share one row, and the "From Greyhaven" label no longer hides under the hero marker. [15.6]
 - Tech: The Reach uniques tuning record (three rounds, final signatures, the one failing G4 cell) is in the design doc. [15.7]
 - Improved: The Guide now explains the four Pale Reach uniques and the slots they share. [15.7]
 - Tech: `--matrix uniques` gains the Reach zones (alpha, hierophant, thane, regent) and the cells for the four Reach uniques (own tier, carried, combined, alone at the Sovereign). [15.7]

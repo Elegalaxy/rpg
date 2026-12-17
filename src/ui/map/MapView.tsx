@@ -107,7 +107,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           )
         })}
         {[...new Set(Object.values(layout.portals))].map((portal) => (
-          <text key={portal.label} className="map-portal" x={portal.x} y={portal.y} textAnchor="start" data-testid="map-portal">
+          <text key={portal.label} className="map-portal" x={portal.x + 12} y={portal.y + 4} textAnchor="start" data-testid="map-portal">
             {portal.label}
           </text>
         ))}

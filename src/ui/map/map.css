@@ -232,6 +232,14 @@
   font-weight: 600;
 }
 
+/* On a phone the two tabs share one row instead of stacking. */
+@media (max-width: 899px) {
+  .region-tabs button {
+    flex: 1 1 0;
+    padding: 0 var(--s2);
+  }
+}
+
 .region-tabs button[aria-selected='true'] {
   border-color: #f0c040;
   background: var(--panel);
