@@ -1872,7 +1872,7 @@ const glacialVerdict: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   interruptMaxHpFraction: 0.04,
-  dodgedDamageFraction: 0.4,
+  dodgedDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.8 },
     { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
@@ -1903,7 +1903,7 @@ const hoarfrostLance: EnemySkillDef = {
   tags: ['magical', 'attack'],
   canCrit: false,
   phases: [2],
-  dodgedDamageFraction: 0.4,
+  dodgedDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 2 },
     { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
@@ -1921,7 +1921,7 @@ const whiteoutPulse: EnemySkillDef = {
   tags: ['magical', 'attack'],
   canCrit: false,
   phases: [3],
-  dodgedDamageFraction: 0.4,
+  dodgedDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 1.6 },
     { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
@@ -1972,7 +1972,7 @@ export const paleRegent: EnemyDef = {
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
     hpMultiplier: 11.2,
-    powerMultiplier: 1.57,
+    powerMultiplier: 1.535,
     armorMultiplier: 1.8,
     resistanceMultiplier: 0.5,
     accuracy: 60,

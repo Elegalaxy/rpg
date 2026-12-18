@@ -11,8 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Pale Regent hits a little softer (Power 91 to 89) and a dodge now lets half of its heavy attacks through, so the Ranger is less far ahead and the slower classes have more room. [15.8]
 - Tech: An enemy attack can now be marked as sidestep-able: a hero with an Evasion buff takes only a share of it. [15.8]
-- Balance: A dodge (Fade Back) now takes only part of the Pale Regent's three heavy attacks: 40% of the damage still lands, without the statuses. [15.8]
+- Balance: A dodge (Fade Back) now takes only part of the Pale Regent's three heavy attacks: half of the damage still lands, without the statuses. [15.8]
 - Tech: The Reach balance pass diagnostic (where the Regent and Alpha fights are lost) is in the design doc. [15.8]
 - Tech: The Reach balance pass design record (levers, ranges, bands, ladders, guards) is in the design doc. [15.8]
 - Tech: The Reach uniques acceptance record (final signatures, gates, one accepted exception) is in the design doc. [15.7]

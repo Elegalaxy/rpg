@@ -2410,6 +2410,29 @@ Regent bands: all 15.6 bands (a) to (f2) and (e2) with the same accepted misses 
 
 Alpha, prepared then no-ward (W / A / R / M / C / S): wins 100/36/52/82/100/68 and 98/60/64/66/98/54; Chill applications per run 5.8/2.8/3.9/6.4/7.1/6.6 and 9.0/4.6/6.8/9.1/10.4/9.3; Rend is 30-44% of damage taken (Assassin 44%); Rimefang Bite hit rolls against the Assassin land 68% (90% or more for the others, the Ranger 84%); the Assassin uses Smoke Step 5.5 times per run. So Smoke Step only stops the filler, and Emberward roughly halves Chill for the physical classes without changing their losses much.
 
+**Measured 2026-12-18, Regent ladder (PASSES).** Final values, inside the ranges: dodged share 0.5 on all three heavies, Power 89 (multiplier 1.535); Verdict telegraph 3.0 s and pressure stacks 10 unchanged. 16 of 30 screen points, 2 of 3 acceptance runs.
+
+| Screen (seed 1 x 50 unless noted; W / R / M / S) | Wins |
+| --- | --- |
+| f 0.4 / 0.5 / 0.3 at Power 91 | 42/66/44/40, 42/56/44/40, 42/74/44/40 |
+| f 0.4, Power 88 / 85 | 56/78/60/62, 72/90/64/62 |
+| f 0.5, Power 88 (seed 2 x 100) | 56/72/60/62 (58/70/43/62) |
+| f 0.5, Power 89 (seed 2 x 100) | 42/66/56/58 (51/62/42/46) |
+
+The first acceptance run (f 0.4, Power 91) was stopped after seed 1: the Warrior, Mage and Spellblade are unaffected by the dodge share there, so their 15.6 three-seed values (38 / 39 / 37) already failed R1. It is counted as one of the three runs.
+
+Acceptance, mean of seeds 1-3 x 100, rules, win % (W / A / R / M / C / S):
+
+| Tier | Wins | Median |
+| --- | --- | --- |
+| Arrived | 21.0 / 99.3 / 65.3 / 25.0 / 99.0 / 43.0 | 54.2 |
+| Prepared | 45.0 / 99.3 / 65.3 / 49.0 / 100 / 52.3 | 58.8 |
+| Over-levelled | 94.7 / 100 / 98.0 / 91.7 / 100 / 96.3 | 99.0 |
+| Prepared, blind | 30.0 / 99.0 / 41.0 / 34.0 / 100 / 69.3 | 55.2 |
+| Prepared, Nimble instead of Emberward | 36.7 / 99.3 / 70.7 / 51.7 / 100 / 43.7 | 61.2 |
+
+Median fight, prepared, seconds: 119 / 58 / 90 / 95 / 115 / 111. Bands: (a) median 58.8 pass; (b) lowest 45.0 pass; (c) pass; (d) spread of W, R, M 20.3 pass; (e) arrived at most 30 for the Warrior and Mage only (accepted miss), over-levelled pass; (e2) lowest 91.7 pass; (f) and (f2) pass (Warrior +15.0, Ranger +24.3); (c2) W +8.3, A 0, R -5.4, M -2.7, C 0, S +8.6, accepted miss; R1 (W, M, S at least 45: 45.0 / 49.0 / 52.3) pass, the Warrior exactly at the line; R2 (Ranger 65.3, at most 75) pass; R3 (spread of W, R, M, S 20.3, at most 30) pass.
+
 **Sidestep (sim, Tech).** A new optional `sidestepDamageFraction` (0 <= x < 1) on an enemy skill: when the skill lands on a hero with an Evasion buff (Smoke Step), the buff is consumed, only that share of the damage applies and the statuses are skipped. It runs after the dodge and before the telegraph Ward; no RNG draws; unflagged skills are unchanged.
 
 **Alpha levers.** Rend gets `sidestepDamageFraction` 0.5 and one Chill at X; Howl goes from two Chill applications at 100% to three at X (X range 0.4-0.8, start 0.6). The harness gives the Assassin at `rimefang-alpha` a Smoke Step row (telegraph at most 1.0 s). One Guide sentence.

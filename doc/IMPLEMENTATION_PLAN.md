@@ -1896,3 +1896,4 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Acceptance: the bands in GAME_DESIGN "Step 15.8"; guards byte-identical to 19d6d87.
 - Progress:
   - 2026-12-18: P1 done (docs).
+  - 2026-12-18: P2-P5 done. P4 passes: dodged share 0.5, Power 89; prepared W / A / R / M / C / S = 45 / 99 / 65 / 49 / 100 / 52.
