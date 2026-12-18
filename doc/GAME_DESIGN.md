@@ -1903,7 +1903,7 @@ Decided 2026-12-06 (user approved the planner's recommendations D1-D7 as option 
 | 15.4 | Shiverglass Mere and the Glass Hierophant | 0.33.0 "Shiverglass Mere" |
 | 15.5 | Hailstone Barrow and the Cairn Thane | 0.34.0 "Hailstone Barrow" |
 | 15.6 | The Rime Throne and the Pale Regent (boss faced, Legacy +40, Blade Echo `levelMax` 50) | 0.35.0 "The Pale Regent" |
-| 15.7 | Optional: Reach uniques | later |
+| 15.7 | Reach uniques | done (0.36.0) |
 
 Decisions: D1 name "The Pale Reach" (a frozen land past the Breach where the Sovereign's court sleeps in rime); D2 the entry gate is the Sundered Sovereign beaten in any life, so Remembered Paths apply to the Reach's zone gates; D3 rimesteel is grade 7 (below); D4 the map art is a placeholder (`frontier.png` with a cold CSS filter and its own position table), swapped for painted art later; D5 uniques are deferred to Step 15.7; D6 harness tiers use 12 nodes and no keystone; D7 the Barrens rule "each class at most its previous elite +5" is dropped in favour of fixed bands plus named accepted misses.
 
@@ -4083,6 +4083,8 @@ Record only: `regent-reach4` +13.0 / +0.7 / +8.3 / +9.3 / -1.0 / +13.3; `warden-
 **Measured 2026-12-17, round 2 (Prism +2 magical penetration only)**, seeds 1-3 x 100: `sovereign-prism-sig` (G4) 0 / 0 / 0 / +1.0 / +0.3 / -0.3, pass; `regent-reach3` (G3) +3.0 / +0.3 / +5.3 / +7.7 / -0.3 / +7.7, pass. The Spellblade swing at +15.3 came from the 0.5 point of cooldown reduction, not the penetration.
 
 **Result 2026-12-17: BLOCKED on one cell.** Shipped signatures: Striders +2 Evasion and +5 magical status resistance, Prism +2 points magical penetration, Hauberk +3 points armor penetration and +5 physical status resistance, Rimebrand +1 point critical chance and +5 points critical damage. G1, G2 and G3 pass for every class. G4 passes except `sovereign-rimebrand-sig` for the Warrior (+10.0 against +8; Assassin +6.7, Ranger +3.7, Mage +6.0, Cleric +0.3, Spellblade +1.7). Both Rimebrand figures are at the bottom of their tuning ranges, so the ladder has no further in-range move and the stop rule applies; no bound was loosened. Warrior Sovereign prepared is 32 and its win curve there is steep. Options for the user: (a) accept the Warrior +10.0 as a recorded exception (like the Warden Colossus cell at 14.6); (b) drop the Rimebrand's critical damage below its range (for example +2.5); (c) move the Rimebrand's item level up so heirloom scaling at level 40 cuts the signature (50 is already the top of the Reach). The release is not cut and the changelog lines stay under Unreleased until the user picks.
+
+**Decision 2026-12-18** (user): the Rimebrand Warrior G4 cell is accepted as a recorded exception (+10.0 against +8 on seeds 1-3 x 100), and the step ships with the tuned numbers, with no further tuning. The bound itself is unchanged. The signatures that shipped, which replace the proposed ones in the table above: Pack Stride +2 Evasion and +5 magical status resistance; Refraction +2 points magical penetration (no cooldown reduction); Cairnbreaker +3 points armor penetration and +5 physical status resistance; Whiteout +1 point critical chance and +5 points critical damage.
 
 ## 10. Reincarnation and Long-Term Progression
 
