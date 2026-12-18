@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Reach balance pass diagnostic (where the Regent and Alpha fights are lost) is in the design doc. [15.8]
 - Tech: The Reach balance pass design record (levers, ranges, bands, ladders, guards) is in the design doc. [15.8]
 - Tech: The Reach uniques acceptance record (final signatures, gates, one accepted exception) is in the design doc. [15.7]
 

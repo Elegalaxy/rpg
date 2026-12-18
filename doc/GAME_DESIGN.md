@@ -2406,6 +2406,10 @@ Ladder (a point is one cell at seed 1 x 50 for W, R, M, S; a 100-run cell costs 
 
 Regent bands: all 15.6 bands (a) to (f2) and (e2) with the same accepted misses (arrived, c2), plus R1: W, M and S each at least 45; R2: Ranger at most 75 ((f2) still needs the Ranger at least blind + 10); R3: spread over W, R, M, S at most 30. The Assassin and Cleric are record only.
 
+**Diagnostic (2026-12-18, seed 1 x 50, rules, 19d6d87 numbers).** Regent prepared (W / A / R / M / C / S): wins 42 / 100 / 82 / 44 / 100 / 40; losses are almost all in phase 3 (W 29 of 29, R 9 of 9, M 27 of 28, S 30 of 30). Glacial Verdict is 41% of the Warrior's damage taken, 36% of the Mage's, 54% of the Spellblade's and 33% of the Ranger's; Fade Back takes 4.6 hits per fight for the Ranger (nobody else dodges). Verdict interrupts per run 0.5 / 4.2 / 2.2 / 1.5 / 2.1 / 0.9; Stuns 0.4 / 0.2 / 0.3 / 0.8 / 0.4 / 0.5.
+
+Alpha, prepared then no-ward (W / A / R / M / C / S): wins 100/36/52/82/100/68 and 98/60/64/66/98/54; Chill applications per run 5.8/2.8/3.9/6.4/7.1/6.6 and 9.0/4.6/6.8/9.1/10.4/9.3; Rend is 30-44% of damage taken (Assassin 44%); Rimefang Bite hit rolls against the Assassin land 68% (90% or more for the others, the Ranger 84%); the Assassin uses Smoke Step 5.5 times per run. So Smoke Step only stops the filler, and Emberward roughly halves Chill for the physical classes without changing their losses much.
+
 **Sidestep (sim, Tech).** A new optional `sidestepDamageFraction` (0 <= x < 1) on an enemy skill: when the skill lands on a hero with an Evasion buff (Smoke Step), the buff is consumed, only that share of the damage applies and the statuses are skipped. It runs after the dodge and before the telegraph Ward; no RNG draws; unflagged skills are unchanged.
 
 **Alpha levers.** Rend gets `sidestepDamageFraction` 0.5 and one Chill at X; Howl goes from two Chill applications at 100% to three at X (X range 0.4-0.8, start 0.6). The harness gives the Assassin at `rimefang-alpha` a Smoke Step row (telegraph at most 1.0 s). One Guide sentence.
