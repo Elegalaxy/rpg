@@ -11,6 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Reach uniques acceptance record (final signatures, gates, one accepted exception) is in the design doc. [15.7]
+
+## 0.36.0 · 2026-12-18 · Reach Relics
 - Tech: The accepted exception for the Regent's Rimebrand (Warrior at the Sovereign) is recorded in the design doc. [15.7]
 - Fixed: The Legacy help now says that the Fracture Gate, the Frontier Breach and the Rime Throne read the current life only, as the Guide does. [15.7]
 - Fixed: The Guide no longer contradicts itself about what carries into a new life: the Sovereign and elites are remembered by zone gates, while the Fracture Gate, Breach and Rime Throne read the current life, and the Pale Regent counts as a boss for reincarnation. [15.6]
