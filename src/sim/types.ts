@@ -1730,6 +1730,8 @@ export type EnemySkillDef = {
   interruptMaxHpFraction?: number
   /** Share of each damage effect that still lands when the hero's readied dodge takes this skill; statuses and supply theft are still avoided. Omitted: a full dodge. */
   dodgedDamageFraction?: number
+  /** Share of each damage effect that still lands when a hero with an Evasion buff (Smoke Step) sidesteps this skill; the buff is consumed and statuses are skipped. Omitted: Evasion does nothing against it. */
+  sidestepDamageFraction?: number
   /** Ally chosen when the skill resolves. Omitted skills do not need an ally. */
   allyTarget?: AllyTarget
   /** The caster is affected even when no ally exists. */

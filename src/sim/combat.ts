@@ -1322,6 +1322,30 @@ function spendSkillDodge(state: CombatState, actor: CombatActor, skill: EnemySki
 }
 
 /**
+ * A hero with an Evasion buff sidesteps a skill that sets `sidestepDamageFraction`: the buff is used up, and only that share of
+ * each damage effect lands. Returns the share, or null when nothing was sidestepped.
+ */
+function spendSidestep(state: CombatState, actor: CombatActor, skill: EnemySkillDef, timeMs: number): number | null {
+  const hero = state.hero
+  const share = skill.sidestepDamageFraction
+  if (share === undefined || !hero.alive || hero.evasionBonus <= 0) return null
+  if (!skill.effects.some((effect) => effect.kind === 'damage')) return null
+  hero.evasionBonus = 0
+  state.log.push({
+    type: 'skillDodge',
+    timeMs,
+    actorId: hero.id,
+    actorName: hero.name,
+    sourceId: actor.id,
+    sourceName: actor.name,
+    skillId: skill.id,
+    skillName: skill.name,
+    damageFraction: share,
+  })
+  return share
+}
+
+/**
  * A supply's ward takes the next telegraphed enemy skill that has a damage effect and reaches the hero in time.
  * Returns the share of each damage effect that still lands (0: none), or null when nothing was warded off.
  * Elites and bosses let `eliteDamageFraction` through; a skill's own `dodgedDamageFraction` is a floor.
@@ -1416,9 +1440,10 @@ function applyEnemySkill(
   const hpDamageDealt: { [targetId: string]: number } = {}
   const ally = skill.allyTarget === undefined ? null : selectAlly(state.enemies, actor, skill.allyTarget, timeMs)
   const dodged = spendSkillDodge(state, actor, skill, timeMs)
-  const wardShare = dodged || !telegraphed ? null : spendTelegraphWard(state, actor, skill, timeMs)
-  const blocked = dodged || wardShare !== null
-  const dodgedShare = dodged ? (skill.dodgedDamageFraction ?? 0) : (wardShare ?? 1)
+  const sidestepShare = dodged ? null : spendSidestep(state, actor, skill, timeMs)
+  const wardShare = dodged || sidestepShare !== null || !telegraphed ? null : spendTelegraphWard(state, actor, skill, timeMs)
+  const blocked = dodged || sidestepShare !== null || wardShare !== null
+  const dodgedShare = dodged ? (skill.dodgedDamageFraction ?? 0) : (sidestepShare ?? wardShare ?? 1)
   for (const effect of skill.effects) {
     if (state.outcome !== 'ongoing') break
     if (blocked && (effect.kind === 'applyStatus' || effect.kind === 'stealSupply')) continue

@@ -219,6 +219,18 @@ function assertEnemySkill(value: unknown, enemyId: string): EnemySkillDef {
       )
     }
   }
+  if (value.sidestepDamageFraction !== undefined) {
+    if (
+      typeof value.sidestepDamageFraction !== 'number' ||
+      !Number.isFinite(value.sidestepDamageFraction) ||
+      value.sidestepDamageFraction < 0 ||
+      value.sidestepDamageFraction >= 1
+    ) {
+      throw new Error(
+        `enemy skill '${id}' sidestep damage fraction must be at least 0 and less than 1, received ${describeValue(value.sidestepDamageFraction)}`,
+      )
+    }
+  }
   if (value.interruptMaxHpFraction !== undefined) {
     if (
       typeof value.interruptMaxHpFraction !== 'number' ||
