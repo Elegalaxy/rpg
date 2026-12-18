@@ -163,7 +163,7 @@ export function Legacy({ initialPlanning = false }: { initialPlanning?: boolean 
           Reincarnating resets level, XP, attributes, the skill web, this hero's world progress and Echo ranks, and this hero's contracts. Rules, stacks and preparation are kept. Only a share of
           this hero's gold, materials and supplies carries over (Stockpile raises it); the rest is lost. Mastery, purchases, Legacy, discoveries, recipes,
           crafting, free upgrade tokens and all gear stay, and your worn gear goes to the archive. Gear from an earlier life sells for only the carried share.
-          The elites you beat are remembered, so the zones they guard stay open.
+          The elites you beat, and the Sundered Sovereign, are remembered, so the zones that ask for them stay open. The Fracture Gate, the Frontier Breach and the Rime Throne read the current life only.
         </Help>
         <GuideLink id="topic-reincarnation" label="Reincarnation" />
       </h3>

@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Fixed: The Legacy help now says that the Fracture Gate, the Frontier Breach and the Rime Throne read the current life only, as the Guide does. [15.7]
 - Fixed: The Guide no longer contradicts itself about what carries into a new life: the Sovereign and elites are remembered by zone gates, while the Fracture Gate, Breach and Rime Throne read the current life, and the Pale Regent counts as a boss for reincarnation. [15.6]
 - Improved: On a phone the two map region tabs share one row, and the "From Greyhaven" label no longer hides under the hero marker. [15.6]
 - Tech: The Reach uniques tuning record (three rounds, final signatures, the one failing G4 cell) is in the design doc. [15.7]
