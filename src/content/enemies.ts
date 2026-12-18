@@ -1872,6 +1872,7 @@ const glacialVerdict: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   interruptMaxHpFraction: 0.04,
+  dodgedDamageFraction: 0.4,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.8 },
     { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
@@ -1902,6 +1903,7 @@ const hoarfrostLance: EnemySkillDef = {
   tags: ['magical', 'attack'],
   canCrit: false,
   phases: [2],
+  dodgedDamageFraction: 0.4,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 2 },
     { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
@@ -1919,6 +1921,7 @@ const whiteoutPulse: EnemySkillDef = {
   tags: ['magical', 'attack'],
   canCrit: false,
   phases: [3],
+  dodgedDamageFraction: 0.4,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 1.6 },
     { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },

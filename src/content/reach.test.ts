@@ -434,6 +434,12 @@ describe('Pale Regent', () => {
     expect(lance?.telegraphMs).toBeLessThanOrEqual(3000)
     expect(pulse?.telegraphMs).toBeGreaterThanOrEqual(1500)
     expect(pulse?.telegraphMs).toBeLessThanOrEqual(2500)
+    // Step 15.8: Fade Back only partly dodges the Regent heavies, one shared value of at most 0.5 (the Ward Charm share).
+    for (const skill of [verdict, lance, pulse]) {
+      expect(skill?.dodgedDamageFraction).toBe(verdict?.dodgedDamageFraction)
+      expect(skill?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.2)
+      expect(skill?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    }
     for (const skill of paleRegent.skills ?? []) {
       for (const effect of skill.effects) {
         if (effect.kind === 'applyStatus') expect(['stun', 'chill']).toContain(effect.statusId)
