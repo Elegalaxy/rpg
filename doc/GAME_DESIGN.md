@@ -2382,6 +2382,40 @@ Median fight, prepared, seconds: W 120, A 57, R 90, M 94, C 115, S 109 (median o
 | (c2) warding check | W 0, A -0.3, R -6.0, M +1.3, C 0, S +1.7 | accepted miss |
 | (g) median fight 60-150 s (record) | about 101 s | record |
 
+#### Step 15.8: Reach balance pass
+
+Decided 2026-12-18 (user approved; release 0.37.0 "Reach Balance"). The Reach is complete; this step narrows two class gaps. No existing band is loosened.
+
+Diagnosis:
+
+- Regent (15.6 final): prepared W / A / R / M / C / S = 38 / 99 / 84 / 39 / 100 / 37. The Ranger's edge is Fade Back, which dodges the telegraphed heavies completely (blind 35). The Warrior and Spellblade kill slowly and fight phase 3 at full pressure; the Mage is fragile.
+- Rimefang Alpha: Smoke Step's Evasion does nothing against Rend (skills do not roll to hit), and Emberward removes little Chill for the Assassin and Ranger.
+
+Decisions: "wards" means the Emberward check (c) (prepared minus prepared-noward), not the Ward Charm. The Assassin and Cleric near 100 at the Regent stay record-only. The Smoke Step rule is harness-only plus one Guide hint (no player rule template). The Regent's arrived tier stays a named accepted miss even if it moves further. Budget: 30 screen points per fight and at most 3 acceptance runs per fight. A value outside its range, or no pass within the budget, is recorded, the step is marked blocked and reported.
+
+**Regent levers.**
+
+| Lever | Start | Range |
+| --- | --- | --- |
+| `dodgedDamageFraction` on Glacial Verdict, Hoarfrost Lance and Whiteout Pulse (one value) | 0.4 | 0.2-0.5 (at most 0.5 so the Ward Charm is unchanged) |
+| Power (whole number) | 91 | 75-116 |
+| Glacial Verdict telegraph | 3.0 s | 2.0-3.5 s (range extended upward from 3.0 s) |
+| `pressureMaxStacks` (phase 3) | 10 | 6-10 |
+
+Ladder (a point is one cell at seed 1 x 50 for W, R, M, S; a 100-run cell costs 2): (1) f = 0.4, then 0.5 or 0.3, aiming for a Ranger screen of 55-68 (screens read about 8 below three-seed means). (2) Power 88, 85, 82 until the W, M and S screens are at least 40 and R at most 70. (3) If W, M or S stay under 40: Verdict telegraph 3.25 s, then 3.5 s, checking (f2) for the Warrior each time (its margin is only +12). (4) If W and S trail the Mage by 10 or more: pressure stacks 8, then 6. Combinations are allowed within the budget after single-lever reads. The first passing screen plus an over-levelled check goes to acceptance (all tiers and variants, seeds 1-3 x 100).
+
+Regent bands: all 15.6 bands (a) to (f2) and (e2) with the same accepted misses (arrived, c2), plus R1: W, M and S each at least 45; R2: Ranger at most 75 ((f2) still needs the Ranger at least blind + 10); R3: spread over W, R, M, S at most 30. The Assassin and Cleric are record only.
+
+**Sidestep (sim, Tech).** A new optional `sidestepDamageFraction` (0 <= x < 1) on an enemy skill: when the skill lands on a hero with an Evasion buff (Smoke Step), the buff is consumed, only that share of the damage applies and the statuses are skipped. It runs after the dodge and before the telegraph Ward; no RNG draws; unflagged skills are unchanged.
+
+**Alpha levers.** Rend gets `sidestepDamageFraction` 0.5 and one Chill at X; Howl goes from two Chill applications at 100% to three at X (X range 0.4-0.8, start 0.6). The harness gives the Assassin at `rimefang-alpha` a Smoke Step row (telegraph at most 1.0 s). One Guide sentence.
+
+Alpha ladder (30 points; a value set costs 3: prepared, no-ward and blind for A, R, M, C, S at 50 runs, the Warrior at 100): sidestep 0.5 with X 0.6; X 0.5 or 0.7, then 0.4 or 0.8; Alpha Power 125 / 135, then 120 / 140 (range 110-150, steps of 5); fallbacks once each: Howl interrupt 5% to 8% (range 4-8%), then sidestep 0.3.
+
+Alpha bands: all 15.3 bands (a), (b) over-levelled, (d), (e), (f) with the same accepted misses (b arrived, Cleric at 85% or more), plus A1: (c) passes (at least +8 for 3 or more classes); A2: no class has prepared minus no-ward below -3; A3: Assassin rules minus blind at least +10; A4: Assassin prepared at least 50.
+
+Re-checks and guards: the uniques cells alpha-prepared, alpha-striders, regent-prepared, regent-rimebrand, regent-reach3 and regent-reach4 (seeds 1-3 x 100) keep G1 (alpha-striders and regent-rimebrand at most +8) and G3 (regent-reach3 at most +10), with the 15.7 Rimebrand exception unchanged; a failure triggers the stop rule (no uniques re-tune). Full guards at seed 1 x 100 byte-identical to 19d6d87 (runs/sec line ignored): reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, duel-basic, `--expedition frontier-breach --seed 5`, every `--matrix reach` cell except `rimefang-alpha` and `pale-regent`, every `--matrix uniques` cell except `alpha-*` and `regent-*`, and `--matrix combos` with 0 errors. Record only: expeditions `pale-pass`, `throne-via-mere` and `throne-via-barrow`, seeds 1-5.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

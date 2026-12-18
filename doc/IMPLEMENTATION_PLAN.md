@@ -1887,3 +1887,12 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-17: P4 measured. Round 0 (as proposed) failed G1/G3/G4 for the Rimebrand, G4 for the Prism Spellblade and G3 Mage. Round 1 halved the Rimebrand (+1 / +5) and Prism (+2 / +0.5); round 2 nudged the Prism to +2 only. G1, G2, G3 pass; G4 passes except the Rimebrand Warrior (+10.0 against +8, both figures at their range floor). BLOCKED by the stop rule; release 0.36.0 not cut.
   - 2026-12-18: the user accepted the Rimebrand Warrior G4 +10.0 (bound +8) as a recorded exception and chose to ship the tuned numbers.
   - 2026-12-18: P6 closed, released as 0.36.0 "Reach Relics". Guards at seed 1 x 100 byte-identical to 0679387 (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, reach, duel-basic, frontier-breach seed 5, uniques with the pre-step ids). Also fixed the Legacy help line about what carries into a new life.
+
+### Step 15.8: Reach balance pass
+- Status: `in progress`
+- Depends on: 15.7
+- Goal: narrow the class gaps at the Pale Regent (Ranger against Warrior, Mage and Spellblade) and make the Assassin and Emberward matter at the Rimefang Alpha; release 0.37.0 "Reach Balance". Levers, ranges, bands, ladders and stop rules in GAME_DESIGN "Step 15.8".
+- Parts: P1 docs; P2 diagnostic; P3 Regent partial dodge; P4 Regent ladder; P5 sim sidestep; P6 Alpha data and harness row; P7 Alpha ladder; P8 re-checks and guards; P9 close.
+- Acceptance: the bands in GAME_DESIGN "Step 15.8"; guards byte-identical to 19d6d87.
+- Progress:
+  - 2026-12-18: P1 done (docs).
