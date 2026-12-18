@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Rimefang Alpha's Rend can now chill, its Howl rolls for chill three times at lower odds, and an Evasion buff such as Smoke Step, used on the warning, halves Rend. [15.8]
 - Balance: The Pale Regent hits a little softer (Power 91 to 89) and a dodge now lets half of its heavy attacks through, so the Ranger is less far ahead and the slower classes have more room. [15.8]
 - Tech: An enemy attack can now be marked as sidestep-able: a hero with an Evasion buff takes only a share of it. [15.8]
 - Balance: A dodge (Fade Back) now takes only part of the Pale Regent's three heavy attacks: half of the damage still lands, without the statuses. [15.8]

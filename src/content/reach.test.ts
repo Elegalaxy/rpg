@@ -82,14 +82,23 @@ describe('Frostfall Pass enemies', () => {
     expect(rimefangAlpha.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 10 })
   })
 
-  it('defines Rend, a double-chilling interruptible Howl and the Hound summon', () => {
+  it('defines Rend, a chilling interruptible Howl and the Hound summon', () => {
     const [rend, howl, summon] = rimefangAlpha.skills ?? []
     expect(rend).toMatchObject({ id: 'rimefang-rend', coefficient: 1.2, school: 'physical', cooldownSeconds: 6, telegraphMs: 1500 })
     expect(rend).not.toHaveProperty('interruptMaxHpFraction')
     expect(howl).toMatchObject({ id: 'howl', school: 'magical', telegraphMs: 2000, canCrit: false, cooldownSeconds: 10 })
     expect(howl?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
     expect(howl?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
-    expect(howl?.effects.filter((effect) => effect.kind === 'applyStatus' && effect.statusId === 'chill')).toHaveLength(2)
+    // Step 15.8: Howl chills three times and Rend once, at one shared chance; an Evasion buff sidesteps Rend.
+    const chills = (skill: typeof rend) => (skill?.effects ?? []).filter((effect) => effect.kind === 'applyStatus' && effect.statusId === 'chill')
+    expect(chills(howl)).toHaveLength(3)
+    expect(chills(rend)).toHaveLength(1)
+    for (const effect of [...chills(rend), ...chills(howl)]) {
+      expect(effect.kind === 'applyStatus' ? effect.baseChance : 0).toBeGreaterThanOrEqual(0.4)
+      expect(effect.kind === 'applyStatus' ? effect.baseChance : 1).toBeLessThanOrEqual(0.8)
+    }
+    expect(rend?.sidestepDamageFraction).toBeGreaterThanOrEqual(0.3)
+    expect(rend?.sidestepDamageFraction).toBeLessThanOrEqual(0.5)
     expect(summon).toMatchObject({ trigger: 'hp', telegraphMs: 2000 })
     expect(summon?.effects).toEqual([
       { kind: 'summon', enemyId: 'rime-hound', level: 43 },

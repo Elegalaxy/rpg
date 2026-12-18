@@ -1,8 +1,9 @@
 import { gameDefs } from '../content/scenarios.ts'
 import { HERO_CLASSES, type HeroClass } from '../sim/constants.ts'
+import { MAX_PRIORITY_ROWS } from '../sim/automation.ts'
 import { createCombat, runCombat } from '../sim/combat.ts'
 import { deriveSeed } from '../sim/rng.ts'
-import type { CombatSetup } from '../sim/types.ts'
+import type { CombatSetup, PriorityRow } from '../sim/types.ts'
 
 import { BARRENS_PREPARED_MODIFIERS, BARRENS_TIERS } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
@@ -64,6 +65,8 @@ export type ReachFight = {
   enemies: CombatSetup['enemies']
   /** Fights with a telegraph or interruptible wind-up also run without the hero's telegraph rows. */
   blind: boolean
+  /** The Assassin gets a Smoke Step row that answers a telegraph late (the Rimefang Alpha's sidestep-able Rend, Step 15.8). */
+  assassinSmokeRow?: true
   /** The node's tier levels, where they differ from the Pass's (the Shiverglass Mere, Step 15.4; the Hailstone Barrow, Step 15.5). */
   levels?: { readonly [tierId: string]: number }
 }
@@ -112,7 +115,7 @@ export const REACH_FIGHTS: readonly ReachFight[] = [
     ],
     blind: false,
   },
-  { id: 'rimefang-alpha', enemies: [{ defId: 'rimefang-alpha', slot: 0, level: 43 }], blind: true },
+  { id: 'rimefang-alpha', enemies: [{ defId: 'rimefang-alpha', slot: 0, level: 43 }], blind: true, assassinSmokeRow: true },
   {
     id: 'wisp-swarm',
     enemies: [0, 1, 2, 3].map((slot) => ({ defId: 'shiverglass-wisp', slot, level: 43 })),
@@ -183,9 +186,26 @@ export type ReachRow = {
   medianMs: number
 }
 
+const SMOKE_ROW: PriorityRow = { skillId: 'smoke-step', conditions: [{ kind: 'telegraph', operator: 'atMost', value: 1000 }] }
+
+/** Puts the Smoke Step answer ahead of the class rows (behind the supply rows); past the row limit the unconditional Smoke Step filler goes. */
+function withSmokeRow(hero: CombatSetup['hero']): CombatSetup['hero'] {
+  const rows = [...(hero.priorityRows ?? [])]
+  const supplies = gameDefs().skills
+  const firstClassRow = rows.findIndex((row) => supplies[row.skillId]?.supply !== true)
+  rows.splice(firstClassRow < 0 ? rows.length : firstClassRow, 0, SMOKE_ROW)
+  if (rows.length > MAX_PRIORITY_ROWS) {
+    const filler = rows.findLastIndex((row) => row.skillId === 'smoke-step' && row.conditions === undefined)
+    if (filler >= 0) rows.splice(filler, 1)
+  }
+  return { ...hero, priorityRows: rows }
+}
+
 /** The fight for a class at a tier: the Warden-style hero against the fight's enemies. */
 export function reachSetup(classId: HeroClass, tier: WardenTier, fight: ReachFight, mode: ReachMode = 'rules'): CombatSetup {
-  const base = { ...wardenSetup(classId, tierFor(tier, fight)), enemies: fight.enemies }
+  const warden = wardenSetup(classId, tierFor(tier, fight))
+  const hero = classId === 'assassin' && fight.assassinSmokeRow === true ? withSmokeRow(warden.hero) : warden.hero
+  const base = { ...warden, hero, enemies: fight.enemies }
   return mode === 'blind' ? blindSetup(base) : base
 }
 

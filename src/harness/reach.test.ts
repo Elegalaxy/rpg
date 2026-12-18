@@ -37,6 +37,26 @@ describe('reach matrix', () => {
     }
   })
 
+  it('gives only the Assassin a late Smoke Step answer at the Rimefang Alpha, ahead of its class rows', () => {
+    const alpha = REACH_FIGHTS.find((fight) => fight.id === 'rimefang-alpha')!
+    const isAnswer = (row: { skillId: string; conditions?: readonly { kind: string }[] }) =>
+      row.skillId === 'smoke-step' && (row.conditions ?? []).some((condition) => condition.kind === 'telegraph')
+    for (const tier of [...REACH_TIERS, ...REACH_VARIANTS]) {
+      const rows = reachSetup('assassin', tier, alpha).hero.priorityRows ?? []
+      const index = rows.findIndex(isAnswer)
+      expect(index, tier.id).toBeGreaterThanOrEqual(0)
+      expect(rows.length).toBeLessThanOrEqual(12)
+      expect(rows.slice(index + 1).filter(isAnswer)).toHaveLength(0)
+      expect((reachSetup('assassin', tier, alpha, 'blind').hero.priorityRows ?? []).some(isAnswer)).toBe(false)
+    }
+    for (const fight of REACH_FIGHTS) {
+      for (const classId of HERO_CLASSES) {
+        if (classId === 'assassin' && fight.id === 'rimefang-alpha') continue
+        expect((reachSetup(classId, REACH_TIERS[1]!, fight).hero.priorityRows ?? []).some(isAnswer), `${classId} ${fight.id}`).toBe(false)
+      }
+    }
+  })
+
   it('measures Mere fights at Mere levels and leaves the Pass levels alone', () => {
     const mere = REACH_FIGHTS.find((fight) => fight.id === 'glass-hierophant')!
     const pass = REACH_FIGHTS.find((fight) => fight.id === 'rimefang-alpha')!

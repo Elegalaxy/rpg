@@ -1564,7 +1564,11 @@ const rimefangRend: EnemySkillDef = {
   tag: 'rimefang-rend',
   tags: ['physical', 'attack'],
   canCrit: false,
-  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.2 }],
+  sidestepDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 1.2 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
+  ],
 }
 
 const howl: EnemySkillDef = {
@@ -1580,8 +1584,9 @@ const howl: EnemySkillDef = {
   interruptMaxHpFraction: 0.05,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 1 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 1 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
   ],
 }
 
@@ -1604,8 +1609,8 @@ const summonRimeHounds: EnemySkillDef = {
 }
 
 /**
- * Level 43 standard elite, the Frostfall Pass (Step 15.3). Rend is a 1.5 s telegraphed heavy hit (not interruptible), Howl is a 2.0 s wind-up that chills twice and can be
- * interrupted by a small hit (5%). At 40% HP it summons 2 level-43 Rime Hounds. No stance. Late enrage. Drops 10 rimesteel.
+ * Level 43 standard elite, the Frostfall Pass (Step 15.3). Rend is a 1.5 s telegraphed heavy hit (not interruptible) that may chill and that an Evasion buff sidesteps
+ * (half damage, Step 15.8); Howl is a 2.0 s wind-up with three chill chances that can be interrupted by a small hit (5%). At 40% HP it summons 2 level-43 Rime Hounds. No stance. Late enrage. Drops 10 rimesteel.
  * Numbers in GAME_DESIGN "Second region: The Pale Reach".
  */
 export const rimefangAlpha: EnemyDef = {
