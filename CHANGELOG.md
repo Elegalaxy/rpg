@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Alpha ladder result and the uniques re-check (three cells over their gates, release on hold) are in the design doc. [15.8]
 - Balance: The Rimefang Alpha's Rend can now chill, its Howl rolls for chill three times at lower odds, its Power goes from 130 to 135, and an Evasion buff such as Smoke Step, used on the warning, halves Rend. [15.8]
 - Balance: The Pale Regent hits a little softer (Power 91 to 89) and a dodge now lets half of its heavy attacks through, so the Ranger is less far ahead and the slower classes have more room. [15.8]
 - Tech: An enemy attack can now be marked as sidestep-able: a hero with an Evasion buff takes only a share of it. [15.8]

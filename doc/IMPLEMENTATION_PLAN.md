@@ -1889,7 +1889,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-18: P6 closed, released as 0.36.0 "Reach Relics". Guards at seed 1 x 100 byte-identical to 0679387 (reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, reach, duel-basic, frontier-breach seed 5, uniques with the pre-step ids). Also fixed the Legacy help line about what carries into a new life.
 
 ### Step 15.8: Reach balance pass
-- Status: `in progress`
+- Status: `blocked` (the uniques re-check fails G1 and G3; needs a user decision; see GAME_DESIGN "Step 15.8")
 - Depends on: 15.7
 - Goal: narrow the class gaps at the Pale Regent (Ranger against Warrior, Mage and Spellblade) and make the Assassin and Emberward matter at the Rimefang Alpha; release 0.37.0 "Reach Balance". Levers, ranges, bands, ladders and stop rules in GAME_DESIGN "Step 15.8".
 - Parts: P1 docs; P2 diagnostic; P3 Regent partial dodge; P4 Regent ladder; P5 sim sidestep; P6 Alpha data and harness row; P7 Alpha ladder; P8 re-checks and guards; P9 close.
@@ -1898,3 +1898,4 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-18: P1 done (docs).
   - 2026-12-18: P2-P5 done. P4 passes: dodged share 0.5, Power 89; prepared W / A / R / M / C / S = 45 / 99 / 65 / 49 / 100 / 52.
   - 2026-12-18: P6 and P7 done. Alpha passes: Rend sidestep 0.5, Chill 0.78, Power 135; prepared W / A / R / M / C / S = 99 / 74 / 43 / 59 / 99 / 31.
+  - 2026-12-19: P8 uniques re-check BLOCKED: alpha-striders Mage +11.0 (G1 +8), regent-rimebrand Warrior +8.3 (G1 +8), regent-reach3 Warrior +12.3 (G3 +10). Stop rule: no re-tune, no release.

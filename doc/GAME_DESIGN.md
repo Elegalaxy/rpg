@@ -2477,6 +2477,19 @@ Bands: (a) median 66.7, lowest 31.0, one class above 85 besides the Cleric: pass
 
 Re-checks and guards: the uniques cells alpha-prepared, alpha-striders, regent-prepared, regent-rimebrand, regent-reach3 and regent-reach4 (seeds 1-3 x 100) keep G1 (alpha-striders and regent-rimebrand at most +8) and G3 (regent-reach3 at most +10), with the 15.7 Rimebrand exception unchanged; a failure triggers the stop rule (no uniques re-tune). Full guards at seed 1 x 100 byte-identical to 19d6d87 (runs/sec line ignored): reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, duel-basic, `--expedition frontier-breach --seed 5`, every `--matrix reach` cell except `rimefang-alpha` and `pale-regent`, every `--matrix uniques` cell except `alpha-*` and `regent-*`, and `--matrix combos` with 0 errors. Record only: expeditions `pale-pass`, `throne-via-mere` and `throne-via-barrow`, seeds 1-5.
 
+**Re-check 2026-12-19, uniques cells (BLOCKED: stop rule).** `--matrix uniques`, seeds 1-3 x 100, rules, mean win %, on the final Regent and Alpha numbers; the difference is against the matching prepared cell (W / A / R / M / C / S):
+
+| Cell | Wins | Difference | Gate |
+| --- | --- | --- | --- |
+| alpha-prepared | 99.0 / 74.3 / 42.7 / 59.0 / 98.7 / 31.0 | | |
+| alpha-striders | 98.7 / 77.0 / 44.7 / 70.0 / 99.7 / 34.0 | -0.3 / +2.7 / +2.0 / **+11.0** / +1.0 / +3.0 | G1 at most +8: Mage FAILS |
+| regent-prepared | 45.0 / 99.3 / 65.3 / 49.0 / 100 / 52.3 | | |
+| regent-rimebrand | 53.3 / 99.7 / 70.3 / 57.0 / 100 / 55.0 | **+8.3** / +0.3 / +5.0 / +8.0 / 0 / +2.7 | G1 at most +8: Warrior FAILS by 0.3 |
+| regent-reach3 | 57.3 / 99.7 / 73.7 / 54.0 / 99.7 / 55.0 | **+12.3** / +0.3 / +8.3 / +5.0 / -0.3 / +2.7 | G3 at most +10: Warrior FAILS |
+| regent-reach4 (record only) | 60.0 / 99.7 / 74.7 / 56.3 / 100 / 62.7 | +15.0 / +0.3 / +9.3 / +7.3 / 0 / +10.3 | |
+
+The 15.7 accepted exception covers only the Rimebrand Warrior against the Sovereign (G4), so none of the three is covered. Reading: the pieces did not change; the fights moved. The Alpha now rolls chill four times at 0.78, so the Striders' +5 magical status resistance is worth much more to the Mage there. The Warrior at the Regent now sits near 45%, on the steep part of the win curve, so the same crit and armor penetration are worth more points. Both fight ladders passed their own bands; per the stop rule nothing was re-tuned (neither the uniques nor the fights), the release is not cut and Step 15.8 stays blocked. The tuned fight numbers are in code on `origin/main`, and the changelog lines stay under Unreleased. Options: (a) accept the three cells as recorded exceptions and release; (b) a bounded re-tune of the Striders and Rimebrand (the Rimebrand is already at the bottom of both ranges, so it needs a range change); (c) another round on the fights (no Alpha screen points to spare for a full value set: 2 of 30 left, and no acceptance run).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
