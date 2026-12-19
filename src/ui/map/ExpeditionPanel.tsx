@@ -29,7 +29,9 @@ import { routes } from '../../content/world.ts'
 import { supplyLock } from '../../persist/crafting.ts'
 import { countNames } from '../town/groupItems.ts'
 import { firstClearPreview, outcomeStats, uniquePreview } from '../../persist/world.ts'
+import { tutorialStep } from '../../persist/tutorial.ts'
 import { ContractTrack } from './ContractTrack.tsx'
+import { explainFirstFightRule, findFirstFightRule, type FirstFightRule } from './firstFightRule.ts'
 import { CLERIC_VOWS } from '../../sim/classes/cleric.ts'
 import { MOMENTUM_CAP, bagIsFull, hpRegenRate, lootCapacityOf, safePouch, type ExpeditionState } from '../../sim/expedition.ts'
 import { CURSES } from '../../sim/races/racialNodes.ts'
@@ -722,7 +724,7 @@ function DiscoveredLine() {
 }
 
 /** The pinned strip of a run: what is happening, Push on / Return, and Auto-escape. It stays in view while the fight scrolls. */
-function RunBar({ expedition, waiting }: { expedition: ExpeditionState; waiting: boolean }) {
+function RunBar({ expedition, waiting, firstFight }: { expedition: ExpeditionState; waiting: boolean; firstFight: ReactNode }) {
   const { save } = useSaveStatus()
   const limit = selectedHero(save)?.stopAfterFights ?? null
   // The fight being fought or walked to; between fights and on the way home it is the fight that just ended.
@@ -737,7 +739,7 @@ function RunBar({ expedition, waiting }: { expedition: ExpeditionState; waiting:
     if (vow !== null) debugLog('[ui]', 'run vow', { vow: expedition.hero.vow, label: vow })
   }, [expedition.hero.vow, vow])
   return (
-    <div className="run-bar" role="group" aria-label="Run controls">
+    <div className="run-bar" role="group" aria-label="Run controls" data-tutor-context={firstFight !== null ? '' : undefined}>
       <div className="run-bar-status">
         {waiting ? (
           <p className="run-bar-text" data-testid="travel-status">
@@ -820,6 +822,7 @@ function RunBar({ expedition, waiting }: { expedition: ExpeditionState; waiting:
         <div className="run-bar-stakes">
           <RunHeadline expedition={expedition} />
           <p>Return to bank your haul and reset momentum, or risk the haul for another fight.</p>
+          {firstFight}
         </div>
       ) : null}
     </div>
@@ -928,7 +931,7 @@ function RunDetails({ expedition }: { expedition: ExpeditionState }) {
   )
 }
 
-function Ended({ expedition }: { expedition: ExpeditionState }) {
+function Ended({ expedition, firstFight }: { expedition: ExpeditionState; firstFight: ReactNode }) {
   const { save } = useSaveStatus()
   const stats = outcomeStats(expedition, selectedHero(save))
   const firstClears = firstClearPreview(save)
@@ -1023,6 +1026,7 @@ function Ended({ expedition }: { expedition: ExpeditionState }) {
           {note}
         </p>
       ))}
+      {firstFight}
       <div className="button-row">
         <button type="button" className="btn-primary" data-tutor="settle" onClick={settleExpeditionFromUi}>
           Return to town
@@ -1036,7 +1040,19 @@ function Ended({ expedition }: { expedition: ExpeditionState }) {
   )
 }
 
-export function ExpeditionPanel() {
+function FirstFightExplainer({ used, hero, onInspect }: { used: FirstFightRule; hero: SavedHero; onInspect?: (used: FirstFightRule) => void }) {
+  const canInspect = onInspect !== undefined && findFirstFightRule(hero, used) !== null
+  return (
+    <div className="first-fight-rule" data-testid="first-fight-rule">
+      <p><strong>Automation chose {used.skillName}.</strong> {used.reason}</p>
+      {canInspect ? (
+        <button type="button" onClick={() => onInspect(used)}>See this rule</button>
+      ) : null}
+    </div>
+  )
+}
+
+export function ExpeditionPanel({ onInspectRule }: { onInspectRule?: (used: FirstFightRule) => void }) {
   const { save } = useSaveStatus()
   const hero = selectedHero(save)
   const expedition = save.expedition
@@ -1046,10 +1062,17 @@ export function ExpeditionPanel() {
   }, [waiting])
 
   if (expedition !== null) {
+    const record = expedition.history.length === 1 ? expedition.history[0] : undefined
+    const finished = hero !== null && record !== undefined && (waiting || expedition.outcome === 'defeat') && tutorialStep(save) !== 'done'
+      ? getFinishedFights().find((fight) =>
+        fight.firstTutorialFight && fight.encounterId === record.encounterId && fight.combat.seed === record.seed && fight.combat.hero.id === hero.id)
+      : undefined
+    const used = finished === undefined ? null : explainFirstFightRule(finished.combat)
+    const firstFight = used === null || hero === null ? null : <FirstFightExplainer used={used} hero={hero} onInspect={onInspectRule} />
     return (
       expedition.outcome === 'ongoing' ? (
         <section aria-label="Expedition" className="run-area">
-          <RunBar expedition={expedition} waiting={waiting} />
+          <RunBar expedition={expedition} waiting={waiting} firstFight={firstFight} />
           <ContractTrack />
           <FightArea live={expedition.combat} escapePending={expedition.escapeNow === true} expedition={expedition} />
           {waiting ? null : <RunHeadline expedition={expedition} />}
@@ -1057,7 +1080,7 @@ export function ExpeditionPanel() {
         </section>
       ) : (
         <>
-          <Ended expedition={expedition} />
+          <Ended expedition={expedition} firstFight={firstFight} />
           <ContractTrack />
           <FightArea live={expedition.combat} escapePending={expedition.escapeNow === true} expedition={expedition} />
         </>

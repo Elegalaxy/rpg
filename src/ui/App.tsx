@@ -46,6 +46,7 @@ import { PALETTES, applyPalette, applyTheme, storedPalette, storedTheme, type Pa
 import { debugLog } from './debug.ts'
 import { LogPanel } from './log/LogPanel.tsx'
 import { ExpeditionPanel } from './map/ExpeditionPanel.tsx'
+import { findFirstFightRule, type FirstFightRule } from './map/firstFightRule.ts'
 import { MapView } from './map/MapView.tsx'
 import { Coach } from './tutorial/Coach.tsx'
 import { OutcomeCard } from './log/OutcomeCard.tsx'
@@ -70,6 +71,7 @@ import {
   clearUnseenDiscoveries,
   getUnseenCrafts,
   getUnseenDiscoveries,
+  getSaveStatus,
   useSaveStatus,
 } from './store.ts'
 
@@ -402,13 +404,15 @@ export function CombatViewer() {
 }
 
 function App() {
-  const [tab, setTab] = useState<AppTab>('heroes')
+  const [tab, setActiveTab] = useState<AppTab>('heroes')
   const [welcomeGuide, setWelcomeGuide] = useState(false)
   const guideTarget = useGuideTarget()
   const guideNonce = guideTarget?.nonce
   const latestKey = changelogKey(CHANGELOG_SECTIONS)
   const [seenKey, setSeenKey] = useState<string | null>(readSeen)
   const [heroPart, setHeroPart] = useState<HeroPart>('overview')
+  const [inspectedRule, setInspectedRule] = useState<{ heroId: string; stackId: string; rowIndex: number } | null>(null)
+  const [inspectingFirstFight, setInspectingFirstFight] = useState(false)
   const [townPart, setTownPart] = useState<PlaceId>('contract-board')
   const saved = useSaveStatus()
   const purse = purseOf(saved.save)
@@ -429,6 +433,25 @@ function App() {
     ...Object.fromEntries(
       PLACE_LIST.filter((place) => place.gear !== undefined).map((place) => [place.id, { count: craftsAt(place), what: 'finished crafts' }]),
     ),
+  }
+
+  function setTab(next: AppTab): void {
+    setInspectingFirstFight(false)
+    setInspectedRule(null)
+    setActiveTab(next)
+  }
+
+  function inspectFirstFightRule(used: FirstFightRule): void {
+    const rowIndex = findFirstFightRule(selectedHero(getSaveStatus().save), used)
+    debugLog('[ui]', 'first fight rule navigation', {
+      heroId: used.heroId, stackId: used.stackId, fightRow: used.rowIndex + 1,
+      editorRow: rowIndex === null ? null : rowIndex + 1,
+    })
+    if (rowIndex === null) return
+    setInspectingFirstFight(true)
+    setInspectedRule({ heroId: used.heroId, stackId: used.stackId, rowIndex })
+    setHeroPart('combat')
+    setActiveTab('heroes')
   }
 
   function tabBadge(id: AppTab) {
@@ -457,6 +480,10 @@ function App() {
     }
   }, [guideNonce])
   useEffect(() => {
+    // The destination is for this mount only, not for later editor remounts after edits.
+    if (inspectedRule !== null) setInspectedRule(null)
+  }, [inspectedRule])
+  useEffect(() => {
     if (tab === 'map' && unseenDiscoveries > 0) clearUnseenDiscoveries()
   }, [tab, unseenDiscoveries])
   useEffect(() => {
@@ -482,7 +509,7 @@ function App() {
 
   return (
     <>
-      <Coach mapOpen={tab === 'map'} onShowMap={() => setTab('map')} />
+      {inspectingFirstFight ? null : <Coach mapOpen={tab === 'map'} onShowMap={() => setTab('map')} />}
       <div className="topbar">
         <h1>RPG</h1>
         {narrow ? null : <ThemeSwitch />}
@@ -548,7 +575,11 @@ function App() {
                   <SubTabs
                     tabs={HERO_PARTS}
                     current={heroPart}
-                    onPick={setHeroPart}
+                    onPick={(part) => {
+                      setInspectingFirstFight(false)
+                      setInspectedRule(null)
+                      setHeroPart(part)
+                    }}
                     badges={{
                       overview: { count: attributePoints, what: 'unspent attribute points' },
                       skills: { count: skillPoints, what: 'unspent skill points' },
@@ -560,7 +591,7 @@ function App() {
                   {heroPart === 'combat' ? (
                     <>
                       <Loadout />
-                      <Rules />
+                      <Rules inspectedRule={inspectedRule} />
                     </>
                   ) : null}
                   {heroPart === 'gear' ? <Equipment /> : null}
@@ -589,14 +620,14 @@ function App() {
               ) : null}
               {tab === 'map' ? (
                 <>
-                  {narrow && saved.save.expedition !== null ? <ExpeditionPanel /> : null}
+                  {narrow && saved.save.expedition !== null ? <ExpeditionPanel onInspectRule={inspectFirstFightRule} /> : null}
                   <MapView
                     onGo={(to) => {
                       if (to.heroPart !== undefined) setHeroPart(to.heroPart)
                       setTab(to.tab)
                     }}
                   />
-                  {narrow && saved.save.expedition !== null ? null : <ExpeditionPanel />}
+                  {narrow && saved.save.expedition !== null ? null : <ExpeditionPanel onInspectRule={inspectFirstFightRule} />}
                 </>
               ) : null}
               {tab === 'combat' ? <CombatViewer /> : null}

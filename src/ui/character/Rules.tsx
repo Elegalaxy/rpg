@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { selectedHero } from '../../persist/character.ts'
 import {
@@ -41,12 +41,14 @@ export function RulesForm({
   hero,
   initialTab = DEFAULT_TAB,
   initialOpenRule = null,
+  focusInitialRule = false,
   initialPicker = false,
   save: saveProp,
 }: {
   hero: SavedHero
   initialTab?: string
   initialOpenRule?: number | null
+  focusInitialRule?: boolean
   initialPicker?: boolean
   save?: SaveData
 }) {
@@ -63,6 +65,7 @@ export function RulesForm({
   const [pickerOpen, setPickerOpen] = useState(initialPicker)
   const [replacing, setReplacing] = useState<RuleTemplate | null>(null)
   const [notes, setNotes] = useState<string[]>([])
+  const formRef = useRef<HTMLElement>(null)
   const status = useSaveStatus()
   const known = saveProp ?? status.save
   const options = templatesFor(hero, { ...known, heroes: [...known.heroes.filter((entry) => entry.id !== hero.id), hero] })
@@ -77,6 +80,13 @@ export function RulesForm({
   const waitingRules = activeRows.filter((row) => draftWaitingFor(row, waiting) !== null).length
   const atStackLimit = stacks.length >= MAX_RULE_STACKS
   const limitText = `A hero can have at most ${MAX_RULE_STACKS + 1} stacks.`
+
+  useEffect(() => {
+    if (!focusInitialRule || initialOpenRule === null) return
+    const button = formRef.current?.querySelector<HTMLButtonElement>(`button[aria-controls="rc-edit-${initialOpenRule}"]`)
+    button?.focus({ preventScroll: true })
+    button?.scrollIntoView({ block: 'center', inline: 'nearest' })
+  }, [focusInitialRule, initialOpenRule])
 
   function touch(): void {
     setSaved(false)
@@ -166,7 +176,7 @@ export function RulesForm({
   const liveErrors = [...(liveRules.ok ? [] : liveRules.errors), ...(liveStacks === null || liveStacks.ok ? [] : liveStacks.errors)]
   const liveOk = liveErrors.length === 0
   return (
-    <section aria-label="Priority rules">
+    <section aria-label="Priority rules" ref={formRef}>
       <h2>Priority rules — {hero.name}</h2>
       <div className="stack-bar">
         {stacks.length > 0 ? <RuleRouter entries={buildRouter(hero, stacks, waiting)} selected={tab} counts={counts} onSelect={selectTab} /> : null}
@@ -395,7 +405,7 @@ export function RulesForm({
   )
 }
 
-export function Rules() {
+export function Rules({ inspectedRule }: { inspectedRule?: { heroId: string; stackId: string; rowIndex: number } | null }) {
   const { save } = useSaveStatus()
   const hero = selectedHero(save)
   if (hero === null) {
@@ -406,5 +416,14 @@ export function Rules() {
       </section>
     )
   }
-  return <RulesForm key={`${hero.id}:${hero.progress.loadout.join(',')}:${hero.ruleStacks.length}:${waitingSkillIds(hero).length}`} hero={hero} />
+  const inspect = inspectedRule?.heroId === hero.id ? inspectedRule : null
+  return (
+    <RulesForm
+      key={`${hero.id}:${hero.progress.loadout.join(',')}:${hero.ruleStacks.length}:${waitingSkillIds(hero).length}`}
+      hero={hero}
+      initialTab={inspect?.stackId}
+      initialOpenRule={inspect?.rowIndex}
+      focusInitialRule={inspect !== null}
+    />
+  )
 }

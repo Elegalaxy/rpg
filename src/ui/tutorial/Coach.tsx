@@ -41,7 +41,8 @@ export function Coach({ mapOpen, onShowMap }: { mapOpen: boolean; onShowMap: () 
         if (markId === 'start-expedition') window.scrollTo(0, 0)
         else el.scrollIntoView({ block: 'center', inline: 'nearest' })
       }
-      const rect = el.getBoundingClientRect()
+      // The first-fight explanation belongs to the same decision as Return.
+      const rect = (el.closest('[data-tutor-context]') ?? el).getBoundingClientRect()
       const next = { top: rect.top, left: rect.left, width: rect.width, height: rect.height }
       setBox((prev) => (sameBox(prev, next) ? prev : next))
       const chip = chipRef.current?.getBoundingClientRect()

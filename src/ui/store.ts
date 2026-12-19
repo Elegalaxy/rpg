@@ -561,7 +561,7 @@ export function clearUnseenDiscoveries(): void {
 }
 
 /** A fight that has ended, kept so its log and final state can be read after the panel moves on. */
-export type FinishedFight = { fight: number; encounterId: string; combat: CombatState }
+export type FinishedFight = { fight: number; encounterId: string; combat: CombatState; firstTutorialFight: boolean }
 
 const KEPT_FIGHTS = 10
 let finishedFights: FinishedFight[] = []
@@ -608,7 +608,9 @@ export function advanceExpedition(count: number): void {
       if (entry?.outcome === 'victory') playVictory()
       else if (entry?.outcome === 'defeat') playDefeat()
       if (entry !== undefined) {
-        finishedFights = [...finishedFights, { fight: entry.index + 1, encounterId: entry.encounterId, combat: inFight }].slice(-KEPT_FIGHTS)
+        // Capture this before a defeat advances the coach from "bank" to "fee".
+        const firstTutorialFight = entry.index === 0 && tutorialStep(saveStatus.save) === 'bank'
+        finishedFights = [...finishedFights, { fight: entry.index + 1, encounterId: entry.encounterId, combat: inFight, firstTutorialFight }].slice(-KEPT_FIGHTS)
       }
     }
     if (expedition.outcome !== 'ongoing') break
