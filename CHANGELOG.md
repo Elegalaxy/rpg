@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: After you start an expedition on a wide screen, travel status and run controls appear at once, and the route map stays one jump away. [13.9]
 - Tech: The accepted exceptions for three uniques checks after the Reach balance pass are recorded in the design doc. [15.8]
 
 ## 0.37.0 · 2026-12-19 · Reach Balance

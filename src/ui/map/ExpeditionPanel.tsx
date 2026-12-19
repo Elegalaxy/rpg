@@ -723,6 +723,19 @@ function DiscoveredLine() {
   )
 }
 
+/** Desktop jump to the route map once the run panel sits above it. Phone keeps the folded map in place. */
+function RouteMapJump() {
+  const narrow = useNarrow()
+  if (narrow) return null
+  return (
+    <p className="route-map-jump">
+      <a href="#region-map" data-testid="route-map-jump">
+        Route map
+      </a>
+    </p>
+  )
+}
+
 /** The pinned strip of a run: what is happening, Push on / Return, and Auto-escape. It stays in view while the fight scrolls. */
 function RunBar({ expedition, waiting, firstFight }: { expedition: ExpeditionState; waiting: boolean; firstFight: ReactNode }) {
   const { save } = useSaveStatus()
@@ -739,7 +752,7 @@ function RunBar({ expedition, waiting, firstFight }: { expedition: ExpeditionSta
     if (vow !== null) debugLog('[ui]', 'run vow', { vow: expedition.hero.vow, label: vow })
   }, [expedition.hero.vow, vow])
   return (
-    <div className="run-bar" role="group" aria-label="Run controls" data-tutor-context={firstFight !== null ? '' : undefined}>
+    <div className="run-bar" role="group" aria-label="Run controls" tabIndex={-1} data-tutor-context={firstFight !== null ? '' : undefined}>
       <div className="run-bar-status">
         {waiting ? (
           <p className="run-bar-text" data-testid="travel-status">
@@ -1072,6 +1085,7 @@ export function ExpeditionPanel({ onInspectRule }: { onInspectRule?: (used: Firs
     return (
       expedition.outcome === 'ongoing' ? (
         <section aria-label="Expedition" className="run-area">
+          <RouteMapJump />
           <RunBar expedition={expedition} waiting={waiting} firstFight={firstFight} />
           <ContractTrack />
           <FightArea live={expedition.combat} escapePending={expedition.escapeNow === true} expedition={expedition} />
@@ -1080,6 +1094,7 @@ export function ExpeditionPanel({ onInspectRule }: { onInspectRule?: (used: Firs
         </section>
       ) : (
         <>
+          <RouteMapJump />
           <Ended expedition={expedition} firstFight={firstFight} />
           <ContractTrack />
           <FightArea live={expedition.combat} escapePending={expedition.escapeNow === true} expedition={expedition} />

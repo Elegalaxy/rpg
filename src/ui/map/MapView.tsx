@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 import { selectedHero } from '../../persist/character.ts'
 import {
@@ -17,6 +17,7 @@ import { UNIQUE_ITEMS } from '../../sim/uniques.ts'
 import { uniqueRewardId } from '../../persist/uniques.ts'
 import { legs, nodes, regions, routes, type Route } from '../../content/world.ts'
 import { useNarrow } from '../useNarrow.ts'
+import { debugLog } from '../debug.ts'
 import { canStartRouteNow, getLastRouteId, startExpeditionFromUi, useSaveStatus } from '../store.ts'
 import { Help } from '../Help.tsx'
 import { Kpi, KpiRow } from '../Kit.tsx'
@@ -44,6 +45,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const hero = selectedHero(save)
   const [routeId, setRouteId] = useState<string>(() => getLastRouteId() ?? 'splintered-road')
   const [error, setError] = useState<string | null>(null)
+  const startedFromHere = useRef(false)
   // The tab the player picked. Null follows the chosen route, or the running expedition.
   const [tab, setTab] = useState<string | null>(null)
   const expedition = save.expedition
@@ -71,6 +73,14 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const onRoute = new Set(routes[shownRoute]?.nodeIds ?? [])
   const remembered = Object.values(nodes).filter((node) => nodeStatus(node, save, hero).remembered === true).map((node) => node.name)
   const narrow = useNarrow()
+  useLayoutEffect(() => {
+    if (!startedFromHere.current || expedition === null) return
+    startedFromHere.current = false
+    if (narrow || typeof document === 'undefined') return
+    const controls = document.querySelector<HTMLElement>('[aria-label="Run controls"]')
+    debugLog('[ui]', 'desktop expedition handoff', { found: controls !== null, route: expedition.id })
+    controls?.focus({ preventScroll: true })
+  }, [expedition, narrow])
   const [showLocked, setShowLocked] = useState(false)
   const isLocked = (route: Route) =>
     route.nodeIds.some((id) => {
@@ -177,7 +187,12 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               disabled={!start.ok}
               aria-describedby={!start.ok ? 'start-blocked' : undefined}
               data-tutor="start-expedition"
-              onClick={() => setError(startExpeditionFromUi(picked))}
+              onClick={() => {
+                const reason = startExpeditionFromUi(picked)
+                debugLog('[ui]', 'map start', { route: picked, ok: reason === null, reason, narrow })
+                setError(reason)
+                if (reason === null) startedFromHere.current = true
+              }}
             >
               Start expedition
             </button>
@@ -186,7 +201,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           {error !== null ? <p role="alert">{error}</p> : null}
         </div>
       ) : null}
-      <div id="region-map" role={shownRegions.length > 1 ? 'tabpanel' : undefined} aria-labelledby={shownRegions.length > 1 ? `region-tab-${activeRegion.id}` : undefined}>
+      <div id="region-map" tabIndex={-1} role={shownRegions.length > 1 ? 'tabpanel' : undefined} aria-labelledby={shownRegions.length > 1 ? `region-tab-${activeRegion.id}` : undefined}>
         {narrow ? (
           <details className="map-fold">
             <summary>World map</summary>
@@ -296,8 +311,8 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
         ) : (
           <p data-testid="map-expedition-note">
             {expedition.outcome === 'ongoing'
-              ? `An expedition is under way. Follow it ${narrow ? 'above' : 'below'}.`
-              : `The expedition has ended. See the outcome ${narrow ? 'above' : 'below'}.`}
+              ? 'An expedition is under way. Follow it above.'
+              : 'The expedition has ended. See the outcome above.'}
           </p>
         )}
       </div>

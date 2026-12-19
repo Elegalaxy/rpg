@@ -48,6 +48,7 @@ import { LogPanel } from './log/LogPanel.tsx'
 import { ExpeditionPanel } from './map/ExpeditionPanel.tsx'
 import { findFirstFightRule, type FirstFightRule } from './map/firstFightRule.ts'
 import { MapView } from './map/MapView.tsx'
+import type { GoTo } from './map/goingInLines.ts'
 import { Coach } from './tutorial/Coach.tsx'
 import { OutcomeCard } from './log/OutcomeCard.tsx'
 import {
@@ -403,6 +404,28 @@ export function CombatViewer() {
   )
 }
 
+/** Map tab: a live or ended run sits above the route map so travel controls are in the first desktop viewport. */
+export function MapTab({
+  expeditionLive,
+  onGo,
+  onInspectRule,
+}: {
+  expeditionLive: boolean
+  onGo: (to: GoTo) => void
+  onInspectRule: (used: FirstFightRule) => void
+}) {
+  useEffect(() => {
+    debugLog('[ui]', 'map tab order', { expeditionLive, runFirst: expeditionLive })
+  }, [expeditionLive])
+  return (
+    <>
+      {expeditionLive ? <ExpeditionPanel onInspectRule={onInspectRule} /> : null}
+      <MapView onGo={onGo} />
+      {expeditionLive ? null : <ExpeditionPanel onInspectRule={onInspectRule} />}
+    </>
+  )
+}
+
 function App() {
   const [tab, setActiveTab] = useState<AppTab>('heroes')
   const [welcomeGuide, setWelcomeGuide] = useState(false)
@@ -619,16 +642,14 @@ function App() {
                 </>
               ) : null}
               {tab === 'map' ? (
-                <>
-                  {narrow && saved.save.expedition !== null ? <ExpeditionPanel onInspectRule={inspectFirstFightRule} /> : null}
-                  <MapView
-                    onGo={(to) => {
-                      if (to.heroPart !== undefined) setHeroPart(to.heroPart)
-                      setTab(to.tab)
-                    }}
-                  />
-                  {narrow && saved.save.expedition !== null ? null : <ExpeditionPanel onInspectRule={inspectFirstFightRule} />}
-                </>
+                <MapTab
+                  expeditionLive={saved.save.expedition !== null}
+                  onGo={(to) => {
+                    if (to.heroPart !== undefined) setHeroPart(to.heroPart)
+                    setTab(to.tab)
+                  }}
+                  onInspectRule={inspectFirstFightRule}
+                />
               ) : null}
               {tab === 'combat' ? <CombatViewer /> : null}
               {tab === 'whatsnew' ? <WhatsNew /> : null}

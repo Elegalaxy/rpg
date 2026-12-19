@@ -310,3 +310,16 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+.route-map-jump {
+  margin: 0;
+}
+
+.route-map-jump a {
+  color: var(--accent);
+}
+
+.route-map-jump a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

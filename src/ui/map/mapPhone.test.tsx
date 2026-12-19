@@ -1,9 +1,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createHero } from '../../persist/roster.ts'
 import { newSave } from '../../persist/save.ts'
-import { commitSave } from '../store.ts'
+import { MapTab } from '../App.tsx'
+import { commitSave, startExpeditionFromUi } from '../store.ts'
 import { ExpeditionPanel } from './ExpeditionPanel.tsx'
 import { MapView } from './MapView.tsx'
 
@@ -16,8 +17,13 @@ function freshHero(): void {
 }
 
 describe('the map on a phone', () => {
+  beforeEach(() => {
+    vi.stubGlobal('requestAnimationFrame', () => 1)
+    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+  })
   afterEach(() => {
     commitSave(newSave(), 'test', false)
+    vi.unstubAllGlobals()
   })
 
   it('folds the world map, hides locked routes behind a button, and pins Start', () => {
@@ -41,5 +47,20 @@ describe('the map on a phone', () => {
     expect(html).toContain('0/4 packed')
     expect(html).toContain('Push on at 50%')
     expect(html).toContain('Nothing starts')
+  })
+
+  it('keeps the live run above the folded map and does not add a desktop map jump', () => {
+    freshHero()
+    expect(startExpeditionFromUi('splintered-road')).toBeNull()
+    const html = renderToStaticMarkup(<MapTab expeditionLive onGo={() => undefined} onInspectRule={() => undefined} />)
+    console.log('[ui]', 'phone map after start', {
+      controls: html.indexOf('aria-label="Run controls"'),
+      map: html.indexOf('id="region-map"'),
+    })
+    expect(html.indexOf('aria-label="Run controls"')).toBeGreaterThan(-1)
+    expect(html.indexOf('aria-label="Run controls"')).toBeLessThan(html.indexOf('id="region-map"'))
+    expect(html).toContain('<details class="map-fold"><summary>World map</summary>')
+    expect(html).not.toContain('data-testid="route-map-jump"')
+    expect(html.match(/aria-label="Run controls"/g)).toHaveLength(1)
   })
 })
