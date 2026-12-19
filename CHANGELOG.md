@@ -11,6 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The accepted exceptions for three uniques checks after the Reach balance pass are recorded in the design doc. [15.8]
+
+## 0.37.0 · 2026-12-19 · Reach Balance
 - Tech: The Reach balance pass guards (byte-identical) and browser check are recorded; handoff updated. [15.8]
 - Improved: See what your hero's automation chose in the first expedition fight, why it worked, and jump straight to the matching rule. [13.38]
 - Improved: See your HP, carried loot, and gold beside Push on and Return, even with the run dock folded. [13.9]
