@@ -95,6 +95,18 @@ function heroSave(patch: Record<string, unknown> = {}) {
   return { ...made.save, heroes: made.save.heroes.map((hero) => ({ ...hero, ...patch })) }
 }
 
+it('puts the first expedition action before the desktop map and folds away locked routes', () => {
+  commitSave(heroSave(), 'test', false)
+  try {
+    const html = renderToStaticMarkup(<MapView />)
+    expect(html).toMatch(/<h3>Splintered Road<\/h3>.*data-tutor="start-expedition".*id="region-map"/)
+    expect(html).toMatch(/Show \d+ locked routes/)
+    expect(html).not.toContain('Road to the Cinder Scar')
+  } finally {
+    commitSave(newSave(), 'test', false)
+  }
+})
+
 /** The markup of the Unique KPI card alone. */
 const uniqueKpi = (html: string): string => /<div class="kpi[^"]*" data-testid="route-unique">.*?<\/div>/.exec(html)?.[0] ?? ''
 
@@ -167,15 +179,15 @@ describe('map regions (Step 15.3)', () => {
     expect(html).not.toContain('route-group')
   })
 
-  it('shows region tabs and grouped routes once the Pass is discovered, with the Frontier map first', () => {
+  it('shows both region tabs after discovery but folds away routes the current life has not unlocked', () => {
     withDiscoveries(['node:frostfall-pass'])
     const html = renderToStaticMarkup(<MapView />)
     expect(html).toContain('role="tablist"')
     expect(html).toMatch(/role="tab"[^>]*aria-selected="true"[^>]*>Fractured Frontier</)
     expect(html).toMatch(/role="tab"[^>]*aria-selected="false"[^>]*>The Pale Reach</)
     expect(html).toContain('aria-label="Fractured Frontier"')
-    expect(html).toContain('aria-label="The Pale Reach"')
-    expect(html).toContain('Road to the Frostfall Pass')
+    expect(html).not.toContain('Road to the Frostfall Pass')
+    expect(html).toMatch(/Show \d+ locked routes/)
     expect(html).not.toContain('map-art--reach')
   })
 
@@ -184,6 +196,8 @@ describe('map regions (Step 15.3)', () => {
     pinned.route = 'pale-pass'
     const html = renderToStaticMarkup(<MapView />)
     expect(html).toContain('<h2>The Pale Reach</h2>')
+    expect(html).toContain('aria-label="The Pale Reach"')
+    expect(html).toContain('Road to the Frostfall Pass')
     expect(html).toContain('map-art map-art--reach')
     expect(html).toContain('From Greyhaven')
     expect(html).toContain('From the Breach')

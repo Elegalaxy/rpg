@@ -397,7 +397,7 @@ nav[aria-label='Main'] button {
   :root {
     --status-line-h: 52px;
     --status-h: calc(var(--status-line-h) + env(safe-area-inset-top, 0px));
-    --tabs-h: 56px;
+    --tabs-h: 57px;
   }
 
   .topbar {
@@ -488,8 +488,17 @@ nav[aria-label='Main'] button {
 }
 
 .bottom-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
   min-height: 48px;
+  padding-inline: var(--s1);
   font-weight: 600;
+}
+
+.bottom-tabs .badge {
+  margin-left: 0;
 }
 
 .more-backdrop {
@@ -1314,18 +1323,11 @@ button.help-mark {
 }
 
 /* First-run coach: a hole around one control and a short chip. Clicks pass through the dim. */
-.tutor-shade,
 .tutor-hole,
 .tutor-chip,
 .tutor-skip {
   position: fixed;
   z-index: 45;
-}
-
-.tutor-shade {
-  inset: 0;
-  background: rgba(8, 6, 4, 0.55);
-  pointer-events: none;
 }
 
 .tutor-hole {

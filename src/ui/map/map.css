@@ -110,6 +110,34 @@
   right: 0;
 }
 
+/* A translated ancestor unpins the phone's fixed Start button during the screen transition. */
+.screen-in:has(.route-start) {
+  animation-name: route-fade-in;
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.route-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s3);
+}
+
+.route-start h3 {
+  margin: 0;
+}
+
+.route-start > [role='alert'] {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 /* ---- Phones: folded map, pinned Start, folding preparation groups ---- */
 
 .map-fold > summary {

@@ -482,7 +482,7 @@ function App() {
 
   return (
     <>
-      <Coach onShowMap={() => setTab('map')} />
+      <Coach mapOpen={tab === 'map'} onShowMap={() => setTab('map')} />
       <div className="topbar">
         <h1>RPG</h1>
         {narrow ? null : <ThemeSwitch />}

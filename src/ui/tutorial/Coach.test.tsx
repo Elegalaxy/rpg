@@ -9,14 +9,15 @@ import { Coach } from './Coach.tsx'
 describe('the first-run coach on screen', () => {
   it('marks the name and offers Skip, and a finished coach draws nothing', () => {
     commitSave(newSave(), 'test', false)
-    const html = renderToStaticMarkup(<Coach onShowMap={() => undefined} />)
+    const html = renderToStaticMarkup(<Coach mapOpen={false} onShowMap={() => undefined} />)
     expect(html).toContain('Name your hero')
     expect(html).toContain('Skip')
     expect(html).toContain('data-testid="tutorial"')
+    expect(html).not.toContain('tutor-shade')
     const done = newSave()
     done.account.tutorial = 'done'
     commitSave(done, 'test', false)
-    expect(renderToStaticMarkup(<Coach onShowMap={() => undefined} />)).toBe('')
+    expect(renderToStaticMarkup(<Coach mapOpen={false} onShowMap={() => undefined} />)).toBe('')
     expect(getSaveStatus().save.account.tutorial).toBe('done')
   })
 

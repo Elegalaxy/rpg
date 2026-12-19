@@ -9,7 +9,7 @@ const MAP_MARKS = new Set(['start-expedition', 'return', 'push', 'settle', 'resc
 type Box = { top: number; left: number; width: number; height: number }
 
 /** A short chip beside one control. Skip dismisses the whole first-run coach. */
-export function Coach({ onShowMap }: { onShowMap: () => void }) {
+export function Coach({ mapOpen, onShowMap }: { mapOpen: boolean; onShowMap: () => void }) {
   const { save } = useSaveStatus()
   const mark = tutorialMark(save)
   const [box, setBox] = useState<Box | null>(null)
@@ -32,12 +32,14 @@ export function Coach({ onShowMap }: { onShowMap: () => void }) {
       if (el === null) {
         setBox(null)
         setChipBox(null)
-        if (MAP_MARKS.has(markId)) showMap.current()
+        if (!mapOpen && MAP_MARKS.has(markId)) showMap.current()
         return
       }
       if (scrolled.current !== markId) {
         scrolled.current = markId
-        el.scrollIntoView({ block: 'center', inline: 'nearest' })
+        // Hero creation may leave the phone scrolled past the route heading. Start is already pinned there.
+        if (markId === 'start-expedition') window.scrollTo(0, 0)
+        else el.scrollIntoView({ block: 'center', inline: 'nearest' })
       }
       const rect = el.getBoundingClientRect()
       const next = { top: rect.top, left: rect.left, width: rect.width, height: rect.height }
@@ -60,7 +62,7 @@ export function Coach({ onShowMap }: { onShowMap: () => void }) {
       window.removeEventListener('resize', place)
       window.removeEventListener('scroll', place, true)
     }
-  }, [markId, markChip])
+  }, [markId, markChip, mapOpen])
 
   if (mark === null) return null
   const tap = mark.kind === 'tap' ? tutorialAfterTap(tutorialStep(save)) : null
@@ -71,10 +73,8 @@ export function Coach({ onShowMap }: { onShowMap: () => void }) {
           className="tutor-hole"
           style={{ top: box.top - 4, left: box.left - 4, width: box.width + 8, height: box.height + 8 }}
         />
-      ) : (
-        <div className="tutor-shade" />
-      )}
-      <p ref={chipRef} className="tutor-chip" style={chipBox === null ? undefined : { top: chipBox.top, left: chipBox.left }} role="status">
+      ) : null}
+      <p ref={chipRef} className="tutor-chip" style={chipBox === null ? { visibility: 'hidden' } : chipBox} role="status">
         {tap !== null ? (
           <button type="button" onClick={() => advanceTutorial(tap)}>
             {mark.chip}

@@ -81,8 +81,9 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
     const region = routeRegion(route)
     return region === undefined || shownRegions.includes(region) || route.id === routeId
   })
-  const shownRoutes = narrow && !showLocked ? allRoutes.filter((route) => route.id === routeId || !isLocked(route)) : allRoutes
-  const hiddenRoutes = allRoutes.length - shownRoutes.length
+  const unlockedRoutes = allRoutes.filter((route) => route.id === picked || !isLocked(route))
+  const shownRoutes = showLocked ? allRoutes : unlockedRoutes
+  const hiddenRoutes = allRoutes.length - unlockedRoutes.length
 
   const mapArt = (
     <>
@@ -166,6 +167,25 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           ))}
         </div>
       ) : null}
+      {expedition === null ? (
+        <div className="route-start">
+          <h3>{info.route.name}</h3>
+          <div className={narrow ? 'start-dock' : undefined} data-testid="start-area">
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={!start.ok}
+              aria-describedby={!start.ok ? 'start-blocked' : undefined}
+              data-tutor="start-expedition"
+              onClick={() => setError(startExpeditionFromUi(picked))}
+            >
+              Start expedition
+            </button>
+            {!start.ok ? <p id="start-blocked" data-testid="start-blocked">{start.reason}</p> : null}
+          </div>
+          {error !== null ? <p role="alert">{error}</p> : null}
+        </div>
+      ) : null}
       <div id="region-map" role={shownRegions.length > 1 ? 'tabpanel' : undefined} aria-labelledby={shownRegions.length > 1 ? `region-tab-${activeRegion.id}` : undefined}>
         {narrow ? (
           <details className="map-fold">
@@ -197,14 +217,14 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           )
         })}
         {hiddenRoutes > 0 ? (
-          <button type="button" className="link-button" data-testid="show-locked-routes" onClick={() => setShowLocked(true)}>
-            Show {hiddenRoutes} locked {hiddenRoutes === 1 ? 'route' : 'routes'}
+          <button type="button" className="link-button" data-testid="show-locked-routes" aria-expanded={showLocked} onClick={() => setShowLocked(!showLocked)}>
+            {showLocked ? 'Hide' : 'Show'} {hiddenRoutes} locked {hiddenRoutes === 1 ? 'route' : 'routes'}
           </button>
         ) : null}
         {echoClimb ? <p className="muted">Echo climb runs Fracture Gate through the Bastion and fights the Warden at Echo rank {hero?.echoRank ?? 0}.</p> : null}
       </fieldset>
       <div aria-label="Route info">
-        <h3>{info.route.name}</h3>
+        {expedition !== null ? <h3>{info.route.name}</h3> : null}
         <KpiRow label="Route numbers">
           <Kpi label="Level band" value={info.levels === null ? '—' : `${info.levels.min}–${info.levels.max}`} />
           <Kpi label="Fights" value={info.fights} />
@@ -272,19 +292,6 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           <>
             {hero !== null ? <GoingIn hero={hero} onGo={onGo} /> : null}
             {hero !== null ? <ContractTrack /> : null}
-            <div className={narrow ? 'start-dock' : undefined} data-testid="start-area">
-              <button
-                type="button"
-                className="btn-primary"
-                disabled={!start.ok}
-                aria-describedby={!start.ok ? 'start-blocked' : undefined}
-                data-tutor="start-expedition"
-                onClick={() => setError(startExpeditionFromUi(picked))}
-              >
-                Start expedition
-              </button>
-              {!start.ok ? <p id="start-blocked" data-testid="start-blocked">{start.reason}</p> : null}
-            </div>
           </>
         ) : (
           <p data-testid="map-expedition-note">
@@ -293,7 +300,6 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               : `The expedition has ended. See the outcome ${narrow ? 'above' : 'below'}.`}
           </p>
         )}
-        {error !== null ? <p role="alert">{error}</p> : null}
       </div>
     </section>
   )
