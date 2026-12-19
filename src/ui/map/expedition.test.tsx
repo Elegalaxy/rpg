@@ -88,7 +88,12 @@ describe('the expedition panel', () => {
     expect(markup).toContain('Return to town')
     expect(markup).toContain('Momentum')
     expect(markup).toContain('Carrying')
-    expect(markup).toContain('Loot bag')
+    const controls = markup.slice(markup.indexOf('aria-label="Run controls"'), markup.indexOf('data-testid="contract-track"'))
+    expect(controls).toContain(`${Math.round(held.hero.hp)}/${Math.round(held.hero.maxHp)}`)
+    expect(controls).toContain('Loot bag')
+    expect(controls).toContain(`${held.carriedGold} g`)
+    expect(controls).toContain('Return to bank your haul')
+    expect(markup.match(/data-testid="loot-bag"/g)).toHaveLength(1)
 
     advanceExpedition(500)
     expect(expedition().travelMs).toBe(0)
@@ -99,6 +104,9 @@ describe('the expedition panel', () => {
     advanceExpedition(100)
     expect(expedition().travelMs).toBeGreaterThan(0)
     expect(expeditionWaiting()).toBe(false)
+    const walking = renderToStaticMarkup(<ExpeditionPanel />)
+    expect(walking).not.toContain('run-bar-stakes')
+    expect(walking).toContain('data-testid="loot-bag"')
 
     advanceUntil(() => expeditionWaiting() || expedition().outcome !== 'ongoing')
     if (expeditionWaiting()) {

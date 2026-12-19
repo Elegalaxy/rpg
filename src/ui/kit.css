@@ -1377,6 +1377,21 @@ dl.upgrade-facts dd {
   gap: var(--s1);
 }
 
+.run-bar-stakes {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--s1);
+  min-width: 0;
+  padding-top: var(--s1);
+  border-top: 1px solid var(--border);
+}
+
+.run-bar-stakes > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .run-bar button {
   min-height: 44px;
 }

@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { selectedHero } from '../persist/character.ts'
+import { newSave } from '../persist/save.ts'
 import { MASTERY_RETURNS } from '../persist/world.ts'
 import { gameDefs, setupForScenario, WARRIOR_VS_STANDARD_ID } from '../content/scenarios.ts'
 import { createCombat } from '../sim/combat.ts'
@@ -65,6 +66,22 @@ describe('the run dock', () => {
     expect(open).toContain('dock-loot')
     expect(open).toContain('Escape now')
     expect(open).toContain('Open map')
+  })
+
+  it('keeps loot and gold beside the waiting controls even when folded', () => {
+    commitSave(newSave(), 'test', false)
+    expect(createHeroFromUi({ name: 'Ash', race: 'human', classId: 'warrior' })).toBeNull()
+    expect(startExpeditionFromUi('splintered-road')).toBeNull()
+    const expedition = { ...running(), unsecured: [{ materialId: 'shard', quantity: 8 }], carriedGold: 12, lootCapacity: 20 }
+    const { save } = getSaveStatus()
+    for (const collapsed of [true, false]) {
+      const html = renderToStaticMarkup(
+        <RunDockView expedition={expedition} hero={selectedHero(save)} waiting collapsed={collapsed} onToggle={() => undefined} onOpenMap={() => undefined} />,
+      )
+      expect(html).toContain('data-testid="dock-hp"')
+      expect(html).toMatch(/Push on.*Return.*aria-label="Haul to bank".*8\/20.*12 g/)
+      expect(html.match(/data-testid="dock-gold"/g)).toHaveLength(1)
+    }
   })
 
   it('remembers the fold, folded by default, and survives blocked storage', () => {

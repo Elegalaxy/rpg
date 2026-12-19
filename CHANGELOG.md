@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: See your HP, carried loot, and gold beside Push on and Return, even with the run dock folded. [13.9]
 - Fixed: The first-run coach highlights Start expedition as soon as the map opens, with locked routes tucked away. [13.38]
 - Tech: The Alpha ladder result and the uniques re-check (three cells over their gates, release on hold) are in the design doc. [15.8]
 - Balance: The Rimefang Alpha's Rend can now chill, its Howl rolls for chill three times at lower odds, its Power goes from 130 to 135, and an Evasion buff such as Smoke Step, used on the warning, halves Rend. [15.8]

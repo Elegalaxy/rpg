@@ -81,6 +81,10 @@
   min-height: 44px;
 }
 
+.run-dock-stakes {
+  padding: 0 var(--s2) var(--s2);
+}
+
 .run-dock-details {
   display: flex;
   flex-direction: column;

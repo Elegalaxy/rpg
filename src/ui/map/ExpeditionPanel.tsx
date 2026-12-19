@@ -722,8 +722,7 @@ function DiscoveredLine() {
 }
 
 /** The pinned strip of a run: what is happening, Push on / Return, and Auto-escape. It stays in view while the fight scrolls. */
-function RunBar({ expedition }: { expedition: ExpeditionState }) {
-  const waiting = expeditionWaiting()
+function RunBar({ expedition, waiting }: { expedition: ExpeditionState; waiting: boolean }) {
   const { save } = useSaveStatus()
   const limit = selectedHero(save)?.stopAfterFights ?? null
   // The fight being fought or walked to; between fights and on the way home it is the fight that just ended.
@@ -743,9 +742,6 @@ function RunBar({ expedition }: { expedition: ExpeditionState }) {
         {waiting ? (
           <p className="run-bar-text" data-testid="travel-status">
             <strong>The fight is over.</strong>
-            <Help label="Push on or return">
-              Pushing on adds momentum and loot but risks everything you carry. Returning secures what you carry and clears momentum.
-            </Help>
           </p>
         ) : (
           <p
@@ -820,6 +816,12 @@ function RunBar({ expedition }: { expedition: ExpeditionState }) {
           </span>
         ) : null}
       </div>
+      {waiting ? (
+        <div className="run-bar-stakes">
+          <RunHeadline expedition={expedition} />
+          <p>Return to bank your haul and reset momentum, or risk the haul for another fight.</p>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -827,7 +829,7 @@ function RunBar({ expedition }: { expedition: ExpeditionState }) {
 /** One row of the numbers that matter at a glance. Everything else is under Run details. */
 function RunHeadline({ expedition }: { expedition: ExpeditionState }) {
   const carried = expedition.unsecured.reduce((sum, stack) => sum + stack.quantity, 0)
-  const resource = expedition.hero
+  const resource = expedition.combat?.hero ?? expedition.hero
   const hpFraction = resource.maxHp > 0 ? resource.hp / resource.maxHp : 0
   return (
     <KpiRow label="Run status">
@@ -1038,14 +1040,19 @@ export function ExpeditionPanel() {
   const { save } = useSaveStatus()
   const hero = selectedHero(save)
   const expedition = save.expedition
+  const waiting = expeditionWaiting()
+  useEffect(() => {
+    if (waiting) debugLog('[ui]', 'showing stakes for the run decision')
+  }, [waiting])
+
   if (expedition !== null) {
     return (
       expedition.outcome === 'ongoing' ? (
         <section aria-label="Expedition" className="run-area">
-          <RunBar expedition={expedition} />
+          <RunBar expedition={expedition} waiting={waiting} />
           <ContractTrack />
           <FightArea live={expedition.combat} escapePending={expedition.escapeNow === true} expedition={expedition} />
-          <RunHeadline expedition={expedition} />
+          {waiting ? null : <RunHeadline expedition={expedition} />}
           <RunDetails expedition={expedition} />
         </section>
       ) : (

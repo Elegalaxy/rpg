@@ -74,6 +74,19 @@ export function RunDockView({
   const fightLabel = fightId === undefined ? null : fight !== null ? encounterLabel(fightId) : `${encounterLabel(fightId)} (${outcome})`
   const foes = fight === null ? null : foeSummary(fight.enemies)
   const holdReason =fight !== null ? 'Available between fights.' : 'Available once the next fight is over.'
+  const haul = (
+    <>
+      <Kpi
+        compact
+        label="Loot bag"
+        value={`${carried}/${capacity}`}
+        testId="dock-loot"
+        tone={full ? 'warn' : undefined}
+        note={full ? (carried >= capacity ? 'Full' : 'Nearly full') : undefined}
+      />
+      <Kpi compact label="Carried gold" value={`${expedition.carriedGold} g`} tone="gold" testId="dock-gold" />
+    </>
+  )
   return (
     <aside className="run-dock" aria-label="Run dock" data-collapsed={collapsed}>
       <div className="run-dock-main">
@@ -115,6 +128,11 @@ export function RunDockView({
           <span aria-hidden="true">{collapsed ? '▴' : '▾'}</span>
         </button>
       </div>
+      {waiting ? (
+        <div className="run-dock-stakes">
+          <KpiRow label="Haul to bank">{haul}</KpiRow>
+        </div>
+      ) : null}
       {collapsed ? null : (
         <div id="run-dock-details" className="run-dock-details">
           <p className="run-dock-route">
@@ -129,16 +147,8 @@ export function RunDockView({
             {foes ?? ' '}
           </p>
           <KpiRow label="Run status">
-            <Kpi
-              compact
-              label="Loot bag"
-              value={`${carried}/${capacity}`}
-              testId="dock-loot"
-              tone={full ? 'warn' : undefined}
-              note={full ? (carried >= capacity ? 'Full' : 'Nearly full') : <span aria-hidden="true">&nbsp;</span>}
-            />
+            {waiting ? null : haul}
             <Kpi compact label="Momentum" value={`${expedition.momentum}/${MOMENTUM_CAP}`} testId="dock-momentum" />
-            <Kpi compact label="Gold carried" value={`${expedition.carriedGold} g`} tone="gold" testId="dock-gold" />
             <Kpi compact label="Enemies left" value={enemiesLeft === null ? '–' : enemiesLeft} testId="dock-enemies" />
           </KpiRow>
           {fight !== null && hasStacks(fight) ? (
