@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Reach balance pass guards (byte-identical) and browser check are recorded; handoff updated. [15.8]
 - Improved: See what your hero's automation chose in the first expedition fight, why it worked, and jump straight to the matching rule. [13.38]
 - Improved: See your HP, carried loot, and gold beside Push on and Return, even with the run dock folded. [13.9]
 - Fixed: The first-run coach highlights Start expedition as soon as the map opens, with locked routes tucked away. [13.38]
