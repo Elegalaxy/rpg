@@ -2441,6 +2441,40 @@ Alpha ladder (30 points; a value set costs 3: prepared, no-ward and blind for A,
 
 Alpha bands: all 15.3 bands (a), (b) over-levelled, (d), (e), (f) with the same accepted misses (b arrived, Cleric at 85% or more), plus A1: (c) passes (at least +8 for 3 or more classes); A2: no class has prepared minus no-ward below -3; A3: Assassin rules minus blind at least +10; A4: Assassin prepared at least 50.
 
+**Measured 2026-12-18, Alpha ladder (PASSES).** Final values, inside the ranges: Rend `sidestepDamageFraction` 0.5 and one Chill at 0.78, Howl three Chill at 0.78, Alpha Power 135, Howl interrupt 5% unchanged. 28 of 30 screen points, 3 of 3 acceptance runs; neither fallback was used.
+
+Screens (prepared, no-ward, blind; seed 1 x 50, the Warrior x 100; W / A / R / M / C / S):
+
+| X, Power | Prepared | No-ward | Blind |
+| --- | --- | --- | --- |
+| 0.6, 130 | 99/78/48/82/100/64 | 98/84/52/66/100/54 | 68/20/10/14/100/38 |
+| 0.7, 130 | 100/78/56/86/100/52 | 100/86/42/40/94/42 | 70/32/6/24/100/24 |
+| 0.7, 140 | 97/72/40/58/100/24 | 93/76/48/22/94/12 | 28/12/0/12/100/20 |
+| 0.8, 135 | 100/74/44/62/98/32 | 96/72/40/26/86/20 | 38/18/6/16/100/12 |
+| 0.8, 130 | 100/78/50/66/100/60 | 99/78/42/32/90/48 | 58/28/8/16/100/24 |
+
+A further 12 points measured the Spellblade alone at X 0.75, Power 135, seeds 1-3 x 100: 32.3 prepared, 25.0 no-ward.
+
+Acceptance runs (seeds 1-3 x 100, rules, prepared, W / A / R / M / C / S):
+
+| Run | Setting | Wins | Result |
+| --- | --- | --- | --- |
+| 1 | X 0.8, Power 135 | 98.7/74.3/42.0/55.7/96.7/29.7 | Spellblade under 30 |
+| 2 | X 0.8, Power 130 | 99.7/79.3/48.7/69.0/98.7/50.7 | (c) and A2 fail (Assassin -5.4) |
+| 3 | X 0.78, Power 135 | 99.0/74.3/42.7/59.0/98.7/31.0 | passes |
+
+The accepted run, mean of seeds 1-3 x 100, win %:
+
+| Tier | W / A / R / M / C / S |
+| --- | --- |
+| Arrived | 75.3 / 67.0 / 21.3 / 4.7 / 45.3 / 10.3 |
+| Prepared | 99.0 / 74.3 / 42.7 / 59.0 / 98.7 / 31.0 |
+| Over-levelled | 100 / 99.7 / 95.3 / 99.0 / 100 / 98.7 |
+| Prepared, blind | 33.3 / 26.0 / 6.0 / 11.3 / 100 / 9.7 |
+| Prepared, no Emberward | 95.3 / 76.3 / 41.0 / 27.3 / 88.7 / 20.0 |
+
+Bands: (a) median 66.7, lowest 31.0, one class above 85 besides the Cleric: pass; (b) over-levelled lowest 95.3: pass; arrived at most 25 for the Ranger, Mage and Spellblade only: accepted miss; (d) Warrior +65.7, Ranger +36.7: pass; (e) and (f) unchanged (no regular fight or XP factor changed); A1 (c): Mage +31.7, Cleric +10.0, Spellblade +11.0: pass; A2: lowest difference -2.0 (Assassin): pass; A3: Assassin rules minus blind +48.3: pass; A4: Assassin 74.3: pass. The Spellblade (31.0 against a floor of 30) and the Cleric's no-ward difference (+10.0 against +8) are the thinnest margins.
+
 Re-checks and guards: the uniques cells alpha-prepared, alpha-striders, regent-prepared, regent-rimebrand, regent-reach3 and regent-reach4 (seeds 1-3 x 100) keep G1 (alpha-striders and regent-rimebrand at most +8) and G3 (regent-reach3 at most +10), with the 15.7 Rimebrand exception unchanged; a failure triggers the stop rule (no uniques re-tune). Full guards at seed 1 x 100 byte-identical to 19d6d87 (runs/sec line ignored): reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, duel-basic, `--expedition frontier-breach --seed 5`, every `--matrix reach` cell except `rimefang-alpha` and `pale-regent`, every `--matrix uniques` cell except `alpha-*` and `regent-*`, and `--matrix combos` with 0 errors. Record only: expeditions `pale-pass`, `throne-via-mere` and `throne-via-barrow`, seeds 1-5.
 
 ### Events

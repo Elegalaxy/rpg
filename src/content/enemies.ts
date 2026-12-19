@@ -1567,7 +1567,7 @@ const rimefangRend: EnemySkillDef = {
   sidestepDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 1.2 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.78 },
   ],
 }
 
@@ -1584,9 +1584,9 @@ const howl: EnemySkillDef = {
   interruptMaxHpFraction: 0.05,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 1 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
-    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.6 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.78 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.78 },
+    { kind: 'applyStatus', statusId: 'chill', baseChance: 0.78 },
   ],
 }
 
@@ -1621,7 +1621,7 @@ export const rimefangAlpha: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical' },
-  overrides: { maxHp: 8000, power: 130, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 8000, power: 135, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(120_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [rimefangRend, howl, summonRimeHounds],

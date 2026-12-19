@@ -1897,3 +1897,4 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 - Progress:
   - 2026-12-18: P1 done (docs).
   - 2026-12-18: P2-P5 done. P4 passes: dodged share 0.5, Power 89; prepared W / A / R / M / C / S = 45 / 99 / 65 / 49 / 100 / 52.
+  - 2026-12-18: P6 and P7 done. Alpha passes: Rend sidestep 0.5, Chill 0.78, Power 135; prepared W / A / R / M / C / S = 99 / 74 / 43 / 59 / 99 / 31.
