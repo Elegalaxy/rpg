@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The handoff and plan record the Gloamdeep release. [16.1]
+
+## 0.38.0 · 2026-12-20 · The Gloamdeep
+
 - Tech: The plan records the Gloamdeep's progress so far. [16.1]
 - Balance: The Blightmaw Broodmother has more health (11,760) and starts growing stronger sooner (after 130 seconds). [16.1]
 - Improved: The Guide explains the Gloamdeep, Wither and the Antidote, and which victories are remembered across lives. [16.1]

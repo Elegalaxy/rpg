@@ -1907,7 +1907,7 @@ Use fixture skills and enemies inside test files where real content doesn't exis
 Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region shell, Wither, gloamsilver, Sunless Stair and Broodmother (0.38.0); 16.2 Mirelight Grotto and Lantern Oracle (0.39.0); 16.3 Marrow Warrens and Ossuary Warlord (0.40.0); 16.4 First Wound and Lightless Queen (0.41.0); 16.5 uniques (optional, later). Each later step gets its own GAME_DESIGN record before any code. Design in GAME_DESIGN "Third region: The Gloamdeep".
 
 ### Step 16.1: Gloamdeep shell and the Sunless Stair
-- Status: `in progress`
+- Status: `done`
 - Depends on: 15.8
 - Goal: open the Gloamdeep with the Sunless Stair, Wither, gloamsilver and the Blightmaw Broodmother; release 0.38.0 "The Gloamdeep". Numbers, ranges, bands, ladder, stop rule and guards in GAME_DESIGN "Third region: The Gloamdeep".
 - Parts: P1 docs; P2 sim Wither (plus early guard check); P3 gloamsilver; P4 Stair content; P5 harness `--matrix deep`; P6 world and persist; P7 map; P8 measure and tune; P9 guide, guards and close.
@@ -1915,3 +1915,4 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
 - Progress:
   - 2026-12-20: P1 done (docs).
   - 2026-12-20: P2-P8 done (Wither, gloamsilver, Stair content, `--matrix deep`, world, map, tuning: every band passes) and the Guide paragraphs. Remaining for P9: guards against 3064190 at 8f2c8fd (running), then the release close.
+  - 2026-12-20: P9 done. Released as 0.38.0 "The Gloamdeep". Bands all pass (GAME_DESIGN "Step 16.1 results"); guards against 3064190 are byte-identical.
