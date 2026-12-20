@@ -535,6 +535,45 @@ export const oracleEncounter: EncounterDef = {
   members: [{ enemyId: 'lantern-oracle', slot: 0, level: 56 }],
 }
 
+/** One level-54 Ossuary Ghoul. */
+export const ghoulEncounter: EncounterDef = {
+  id: 'ghoul',
+  name: 'Ossuary Ghoul',
+  members: [
+    { enemyId: 'ossuary-ghoul', slot: 0, level: 54 },
+  ],
+}
+
+/** Level-56 Ossuary Ghoul and Marrow Slinger. */
+export const warrensMixed: EncounterDef = {
+  id: 'warrens-mixed',
+  name: 'Marrow Warrens Mixed',
+  members: [
+    { enemyId: 'ossuary-ghoul', slot: 0, level: 56 },
+    { enemyId: 'marrow-slinger', slot: 1, level: 56 },
+  ],
+}
+
+/** Two level-57 Ossuary Ghouls and a Marrow Slinger. */
+export const warrensDeep: EncounterDef = {
+  id: 'warrens-deep',
+  name: 'Marrow Warrens Deep',
+  members: [
+    { enemyId: 'ossuary-ghoul', slot: 0, level: 57 },
+    { enemyId: 'ossuary-ghoul', slot: 1, level: 57 },
+    { enemyId: 'marrow-slinger', slot: 2, level: 57 },
+  ],
+}
+
+/** The Marrow Warrens elite, level 57. */
+export const warlordEncounter: EncounterDef = {
+  id: 'ossuary-warlord',
+  name: 'Ossuary Warlord',
+  members: [
+    { enemyId: 'ossuary-warlord', slot: 0, level: 57 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -591,6 +630,10 @@ export const encounters: { [id: string]: EncounterDef } = {
   [grottoMixed.id]: grottoMixed,
   [grottoDeep.id]: grottoDeep,
   [oracleEncounter.id]: oracleEncounter,
+  [ghoulEncounter.id]: ghoulEncounter,
+  [warrensMixed.id]: warrensMixed,
+  [warrensDeep.id]: warrensDeep,
+  [warlordEncounter.id]: warlordEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

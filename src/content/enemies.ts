@@ -2309,6 +2309,140 @@ export const lanternOracle: EnemyDef = {
   drop: { materialId: 'gloamsilver', baseQuantity: 12 },
 }
 
+const WARRENS_REGULAR = { xpMultiplier: 3.1 }
+
+const gnaw: EnemySkillDef = {
+  id: 'gnaw',
+  name: 'Gnaw',
+  coefficient: 1,
+  school: 'physical',
+  cooldownSeconds: 5,
+  tag: 'gnaw',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.4, coefficient: 0.30, power: 'physical' },
+  ],
+}
+
+/** Levels 54-58, the Marrow Warrens (Step 16.3). Standard with regeneration and a physical filler. Gnaw bleeds. Drops 4 gloamsilver. */
+export const ossuaryGhoul: EnemyDef = {
+  id: 'ossuary-ghoul',
+  name: 'Ossuary Ghoul',
+  level: 54,
+  levelMin: 54,
+  levelMax: 58,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: WARRENS_REGULAR,
+  traitIds: [REGENERATION_TRAIT],
+  skills: [gnaw],
+  drop: { materialId: 'gloamsilver', baseQuantity: 4 },
+}
+
+const marrowShot: EnemySkillDef = {
+  id: 'marrow-shot',
+  name: 'Marrow Shot',
+  coefficient: 2.2,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2500,
+  tag: 'marrow-shot',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'reload', name: 'Reload', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+}
+
+/** Levels 54-58. Burst, a copy of the Cairn Archer: Marrow Shot is followed by Reload. Drops 3 gloamsilver. */
+export const marrowSlinger: EnemyDef = {
+  id: 'marrow-slinger',
+  name: 'Marrow Slinger',
+  level: 54,
+  levelMin: 54,
+  levelMax: 58,
+  archetype: 'burst',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: WARRENS_REGULAR,
+  skills: [marrowShot],
+  drop: { materialId: 'gloamsilver', baseQuantity: 3 },
+}
+
+const bonebreaker: EnemySkillDef = {
+  id: 'bonebreaker',
+  name: 'Bonebreaker',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'bonebreaker',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
+  ],
+}
+
+const ossuaryRend: EnemySkillDef = {
+  id: 'ossuary-rend',
+  name: 'Rend',
+  coefficient: 0.8,
+  school: 'physical',
+  cooldownSeconds: 6,
+  telegraphMs: 1500,
+  tag: 'ossuary-rend',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 0.8 },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.6, coefficient: 0.30, power: 'physical' },
+  ],
+}
+
+const summonOssuaryGhouls: EnemySkillDef = {
+  id: 'summon-ossuary-ghouls',
+  name: 'Summon Ossuary Ghouls',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-ghouls',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'ossuary-ghoul', level: 57 },
+    { kind: 'summon', enemyId: 'ossuary-ghoul', level: 57 },
+  ],
+}
+
+/**
+ * Level 57 standard elite, the Marrow Warrens (Step 16.3). It cycles guard and assault stances. Bonebreaker is a telegraphed heavy hit
+ * that can stun and can be interrupted or partly dodged; Rend is a telegraphed, uninterruptible blow that bleeds. At 40% HP it summons
+ * 2 level-57 Ossuary Ghouls. Late enrage. Drops 12 gloamsilver. Numbers in GAME_DESIGN "Step 16.3 design record".
+ */
+export const ossuaryWarlord: EnemyDef = {
+  id: 'ossuary-warlord',
+  name: 'Ossuary Warlord',
+  level: 57,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 9500, power: 110, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
+  skills: [bonebreaker, ossuaryRend, summonOssuaryGhouls],
+  drop: { materialId: 'gloamsilver', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2360,4 +2494,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [glowcapWisp.id]: glowcapWisp,
   [lanternShade.id]: lanternShade,
   [lanternOracle.id]: lanternOracle,
+  [ossuaryGhoul.id]: ossuaryGhoul,
+  [marrowSlinger.id]: marrowSlinger,
+  [ossuaryWarlord.id]: ossuaryWarlord,
 }

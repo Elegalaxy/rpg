@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup } from '../sim/types.ts'
 
-import { broodmotherEncounter, crawlerPair, encounters, glowcapSwarm, grottoDeep, grottoMixed, oracleEncounter, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter } from './encounters.ts'
-import { blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, glowcapWisp, lanternOracle, lanternShade, sporeTender } from './enemies.ts'
+import { broodmotherEncounter, crawlerPair, encounters, ghoulEncounter, glowcapSwarm, grottoDeep, grottoMixed, oracleEncounter, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter, warlordEncounter, warrensDeep, warrensMixed } from './encounters.ts'
+import { blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, glowcapWisp, lanternOracle, lanternShade, marrowSlinger, ossuaryGhoul, ossuaryWarlord, sporeTender } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -139,6 +139,67 @@ describe('Mirelight Grotto enemies', () => {
       level,
       hero.attributes.spirit,
       grottoMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = Math.round(50 * level ** 1.5) / xp
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Marrow Warrens enemies', () => {
+  it('registers the three enemies with their level ranges and gloamsilver drops', () => {
+    for (const def of [ossuaryGhoul, marrowSlinger, ossuaryWarlord]) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('gloamsilver')
+    }
+    expect([ossuaryGhoul.levelMin, ossuaryGhoul.levelMax]).toEqual([54, 58])
+    expect([marrowSlinger.levelMin, marrowSlinger.levelMax]).toEqual([54, 58])
+    expect(ossuaryWarlord.level).toBe(57)
+    expect(ossuaryWarlord.elite).toBe(true)
+  })
+
+  it('keeps the Warlord inside its ranges', () => {
+    const [breaker, rend, summon] = ossuaryWarlord.skills ?? []
+    expect(breaker?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(breaker?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(breaker?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(breaker?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(breaker?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+    expect(breaker?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    const stun = breaker?.effects.find((effect) => effect.kind === 'applyStatus')
+    expect(stun).toMatchObject({ statusId: 'stun' })
+    expect(stun?.kind === 'applyStatus' ? stun.baseChance : 0).toBeGreaterThanOrEqual(0.4)
+    expect(rend?.coefficient).toBeGreaterThanOrEqual(0.8)
+    expect(rend?.coefficient).toBeLessThanOrEqual(1.5)
+    expect(rend?.telegraphMs).toBeGreaterThanOrEqual(1200)
+    expect(rend?.telegraphMs).toBeLessThanOrEqual(2000)
+    expect(rend?.interruptMaxHpFraction).toBeUndefined()
+    expect(rend?.effects.flatMap((effect) => (effect.kind === 'applyStatus' ? [effect.statusId] : []))).toEqual(['bleed'])
+    expect(summon?.effects).toEqual([0, 1].map(() => ({ kind: 'summon', enemyId: 'ossuary-ghoul', level: 57 })))
+    expect(ossuaryWarlord.overrides?.maxHp).toBeGreaterThanOrEqual(8000)
+    expect(ossuaryWarlord.overrides?.maxHp).toBeLessThanOrEqual(13500)
+    expect(ossuaryWarlord.overrides?.power).toBeGreaterThanOrEqual(75)
+    expect(ossuaryWarlord.overrides?.power).toBeLessThanOrEqual(180)
+  })
+
+  it('builds the four encounters', () => {
+    expect(ghoulEncounter.members.map((member) => member.level)).toEqual([54])
+    expect(warrensMixed.members.map((member) => [member.enemyId, member.level])).toEqual([['ossuary-ghoul', 56], ['marrow-slinger', 56]])
+    expect(warrensDeep.members.map((member) => member.level)).toEqual([57, 57, 57])
+    for (const id of ['ghoul', 'warrens-mixed', 'warrens-deep', 'ossuary-warlord']) expect(encounters[id], id).toBeDefined()
+    expect(toExpeditionEncounter(warlordEncounter).enemies[0]).toMatchObject({ materialId: 'gloamsilver', baseQuantity: 12, gold: 171 })
+  })
+
+  it('pays about 35-45 warrens-mixed fights per level at level 57', () => {
+    const level = 57
+    const hero = referenceHeroAtLevel('warrior', level)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      warrensMixed.members.map((member) => {
         const def = enemies[member.enemyId]!
         return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
       }),
