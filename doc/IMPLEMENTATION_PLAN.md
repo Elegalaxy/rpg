@@ -1914,3 +1914,4 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 3064190.
 - Progress:
   - 2026-12-20: P1 done (docs).
+  - 2026-12-20: P2-P8 done (Wither, gloamsilver, Stair content, `--matrix deep`, world, map, tuning: every band passes) and the Guide paragraphs. Remaining for P9: guards against 3064190 at 8f2c8fd (running), then the release close.
