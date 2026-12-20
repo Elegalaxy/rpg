@@ -282,6 +282,41 @@ label {
   max-width: 100%;
 }
 
+/* Welcome on a phone: Text, Contrast and Motion before a hero exists. The top bar is hidden there. */
+.welcome-access {
+  max-width: 100%;
+}
+
+.welcome-access > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  max-width: 100%;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.welcome-access > summary::after {
+  content: '▾';
+  color: var(--muted);
+}
+
+.welcome-access[open] > summary::after {
+  content: '▴';
+}
+
+.welcome-access .controls,
+.welcome-access label,
+.welcome-access select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.welcome-access select {
+  min-height: 44px;
+}
+
 [role='alert'] {
   padding: var(--s2) var(--s3);
   border: 1px solid var(--danger);

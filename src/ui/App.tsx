@@ -153,15 +153,53 @@ function SubTabs<T extends string>({
   )
 }
 
-function ThemeSwitch() {
-  const [choice, setChoice] = useState<ThemeChoice>(storedTheme)
-  const [palette, setPalette] = useState<PaletteChoice>(storedPalette)
+/** Text, Contrast and Motion. Shared by the top bar, the phone More sheet, and Welcome. */
+function AccessSwitch() {
   const [access, setAccess] = useState<AccessChoice>(storedAccess)
-  const [sound, setSound] = useState<SoundChoice>(storedSound)
   function changeAccess(next: AccessChoice): void {
     setAccess(next)
     applyAccess(next)
   }
+  return (
+    <>
+      <label>
+        Text{' '}
+        <select
+          value={access.text}
+          onChange={(event) => changeAccess({ ...access, text: event.target.value === 'large' ? 'large' : 'default' })}
+        >
+          <option value="default">Default</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+      <label>
+        Contrast{' '}
+        <select
+          value={access.contrast}
+          onChange={(event) => changeAccess({ ...access, contrast: event.target.value === 'high' ? 'high' : 'default' })}
+        >
+          <option value="default">Default</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>
+        Motion{' '}
+        <select
+          value={access.motion}
+          onChange={(event) => changeAccess({ ...access, motion: event.target.value === 'reduce' ? 'reduce' : 'system' })}
+        >
+          <option value="system">System</option>
+          <option value="reduce">Reduce</option>
+        </select>
+      </label>
+    </>
+  )
+}
+
+export function ThemeSwitch() {
+  const [choice, setChoice] = useState<ThemeChoice>(storedTheme)
+  const [palette, setPalette] = useState<PaletteChoice>(storedPalette)
+  const [sound, setSound] = useState<SoundChoice>(storedSound)
   return (
     <div className="controls">
       <label>
@@ -196,36 +234,7 @@ function ThemeSwitch() {
           <option value="dark">Dark</option>
         </select>
       </label>
-      <label>
-        Text{' '}
-        <select
-          value={access.text}
-          onChange={(event) => changeAccess({ ...access, text: event.target.value === 'large' ? 'large' : 'default' })}
-        >
-          <option value="default">Default</option>
-          <option value="large">Large</option>
-        </select>
-      </label>
-      <label>
-        Contrast{' '}
-        <select
-          value={access.contrast}
-          onChange={(event) => changeAccess({ ...access, contrast: event.target.value === 'high' ? 'high' : 'default' })}
-        >
-          <option value="default">Default</option>
-          <option value="high">High</option>
-        </select>
-      </label>
-      <label>
-        Motion{' '}
-        <select
-          value={access.motion}
-          onChange={(event) => changeAccess({ ...access, motion: event.target.value === 'reduce' ? 'reduce' : 'system' })}
-        >
-          <option value="system">System</option>
-          <option value="reduce">Reduce</option>
-        </select>
-      </label>
+      <AccessSwitch />
       <label>
         Sound{' '}
         <select
@@ -566,6 +575,17 @@ function App() {
       {saved.save.heroes.length === 0 ? (
         <section aria-label="Welcome">
           <h2>Welcome</h2>
+          {narrow ? (
+            <details
+              className="welcome-access"
+              onToggle={(event) => debugLog('[ui]', 'welcome access', { open: event.currentTarget.open, access: storedAccess() })}
+            >
+              <summary>Accessibility settings</summary>
+              <div className="controls">
+                <AccessSwitch />
+              </div>
+            </details>
+          ) : null}
           <p>
             Lead a hero out of Greyhaven along the Splintered Road, gather loot, and grow strong enough to face the Fractured Warden at the
             Fracture Gate. Fights play out by themselves from the rules you set. Start by creating a hero.

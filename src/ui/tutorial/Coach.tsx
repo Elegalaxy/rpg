@@ -5,6 +5,7 @@ import { debugLog } from '../debug.ts'
 import { advanceTutorial, useSaveStatus } from '../store.ts'
 
 const MAP_MARKS = new Set(['start-expedition', 'return', 'push', 'settle', 'rescue-fee', 'kept-loot'])
+const FORM_MARKS = new Set(['hero-name', 'hero-race', 'hero-class', 'hero-create'])
 
 type Box = { top: number; left: number; width: number; height: number }
 
@@ -59,9 +60,23 @@ export function Coach({ mapOpen, onShowMap }: { mapOpen: boolean; onShowMap: () 
     place()
     window.addEventListener('resize', place)
     window.addEventListener('scroll', place, true)
+    // Opening Welcome accessibility, or changing Text, moves the form without a window resize or scroll.
+    let welcomeWatch: ResizeObserver | null = null
+    if (FORM_MARKS.has(markId) && typeof ResizeObserver !== 'undefined') {
+      const welcome = document.querySelector('[aria-label="Welcome"]')
+      if (welcome !== null) {
+        debugLog('[ui]', 'tutorial welcome watch', { id: markId })
+        welcomeWatch = new ResizeObserver(() => {
+          debugLog('[ui]', 'tutorial welcome layout', { id: markId })
+          place()
+        })
+        welcomeWatch.observe(welcome)
+      }
+    }
     return () => {
       window.removeEventListener('resize', place)
       window.removeEventListener('scroll', place, true)
+      welcomeWatch?.disconnect()
     }
   }, [markId, markChip, mapOpen])
 
