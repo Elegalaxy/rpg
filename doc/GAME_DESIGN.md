@@ -2743,6 +2743,34 @@ Pre-accepted misses: the Cleric at 85% or more; arrived (record only); the Range
 - **D11 Numbering:** Stage 16, Steps 16.1-16.5, releases 0.38.0-0.41.0 (default).
 - **D12 Level band:** 50-60 with no level-cap change (default).
 
+#### Step 16.1 results (measured 2026-12-20)
+
+**Regular fights (bands (e) and (f)): pass at the start values, nothing changed.** `--matrix deep`, prepared, rules, seeds 1-3 x 100: every regular fight is won 100% by every class. Share of max HP lost (W/A/R/M/C/S): `stair-mixed` 14.7/10.3/3.7/2.3/24.7/6.0, `stair-deep` 41.0/39.7/16.7/18.0/36.7/39.0, so 6 of the 12 cells sit inside 15-40 (the band asks for 5). The shared XP factor stays 3.1 (38.7 `stair-mixed` fights per level at 53, band 35-45) and the shared regular Power multiplier stays 1.0.
+
+**Blightmaw Broodmother: two values changed.** Max HP 10,500 to 11,760 and `eliteEnrage` 200 s to 130 s (the Cleric's median kill time at the start point was 119 s). Power 120 and every class lever stay at their start values. About 26 screen points at seed 1 x 50 were used of the 60; the other levers screened (interrupt 4%, telegraph 3.5 s, dodge share 0.3, Bleed 100%, summon at 50%, Wither 0.6, HP 9,240-13,500, Power up to 150) each missed a band or added nothing. The D9 extension was not needed.
+
+Acceptance, seeds 1-3 x 100, mean win rate:
+
+| Tier or variant | Mode | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade | Median |
+|---|---|---|---|---|---|---|---|---|
+| Arrived | rules | 61.3 | 53.7 | 18.0 | 1.0 | 65.0 | 8.7 | 35.9 |
+| Arrived | blind | 5.7 | 53.7 | 3.3 | 0.0 | 97.0 | 9.0 | 7.3 |
+| Prepared | rules | 98.3 | 84.0 | 59.0 | 43.7 | 98.0 | 47.7 | 71.5 |
+| Prepared | blind | 47.0 | 78.0 | 26.3 | 1.7 | 99.7 | 38.7 | 42.9 |
+| Over-levelled | rules | 100.0 | 98.3 | 90.7 | 99.3 | 100.0 | 96.7 | 98.8 |
+| Over-levelled | blind | 100.0 | 95.0 | 85.0 | 40.7 | 100.0 | 90.0 | 92.5 |
+| Prepared, no Staunch | rules | 84.0 | 78.7 | 41.7 | 9.3 | 94.0 | 17.7 | 60.2 |
+| Prepared, no Staunch | blind | 12.7 | 66.7 | 11.7 | 0.3 | 99.3 | 13.7 | 13.2 |
+| Prepared, no Antidote | rules | 99.7 | 93.7 | 76.3 | 73.0 | 99.0 | 87.0 | 90.3 |
+| Prepared, no Antidote | blind | 79.7 | 91.7 | 46.7 | 10.0 | 100.0 | 75.0 | 77.3 |
+
+- (a) pass: median 71.5, lowest class 43.7, above 85 excluding the Cleric only the Warrior.
+- (b) pass: every class at least 90.7 over-levelled. Arrived is record only.
+- (c) pass: the Staunch gear is worth +14.3 Warrior, +5.3 Assassin, +17.3 Ranger, +34.4 Mage, +4.0 Cleric, +30.0 Spellblade (four classes at +8 or more, none negative).
+- (d) pass: rules beat blind by 51.3 (Warrior) and 32.7 (Ranger).
+- (w) record: Cleric prepared 98.0% with a kill time of 133 s, so the enrage (130 s) barely reaches it. The pre-accepted Cleric miss applies.
+- Record only: the Antidote row costs win rate. With the Antidote swapped for a third Healing Draught the prepared median rises from 71.5 to 90.3. A later step should look at when the Antidote rule drinks before Wither is reused.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
