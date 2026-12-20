@@ -21,6 +21,7 @@ import { PackWorkshop } from './PackWorkshop.tsx'
 import { Collapsible } from '../Collapsible.tsx'
 import { Help } from '../Help.tsx'
 import { ImplicitLine, Kpi, KpiRow, ShopRow, Tag } from '../Kit.tsx'
+import { debugLog } from '../debug.ts'
 import { useNarrow } from '../useNarrow.ts'
 import {
   buyItemFromUi,
@@ -45,15 +46,20 @@ import { UniqueTag } from './UniqueLines.tsx'
 export { PLACES, type PlaceId }
 
 /** Messages for one place: the last success, or the last problem. */
-function useMessages(): { run: (problem: string | null, done: string) => void; messages: ReactNode } {
+function useMessages(): { run: (problem: string | null, done: string) => void; clear: () => void; messages: ReactNode } {
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   function run(problem: string | null, done: string): void {
     setError(problem)
     setMessage(problem === null ? done : null)
   }
+  function clear(): void {
+    setError(null)
+    setMessage(null)
+  }
   return {
     run,
+    clear,
     messages: (
       <>
         {message !== null ? <p data-testid="town-message">{message}</p> : null}
@@ -62,6 +68,11 @@ function useMessages(): { run: (problem: string | null, done: string) => void; m
     ),
   }
 }
+
+export type BoughtGear = { itemId: string; heroId: string; name: string; baseId: string }
+
+/** A failed shop buy, kept on the row that was clicked. */
+export type BuyGearError = { baseId: string; reason: string }
 
 /** The hero's purse, shown on every place: gold, debt, and each material side by side. */
 function PurseLine({ save }: { save: SaveData }) {
@@ -119,14 +130,48 @@ const GEAR_JOBS: { id: GearJob; label: string; hint: string }[] = [
 ]
 
 /** A weaponsmith, armorer, or jeweler: buy, sell, repair, then craft and upgrade, all limited to the shop's kind of item. */
-function GearShop({ place, startJob = 'buy' }: { place: PlaceDef; startJob?: GearJob }) {
+function GearShop({
+  place,
+  startJob = 'buy',
+  startBought,
+  startBuyError,
+  onViewInGear,
+}: {
+  place: PlaceDef
+  startJob?: GearJob
+  startBought?: BoughtGear
+  startBuyError?: BuyGearError
+  onViewInGear?: (bought: BoughtGear) => void
+}) {
   const { save } = useSaveStatus()
   const hero = selectedHero(save)
-  const { run, messages } = useMessages()
+  const { run, clear, messages } = useMessages()
   const [job, setJob] = useState<GearJob>(startJob)
+  const [bought, setBought] = useState<BoughtGear | null>(startBought ?? null)
+  const [buyError, setBuyError] = useState<BuyGearError | null>(startBuyError ?? null)
   const closed = save.expedition !== null
   const mine = (item: ItemInstance) => dealsIn(place, item.baseId)
+  useEffect(() => {
+    if (bought === null) return
+    const button = document.querySelector<HTMLButtonElement>('[data-testid="view-in-gear"]')
+    debugLog('[ui]', 'shop buy confirmation', { itemId: bought.itemId, baseId: bought.baseId, found: button !== null })
+    button?.focus({ preventScroll: true })
+    button?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [bought])
   if (hero === null) return <p>Select a hero to trade here.</p>
+  const buyGear = (baseId: string, name: string): void => {
+    const result = buyItemFromUi(baseId)
+    debugLog('[ui]', 'shop buy', { baseId, ok: result.ok, itemId: result.ok ? result.itemId : null, reason: result.ok ? null : result.reason })
+    if (!result.ok) {
+      setBought(null)
+      setBuyError({ baseId, reason: result.reason })
+      clear()
+      return
+    }
+    clear()
+    setBuyError(null)
+    setBought({ itemId: result.itemId, heroId: result.heroId, name, baseId })
+  }
   const gold = purseOf(save).gold
   const worn = Object.values(hero.equipment).filter((item): item is ItemInstance => item !== null && mine(item))
   const archived = purseOf(save).archive.filter(mine)
@@ -144,7 +189,18 @@ function GearShop({ place, startJob = 'buy' }: { place: PlaceDef; startJob?: Gea
         {jobs.map((entry) => {
           const count = waiting(entry.id)
           return (
-            <button key={entry.id} type="button" aria-pressed={job === entry.id} onClick={() => setJob(entry.id)}>
+            <button
+              key={entry.id}
+              type="button"
+              aria-pressed={job === entry.id}
+              onClick={() => {
+                setJob(entry.id)
+                if (entry.id !== 'buy') {
+                  setBought(null)
+                  setBuyError(null)
+                }
+              }}
+            >
               {entry.label}
               {count > 0 ? (
                 <span className="badge" role="status" aria-label={`${count} waiting`}>
@@ -165,6 +221,7 @@ function GearShop({ place, startJob = 'buy' }: { place: PlaceDef; startJob?: Gea
           .map((entry) => (
             <ShopRow
               key={entry.baseId}
+              testId={`shop-${entry.baseId}`}
               name={entry.name}
               effect={
                 <>
@@ -180,10 +237,30 @@ function GearShop({ place, startJob = 'buy' }: { place: PlaceDef; startJob?: Gea
                   className="btn-primary"
                   disabled={closed || gold < entry.price}
                   aria-label={`Buy ${entry.baseId}`}
-                  onClick={() => run(buyItemFromUi(entry.baseId), `Bought ${entry.name}. It is in the archive, under Sell.`)}
+                  onClick={() => buyGear(entry.baseId, entry.name)}
                 >
                   Buy
                 </button>
+              }
+              status={
+                bought !== null && bought.baseId === entry.baseId ? (
+                  <p data-testid="town-message" role="status">
+                    Bought {bought.name}. It is in the archive.{' '}
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      data-testid="view-in-gear"
+                      onClick={() => {
+                        debugLog('[ui]', 'view in gear click', { itemId: bought.itemId, heroId: bought.heroId, selectedHeroId: hero.id })
+                        onViewInGear?.(bought)
+                      }}
+                    >
+                      View in Gear
+                    </button>
+                  </p>
+                ) : buyError !== null && buyError.baseId === entry.baseId ? (
+                  <p role="alert">{buyError.reason}</p>
+                ) : undefined
               }
             />
           ))}
@@ -240,7 +317,7 @@ function GearShop({ place, startJob = 'buy' }: { place: PlaceDef; startJob?: Gea
 
       {job === 'backpack' ? <PackWorkshop /> : null}
 
-      {messages}
+      {job === 'buy' ? null : messages}
       <Craft accepts={(baseId) => dealsIn(place, baseId)} part={craftPart} />
     </>
   )
@@ -603,7 +680,22 @@ function Bank() {
 }
 
 /** One of Greyhaven's places. */
-export function Town({ place: id, startJob }: { place: PlaceId; /** Which gear counter tab opens first. Used by tests. */ startJob?: GearJob }) {
+export function Town({
+  place: id,
+  startJob,
+  startBought,
+  startBuyError,
+  onViewInGear,
+}: {
+  place: PlaceId
+  /** Which gear counter tab opens first. Used by tests. */
+  startJob?: GearJob
+  /** Shows the successful purchase confirmation. Used by tests. */
+  startBought?: BoughtGear
+  /** Shows a failed purchase on that shop row. Used by tests. */
+  startBuyError?: BuyGearError
+  onViewInGear?: (bought: BoughtGear) => void
+}) {
   const { save } = useSaveStatus()
   const place = placeTable[id]
   return (
@@ -611,7 +703,7 @@ export function Town({ place: id, startJob }: { place: PlaceId; /** Which gear c
       <h2>{place.name}</h2>
       <p>{place.blurb}</p>
       <PurseLine save={save} />
-      {place.gear !== undefined ? <GearShop place={place} startJob={startJob} /> : null}
+      {place.gear !== undefined ? <GearShop place={place} startJob={startJob} startBought={startBought} startBuyError={startBuyError} onViewInGear={onViewInGear} /> : null}
       {id === 'potion-shop' ? <PotionShop /> : null}
       {id === 'trading-post' ? <TradingPost /> : null}
       {id === 'trainer' ? <Trainer /> : null}

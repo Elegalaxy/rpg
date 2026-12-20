@@ -1,6 +1,7 @@
 import { Help } from '../Help.tsx'
-import { useState } from 'react'
-import { purseOf } from '../../persist/save.ts'
+import { useEffect, useState } from 'react'
+import { purseOf, type SavedHero } from '../../persist/save.ts'
+import { debugLog } from '../debug.ts'
 
 import { implicitText, itemBase, itemName } from '../../content/items.ts'
 import { selectedHero } from '../../persist/character.ts'
@@ -73,16 +74,48 @@ function format(value: number, unit: string): string {
   return `${Math.round(value * 100) / 100}${unit}`
 }
 
-export function Equipment() {
+export type GearFocus = { heroId: string; itemId: string }
+
+/** The owned piece with this instance id, worn or in the archive. Null when it is gone. */
+function findHeroItem(hero: SavedHero, itemId: string): ItemInstance | null {
+  for (const slot of EQUIPMENT_SLOT_IDS) {
+    const worn = hero.equipment[slot]
+    if (worn?.id === itemId) return worn
+  }
+  return hero.purse.archive.find((item) => item.id === itemId) ?? null
+}
+
+export function Equipment({ focus = null }: { focus?: GearFocus | null }) {
   const { save } = useSaveStatus()
   const hero = selectedHero(save)
   const [error, setError] = useState<string | null>(null)
   const [openSlot, setOpenSlot] = useState<EquipmentSlotId | null>(null)
+  const focusedId = hero !== null && focus !== null && focus.heroId === hero.id ? focus.itemId : null
+  const focusedItem = hero === null || focusedId === null ? null : findHeroItem(hero, focusedId)
+  const focusMissing = focus !== null && (hero === null || focus.heroId !== hero.id || focusedItem === null)
+
+  const focusHeroId = focus?.heroId ?? null
+  const selectedHeroId = hero?.id ?? null
+  const focusedPresent = focusedItem !== null
+  const focusedWorn = focusedId !== null && hero !== null && Object.values(hero.equipment).some((item) => item?.id === focusedId)
+
+  useEffect(() => {
+    if (focusedId === null || !focusedPresent) {
+      if (focusHeroId !== null) debugLog('[ui]', 'view in gear missed', { heroId: focusHeroId, itemId: focusedId, selectedHeroId, found: focusedPresent })
+      return
+    }
+    const row = document.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(focusedId)}"]`)
+    debugLog('[ui]', 'view in gear', { itemId: focusedId, heroId: selectedHeroId, found: row !== null, worn: focusedWorn })
+    row?.focus({ preventScroll: true })
+    row?.scrollIntoView({ block: 'center', inline: 'nearest' })
+  }, [focusHeroId, focusedId, focusedPresent, focusedWorn, selectedHeroId])
+
   if (hero === null) {
     return (
       <section aria-label="Equipment">
         <h2>Equipment</h2>
         <p>Select a hero to see their equipment.</p>
+        {focusMissing ? <p role="status">That purchase is no longer in this hero's gear.</p> : null}
       </section>
     )
   }
@@ -113,6 +146,7 @@ export function Equipment() {
         </p>
       ) : null}
       {locked ? <p>Equipment is locked while an expedition is running.</p> : null}
+      {focusMissing ? <p role="status">That purchase is no longer in this hero's gear.</p> : null}
       <div className="split">
         <div>
           <ul className="rows" aria-label="Worn gear">
@@ -125,6 +159,9 @@ export function Equipment() {
                 <Row
                   key={slot}
                   testId={`slot-${slot}`}
+                  itemId={item?.id}
+                  className={item !== null && item.id === focusedId ? 'is-just-purchased' : undefined}
+                  tabIndex={item !== null && item.id === focusedId ? -1 : undefined}
                   actions={
                     <>
                       <button
@@ -145,6 +182,7 @@ export function Equipment() {
                 >
                   <small className="slot-label">{SLOT_LABELS[slot]}</small>
                   {item === null ? <span className="row-note">{disabled ? 'disabled by the two-handed weapon' : 'empty'}</span> : <ItemFacts item={item} />}
+                  {item !== null && item.id === focusedId ? <Tag kind="info">Just purchased</Tag> : null}
                   {open ? (
                     <div className="chooser">
                       {choices.length === 0 ? (
@@ -227,9 +265,16 @@ export function Equipment() {
                 </h4>
                 <ul className="rows" aria-label={`Archive, ${SELL_GROUP_LABELS[group]}`}>
                   {members.map((item) => (
-                    <Row key={item.id}>
+                    <Row
+                      key={item.id}
+                      testId={`archive-${item.id}`}
+                      itemId={item.id}
+                      className={item.id === focusedId ? 'is-just-purchased' : undefined}
+                      tabIndex={item.id === focusedId ? -1 : undefined}
+                    >
                       <ItemFacts item={item} />
                       <Tag kind={group === 'current' ? 'plain' : 'info'}>{group === 'heirloom' ? 'Heirloom' : group === 'earlier' ? 'Earlier life' : 'Current life'}</Tag>
+                      {item.id === focusedId ? <Tag kind="info">Just purchased</Tag> : null}
                     </Row>
                   ))}
                 </ul>

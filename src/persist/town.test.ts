@@ -95,9 +95,13 @@ describe('selling and buying', () => {
 
   it('buys a base item at the hero level and 100% quality into the archive', () => {
     const save = heroSave(25)
-    const bought = ok(buyItem(save, 'hero-1', 'weapon-one-handed'))
+    const boughtResult = buyItem(save, 'hero-1', 'weapon-one-handed')
+    expect(boughtResult.ok).toBe(true)
+    if (!boughtResult.ok) throw new Error(boughtResult.reason)
+    expect(boughtResult.itemId).toBe('shop-1')
+    const bought = boughtResult.save
     expect(purseOf(bought).gold).toBe(15)
-    expect(purseOf(bought).archive[0]).toMatchObject({ id: 'shop-1', baseId: 'weapon-one-handed', itemLevel: 1, quality: 1, durability: 100 })
+    expect(purseOf(bought).archive[0]).toMatchObject({ id: boughtResult.itemId, baseId: 'weapon-one-handed', itemLevel: 1, quality: 1, durability: 100 })
     const again = ok(buyItem(bought, 'hero-1', 'offhand-shield'))
     expect(purseOf(again).archive.map((item) => item.id)).toEqual(['shop-1', 'shop-2'])
     expect(buyItem(save, 'hero-1', 'nothing')).toEqual({ ok: false, reason: 'Greyhaven does not sell that.' })

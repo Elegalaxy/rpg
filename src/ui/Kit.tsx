@@ -124,6 +124,7 @@ export function ShopRow({
   actions,
   testId,
   note,
+  status,
 }: {
   name: ReactNode
   owned?: number
@@ -135,6 +136,8 @@ export function ShopRow({
   actions?: ReactNode
   testId?: string
   note?: ReactNode
+  /** Confirmation or error for this row, shown under the line so it stays next to the item. */
+  status?: ReactNode
 }) {
   return (
     <li className="shop-row" data-testid={testId}>
@@ -166,6 +169,7 @@ export function ShopRow({
         {pills}
       </div>
       <div className="shop-actions">{actions}</div>
+      {status === undefined ? null : <div className="shop-status">{status}</div>}
     </li>
   )
 }

@@ -38,7 +38,8 @@ import { dockVisible } from './runDockState.ts'
 import { Help } from './Help.tsx'
 import { MASTERY_HELP } from './masteryHelp.ts'
 import { newRecipeIds, useSeenRecipes } from './town/enchanterSeen.ts'
-import { PLACES, Town, type PlaceId } from './town/Town.tsx'
+import { PLACES, Town, type BoughtGear, type PlaceId } from './town/Town.tsx'
+import type { GearFocus } from './town/Equipment.tsx'
 import { PlacePicker } from './town/PlacePicker.tsx'
 import { Notices } from './Notices.tsx'
 import { CombatPanel } from './combat/CombatPanel.tsx'
@@ -434,6 +435,7 @@ function App() {
   const latestKey = changelogKey(CHANGELOG_SECTIONS)
   const [seenKey, setSeenKey] = useState<string | null>(readSeen)
   const [heroPart, setHeroPart] = useState<HeroPart>('overview')
+  const [gearFocus, setGearFocus] = useState<GearFocus | null>(null)
   const [inspectedRule, setInspectedRule] = useState<{ heroId: string; stackId: string; rowIndex: number } | null>(null)
   const [inspectingFirstFight, setInspectingFirstFight] = useState(false)
   const [townPart, setTownPart] = useState<PlaceId>('contract-board')
@@ -461,7 +463,19 @@ function App() {
   function setTab(next: AppTab): void {
     setInspectingFirstFight(false)
     setInspectedRule(null)
+    setGearFocus(null)
     setActiveTab(next)
+  }
+
+  function viewBoughtInGear(bought: BoughtGear): void {
+    const hero = selectedHero(getSaveStatus().save)
+    const found = hero !== null && hero.id === bought.heroId && (hero.purse.archive.some((item) => item.id === bought.itemId) || Object.values(hero.equipment).some((item) => item?.id === bought.itemId))
+    debugLog('[ui]', 'view in gear navigation', { itemId: bought.itemId, heroId: bought.heroId, selectedHeroId: hero?.id ?? null, found })
+    setInspectingFirstFight(false)
+    setInspectedRule(null)
+    setGearFocus({ heroId: bought.heroId, itemId: bought.itemId })
+    setHeroPart('gear')
+    setActiveTab('heroes')
   }
 
   function inspectFirstFightRule(used: FirstFightRule): void {
@@ -601,6 +615,7 @@ function App() {
                     onPick={(part) => {
                       setInspectingFirstFight(false)
                       setInspectedRule(null)
+                      if (part !== 'gear') setGearFocus(null)
                       setHeroPart(part)
                     }}
                     badges={{
@@ -617,7 +632,7 @@ function App() {
                       <Rules inspectedRule={inspectedRule} />
                     </>
                   ) : null}
-                  {heroPart === 'gear' ? <Equipment /> : null}
+                  {heroPart === 'gear' ? <Equipment focus={gearFocus} /> : null}
                   {heroPart === 'legacy' ? <Legacy /> : null}
                   </div>
                 </>
@@ -637,7 +652,7 @@ function App() {
                     <SubTabs tabs={TOWN_PARTS} current={townPart} onPick={setTownPart} badges={townBadges} />
                   )}
                   <div key={townPart} className="screen-in">
-                    <Town place={townPart} />
+                    <Town place={townPart} onViewInGear={viewBoughtInGear} />
                   </div>
                 </>
               ) : null}

@@ -890,6 +890,12 @@ li.row + li.row {
   margin-top: 0;
 }
 
+li.row.is-just-purchased {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+  background: var(--panel-2);
+}
+
 .row-text {
   min-width: 0;
   flex: 1;

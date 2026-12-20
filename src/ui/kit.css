@@ -111,6 +111,14 @@ li.shop-row {
   gap: var(--s2);
 }
 
+.shop-status {
+  grid-column: 1 / -1;
+}
+
+.shop-status p {
+  margin: 0;
+}
+
 @media (max-width: 720px) {
   li.shop-row {
     grid-template-columns: 1fr;

@@ -96,8 +96,10 @@ function nextShopId(save: SaveData): string {
   return `shop-${highest + 1}`
 }
 
-/** Buy a new base item at the hero's level and 100% quality with that hero's gold. It goes to the hero's archive. */
-export function buyItem(save: SaveData, heroId: string, baseId: string): RosterResult {
+export type BuyItemResult = { ok: true; save: SaveData; itemId: string } | { ok: false; reason: string }
+
+/** Buy a new base item at the hero's level and 100% quality with that hero's gold. It goes to the hero's archive. Success includes the new instance id. */
+export function buyItem(save: SaveData, heroId: string, baseId: string): BuyItemResult {
   const shut = closed(save)
   if (shut !== null) return { ok: false, reason: shut }
   const hero = save.heroes.find((entry) => entry.id === heroId)
@@ -110,7 +112,7 @@ export function buyItem(save: SaveData, heroId: string, baseId: string): RosterR
   const purse = hero.purse
   if (purse.gold < price) return { ok: false, reason: `That costs ${price} gold. You have ${purse.gold}.` }
   const item = newItem(nextShopId(save), baseId, hero.progress.level)
-  return { ok: true, save: updatePurse(save, { gold: purse.gold - price, archive: [...purse.archive, item] }, heroId) }
+  return { ok: true, save: updatePurse(save, { gold: purse.gold - price, archive: [...purse.archive, item] }, heroId), itemId: item.id }
 }
 
 /**

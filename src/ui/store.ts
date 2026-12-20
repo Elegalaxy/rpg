@@ -869,10 +869,23 @@ export function sellItemFromUi(itemId: string): string | null {
   return refusal
 }
 
-export function buyItemFromUi(baseId: string): string | null {
+export type BuyItemFromUiResult = { ok: true; itemId: string; heroId: string } | { ok: false; reason: string }
+
+/** Buy a shop piece into the selected hero's archive. Success returns the new instance id, not the base id. */
+export function buyItemFromUi(baseId: string): BuyItemFromUiResult {
   const hero = selectedHero(saveStatus.save)
-  if (hero === null) return 'Select a hero first.'
-  return applyTown(buyItem(saveStatus.save, hero.id, baseId), 'bought item')
+  if (hero === null) {
+    debugLog('[ui]', 'buy item refused', { baseId, reason: 'Select a hero first.' })
+    return { ok: false, reason: 'Select a hero first.' }
+  }
+  const result = buyItem(saveStatus.save, hero.id, baseId)
+  if (!result.ok) {
+    debugLog('[ui]', 'buy item refused', { baseId, heroId: hero.id, reason: result.reason })
+    return { ok: false, reason: result.reason }
+  }
+  commitSave(result.save, 'bought item')
+  debugLog('[ui]', 'buy item', { baseId, heroId: hero.id, itemId: result.itemId, archive: selectedHero(saveStatus.save)?.purse.archive.length ?? 0 })
+  return { ok: true, itemId: result.itemId, heroId: hero.id }
 }
 
 export function brewSupplyFromUi(supplyId: string, quantity = 1): string | null {
