@@ -449,6 +449,7 @@ function copyStatuses(statuses: ActorStatuses): ActorStatuses {
     chill: statuses.chill,
     mark: statuses.mark,
     expose: statuses.expose,
+    wither: statuses.wither,
   }
 }
 

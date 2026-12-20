@@ -82,6 +82,18 @@ export function furyGenerationMultiplier(hero: CombatHero): number {
 
 /** Defiance multiplies healing received by 1.25 below 35% HP. Otherwise the hero's own value. */
 export function adjustedHealingReceived(hero: CombatHero): number {
+  const base = classHealingReceived(hero)
+  const wither = hero.statuses.wither
+  return wither === null ? base : base * (1 - wither.magnitude)
+}
+
+/** Supply heals take no class healing bonus; only Wither reduces them. */
+export function supplyHealingReceived(hero: CombatHero): number {
+  const wither = hero.statuses.wither
+  return wither === null ? 1 : 1 - wither.magnitude
+}
+
+function classHealingReceived(hero: CombatHero): number {
   if (hero.classId !== 'warrior') return hero.healingReceived
   if (!hasNode(hero, NODE_DEFIANCE) || !belowHpFraction(hero, DEFIANCE_HP_FRACTION)) {
     return hero.healingReceived

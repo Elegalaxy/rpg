@@ -15,7 +15,7 @@ export type DamageSchool = 'physical' | 'magical'
 
 export type CombatOutcome = 'ongoing' | 'victory' | 'defeat' | 'timeout'
 
-export type StatusKind = 'bleed' | 'poison' | 'burn' | 'chill' | 'stun' | 'mark' | 'expose'
+export type StatusKind = 'bleed' | 'poison' | 'burn' | 'chill' | 'stun' | 'mark' | 'expose' | 'wither'
 
 /** Source values frozen when a damage-over-time stack is applied. */
 export type StatusSnapshot = {
@@ -77,6 +77,14 @@ export type ExposeStatus = {
   resistanceMagnitude: number
 }
 
+/** Reduces all healing the target receives. Only the strongest applies. */
+export type WitherStatus = {
+  name: string
+  expiresMs: number
+  /** Fraction of healing removed. 0.4 leaves 60%. */
+  magnitude: number
+}
+
 export type ActorStatuses = {
   bleed: BleedStatus | null
   poison: PoisonStatus | null
@@ -84,6 +92,7 @@ export type ActorStatuses = {
   chill: ChillStatus | null
   mark: MarkStatus | null
   expose: ExposeStatus | null
+  wither: WitherStatus | null
 }
 
 export type StatusDefBase = {
@@ -133,6 +142,11 @@ export type ExposeStatusDef = StatusDefBase & {
   durationSeconds: number
 }
 
+export type WitherStatusDef = StatusDefBase & {
+  kind: 'wither'
+  durationSeconds: number
+}
+
 export type StatusDef =
   | BleedStatusDef
   | PoisonStatusDef
@@ -141,6 +155,7 @@ export type StatusDef =
   | StunStatusDef
   | MarkStatusDef
   | ExposeStatusDef
+  | WitherStatusDef
 
 export type CombatActor = {
   id: string
@@ -1337,6 +1352,8 @@ export type ApplyStatusEffect = {
   armorMagnitude?: number
   /** Fraction of Resistance removed by Expose. */
   resistanceMagnitude?: number
+  /** Fraction of healing removed by Wither. Greater than 0 and less than 1. */
+  healingMagnitude?: number
   /** Mark duration in seconds. Omitted Mark does not expire. Bosses use half. */
   durationSeconds?: number
 }

@@ -18,7 +18,7 @@ import { raceModule, readFerocityProgress, readRace, readStartingFocus } from '.
 import { grantClassResource, payClassResource } from './classes/resources.ts'
 import { resolvedAmmoCost } from './classes/ranger.ts'
 import { heroSkill } from './classes/starterNodes.ts'
-import { adjustedHealingReceived } from './classes/warriorAdjust.ts'
+import { adjustedHealingReceived, supplyHealingReceived } from './classes/warriorAdjust.ts'
 import {
   BASIC_ATTACK_COEFFICIENT,
   CRIT_CHANCE_BASE,
@@ -2016,7 +2016,7 @@ function resolveSupply(state: CombatState, skill: SkillDef, scheduled: number): 
         healingPower: 0,
         healingCoefficient: 0,
         outgoingModifier: 1,
-        healingReceived: 1,
+        healingReceived: supplyHealingReceived(hero),
         roll: 1,
       })
       const targetHpBefore = hero.hp

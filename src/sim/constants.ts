@@ -240,6 +240,7 @@ export const CHILL_DURATION_SECONDS = 6
 /** Additional action-speed loss at stack 1, then 2, then 3. */
 export const CHILL_SLOW_BY_STACK = [0.1, 0.07, 0.05] as const
 export const STUN_DELAY_SECONDS = 1.5
+export const WITHER_DURATION_SECONDS = 6
 export const EXPOSE_DURATION_SECONDS = 8
 
 /** Bosses use about 60% of normal stack caps: 5 → 3 and 3 → 2. */

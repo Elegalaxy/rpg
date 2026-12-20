@@ -2545,7 +2545,7 @@ Alternatives considered:
 - **Status.** `StatusKind` gains `'wither'`. `StatusDef`: `{ kind: 'wither', durationSeconds: 6 }`. `ActorStatuses.wither: { name, expiresMs, magnitude } | null`.
 - **Applying it.** `ApplyStatusEffect` gains `healingMagnitude?: number` (0 < x < 1). Only the strongest Wither counts; a new one refreshes the duration, as Expose does.
 - **Rolls and contact.** It always rolls against physical status resistance, so Staunch and VIT counter it. It is not a contact status, so it applies through barriers.
-- **Effect.** In `adjustedHealingReceived(hero)`, after the Warrior adjustment: `hero.statuses.wither === null ? base : base * (1 - magnitude)`. No multiply-by-1 path, so existing runs stay byte-identical.
+- **Effect.** In `adjustedHealingReceived(hero)`, after the Warrior adjustment: `hero.statuses.wither === null ? base : base * (1 - magnitude)`. No multiply-by-1 path, so existing runs stay byte-identical. Correction recorded at P2: supply heals do not go through this function (they took a fixed healing received of 1), so the supply path applies Wither separately (`supplyHealingReceived`), still without the Warrior adjustment.
 - **Plumbing.**
   - Expire, has, count, name and clear in `sim/statuses.ts`.
   - Append `'wither'` to the end of `CLEANSE_PRIORITY` and to the kinds list.
@@ -3010,7 +3010,7 @@ Boss status rules:
 #### Wither (Step 16.1)
 
 - One Wither status; only the strongest applies, and a new application refreshes the duration (6 seconds).
-- It reduces all healing the target receives (supply and field heals) by its magnitude.
+- It reduces the healing the target receives from supplies, skill heals and field heals by its magnitude. Lifesteal, racial heals and travel regeneration are not healing received and are not reduced.
 - It always rolls against physical status resistance (Staunch and VIT counter it). It is not a contact status, so it applies through barriers.
 - The Antidote removes it.
 

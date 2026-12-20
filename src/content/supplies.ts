@@ -32,7 +32,7 @@ export const SUPPLIES: readonly SupplyDef[] = [
     id: 'antidote',
     name: 'Antidote',
     price: 10,
-    effect: 'Removes all Poison and Bleed from the hero.',
+    effect: 'Removes all Poison, Bleed and Wither from the hero.',
     ruleUsed: true,
     brew: { materialId: 'shard', quantity: 2, gold: 3 },
   },
@@ -113,7 +113,7 @@ export const WARMING_TONIC_BURN_ROW: PriorityRow = {
   conditions: [{ kind: 'status', who: 'hero', statusId: 'burn', measure: 'stacks', operator: 'atLeast', value: 3 }],
 }
 
-/** The Antidote's second default rule: drink it at 3 Bleed stacks (it removes Poison and Bleed alike; decided 2026-11-24, Step 14.5). Not in `DEFAULT_SUPPLY_ROWS`: `startingRules` adds it right after the Poison row when the 12-rule limit leaves room (a Mage keeps all five class rows and gets no room). */
+/** The Antidote's second default rule: drink it at 3 Bleed stacks (it removes Poison, Bleed and Wither alike; decided 2026-11-24, Step 14.5). Not in `DEFAULT_SUPPLY_ROWS`: `startingRules` adds it right after the Poison row when the 12-rule limit leaves room (a Mage keeps all five class rows and gets no room). */
 export const ANTIDOTE_BLEED_ROW: PriorityRow = {
   skillId: 'antidote',
   conditions: [{ kind: 'status', who: 'hero', statusId: 'bleed', measure: 'stacks', operator: 'atLeast', value: 3 }],

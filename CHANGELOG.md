@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: A new status, Wither, lowers the healing your hero receives; Staunch helps resist it and the Antidote now removes it. [16.1]
 - Tech: The design of the third region, the Gloamdeep, is recorded before any code. [16.1]
 - Tech: Harness matrices can run in parallel with `--jobs <n>`, about 2.7 times faster with 4 jobs and with the same output. [15.9]
 - Improved: The Pale Reach has its own map painting, with the Pass, the frozen Mere, the Barrow and the Rime Throne. [15.3]

@@ -39,7 +39,7 @@ export const MAX_RULE_STACKS = 3
 export const STACK_HOLD_MS = 2000
 export const MAX_STACK_NAME_LENGTH = 20
 
-export const STATUS_IDS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose'] as const
+export const STATUS_IDS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose', 'wither'] as const
 const COMPARE_OPERATORS = ['atMost', 'atLeast', 'equal', 'notEqual'] as const
 const PRESENCE_OPERATORS = ['present', 'absent'] as const
 const REJECTED_PRIORITIES = ['Most dangerous', 'most dangerous', 'mostDangerous', 'most-dangerous']
@@ -662,6 +662,11 @@ function readStatus(actor: CombatActor, statusId: string, timeMs: number): Statu
     const expose = actor.statuses.expose
     if (expose === null) return { present: false, stacks: 0, remaining: null, unit: 'ms' }
     return { present: true, stacks: 1, remaining: expose.expiresMs - timeMs, unit: 'ms' }
+  }
+  if (statusId === 'wither') {
+    const wither = actor.statuses.wither
+    if (wither === null) return { present: false, stacks: 0, remaining: null, unit: 'ms' }
+    return { present: true, stacks: 1, remaining: wither.expiresMs - timeMs, unit: 'ms' }
   }
   return null
 }

@@ -22,6 +22,7 @@ import type {
   CombatState,
   DamageSchool,
   ExposeStatusDef,
+  WitherStatusDef,
   MarkStatusDef,
   PoisonStatusDef,
   SkillDef,
@@ -35,7 +36,7 @@ import type {
 } from './types.ts'
 
 /** Highest-priority negative status is first. Stun is a push, not a lingering status. */
-export const CLEANSE_PRIORITY = ['bleed', 'poison', 'burn', 'chill', 'expose', 'mark'] as const
+export const CLEANSE_PRIORITY = ['bleed', 'poison', 'burn', 'chill', 'expose', 'mark', 'wither'] as const
 
 export type CleansableStatus = (typeof CLEANSE_PRIORITY)[number]
 
@@ -134,6 +135,7 @@ export function emptyStatuses(): ActorStatuses {
     chill: null,
     mark: null,
     expose: null,
+    wither: null,
   }
 }
 
@@ -153,7 +155,7 @@ function assertSlowByStack(value: unknown, id: string, maxStacks: number): reado
 }
 
 function assertKind(value: unknown, id: string): StatusKind {
-  const kinds: readonly StatusKind[] = ['bleed', 'poison', 'burn', 'chill', 'stun', 'mark', 'expose']
+  const kinds: readonly StatusKind[] = ['bleed', 'poison', 'burn', 'chill', 'stun', 'mark', 'expose', 'wither']
   for (const kind of kinds) {
     if (value === kind) return kind
   }
@@ -197,7 +199,7 @@ export function assertStatusDef(value: unknown): asserts value is StatusDef {
     return
   }
   if (kind === 'mark') return
-  if (kind === 'expose') {
+  if (kind === 'expose' || kind === 'wither') {
     assertPositive(value.durationSeconds, `status '${id}' duration`)
   }
 }
@@ -377,7 +379,7 @@ function damageSchool(def: StatusDef): DamageSchool | null {
 
 function resistanceSchool(def: StatusDef, skill: SkillDef): DamageSchool | 'none' {
   if (def.kind === 'mark') return 'none'
-  if (def.kind === 'bleed' || def.kind === 'poison') return 'physical'
+  if (def.kind === 'bleed' || def.kind === 'poison' || def.kind === 'wither') return 'physical'
   if (def.kind === 'burn' || def.kind === 'chill') return 'magical'
   const tagged = taggedSchool(skill)
   if (tagged === null) {
@@ -694,6 +696,35 @@ function applyExpose(input: ApplyInput, def: ExposeStatusDef, school: DamageScho
   })
 }
 
+function applyWither(input: ApplyInput, def: WitherStatusDef, chance: number, potency: number, resistance: number, roll: number): void {
+  const magnitude = input.effect.healingMagnitude ?? 0
+  if (magnitude <= 0 || magnitude >= 1) {
+    throw new Error(`skill '${input.skill.id}' Wither requires a healing magnitude greater than 0 and less than 1`)
+  }
+  const expiresMs = input.timeMs + scaledDurationMs(def.durationSeconds, input.target.boss, `${def.id} duration`)
+  const current = input.target.statuses.wither
+  if (current === null) {
+    input.target.statuses.wither = { name: def.name, expiresMs, magnitude }
+  } else {
+    current.expiresMs = expiresMs
+    if (magnitude > current.magnitude) current.magnitude = magnitude
+  }
+  attemptEvent(input, def, {
+    school: 'physical',
+    baseChance: input.effect.baseChance,
+    potency,
+    resistance,
+    chance,
+    roll,
+    result: 'applied',
+    stacks: 1,
+    intensity: 0,
+    expiresMs,
+    delayMs: null,
+    nextReadyMs: null,
+  })
+}
+
 function applicationPotency(input: ApplyInput, def: StatusDef): number {
   const bonus = def.kind === 'poison' ? (poisonApplicationAdjust(input.source)?.potencyBonus ?? 0) : 0
   return statusPotency(input.source, (input.effect.potency ?? 0) + bonus)
@@ -795,6 +826,10 @@ export function tryApplyStatus(input: ApplyInput & { defs: { statuses: { [id: st
   }
   if (def.kind === 'stun') {
     applyStun(input, def, school, chance, potency, resistance, roll)
+    return
+  }
+  if (def.kind === 'wither') {
+    applyWither(input, def, chance, potency, resistance, roll)
     return
   }
   applyExpose(input, def, school, chance, potency, resistance, roll)
@@ -1005,6 +1040,10 @@ export function expireStatuses(state: CombatState, stepStart: number, stepEnd: n
     if (expose !== null && expireOne(state, actor, 'expose', expose.name, 1, expose.expiresMs, stepStart, stepEnd)) {
       actor.statuses.expose = null
     }
+    const wither = actor.statuses.wither
+    if (wither !== null && expireOne(state, actor, 'wither', wither.name, 1, wither.expiresMs, stepStart, stepEnd)) {
+      actor.statuses.wither = null
+    }
     const mark = actor.statuses.mark
     if (
       mark !== null &&
@@ -1022,6 +1061,7 @@ function presentKind(actor: CombatActor, kind: CleansableStatus): boolean {
   if (kind === 'burn') return actor.statuses.burn !== null
   if (kind === 'chill') return actor.statuses.chill !== null
   if (kind === 'expose') return actor.statuses.expose !== null
+  if (kind === 'wither') return actor.statuses.wither !== null
   return actor.statuses.mark !== null
 }
 
@@ -1031,6 +1071,7 @@ function stackCount(actor: CombatActor, kind: CleansableStatus): number {
   if (kind === 'burn') return actor.statuses.burn?.intensity ?? 0
   if (kind === 'chill') return actor.statuses.chill?.stacks ?? 0
   if (kind === 'expose') return actor.statuses.expose === null ? 0 : 1
+  if (kind === 'wither') return actor.statuses.wither === null ? 0 : 1
   return actor.statuses.mark === null ? 0 : 1
 }
 
@@ -1040,6 +1081,7 @@ function statusName(actor: CombatActor, kind: CleansableStatus): string {
   if (kind === 'burn') return actor.statuses.burn?.name ?? 'Burn'
   if (kind === 'chill') return actor.statuses.chill?.name ?? 'Chill'
   if (kind === 'expose') return actor.statuses.expose?.name ?? 'Expose'
+  if (kind === 'wither') return actor.statuses.wither?.name ?? 'Wither'
   return actor.statuses.mark?.name ?? 'Mark'
 }
 
@@ -1049,6 +1091,7 @@ function clearKind(actor: CombatActor, kind: CleansableStatus): void {
   else if (kind === 'burn') actor.statuses.burn = null
   else if (kind === 'chill') actor.statuses.chill = null
   else if (kind === 'expose') actor.statuses.expose = null
+  else if (kind === 'wither') actor.statuses.wither = null
   else actor.statuses.mark = null
 }
 

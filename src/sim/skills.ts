@@ -339,6 +339,15 @@ function assertEffect(value: unknown, skillId: string): SkillEffect {
       }
       effect.resistanceMagnitude = value.resistanceMagnitude
     }
+    if (value.healingMagnitude !== undefined) {
+      assertFiniteNumber(value.healingMagnitude, `skill '${skillId}' Wither healing magnitude`)
+      if (value.healingMagnitude <= 0 || value.healingMagnitude >= 1) {
+        throw new Error(
+          `skill '${skillId}' Wither healing magnitude must be greater than 0 and less than 1, received ${describeValue(value.healingMagnitude)}`,
+        )
+      }
+      effect.healingMagnitude = value.healingMagnitude
+    }
     if (value.durationSeconds !== undefined) {
       assertPositive(value.durationSeconds, `skill '${skillId}' status duration`)
       effect.durationSeconds = value.durationSeconds

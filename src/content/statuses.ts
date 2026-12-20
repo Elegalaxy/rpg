@@ -12,6 +12,7 @@ import {
   POISON_MAX_STACKS,
   POISON_TICK_SECONDS,
   STUN_DELAY_SECONDS,
+  WITHER_DURATION_SECONDS,
 } from '../sim/constants.ts'
 import type { StatusDef } from '../sim/types.ts'
 
@@ -70,6 +71,13 @@ const expose = {
   durationSeconds: EXPOSE_DURATION_SECONDS,
 } satisfies StatusDef
 
+const wither = {
+  id: 'wither',
+  name: 'Wither',
+  kind: 'wither',
+  durationSeconds: WITHER_DURATION_SECONDS,
+} satisfies StatusDef
+
 export const statuses: { [id: string]: StatusDef } = {
   [bleed.id]: bleed,
   [poison.id]: poison,
@@ -78,4 +86,5 @@ export const statuses: { [id: string]: StatusDef } = {
   [stun.id]: stun,
   [mark.id]: mark,
   [expose.id]: expose,
+  [wither.id]: wither,
 }

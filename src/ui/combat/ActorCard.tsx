@@ -12,6 +12,7 @@ import type {
   CombatActor,
   CombatState,
   ExposeStatus,
+  WitherStatus,
   DamageEvent,
   LogEvent,
   MarkStatus,
@@ -32,9 +33,9 @@ let nextFloater = 1
 
 type Floater = { id: number; text: string; crit: boolean }
 
-const STATUS_KEYS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose'] as const
+const STATUS_KEYS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose', 'wither'] as const
 
-type ActiveStatus = BleedStatus | PoisonStatus | BurnStatus | ChillStatus | MarkStatus | ExposeStatus
+type ActiveStatus = BleedStatus | PoisonStatus | BurnStatus | ChillStatus | MarkStatus | ExposeStatus | WitherStatus
 
 type StatusBadge = {
   key: (typeof STATUS_KEYS)[number]

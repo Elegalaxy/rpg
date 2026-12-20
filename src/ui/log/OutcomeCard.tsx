@@ -5,7 +5,7 @@ import type { ActorStatuses, CombatState, EncounterEndEvent, LogEvent } from '..
 
 import './log.css'
 
-const STATUS_KEYS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose'] as const
+const STATUS_KEYS = ['bleed', 'poison', 'burn', 'chill', 'mark', 'expose', 'wither'] as const
 
 function lastEncounterEnd(log: readonly LogEvent[]): EncounterEndEvent | null {
   for (let index = log.length - 1; index >= 0; index -= 1) {

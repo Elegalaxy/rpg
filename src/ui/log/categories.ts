@@ -39,7 +39,7 @@ export const LOG_CATEGORY_HINTS: Record<LogCategory, string> = {
   healing: 'Every heal and regeneration.',
   items: 'Draughts, Antidotes, Smoke Bombs, and other supplies used.',
   rolls: 'Each hit roll: the chance, the roll, and whether it landed.',
-  statuses: 'Poison, Burn, Stun, barriers, buffs, traps, telegraph delays, and other effects.',
+  statuses: 'Poison, Burn, Stun, Wither, barriers, buffs, traps, telegraph delays, and other effects.',
   automation: 'Which rule fired on each action, and why rules above it were skipped.',
   stacks: 'The moments the hero switched to another rule stack, automatically or by hand, and why.',
   resources: 'Fury, Readiness, Mana, Advantage, and other class resources.',
