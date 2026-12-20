@@ -9,6 +9,7 @@ import type { AutomationCondition, CombatSetup, GameDefs, PriorityRow } from '..
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CLASSIC_ELITE_IDS, ELITE_CELLS, eliteSetup, type EliteCell, type EliteId } from './elites.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * The fifth skill slot measurement (Step 13.34 part 2): the same hero, rules and elite fight with the class's four
@@ -218,13 +219,14 @@ export function runSlotsMatrix(seed: number, runs: number, filter: SlotsFilter =
           if (filter.tiers !== undefined && !filter.tiers.includes(tier)) continue
           const cell = ELITE_CELLS.find((entry) => entry.elite === elite && entry.tier === tier)!
           for (const variant of filter.variants ?? SLOT_VARIANTS) {
-            const setup = slotSetup(classId, cell, skillId, variant, { rows: filter.rows, placement: filter.placement })
-            if (setup === null) {
-              rows.push({ classId, elite, tier, skillId, variant, winRate: null, hpLost: null, medianWinMs: null, note: ROW_CAP_NOTE })
-              continue
-            }
-            const result = measureSlot(setup, defs, seed, runs)
-            rows.push({ classId, elite, tier, skillId, variant, winRate: result.winRate, hpLost: result.hpLost, medianWinMs: result.medianWinMs, note: null })
+            rows.push(matrixCell(() => {
+              const setup = slotSetup(classId, cell, skillId, variant, { rows: filter.rows, placement: filter.placement })
+              if (setup === null) {
+                return { classId, elite, tier, skillId, variant, winRate: null, hpLost: null, medianWinMs: null, note: ROW_CAP_NOTE }
+              }
+              const result = measureSlot(setup, defs, seed, runs)
+              return { classId, elite, tier, skillId, variant, winRate: result.winRate, hpLost: result.hpLost, medianWinMs: result.medianWinMs, note: null }
+            }))
           }
         }
       }

@@ -8,6 +8,7 @@ import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CINDER_PREPARED_MODIFIERS } from './cinder.ts'
 import { blindSetup } from './telegraph.ts'
 import { wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Realistic heroes at the Bloodthorn Barrens (Step 14.5 part 3). Same construction as the Cinder Scar tiers (reference
@@ -177,26 +178,28 @@ export function runBarrensMatrix(seed: number, runs: number, filter: BarrensFilt
         for (const mode of BARRENS_MODES) {
           if (mode === 'blind' && !fight.blind) continue
           if (filter.modes !== undefined && !filter.modes.includes(mode)) continue
-          const setup = barrensSetup(classId, tier, fight, mode)
-          let wins = 0
-          let lost = 0
-          const times: number[] = []
-          for (let index = 0; index < runs; index += 1) {
-            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-            if (state.outcome === 'victory') wins += 1
-            times.push(state.timeMs)
-            lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-          }
-          times.sort((a, b) => a - b)
-          rows.push({
-            classId,
-            tier: tier.id,
-            fight: fight.id,
-            mode,
-            winRate: wins / runs,
-            hpLost: lost / runs,
-            medianMs: times[Math.floor(times.length / 2)] ?? 0,
-          })
+          rows.push(matrixCell(() => {
+            const setup = barrensSetup(classId, tier, fight, mode)
+            let wins = 0
+            let lost = 0
+            const times: number[] = []
+            for (let index = 0; index < runs; index += 1) {
+              const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+              if (state.outcome === 'victory') wins += 1
+              times.push(state.timeMs)
+              lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
+            }
+            times.sort((a, b) => a - b)
+            return {
+              classId,
+              tier: tier.id,
+              fight: fight.id,
+              mode,
+              winRate: wins / runs,
+              hpLost: lost / runs,
+              medianMs: times[Math.floor(times.length / 2)] ?? 0,
+            }
+          }))
         }
       }
     }

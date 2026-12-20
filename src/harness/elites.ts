@@ -11,6 +11,7 @@ import { CINDER_FIGHTS, CINDER_TIERS, cinderTierSetup } from './cinder.ts'
 import { HOLLOWS_FIGHTS, HOLLOWS_TIERS } from './hollows.ts'
 import { blindSetup } from './telegraph.ts'
 import { WARDEN_TIERS, craftedVariant, wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Elite measurements for the class balance pass (Step 13.5 part 1): the Warden, the Tidebound Colossus and the
@@ -117,7 +118,7 @@ export function runElitesMatrix(seed: number, runs: number, filter: EliteFilter 
       if (filter.tiers !== undefined && !filter.tiers.includes(cell.tier)) continue
       for (const mode of ELITE_MODES) {
         if (filter.modes !== undefined && !filter.modes.includes(mode)) continue
-        rows.push({ classId, elite: cell.elite, tier: cell.tier, mode, targeting: null, ...measure(eliteSetup(classId, cell, mode), seed, runs) })
+        rows.push(matrixCell(() => ({ classId, elite: cell.elite, tier: cell.tier, mode, targeting: null, ...measure(eliteSetup(classId, cell, mode), seed, runs) })))
       }
     }
   }
@@ -128,7 +129,7 @@ export function runElitesMatrix(seed: number, runs: number, filter: EliteFilter 
       const base = eliteSetup(classId, cell)
       const rows0 = (base.hero.priorityRows ?? []).map(({ targetPriority: _unused, ...row }) => row)
       const setup: CombatSetup = { ...base, hero: { ...base.hero, targetPriority: 'current', priorityRows: rows0 } }
-      rows.push({ classId, elite: 'warden', tier: cell.tier, mode: 'rules', targeting: 'untargeted', ...measure(setup, seed, runs) })
+      rows.push(matrixCell(() => ({ classId, elite: 'warden', tier: cell.tier, mode: 'rules', targeting: 'untargeted', ...measure(setup, seed, runs) })))
     }
   }
   return rows

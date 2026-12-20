@@ -8,6 +8,7 @@ import { BARRENS_PREPARED_MODIFIERS, BARRENS_TIERS } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { blindSetup } from './telegraph.ts'
 import { wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Realistic heroes at the Sundered Sovereign (Step 14.7). Same construction as the Barrens tiers at the capstone's levels.
@@ -88,29 +89,31 @@ export function runCapstoneMatrix(seed: number, runs: number, filter: CapstoneFi
       for (const mode of CAPSTONE_MODES) {
         if (mode === 'blind' && tier.id !== 'prepared') continue
         if (filter.modes !== undefined && !filter.modes.includes(mode)) continue
-        const setup = capstoneSetup(classId, tier, mode)
-        let wins = 0
-        let lost = 0
-        let left = 0
-        const times: number[] = []
-        for (let index = 0; index < runs; index += 1) {
-          const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-          if (state.outcome === 'victory') wins += 1
-          times.push(state.timeMs)
-          lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-          const boss = state.enemies[0]!
-          left += Math.max(0, boss.hp) / boss.maxHp
-        }
-        times.sort((a, b) => a - b)
-        rows.push({
-          classId,
-          tier: tier.id,
-          mode,
-          winRate: wins / runs,
-          hpLost: lost / runs,
-          medianMs: times[Math.floor(times.length / 2)] ?? 0,
-          bossLeft: left / runs,
-        })
+        rows.push(matrixCell(() => {
+          const setup = capstoneSetup(classId, tier, mode)
+          let wins = 0
+          let lost = 0
+          let left = 0
+          const times: number[] = []
+          for (let index = 0; index < runs; index += 1) {
+            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+            if (state.outcome === 'victory') wins += 1
+            times.push(state.timeMs)
+            lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
+            const boss = state.enemies[0]!
+            left += Math.max(0, boss.hp) / boss.maxHp
+          }
+          times.sort((a, b) => a - b)
+          return {
+            classId,
+            tier: tier.id,
+            mode,
+            winRate: wins / runs,
+            hpLost: lost / runs,
+            medianMs: times[Math.floor(times.length / 2)] ?? 0,
+            bossLeft: left / runs,
+          }
+        }))
       }
     }
   }

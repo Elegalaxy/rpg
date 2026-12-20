@@ -14,6 +14,7 @@ import { CINDER_FIGHTS, CINDER_TIERS, cinderSetup } from './cinder.ts'
 import { HOLLOWS_FIGHTS, HOLLOWS_TIERS, hollowsSetup } from './hollows.ts'
 import { REACH_FIGHTS, REACH_TIERS, reachSetup, tierFor, type ReachFight } from './reach.ts'
 import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Elite uniques (Step 14.6). A hero wears the named uniques on top of a zone's prepared tier: each unique's fixed modifier replaces
@@ -290,17 +291,17 @@ export function runUniquesMatrix(seed: number, runs: number, classes: readonly H
   for (const classId of classes) {
     for (const zone of zones) {
       const id = UNIQUE_BASELINE_IDS[zone]
-      rows.push({ classId, id, zone, baseline: id, recordOnly: false, ...measure(uniqueSetup(classId, zone, [], id), seed, runs) })
+      rows.push(matrixCell(() => ({ classId, id, zone, baseline: id, recordOnly: false, ...measure(uniqueSetup(classId, zone, [], id), seed, runs) })))
     }
     for (const entry of chosen) {
-      rows.push({
+      rows.push(matrixCell(() => ({
         classId,
         id: entry.id,
         zone: entry.zone,
         baseline: entry.baseline,
         recordOnly: entry.recordOnly,
         ...measure(uniqueSetup(classId, entry.zone, entry.uniques, entry.id, entry.signatureFactor ?? factor, entry.part), seed, runs),
-      })
+      })))
     }
   }
   return rows

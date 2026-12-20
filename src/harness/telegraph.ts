@@ -6,6 +6,7 @@ import type { CombatSetup } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { builtSetup } from './builds.ts'
+import { matrixCell } from './shard.ts'
 
 /** The fights that probe the telegraphed heavy attacks. Slugs name reference scenarios. */
 export const TELEGRAPH_FIGHTS = ['wolf', 'road-mixed', 'thornbeast', 'sentry', 'arbalist', 'grove-mixed', 'bastion-mixed'] as const
@@ -39,28 +40,30 @@ export function runTelegraphMatrix(seed: number, runs: number): TelegraphRow[] {
   for (const classId of HERO_CLASSES) {
     for (const fight of TELEGRAPH_FIGHTS) {
       for (const mode of TELEGRAPH_MODES) {
-        const built = builtSetup(`ref-${classId}-${fight}`, classId, 0)
-        const setup = mode === 'blind' ? blindSetup(built) : built
-        let wins = 0
-        let lost = 0
-        const times: number[] = []
-        for (let index = 0; index < runs; index += 1) {
-          const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-          if (state.outcome === 'victory') {
-            wins += 1
-            times.push(state.timeMs)
+        rows.push(matrixCell(() => {
+          const built = builtSetup(`ref-${classId}-${fight}`, classId, 0)
+          const setup = mode === 'blind' ? blindSetup(built) : built
+          let wins = 0
+          let lost = 0
+          const times: number[] = []
+          for (let index = 0; index < runs; index += 1) {
+            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+            if (state.outcome === 'victory') {
+              wins += 1
+              times.push(state.timeMs)
+            }
+            lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
           }
-          lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-        }
-        times.sort((a, b) => a - b)
-        rows.push({
-          classId,
-          fight,
-          mode,
-          winRate: wins / runs,
-          hpLost: lost / runs,
-          medianMs: times.length === 0 ? null : (times[Math.floor(times.length / 2)] ?? null),
-        })
+          times.sort((a, b) => a - b)
+          return {
+            classId,
+            fight,
+            mode,
+            winRate: wins / runs,
+            hpLost: lost / runs,
+            medianMs: times.length === 0 ? null : (times[Math.floor(times.length / 2)] ?? null),
+          }
+        }))
       }
     }
   }

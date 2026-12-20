@@ -9,6 +9,7 @@ import type { CombatSetup } from '../sim/types.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CINDER_FIGHTS, CINDER_TIERS, cinderSetup, notonicVariant } from './cinder.ts'
 import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Late modifiers (Step 14.3). One modifier is swapped into the Prepared tier of the Cinder Scar (Tyrant fight, rules) or of the
@@ -97,18 +98,18 @@ export function runLateMatrix(seed: number, runs: number, classes: readonly Hero
   for (const classId of classes) {
     for (const zone of ['tyrant', 'warden'] as const) {
       const baseline = LATE_BASELINES[zone]
-      rows.push({ classId, id: baseline.id, zone, baseline: baseline.id, recordOnly: false, ...measure(lateSetup(classId, zone, baseline), seed, runs) })
+      rows.push(matrixCell(() => ({ classId, id: baseline.id, zone, baseline: baseline.id, recordOnly: false, ...measure(lateSetup(classId, zone, baseline), seed, runs) })))
     }
     for (const variant of LATE_VARIANTS) {
       if (only !== undefined && !only.includes(variant.id)) continue
-      rows.push({
+      rows.push(matrixCell(() => ({
         classId,
         id: variant.id,
         zone: variant.zone,
         baseline: variant.baseline,
         recordOnly: variant.recordOnly === true,
         ...measure(lateSetup(classId, variant.zone, variant.tier, variant.trinkets === true), seed, runs),
-      })
+      })))
     }
   }
   return rows

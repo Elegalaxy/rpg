@@ -14,6 +14,7 @@ import type { CombatSetup } from '../sim/types.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAUSEWAY_FIGHTS } from './causeway.ts'
 import { PREPARED_MODIFIERS, wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Free first-clear upgrades (Step 13.24 part 3b). A hero of level 10, 13, 16 or 17 with plain gear (one modifier
@@ -136,12 +137,14 @@ export function runFreeMatrix(seed: number, runs: number, levels: readonly numbe
     for (const classId of HERO_CLASSES) {
       for (const row of FREE_ROWS) {
         for (const fight of freeFights(level, hard)) {
-          const setup = freeSetup(classId, level, row, fight.enemies)
-          let wins = 0
-          for (let index = 0; index < runs; index += 1) {
-            if (runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS).outcome === 'victory') wins += 1
-          }
-          rows.push({ classId, level, row: row.id, fight: fight.id, winRate: wins / runs })
+          rows.push(matrixCell(() => {
+            const setup = freeSetup(classId, level, row, fight.enemies)
+            let wins = 0
+            for (let index = 0; index < runs; index += 1) {
+              if (runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS).outcome === 'victory') wins += 1
+            }
+            return { classId, level, row: row.id, fight: fight.id, winRate: wins / runs }
+          }))
         }
       }
     }

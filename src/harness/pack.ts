@@ -7,6 +7,7 @@ import type { CombatSetup } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CLASSIC_ELITE_IDS, ELITE_CELLS, eliteSetup, type EliteCell, type EliteId } from './elites.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * The crafted backpack measurement (Step 13.22 part 2): the same hero, rules and elite fight with 4, 5 and 6 supply
@@ -82,15 +83,17 @@ export function runPackMatrix(seed: number, runs: number, filter: PackFilter = {
         if (filter.tiers !== undefined && !filter.tiers.includes(tier)) continue
         const cell = ELITE_CELLS.find((entry) => entry.elite === elite && entry.tier === tier)!
         for (const slots of PACK_SLOT_COUNTS) {
-          const setup = packSetup(classId, cell, slots)
-          let wins = 0
-          let lost = 0
-          for (let index = 0; index < runs; index += 1) {
-            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-            if (state.outcome === 'victory') wins += 1
-            lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-          }
-          rows.push({ classId, elite, tier, slots, winRate: wins / runs, hpLost: lost / runs })
+          rows.push(matrixCell(() => {
+            const setup = packSetup(classId, cell, slots)
+            let wins = 0
+            let lost = 0
+            for (let index = 0; index < runs; index += 1) {
+              const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+              if (state.outcome === 'victory') wins += 1
+              lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
+            }
+            return { classId, elite, tier, slots, winRate: wins / runs, hpLost: lost / runs }
+          }))
         }
       }
     }

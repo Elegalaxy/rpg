@@ -10,6 +10,7 @@ import { deriveSeed } from '../sim/rng.ts'
 import type { CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
+import { matrixCell } from './shard.ts'
 
 const DUMMY_ID = 'dummy-standard-20'
 const HERO_LEVEL = 10
@@ -148,26 +149,34 @@ export function runComboMatrix(baseSeed: number, runs: number): ComboMatrixRepor
   const defs = comboDefs()
   let errors = 0
   for (const pair of pairs) {
-    for (let runIndex = 0; runIndex < runs; runIndex += 1) {
-      const seed = comboSeed(baseSeed, pair.pairIndex, runs, runIndex)
-      for (const allocated of [false, true]) {
-        const label = allocated ? 'allocated' : 'core'
-        try {
-          const state = runComboFight(pair, seed, defs, allocated)
-          if (!state.log.some((event) => event.type === 'race')) {
-            errors += 1
-            console.error(
-              `[sim] matrix combos missing race event ${label} ${pair.race} ${pair.classId} run ${runIndex} seed ${seed}`,
+    // One line per failed fight, printed in pair order (also when the pairs run in workers).
+    const failures = matrixCell(() => {
+      const lines: string[] = []
+      for (let runIndex = 0; runIndex < runs; runIndex += 1) {
+        const seed = comboSeed(baseSeed, pair.pairIndex, runs, runIndex)
+        for (const allocated of [false, true]) {
+          const label = allocated ? 'allocated' : 'core'
+          try {
+            const state = runComboFight(pair, seed, defs, allocated)
+            if (!state.log.some((event) => event.type === 'race')) {
+              lines.push(
+                `[sim] matrix combos missing race event ${label} ${pair.race} ${pair.classId} run ${runIndex} seed ${seed}`,
+              )
+            }
+          } catch (error) {
+            const message = error instanceof Error ? error.message : String(error)
+            lines.push(
+              `[sim] matrix combos error ${label} ${pair.race} ${pair.classId} run ${runIndex} seed ${seed}: ${message}`,
             )
           }
-        } catch (error) {
-          errors += 1
-          const message = error instanceof Error ? error.message : String(error)
-          console.error(
-            `[sim] matrix combos error ${label} ${pair.race} ${pair.classId} run ${runIndex} seed ${seed}: ${message}`,
-          )
         }
       }
+      return lines
+    })
+    // A worker gets nothing back for the pairs another worker took.
+    for (const line of failures ?? []) {
+      errors += 1
+      console.error(line)
     }
   }
   return { pairs: pairs.length, runs, errors }

@@ -16,6 +16,7 @@ import type { CombatSetup } from '../sim/types.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAUSEWAY_FIGHTS, CAUSEWAY_TIERS, type CausewayFight } from './causeway.ts'
 import { PREPARED_MODIFIERS, wardenSetup, type WardenTier } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * The gold sinks at the Drowned Causeway (Step 13.16): sockets, ranks and tempers measured on a level-17
@@ -200,18 +201,20 @@ export function runModdedMatrix(seed: number, runs: number): ModdedReport {
       const crafted = craftedEquipment(classId, row)
       costs.push({ classId, row: row.id, gold: crafted.gold, materials: formatMaterials(crafted.materials) })
       for (const fight of CAUSEWAY_FIGHTS) {
-        const setup = moddedSetup(classId, row, fight, crafted)
-        let wins = 0
-        let left = 0
-        const times: number[] = []
-        for (let index = 0; index < runs; index += 1) {
-          const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-          if (state.outcome === 'victory') wins += 1
-          times.push(state.timeMs)
-          left += Math.max(0, state.hero.hp) / state.hero.maxHp
-        }
-        times.sort((a, b) => a - b)
-        rows.push({ classId, row: row.id, fight: fight.id, winRate: wins / runs, hpLeft: left / runs, medianMs: times[Math.floor(times.length / 2)] ?? 0 })
+        rows.push(matrixCell(() => {
+          const setup = moddedSetup(classId, row, fight, crafted)
+          let wins = 0
+          let left = 0
+          const times: number[] = []
+          for (let index = 0; index < runs; index += 1) {
+            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+            if (state.outcome === 'victory') wins += 1
+            times.push(state.timeMs)
+            left += Math.max(0, state.hero.hp) / state.hero.maxHp
+          }
+          times.sort((a, b) => a - b)
+          return { classId, row: row.id, fight: fight.id, winRate: wins / runs, hpLeft: left / runs, medianMs: times[Math.floor(times.length / 2)] ?? 0 }
+        }))
       }
     }
   }

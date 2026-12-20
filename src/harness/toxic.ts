@@ -3,6 +3,7 @@ import { gameDefs } from '../content/scenarios.ts'
 import { MAX_BATCH_RUNS } from './batch.ts'
 import { ELITE_CELLS, type EliteCell } from './elites.ts'
 import { measureVenom, parseVariant, venomSetup } from './venom.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Guard matrix for the Assassin's Toxic nodes (Step 13.48). No other guard carries Toxic Opportunity or Toxic Sovereign,
@@ -46,7 +47,7 @@ export function runToxicMatrix(seed: number, runs: number, filter: ToxicFilter =
     for (const build of TOXIC_BUILDS) {
       if (filter.builds !== undefined && !filter.builds.includes(build.id)) continue
       const setup = venomSetup(parseVariant(build.variant), cell)
-      rows.push({ build: build.id, elite: cell.elite, tier: cell.tier, ...measureVenom(setup, defs, seed, runs) })
+      rows.push(matrixCell(() => ({ build: build.id, elite: cell.elite, tier: cell.tier, ...measureVenom(setup, defs, seed, runs) })))
     }
   }
   return rows

@@ -12,6 +12,7 @@ import { BARRENS_FIGHTS, BARRENS_TIERS, barrensSetup } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAPSTONE_TIERS, capstoneSetup } from './capstone.ts'
 import { WARDEN_TIERS, wardenSetup } from './warden.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * Race measurement (Step 14.9). The prepared hero of the Warden, the Matriarch and the Sovereign (rules mode) with a race
@@ -92,18 +93,20 @@ export function runRaceMatrix(seed: number, runs: number, filter: RaceFilter = {
         if (filter.variants !== undefined && !filter.variants.includes(variant)) continue
         for (const classId of HERO_CLASSES) {
           if (filter.classes !== undefined && !filter.classes.includes(classId)) continue
-          const setup = raceSetup(race, classId, boss, variant)
-          let wins = 0
-          let lost = 0
-          const times: number[] = []
-          for (let index = 0; index < runs; index += 1) {
-            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-            if (state.outcome === 'victory') wins += 1
-            times.push(state.timeMs)
-            lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-          }
-          times.sort((a, b) => a - b)
-          rows.push({ race, classId, boss, variant, runs, wins, hpLost: lost / runs, medianMs: times[Math.floor(times.length / 2)] ?? 0 })
+          rows.push(matrixCell(() => {
+            const setup = raceSetup(race, classId, boss, variant)
+            let wins = 0
+            let lost = 0
+            const times: number[] = []
+            for (let index = 0; index < runs; index += 1) {
+              const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+              if (state.outcome === 'victory') wins += 1
+              times.push(state.timeMs)
+              lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
+            }
+            times.sort((a, b) => a - b)
+            return { race, classId, boss, variant, runs, wins, hpLost: lost / runs, medianMs: times[Math.floor(times.length / 2)] ?? 0 }
+          }))
         }
       }
     }

@@ -5,6 +5,7 @@ import { deriveSeed } from '../sim/rng.ts'
 import type { CombatState } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
+import { matrixCell } from './shard.ts'
 
 /** Inclusive victory duration for an equal-level Standard solo (Deserter). */
 export const STANDARD_DURATION_MIN_MS = 8_000
@@ -262,56 +263,58 @@ export function runReferenceMatrix(baseSeed: number, runs: number): MatrixReport
   const rows: MatrixRow[] = []
 
   for (const scenarioId of scenarioIds) {
-    const { classId, encounter } = parseReferenceId(scenarioId)
-    const setup = setupForScenario(scenarioId)
-    const victoryDurations: number[] = []
-    const victoryHpLost: number[] = []
-    const xpRates: number[] = []
-    const causes: string[] = []
-    let wins = 0
-    let timeouts = 0
+    rows.push(matrixCell(() => {
+      const { classId, encounter } = parseReferenceId(scenarioId)
+      const setup = setupForScenario(scenarioId)
+      const victoryDurations: number[] = []
+      const victoryHpLost: number[] = []
+      const xpRates: number[] = []
+      const causes: string[] = []
+      let wins = 0
+      let timeouts = 0
 
-    for (let index = 0; index < runs; index += 1) {
-      const seed = deriveSeed(baseSeed, index)
-      const state = runCombat(createCombat(setup, defs, seed), defs, HARNESS_LIMIT_MS)
-      const outcome = finishedOutcome(state)
-      const durationMs = encounterDurationMs(state)
-      if (outcome === 'victory') {
-        wins += 1
-        victoryDurations.push(durationMs)
-        victoryHpLost.push(heroHpLostPercent(state))
-      } else if (outcome === 'timeout') {
-        timeouts += 1
-      } else {
-        const summary = summarizeDefeat(state)
-        const last = summary.hpLoss[summary.hpLoss.length - 1]
-        causes.push(last === undefined ? 'unknown' : defeatCause(last))
+      for (let index = 0; index < runs; index += 1) {
+        const seed = deriveSeed(baseSeed, index)
+        const state = runCombat(createCombat(setup, defs, seed), defs, HARNESS_LIMIT_MS)
+        const outcome = finishedOutcome(state)
+        const durationMs = encounterDurationMs(state)
+        if (outcome === 'victory') {
+          wins += 1
+          victoryDurations.push(durationMs)
+          victoryHpLost.push(heroHpLostPercent(state))
+        } else if (outcome === 'timeout') {
+          timeouts += 1
+        } else {
+          const summary = summarizeDefeat(state)
+          const last = summary.hpLoss[summary.hpLoss.length - 1]
+          causes.push(last === undefined ? 'unknown' : defeatCause(last))
+        }
+        xpRates.push(xpRateForRun(outcome, awardedXp(state), durationMs))
       }
-      xpRates.push(xpRateForRun(outcome, awardedXp(state), durationMs))
-    }
 
-    const victoryCount = victoryDurations.length
-    const sorted = victoryDurations.slice().sort((left, right) => left - right)
-    const victoryDurationP10Ms = victoryCount === 0 ? null : percentile(sorted, 10)
-    const victoryDurationP50Ms = victoryCount === 0 ? null : percentile(sorted, 50)
-    const victoryDurationP90Ms = victoryCount === 0 ? null : percentile(sorted, 90)
-    const victoryMeanHpAttritionPercent = victoryCount === 0 ? null : mean(victoryHpLost)
-    rows.push({
-      classId,
-      encounter,
-      scenarioId,
-      runs,
-      wins,
-      winPercent: (wins / runs) * 100,
-      victoryDurationP10Ms,
-      victoryDurationP50Ms,
-      victoryDurationP90Ms,
-      victoryMeanHpAttritionPercent,
-      timeouts,
-      topDefeatCause: topDefeatCause(causes),
-      xpPerSimulatedHour: mean(xpRates),
-      flag: referenceRowFlag(encounter, victoryCount, victoryDurationP50Ms, victoryMeanHpAttritionPercent),
-    })
+      const victoryCount = victoryDurations.length
+      const sorted = victoryDurations.slice().sort((left, right) => left - right)
+      const victoryDurationP10Ms = victoryCount === 0 ? null : percentile(sorted, 10)
+      const victoryDurationP50Ms = victoryCount === 0 ? null : percentile(sorted, 50)
+      const victoryDurationP90Ms = victoryCount === 0 ? null : percentile(sorted, 90)
+      const victoryMeanHpAttritionPercent = victoryCount === 0 ? null : mean(victoryHpLost)
+      return {
+        classId,
+        encounter,
+        scenarioId,
+        runs,
+        wins,
+        winPercent: (wins / runs) * 100,
+        victoryDurationP10Ms,
+        victoryDurationP50Ms,
+        victoryDurationP90Ms,
+        victoryMeanHpAttritionPercent,
+        timeouts,
+        topDefeatCause: topDefeatCause(causes),
+        xpPerSimulatedHour: mean(xpRates),
+        flag: referenceRowFlag(encounter, victoryCount, victoryDurationP50Ms, victoryMeanHpAttritionPercent),
+      }
+    }))
   }
 
   return { matrixId: 'reference', baseSeed, runs, rows }

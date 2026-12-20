@@ -32,6 +32,7 @@ import { formatToxicTable, runToxicMatrix } from './toxic.ts'
 import { formatWardenTable, runWardenMatrix } from './warden.ts'
 import { RACE_BOSSES, RACE_VARIANTS, formatRaceTable, runRaceMatrix } from './races.ts'
 import { formatMatrixCsv, runReferenceMatrix } from './report.ts'
+import { runWithJobs, ShardDone } from './jobs.ts'
 import { HERO_RACES } from '../sim/progression.ts'
 
 const RPG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -64,6 +65,7 @@ type ParsedArgs = {
   races?: string
   bosses?: string
   variants?: string
+  jobs?: string
 }
 
 function parseArgs(argv: readonly string[]): ParsedArgs {
@@ -104,7 +106,8 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       name !== '--fights' &&
       name !== '--races' &&
       name !== '--bosses' &&
-      name !== '--variants'
+      name !== '--variants' &&
+      name !== '--jobs'
     ) {
       throw new CliError(`unknown argument ${JSON.stringify(token)}`)
     }
@@ -130,6 +133,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     else if (name === '--races') parsed.races = value
     else if (name === '--bosses') parsed.bosses = value
     else if (name === '--variants') parsed.variants = value
+    else if (name === '--jobs') parsed.jobs = value
     else parsed.matrix = value
   }
   return parsed
@@ -160,6 +164,15 @@ function parseRuns(token: string): number {
     throw new CliError(`runs must be an integer of at most ${MAX_BATCH_RUNS}, received ${runs}`)
   }
   return runs
+}
+
+function parseJobs(token: string | undefined): number {
+  if (token === undefined) return 1
+  const jobs = Number(token)
+  if (!/^\d+$/.test(token) || !Number.isSafeInteger(jobs) || jobs < 1) {
+    throw new CliError(`jobs must be an integer of at least 1, received ${JSON.stringify(token)}`)
+  }
+  return jobs
 }
 
 function parseList<T extends string>(flag: string, token: string | undefined, valid: readonly T[]): T[] | undefined {
@@ -294,7 +307,7 @@ function printExpedition(args: ParsedArgs): void {
   printTiming(encounters, elapsedMs)
 }
 
-function printMatrix(args: ParsedArgs): void {
+async function printMatrix(args: ParsedArgs): Promise<void> {
   if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach') {
     throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach`)
   }
@@ -302,10 +315,12 @@ function printMatrix(args: ParsedArgs): void {
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
   const seed = parseSeed(args.seed)
   const runs = parseRuns(args.runs)
+  const jobs = parseJobs(args.jobs)
+  const compute = <T>(matrix: () => T): Promise<T> => runWithJobs(jobs, new URL(import.meta.url), process.argv.slice(2), matrix)
   if (args.matrix === 'built') {
     console.log(`[sim] matrix built seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runBuiltMatrix(seed, runs)
+    const rows = await compute(() => runBuiltMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatBuiltTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -314,7 +329,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'telegraph') {
     console.log(`[sim] matrix telegraph seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runTelegraphMatrix(seed, runs)
+    const rows = await compute(() => runTelegraphMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatTelegraphTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -322,8 +337,9 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'elites') {
     console.log(`[sim] matrix elites seed ${seed} runs ${runs}`)
+    const filter = parseElitesFilter(args)
     const started = performance.now()
-    const rows = runElitesMatrix(seed, runs, parseElitesFilter(args))
+    const rows = await compute(() => runElitesMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatElitesTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -332,7 +348,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'toxic') {
     console.log(`[sim] matrix toxic seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runToxicMatrix(seed, runs)
+    const rows = await compute(() => runToxicMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatToxicTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -341,7 +357,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'slots') {
     console.log(`[sim] matrix slots seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runSlotsMatrix(seed, runs)
+    const rows = await compute(() => runSlotsMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatSlotsTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -350,7 +366,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'pack') {
     console.log(`[sim] matrix pack seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runPackMatrix(seed, runs)
+    const rows = await compute(() => runPackMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatPackTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -358,8 +374,10 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'late') {
     console.log(`[sim] matrix late seed ${seed} runs ${runs}`)
+    const classes = parseList('--classes', args.classes, HERO_CLASSES)
+    const only = parseList('--tiers', args.tiers, LATE_IDS)
     const started = performance.now()
-    const rows = runLateMatrix(seed, runs, parseList('--classes', args.classes, HERO_CLASSES), parseList('--tiers', args.tiers, LATE_IDS))
+    const rows = await compute(() => runLateMatrix(seed, runs, classes, only))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatLateTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -367,8 +385,10 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'uniques') {
     console.log(`[sim] matrix uniques seed ${seed} runs ${runs}`)
+    const classes = parseList('--classes', args.classes, HERO_CLASSES)
+    const only = parseList('--tiers', args.tiers, UNIQUE_MATRIX_IDS)
     const started = performance.now()
-    const rows = runUniquesMatrix(seed, runs, parseList('--classes', args.classes, HERO_CLASSES), parseList('--tiers', args.tiers, UNIQUE_MATRIX_IDS))
+    const rows = await compute(() => runUniquesMatrix(seed, runs, classes, only))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatUniquesTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -376,12 +396,13 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'capstone') {
     console.log(`[sim] matrix capstone seed ${seed} runs ${runs}`)
-    const started = performance.now()
-    const rows = runCapstoneMatrix(seed, runs, {
+    const filter = {
       ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
       ...(args.tiers === undefined ? {} : { tiers: parseList('--tiers', args.tiers, CAPSTONE_TIER_IDS) }),
       ...(args.modes === undefined ? {} : { modes: parseList('--modes', args.modes, CAPSTONE_MODES) }),
-    })
+    }
+    const started = performance.now()
+    const rows = await compute(() => runCapstoneMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatCapstoneTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -389,13 +410,14 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'races') {
     console.log(`[sim] matrix races seed ${seed} runs ${runs}`)
-    const started = performance.now()
-    const rows = runRaceMatrix(seed, runs, {
+    const filter = {
       ...(args.races === undefined ? {} : { races: parseList('--races', args.races, HERO_RACES) }),
       ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
       ...(args.bosses === undefined ? {} : { bosses: parseList('--bosses', args.bosses, RACE_BOSSES) }),
       ...(args.variants === undefined ? {} : { variants: parseList('--variants', args.variants, RACE_VARIANTS) }),
-    })
+    }
+    const started = performance.now()
+    const rows = await compute(() => runRaceMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatRaceTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -403,13 +425,14 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'reach') {
     console.log(`[sim] matrix reach seed ${seed} runs ${runs}`)
-    const started = performance.now()
-    const rows = runReachMatrix(seed, runs, {
+    const filter = {
       ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
       ...(args.tiers === undefined ? {} : { tiers: parseList('--tiers', args.tiers, REACH_TIER_IDS) }),
       ...(args.fights === undefined ? {} : { fights: parseList('--fights', args.fights, REACH_FIGHT_IDS) }),
       ...(args.modes === undefined ? {} : { modes: parseList('--modes', args.modes, REACH_MODES) }),
-    })
+    }
+    const started = performance.now()
+    const rows = await compute(() => runReachMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatReachTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -417,13 +440,14 @@ function printMatrix(args: ParsedArgs): void {
   }
   if (args.matrix === 'barrens') {
     console.log(`[sim] matrix barrens seed ${seed} runs ${runs}`)
-    const started = performance.now()
-    const rows = runBarrensMatrix(seed, runs, {
+    const filter = {
       ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
       ...(args.tiers === undefined ? {} : { tiers: parseList('--tiers', args.tiers, BARRENS_TIER_IDS) }),
       ...(args.fights === undefined ? {} : { fights: parseList('--fights', args.fights, BARRENS_FIGHT_IDS) }),
       ...(args.modes === undefined ? {} : { modes: parseList('--modes', args.modes, BARRENS_MODES) }),
-    })
+    }
+    const started = performance.now()
+    const rows = await compute(() => runBarrensMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatBarrensTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -432,7 +456,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'cinder') {
     console.log(`[sim] matrix cinder seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runCinderMatrix(seed, runs)
+    const rows = await compute(() => runCinderMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatCinderTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -441,7 +465,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'hollows') {
     console.log(`[sim] matrix hollows seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runHollowsMatrix(seed, runs)
+    const rows = await compute(() => runHollowsMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatHollowsTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -451,7 +475,7 @@ function printMatrix(args: ParsedArgs): void {
     console.log(`[sim] matrix free seed ${seed} runs ${runs}`)
     const started = performance.now()
     const only = process.env.FREE_LEVELS?.split(',').map(Number).filter((n) => Number.isInteger(n))
-    const rows = runFreeMatrix(seed, runs, only === undefined || only.length === 0 ? undefined : only, process.env.FREE_HARD === '1')
+    const rows = await compute(() => runFreeMatrix(seed, runs, only === undefined || only.length === 0 ? undefined : only, process.env.FREE_HARD === '1'))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatFreeCsv(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -460,7 +484,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'modded') {
     console.log(`[sim] matrix modded seed ${seed} runs ${runs} report reports/modded-seed${seed}.csv`)
     const started = performance.now()
-    const report = runModdedMatrix(seed, runs)
+    const report = await compute(() => runModdedMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     writeModdedCsv(resolve(RPG_ROOT, 'reports', `modded-seed${seed}.csv`), formatModdedCsv(report))
     process.stdout.write(formatModdedTable(report))
@@ -470,7 +494,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'causeway') {
     console.log(`[sim] matrix causeway seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runCausewayMatrix(seed, runs)
+    const rows = await compute(() => runCausewayMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatCausewayTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -479,7 +503,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'warden') {
     console.log(`[sim] matrix warden seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const rows = runWardenMatrix(seed, runs)
+    const rows = await compute(() => runWardenMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatWardenTable(rows))
     printTiming(rows.length * runs, elapsedMs)
@@ -488,7 +512,7 @@ function printMatrix(args: ParsedArgs): void {
   if (args.matrix === 'combos') {
     console.log(`[sim] matrix combos seed ${seed} runs ${runs}`)
     const started = performance.now()
-    const report = runComboMatrix(seed, runs)
+    const report = await compute(() => runComboMatrix(seed, runs))
     const elapsedMs = performance.now() - started
     console.log(`[sim] matrix combos pairs ${report.pairs} runs ${report.runs} errors ${report.errors}`)
     printTiming(report.pairs * runs, elapsedMs)
@@ -499,7 +523,7 @@ function printMatrix(args: ParsedArgs): void {
     `[sim] matrix ${args.matrix} seed ${seed} runs ${runs} report reports/2026-10-23-reference.csv`,
   )
   const started = performance.now()
-  const report = runReferenceMatrix(seed, runs)
+  const report = await compute(() => runReferenceMatrix(seed, runs))
   const elapsedMs = performance.now() - started
   const csv = formatMatrixCsv(report)
   writeReferenceCsv(csv)
@@ -507,7 +531,7 @@ function printMatrix(args: ParsedArgs): void {
   printTiming(report.rows.length * runs, elapsedMs)
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2))
   if (args.list) {
     console.log('[sim] scenarios')
@@ -519,14 +543,16 @@ function main(): void {
       throw new CliError('choose one of --expedition, --matrix, or --scenario')
     }
     if (args.runs !== undefined) throw new CliError('--expedition does not take --runs')
+    if (args.jobs !== undefined) throw new CliError('--jobs needs --matrix')
     printExpedition(args)
     return
   }
   if (args.matrix !== undefined && args.scenario !== undefined) {
     throw new CliError('choose either --matrix or --scenario')
   }
+  if (args.jobs !== undefined && args.matrix === undefined) throw new CliError('--jobs needs --matrix')
   if (args.matrix !== undefined) {
-    printMatrix(args)
+    await printMatrix(args)
     return
   }
   if (args.scenario === undefined) {
@@ -552,9 +578,11 @@ function main(): void {
 }
 
 try {
-  main()
+  await main()
 } catch (error) {
-  if (error instanceof CliError) {
+  if (error instanceof ShardDone) {
+    // A --jobs worker: its cells are posted, the main thread does the rest.
+  } else if (error instanceof CliError) {
     console.error(error.message)
     process.exitCode = 1
   } else {

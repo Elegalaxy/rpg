@@ -11,6 +11,7 @@ import type { CombatSetup, PriorityRow } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { builtSetup } from './builds.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * A realistic hero at the Fracture Gate (Step 12.4). The gate opens after both elites (levels 14 and
@@ -244,31 +245,33 @@ export function runWardenMatrix(seed: number, runs: number): WardenRow[] {
   const rows: WardenRow[] = []
   for (const classId of HERO_CLASSES) {
     for (const tier of [...WARDEN_TIERS, ...WARDEN_VARIANTS]) {
-      const setup = wardenSetup(classId, tier)
-      let wins = 0
-      let lost = 0
-      let left = 0
-      let used = 0
-      const times: number[] = []
-      for (let index = 0; index < runs; index += 1) {
-        const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-        if (state.outcome === 'victory') wins += 1
-        times.push(state.timeMs)
-        lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
-        const first = state.enemies[0]
-        left += first === undefined ? 0 : first.hp / first.maxHp
-        used += state.log.filter((event) => event.type === 'supplyUse').length
-      }
-      times.sort((a, b) => a - b)
-      rows.push({
-        classId,
-        tier: tier.id,
-        winRate: wins / runs,
-        hpLost: lost / runs,
-        medianMs: times[Math.floor(times.length / 2)] ?? 0,
-        wardenLeft: left / runs,
-        suppliesUsed: used / runs,
-      })
+      rows.push(matrixCell(() => {
+        const setup = wardenSetup(classId, tier)
+        let wins = 0
+        let lost = 0
+        let left = 0
+        let used = 0
+        const times: number[] = []
+        for (let index = 0; index < runs; index += 1) {
+          const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+          if (state.outcome === 'victory') wins += 1
+          times.push(state.timeMs)
+          lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
+          const first = state.enemies[0]
+          left += first === undefined ? 0 : first.hp / first.maxHp
+          used += state.log.filter((event) => event.type === 'supplyUse').length
+        }
+        times.sort((a, b) => a - b)
+        return {
+          classId,
+          tier: tier.id,
+          winRate: wins / runs,
+          hpLost: lost / runs,
+          medianMs: times[Math.floor(times.length / 2)] ?? 0,
+          wardenLeft: left / runs,
+          suppliesUsed: used / runs,
+        }
+      }))
     }
   }
   return rows

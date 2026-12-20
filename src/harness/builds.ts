@@ -6,6 +6,7 @@ import { deriveSeed } from '../sim/rng.ts'
 import type { CombatSetup, PriorityRow } from '../sim/types.ts'
 
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
+import { matrixCell } from './shard.ts'
 
 /**
  * The order each class's reference build spends skill points, by node name. A first life reaches
@@ -113,28 +114,30 @@ export function runBuiltMatrix(seed: number, runs: number): BuiltRow[] {
   for (const classId of HERO_CLASSES) {
     for (const points of BUILT_POINTS) {
       for (const enemy of BUILT_ENEMIES) {
-        const setup = builtSetup(`ref-${classId}-${enemy}`, classId, points)
-        let wins = 0
-        let left = 0
-        const times: number[] = []
-        for (let index = 0; index < runs; index += 1) {
-          const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
-          if (state.outcome === 'victory') {
-            wins += 1
-            times.push(state.timeMs)
+        rows.push(matrixCell(() => {
+          const setup = builtSetup(`ref-${classId}-${enemy}`, classId, points)
+          let wins = 0
+          let left = 0
+          const times: number[] = []
+          for (let index = 0; index < runs; index += 1) {
+            const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+            if (state.outcome === 'victory') {
+              wins += 1
+              times.push(state.timeMs)
+            }
+            const first = state.enemies[0]
+            left += first === undefined ? 0 : first.hp / first.maxHp
           }
-          const first = state.enemies[0]
-          left += first === undefined ? 0 : first.hp / first.maxHp
-        }
-        times.sort((a, b) => a - b)
-        rows.push({
-          classId,
-          points,
-          enemy,
-          winRate: wins / runs,
-          enemyLeft: left / runs,
-          medianMs: times.length === 0 ? null : (times[Math.floor(times.length / 2)] ?? null),
-        })
+          times.sort((a, b) => a - b)
+          return {
+            classId,
+            points,
+            enemy,
+            winRate: wins / runs,
+            enemyLeft: left / runs,
+            medianMs: times.length === 0 ? null : (times[Math.floor(times.length / 2)] ?? null),
+          }
+        }))
       }
     }
   }
