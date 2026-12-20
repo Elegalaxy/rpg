@@ -34,7 +34,7 @@ function ok(result: { ok: true; save: SaveData } | { ok: false; reason: string }
 
 describe('prices', () => {
   it('follows the decided formulas', () => {
-    expect(MATERIAL_SELL_PRICE).toEqual({ shard: 3, hide: 3, scrap: 2, witherbark: 4, oathsteel: 4, riftglass: 5, duskiron: 8, cinderite: 10, bloodstone: 12, rimesteel: 14 })
+    expect(MATERIAL_SELL_PRICE).toEqual({ shard: 3, hide: 3, scrap: 2, witherbark: 4, oathsteel: 4, riftglass: 5, duskiron: 8, cinderite: 10, bloodstone: 12, rimesteel: 14, gloamsilver: 16 })
     expect(itemSellPrice(newItem('a', 'weapon-bow', 1))).toBe(5)
     expect(itemSellPrice(newItem('a', 'weapon-bow', 3, 1.1))).toBe(17)
     expect(itemSellPrice(newItem('a', 'weapon-bow', 1, 0.9))).toBe(5)

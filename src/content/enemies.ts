@@ -2004,6 +2004,189 @@ export const paleRegent: EnemyDef = {
   drop: { materialId: 'rimesteel', baseQuantity: 15 },
 }
 
+const rendingBite: EnemySkillDef = {
+  id: 'rending-bite',
+  name: 'Rending Bite',
+  coefficient: 0.9,
+  school: 'physical',
+  cooldownSeconds: 4,
+  tag: 'rending-bite',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 0.9 },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.5, coefficient: 0.30, power: 'physical' },
+  ],
+}
+
+/** Levels 50-54, the Sunless Stair (Step 16.1). Skirmisher, in pairs, with the pack hunter trait. Rending Bite bleeds. Drops 2 gloamsilver. */
+export const gloomCrawler: EnemyDef = {
+  id: 'gloom-crawler',
+  name: 'Gloom Crawler',
+  level: 50,
+  levelMin: 50,
+  levelMax: 54,
+  archetype: 'skirmisher',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.1 },
+  traitIds: [PACK_HUNTER_TRAIT],
+  skills: [rendingBite],
+  drop: { materialId: 'gloamsilver', baseQuantity: 2 },
+}
+
+const caveIn: EnemySkillDef = {
+  id: 'cave-in',
+  name: 'Cave-in',
+  coefficient: 2,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'cave-in',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 2000,
+  interruptMaxHpFraction: 0.2,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, armorMagnitude: 0.2 },
+  ],
+}
+
+/** Levels 51-54. Standard with guard and assault stances. Cave-in is a 2.0 s interruptible wind-up that exposes Armor. Drops 4 gloamsilver. */
+export const deepstoneSentry: EnemyDef = {
+  id: 'deepstone-sentry',
+  name: 'Deepstone Sentry',
+  level: 51,
+  levelMin: 51,
+  levelMax: 54,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.1 },
+  traitIds: [STANCE_TRAIT],
+  skills: [caveIn],
+  drop: { materialId: 'gloamsilver', baseQuantity: 4 },
+}
+
+const sporeVeil: EnemySkillDef = {
+  id: 'spore-veil',
+  name: 'Spore Veil',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 8,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1, durationSeconds: 8 }],
+}
+
+const blightBolt: EnemySkillDef = {
+  id: 'blight-bolt',
+  name: 'Blight Bolt',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 0,
+  tag: 'blight-bolt',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 0.5, coefficient: 0.12, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'wither', baseChance: 0.5, healingMagnitude: 0.25 },
+  ],
+}
+
+/** Levels 50-54. Support defense is replaced by 0.5x Armor and 1.5x Resistance. Spore Veil shields an ally, then Blight Bolt poisons and withers. Drops 3 gloamsilver. */
+export const sporeTender: EnemyDef = {
+  id: 'spore-tender',
+  name: 'Spore Tender',
+  level: 50,
+  levelMin: 50,
+  levelMax: 54,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.5, resistanceMultiplier: 1.5, xpMultiplier: 3.1 },
+  skills: [sporeVeil, blightBolt],
+  drop: { materialId: 'gloamsilver', baseQuantity: 3 },
+}
+
+const gorgingRend: EnemySkillDef = {
+  id: 'gorging-rend',
+  name: 'Gorging Rend',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'gorging-rend',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.6, coefficient: 0.30, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'wither', baseChance: 1, healingMagnitude: 0.4 },
+  ],
+}
+
+const sporeBurst: EnemySkillDef = {
+  id: 'spore-burst',
+  name: 'Spore Burst',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'spore-burst',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  telegraphMs: 2000,
+  interruptMaxHpFraction: 0.05,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 0.6, coefficient: 0.12, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 0.6, coefficient: 0.12, power: 'physical' },
+  ],
+}
+
+const summonGloomCrawlers: EnemySkillDef = {
+  id: 'summon-gloom-crawlers',
+  name: 'Summon Gloom Crawlers',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-crawlers',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'gloom-crawler', level: 53 },
+    { kind: 'summon', enemyId: 'gloom-crawler', level: 53 },
+  ],
+}
+
+/**
+ * Level 53 standard elite, the Sunless Stair (Step 16.1). Gorging Rend is a telegraphed heavy hit that bleeds, withers and can be interrupted
+ * or partly dodged; Spore Burst is a wind-up that poisons twice. At 40% HP it summons 2 level-53 Gloom Crawlers. No stance. Late enrage.
+ * Drops 10 gloamsilver. Numbers in GAME_DESIGN "Third region: The Gloamdeep".
+ */
+export const blightmawBroodmother: EnemyDef = {
+  id: 'blightmaw-broodmother',
+  name: 'Blightmaw Broodmother',
+  level: 53,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 10500, power: 120, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [gorgingRend, sporeBurst, summonGloomCrawlers],
+  drop: { materialId: 'gloamsilver', baseQuantity: 10 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2048,4 +2231,8 @@ export const enemies: { [id: string]: EnemyDef } = {
   [cairnArcher.id]: cairnArcher,
   [cairnThane.id]: cairnThane,
   [paleRegent.id]: paleRegent,
+  [gloomCrawler.id]: gloomCrawler,
+  [deepstoneSentry.id]: deepstoneSentry,
+  [sporeTender.id]: sporeTender,
+  [blightmawBroodmother.id]: blightmawBroodmother,
 }

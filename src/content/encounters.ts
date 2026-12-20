@@ -445,6 +445,55 @@ export const regentEncounter: EncounterDef = {
   members: [{ enemyId: 'pale-regent', slot: 0, level: 50 }],
 }
 
+/** Two level-50 Gloom Crawlers. */
+export const crawlerPair: EncounterDef = {
+  id: 'crawler-pair',
+  name: 'Gloom Crawler Pair',
+  members: [
+    { enemyId: 'gloom-crawler', slot: 0, level: 50 },
+    { enemyId: 'gloom-crawler', slot: 1, level: 50 },
+  ],
+}
+
+/** One level-51 Deepstone Sentry. */
+export const sentryEncounter: EncounterDef = {
+  id: 'sentry',
+  name: 'Deepstone Sentry',
+  members: [
+    { enemyId: 'deepstone-sentry', slot: 0, level: 51 },
+  ],
+}
+
+/** Level-52 Deepstone Sentry and Spore Tender. */
+export const stairMixed: EncounterDef = {
+  id: 'stair-mixed',
+  name: 'Sunless Stair Mixed',
+  members: [
+    { enemyId: 'deepstone-sentry', slot: 0, level: 52 },
+    { enemyId: 'spore-tender', slot: 1, level: 52 },
+  ],
+}
+
+/** Level-53 Gloom Crawler, Deepstone Sentry and Spore Tender. */
+export const stairDeep: EncounterDef = {
+  id: 'stair-deep',
+  name: 'Sunless Stair Deep',
+  members: [
+    { enemyId: 'gloom-crawler', slot: 0, level: 53 },
+    { enemyId: 'deepstone-sentry', slot: 1, level: 53 },
+    { enemyId: 'spore-tender', slot: 2, level: 53 },
+  ],
+}
+
+/** The Sunless Stair elite, level 53. */
+export const broodmotherEncounter: EncounterDef = {
+  id: 'blightmaw-broodmother',
+  name: 'Blightmaw Broodmother',
+  members: [
+    { enemyId: 'blightmaw-broodmother', slot: 0, level: 53 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -492,6 +541,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [barrowDeep.id]: barrowDeep,
   [thaneEncounter.id]: thaneEncounter,
   [regentEncounter.id]: regentEncounter,
+  [crawlerPair.id]: crawlerPair,
+  [sentryEncounter.id]: sentryEncounter,
+  [stairMixed.id]: stairMixed,
+  [stairDeep.id]: stairDeep,
+  [broodmotherEncounter.id]: broodmotherEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */
