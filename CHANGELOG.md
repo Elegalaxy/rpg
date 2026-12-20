@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: The Gloamdeep has its own map painting, with the Sunless Stair, the fungal Grotto, the bone Warrens and the glowing rift. [16.1]
 - New: The Gloamdeep opens: clear the Rime Throne to find the Sunless Stair (Pale Regent beaten, in any life). The Stair pays first-clear rewards, +2 Legacy, and +3 for the first Blightmaw Broodmother. [16.1]
 - Tech: A new harness matrix, --matrix deep, measures the Gloamdeep fights. [16.1]
 - New: The Sunless Stair has its enemies: Gloom Crawlers, Deepstone Sentries, Spore Tenders and the elite Blightmaw Broodmother, who drop gloamsilver. [16.1]
