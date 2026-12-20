@@ -2494,6 +2494,255 @@ The 15.7 accepted exception covers only the Rimebrand Warrior against the Sovere
 
 **Guards and browser check (2026-12-19).** Seed 1 x 100 against 19d6d87, runs/sec line ignored: byte-identical for reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, duel-basic, frontier-breach seed 5, every other `--matrix reach` and `--matrix uniques` cell; `--matrix combos` 30 pairs, errors 0; the record-only Reach expeditions (seeds 1-5) match too and run cleanly. Browser check: a Rimefang Alpha fight log showed the sidestep line ("partly dodges Rimefang Alpha's Rend: 50% of the damage lands") and the Guide sentence reads correctly with no horizontal overflow at 1280 and 375 wide. A Regent fight was not played in the browser.
 
+### Third region: The Gloamdeep (Steps 16.1-16.5)
+
+Decided 2026-12-20, recorded before any code (user approved the planner's Region 3 plan with all recommended defaults, D1-D12, including D8 and D9). All numbers are proposals until measured; the measurement gates decide them. Stop rule: never loosen a band.
+
+#### Findings that shape the plan
+
+- **No level cap.** The design says levels have no hard cap and the XP curve is the soft cap (`XP to next = 50 x L^1.5`). The code has no cap either, so levels 50-60 need no cap change.
+- **Materials.** Item quality is capped only per material (`persist/crafting.ts` `UPGRADE_QUALITY_CAP_BY_MATERIAL`, rimesteel 1.28). The save check allows quality up to 2. The Reach tiers used quality 1.24/1.26/1.28, about +0.04 per region. Region 3 tiers at 1.28/1.30/1.32 therefore need a grade-8 material. Temper can stay capped at 5 (a bind cap; nothing needs it raised).
+- **The skill web is full** at 12 nodes. Growth from 50 to 60 comes from level, attributes, item level and quality, the same as in the Reach.
+- **Staunch and the Antidote already exist.** Staunch (`sim/economy.ts`) gives +10 physical status resistance on armor. The Antidote removes Poison and Bleed. `BARRENS_PREPARED_MODIFIERS` is exactly "Staunch on hands and feet". So a region built on physical statuses gets a ward check that can actually pass: the Barrens Staunch check passed with W +31, M +19, C +14. The Reach's Chill check failed in all five Reach fights.
+- **A healing debuff is cheap to add.** `hero.healingReceived` already exists and every heal goes through `adjustedHealingReceived()` (`sim/classes/warriorAdjust.ts`), both supply heals and field heals.
+- **Adding a node or route touches only a few places:** `content/world.ts`, `sim/expedition.ts` `EXPEDITION_IDS`, `persist/guidance.ts` route order, `persist/reincarnation.ts` (`LEGACY_ZONES`, `bonusesDue`, `bossFaced`, the `reincarnationBlock` text), `persist/remembered.ts` (`ELITE_ENEMY_IDS`, `REMEMBERED_BOSS_IDS`) and `ui/map/layout.ts`. Adding `'pale-regent'` to `REMEMBERED_BOSS_IDS` backfills old saves through existing code (`persist/save.ts` lines 784-789). Region tabs and the grouped route list are already generic (`persist/world.ts` `visibleRegions`, `routeRegion`).
+- **Patrol, Elite and Bounty contracts** come from the nodes automatically. Zones without a resource pay their enemies' drop (commit 4aca6d9). Only the Salvage contract needs a table row.
+- **The portfolio brief is out of date.** `../docs/ideas/incremental-rpg.md` still says the next step is 15.7, so Stage 16 P1 should fix it.
+
+#### Goal
+
+Add a third map region for levels 50-60, built the same way as the Reach: four nodes (an entry zone, two branch zones, a boss node), five routes, three elites, a capstone boss and one new material. It ships in four stages, each releasable on its own. The Frontier and the Reach must not move.
+
+#### Approach
+
+Copy the Reach framework (regions table, `travelOnly` Road legs, remembered gate, a harness matrix of the same shape). The region's identity is physical rot: Bleed and Poison, plus one new status, **Wither**, which reduces healing received. The prepared answer is Staunch plus an Antidote that also removes Wither.
+
+Wither is the one new mechanic. It aims at the Cleric's healing, which was an accepted miss ("Cleric at 85% or more") in every Reach fight. It is not a class lever. Every other enemy mechanic is reused: telegraphs, interrupt shares, `dodgedDamageFraction`, stances, the HP summon, regeneration, the fracture burst, the pack hunter trait, barriers, Expose, boss phases and phase pressure.
+
+Alternatives considered:
+- **Ashen Steppe (Burn).** Rejected: it repeats the Cinder Scar's answers.
+- **Stormwrack Isles (Stun).** Rejected: a high Stun chance mostly punishes the Spellblade, which already sits near its floors.
+
+#### World (whole region)
+
+| Node (kind) | Levels | Fixed fights, then draws | Resource | Gate | Stage |
+|---|---|---|---|---|---|
+| The Sunless Stair `sunless-stair` (zone) | 50-54 | `crawler-pair`, `sentry`, `stair-mixed`, elite `blightmaw-broodmother`; draws `stair-mixed`, `stair-deep`, `crawler-pair` | Gloam Seam, 3 gloamsilver | Pale Regent defeated, any life (remembered) | 16.1 |
+| Mirelight Grotto `mirelight-grotto` (zone, magical) | 53-57 | `glowcap-swarm`, `grotto-mixed`, elite `lantern-oracle`; draws `grotto-mixed`, `grotto-deep` | none | Broodmother (remembered) | 16.2 |
+| The Marrow Warrens `marrow-warrens` (zone, physical) | 54-58 | `ghoul`, `warrens-mixed`, elite `ossuary-warlord`; draws `warrens-mixed`, `warrens-deep` | none | Broodmother (remembered) | 16.3 |
+| The First Wound `first-wound` (fracture) | 59-60 | `lightless-queen`, revealed on arrival | none | Oracle and Warlord, this life only | 16.4 |
+
+- **Legs.** All legs are 20 s.
+  - Not drawn (`travelOnly`): Road to Stair, Road to Grotto, Road to Warrens.
+  - Drawn, and they discover: Throne to Stair, Stair to Grotto, Stair to Warrens, Grotto to Wound, Warrens to Wound.
+  - The Stair is discovered by clearing the Rime Throne.
+- **Routes:** `sunless-stair`, `mirelight-grotto`, `marrow-warrens`, `wound-via-grotto`, `wound-via-warrens`. Each runs Greyhaven, Splintered Road, then the node or nodes.
+- **Region:** `{ id: 'gloamdeep', name: 'The Gloamdeep', nodeIds: [the four] }`. Its tab appears once `node:sunless-stair` is discovered.
+- **Level framework** (from the standard formulas): L50 HP 1,080 / Power 58 / Armor and Resistance 105; L52 1,120/60/109; L53 1,140/61/111; L56 1,200/64/117; L57 1,220/65/119; L60 1,280/68/125.
+
+#### New mechanic: Wither (Stage 16.1, sim)
+
+- **Status.** `StatusKind` gains `'wither'`. `StatusDef`: `{ kind: 'wither', durationSeconds: 6 }`. `ActorStatuses.wither: { name, expiresMs, magnitude } | null`.
+- **Applying it.** `ApplyStatusEffect` gains `healingMagnitude?: number` (0 < x < 1). Only the strongest Wither counts; a new one refreshes the duration, as Expose does.
+- **Rolls and contact.** It always rolls against physical status resistance, so Staunch and VIT counter it. It is not a contact status, so it applies through barriers.
+- **Effect.** In `adjustedHealingReceived(hero)`, after the Warrior adjustment: `hero.statuses.wither === null ? base : base * (1 - magnitude)`. No multiply-by-1 path, so existing runs stay byte-identical.
+- **Plumbing.**
+  - Expire, has, count, name and clear in `sim/statuses.ts`.
+  - Append `'wither'` to the end of `CLEANSE_PRIORITY` and to the kinds list.
+  - Log text.
+  - Append to `STATUS_IDS` in `sim/automation.ts`.
+  - Add to `STATUS_KEYS` in `ui/combat/ActorCard.tsx` and `ui/log/OutcomeCard.tsx`.
+  - Add to `ui/log/categories.ts`.
+  - The Antidote's cleanse list gains Wither; its text becomes "Removes all Poison, Bleed and Wither from the hero."
+- **RNG.** No new draws for existing content. New draws happen only where content applies Wither.
+
+#### Material: gloamsilver (grade 8)
+
+- **Numbers.** Sells for 16 gold, not buyable. A craft rolls 122-132%. As an upgrade it adds +8 points up to 132%, cost 3.
+- **Temper** binds 5, like bloodstone and rimesteel. Update the comments in `persist/crafting.ts` line 596 and `sim/economy.ts` line 330.
+- **Tables.** Add it last in `MATERIAL_RARITY` (`sim/expedition.ts`), `UPGRADE_QUALITY_POINTS`, `UPGRADE_QUALITY_CAP_BY_MATERIAL`, the craft quality table, `SOCKET_MATERIALS`, `content/shop.ts`, `ui/town/materialEffect.ts`, `content/materialSources.ts` and the Guide material line.
+- **Salvage.** `SALVAGE_BY_MATERIAL.gloamsilver = { count 5-10, level 52, rewardMaterialId 'rimesteel', name 'Salvage: Gloamsilver' }`.
+
+#### Rewards and Legacy
+
+- **First clear** is automatic from the table: Stair 1,620 g + 15 gloamsilver + 1 free upgrade; Grotto 1,710 g; Warrens 1,740 g; Wound 1,800 g. The last three pay gold and a free upgrade only.
+- **Elites.** +3 Legacy each (`elite:<id>`), and each joins `ELITE_ENEMY_IDS`. The three zones join `LEGACY_ZONES` (+2 each).
+- **Boss.** `QUEEN_BONUS = 50` (range 40-60), `boss:lightless-queen`. It is not remembered. It counts in `bossFaced` and the `reincarnationBlock` text.
+- **Drops:** regular enemies 1-4 gloamsilver; Broodmother 10; Oracle and Warlord 12; Queen 15. The branch zones pay their enemies' drop on contracts.
+- **No save version bump.** All new ids are additive strings.
+
+#### Enemies (Stage 16.1, Sunless Stair)
+
+Regular enemies:
+
+| Enemy | Levels | Archetype and traits | Skills | Drop |
+|---|---|---|---|---|
+| Gloom Crawler `gloom-crawler` | 50-54 | Skirmisher in pairs, `PACK_HUNTER_TRAIT` | Rending Bite: 90% Physical, 50% Bleed (copy the Barrens Barbed Stalker's Bleed coefficient), 4 s cooldown | 2 |
+| Deepstone Sentry `deepstone-sentry` | 51-54 | Standard, `STANCE_TRAIT` | Cave-in: 2.0 s telegraph, 200% Physical, Expose 20% Armor at 100%, interrupt 20% of max HP, 10 s cooldown | 4 |
+| Spore Tender `spore-tender` | 50-54 | Support, overrides Armor 0.5x and Resistance 1.5x | Spore Veil (copy of Rime Ward); Blight Bolt: 100% Magical, 50% Poison (copy the Venomhide Crawler's coefficient), Wither magnitude 0.25 at 50%, no cooldown | 3 |
+
+- XP multiplier starts at 3.1 for all three. The reason: the XP needed per level grows about 1.37x from L43 to L53, while enemy base XP grows 1.22x, so 2.8 x 1.37 / 1.22 ≈ 3.1. One shared factor (range 2.6-3.8) is then scaled to reach band (f).
+- **Encounters:** `crawler-pair` (2 at L50), `sentry` (L51), `stair-mixed` (Sentry + Tender, L52), `stair-deep` (Crawler, Sentry, Tender, L53), `blightmaw-broodmother` (L53).
+
+**Elite: Blightmaw Broodmother** (L53, standard, physical, consistency 25, action time 2.2 s, no stance, XP multiplier 1, elite gold rate):
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 10,500 | 8,000-13,500 |
+| Power | 120 | 85-180 |
+| Filler Blightmaw Bite | 70% Physical | fixed |
+| Gorging Rend (heavy): 280% Physical, Bleed 60%, Wither at 100%, cannot crit, 7 s cooldown | as stated | fixed |
+| Gorging Rend Wither magnitude | 0.4 | 0.1-0.7 |
+| Gorging Rend telegraph | 3.0 s | 2.0-3.5 s |
+| Gorging Rend interrupt (share of max HP) | 6% | 4-8% |
+| Gorging Rend `dodgedDamageFraction` | 0.5 | 0.3-0.5 (no higher, so a dodge is never worse than the Ward Charm) |
+| Spore Burst: 2.0 s telegraph, 100% Magical, two Poison applications, 10 s cooldown | Poison 60% | 40-100% |
+| Spore Burst interrupt | 5% | 4-8% |
+| Summon 2 Gloom Crawlers (L53, 2 s telegraph) | at 40% HP | fallback 50% |
+| `eliteEnrage` | measured | 100-200 s |
+
+#### Later stages (summary; each gets its own GAME_DESIGN record before any code)
+
+**16.2 Mirelight Grotto (magical).**
+- Glowcap Wisp: swarm, `FRACTURE_BURST_TRAIT`, death burst 60% Magical with Poison 50%.
+- Lantern Shade: a Mirror Shade copy, Expose on Resistance.
+- Spore Tender reused; its `levelMax` goes 54 to 57, a deliberate snapshot change.
+- Elite Lantern Oracle, L56. Start/range: HP 10,500 (8,500-13,500), Power 105 (75-170). Heavy Lantern Ray: 280% Magical, Expose 20% of Resistance, Wither; telegraph 3.0 s (2.0-3.5); interrupt 6% (4-8%); dodge share 0.5. It summons 3 Wisps at 60% HP. Enrage is measured.
+- Expect the Mage up and the Warrior and Spellblade down. The long telegraph is their lever (Mere lesson).
+
+**16.3 Marrow Warrens (physical).**
+- Ossuary Ghoul: `REGENERATION_TRAIT`; Gnaw 100% Physical, 40% Bleed, 5 s cooldown.
+- Marrow Slinger: a Cairn Archer copy.
+- Elite Ossuary Warlord, L57, with the stance cycle. Start/range: HP 9,500 (8,000-13,500), Power 110 (75-180). Heavy Bonebreaker: 280% Physical; Stun 40% (40-100, starting at the bottom because Stun hits the Spellblade); telegraph 3.0 s (2.0-3.5); interrupt 6% (4-8%, check band (d) for the Warrior on every move). Rend: 80% (80-150%), Bleed, 1.5 s telegraph (1.2-2.0 s). It summons 2 Ghouls at 40% HP.
+
+**16.4 First Wound and the Lightless Queen** (L60, boss, no Echo ranks). Phase pressure is its only enrage (a boss cannot combine time pressure with phase pressure); the Cleric's prepared kill time is recorded beside the results.
+
+| Number | Start | Range |
+|---|---|---|
+| HP | 11x Standard (14,080) | 8x-14x |
+| Power | 1.55x (105) | 1.2x-2.0x |
+| Armor | 1.5x | 1.0x-2.0x |
+| Resistance | 0.75x | 0.4x-1.5x |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed |
+| Action time; filler | 2.2 s; 70% Physical | fixed |
+
+- **Hollowing Grasp** (every phase): 280% Physical, Wither at 100%, 8 s cooldown. Telegraph 3.0 s (2.0-3.5), interrupt 6% (4-8%), dodge share 0.5 (0.3-0.5), Wither magnitude 0.4 (0.1-0.7).
+- **Phase 1, Veiled Court (100-65% HP):** a `defenseBonus` x1.5 for 4 s, 10 s cooldown (a copy of Rime Mantle).
+- **Phase 2 (65-30% HP):** Spore Lance, 200% Magical (160-240%), Poison x2, telegraph 2.5 s (2.0-3.5 s), dodge share 0.5. Phase-2 entry summons one Blade Echo through `fromSummoner` with the Warden fractions. This needs Blade Echo `levelMax` 50 to 60, a deliberate snapshot change with 15.6 as precedent.
+- **Phase 3 (below 30% HP):** Gloam Pulse, 160% Magical, two Poison at 100%, telegraph 2.0 s (1.5-2.5 s). Pressure interval 3 s (2-4 s), `pressureMaxStacks` 10 (6-10).
+- Rewards: Legacy +50 (`QUEEN_BONUS`).
+
+**16.5 Gloamdeep uniques (optional, later).** Deferred, for two reasons:
+- Every slot already holds two uniques.
+- Uniques gates move whenever their fights are retuned (the 15.8 lesson), so they should be measured after the boss and any balance pass.
+
+#### Harness
+
+- **New file `src/harness/deep.ts`, run as `--matrix deep`.** It is a new matrix so `--matrix reach` stays a clean guard. It mirrors `reach.ts`:
+  - `DEEP_TIERS`, built with an exported `reachTier`.
+  - `DEEP_VARIANTS`: `prepared-nostaunch` (Emberward on hands and feet, i.e. `REACH_PREPARED_MODIFIERS`) and `prepared-noantidote` (record only).
+  - `DEEP_FIGHTS`, each carrying a per-node `levels` map; `tierFor` imported from `reach.ts`.
+  - `runDeepMatrix` with every cell wrapped in `matrixCell()`.
+  - `formatDeepTable`, and filters `--classes`, `--tiers`, `--fights`, `--modes`.
+- **Tiers** (12 nodes, Cleric Kindled/Devout through `barrensArrived().classModifiers`, `bleedRow: true`):
+
+| Tier | Level | Quality | Gear | Supplies |
+|---|---|---|---|---|
+| Arrived | 50 | 1.28 | `REACH_PREPARED_MODIFIERS` | 3 Draughts |
+| Prepared | 52 | 1.30 | `BARRENS_PREPARED_MODIFIERS` (Staunch) | 2 Draughts, Antidote, Ward Charm |
+| Over-levelled | 56 | 1.32 | as Prepared | as Prepared |
+
+- **Node levels** (arrived / prepared / over): Grotto 53/55/59, Warrens 54/56/60, Wound 59/60/63.
+- **Stage 16.1 fights:** `crawler` (L52), `crawler-pair` (L50), `sentry` (L51, blind variant), `spore-tender` (L52), `stair-mixed`, `stair-deep`, `blightmaw-broodmother` (blind variant).
+- Only `export` keywords change in `reach.ts`. The `--matrix reach` guard proves the output did not move.
+
+#### Bands (Broodmother; the Oracle and Warlord reuse them)
+
+Mean of seeds 1-3 x 100, rules mode, six classes.
+
+- **(a)** Prepared median 50-75%, every class at least 30%, at most 2 classes above 85% (the Cleric is excluded; the Assassin counts).
+- **(b)** Over-levelled at least 85% for all classes (Ranger and Mage down to 80 accepted). Arrived is record only (decision D7).
+- **(c) Staunch check:** prepared minus `prepared-nostaunch` at least +8 for at least 3 classes, and no class below -3. Not pre-accepted: this is the region's identity.
+- **(d)** Rules minus blind at least +10 for the Warrior and Ranger (a Ranger miss is pre-accepted).
+- **(e)** Every regular fight at least 95% prepared for every class. `stair-mixed` and `stair-deep` lose 15-40% of max HP in at least 5 of the 12 cells.
+- **(f)** 35-45 `stair-mixed` fights per level at hero level 53, checked by a content test as in `reach.test.ts`.
+- **(g)** `--expedition sunless-stair` seeds 1-5 run cleanly (record only).
+- **(h)** Guards byte-identical (below).
+- **(w) Record only:** the Cleric's prepared win rate and its median kill time.
+
+Pre-accepted misses: the Cleric at 85% or more; arrived (record only); the Ranger in (d); the Ranger and Mage over-levelled down to 80; the Spellblade at 25-29.9 if (a) passes (decision D8). Any other miss, or a number outside its range, triggers the stop rule.
+
+**Boss bands (16.4):** the 15.6 set (a)-(f2) plus (e2). Prepared median 35-65%; every class at least 20%; at most 2 at 85% or more (Cleric and Assassin excluded); spread of W, R, M at most 50; (f2) at least +10 for W and R. Added: R1 W, M and S each at least 40; R3 spread of W, R, M, S at most 35; the Staunch check as record. Arrived is record only.
+
+#### Tuning ladders, budgets and stop rules
+
+**Elites:** 60 screen points (seed 1 x 50, six classes, 1 point each) plus 3 acceptance runs per elite.
+1. Start values with the enrage out of the way (200 s). Read the Cleric's median kill time (1 point).
+2. Set the enrage to that time plus about 10%, rounded to 5 s, inside 100-200 s.
+3. Power in steps of 10, bisecting if a band is jumped (at most 8 points).
+4. HP {-12%, 0, +12%} x Power {-8%, 0, +8%} around the best point (at most 9 points).
+5. Class levers, one at a time and then combined, within the budget:
+   - heavy telegraph length;
+   - interrupt share, re-checking (d) for the Warrior on every move;
+   - dodge share;
+   - Bleed, Poison and Wither chances, for (c);
+   - Wither magnitude (also logs the Cleric against (w));
+   - summon trigger at 50%.
+6. Acceptance: all tiers and variants plus blind, seeds 1-3 x 100. Screens read about 8 points below three-seed means (seen at the Regent), so a screen within 3 points of a band edge may go straight to acceptance.
+
+**Boss:** 70 screen points plus 3 acceptance runs.
+1. Start values (1 point).
+2. Power ladder 1.3x-1.9x (at most 8 points).
+3. HP x Power grid {9x, 11x, 13x} x {1.3x, 1.6x, 1.9x} (at most 9 points), then single-step refinement (at most 10 points).
+4. Armor and Resistance (at most 8 points).
+5. Class levers within the budget: the Grasp telegraph, interrupt, dodge share and Wither magnitude; the Lance and Pulse telegraphs; the pressure interval and stacks (at most 30 points).
+
+**Stop rule:** a value outside its range, or no pass within the budget, means record it, mark the step blocked and report. Never loosen a band. A pre-approved extension (decision D9) avoids the two round trips that happened at 15.6. Every screen script reads the values back from the file before it runs. Power is a whole number, so near-equal multipliers must not be re-run (a wasted point at 15.6).
+
+#### Guards (each stage)
+
+- **Byte-identical to the stage's base commit at seed 1 x 100** (runs/sec line ignored): reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, every `--matrix reach` cell, and from 16.2 on, every earlier `--matrix deep` cell.
+- **Combos:** `--matrix combos` 30 pairs, errors 0.
+- **Record only:** expeditions `pale-pass`, `throne-via-mere` and `throne-via-barrow`, seeds 1-5, must match.
+- **Early warning in 16.1:** after the Wither sim commit, run the reach, capstone, elites and duel-basic guards before any content lands, so drift is caught early.
+
+#### Stages and releases
+
+| Step | Content | Release |
+|---|---|---|
+| 16.1 | Region shell, Wither, gloamsilver, Sunless Stair, Broodmother, painted map | 0.38.0 "The Gloamdeep" |
+| 16.2 | Mirelight Grotto, Lantern Oracle | 0.39.0 "Mirelight Grotto" |
+| 16.3 | Marrow Warrens, Ossuary Warlord | 0.40.0 "Marrow Warrens" |
+| 16.4 | First Wound, Lightless Queen, Legacy +50, Blade Echo `levelMax` 60 | 0.41.0 "The Lightless Queen" |
+| 16.5 | Gloamdeep uniques (optional) | later |
+
+#### Risks
+
+- Wither is new sim code. A mistake in the null path would move every guard, so the early guard check in P2 is there to catch it. Wither also weakens draughts for every class: the Ranger, Assassin and Spellblade may drop along with the Cleric. The Wither magnitude is the lever to watch.
+- The harness Antidote fires on the Bleed row only. Wither is cleared only on the way, so the Antidote's value is understated (record it with `prepared-noantidote`).
+- The (c) Staunch check is a real band here. The Barrens passed it, but if Poison and Bleed are too weak, the chance levers may hit their range edges.
+- The Spellblade (31-34 at Reach elites) and a thin Warrior at the boss are likely floor risks. The Ranger's dodge is capped at 0.5 by the Ward Charm rule.
+- Three tabs on a 375 px phone may wrap. "Fractured Frontier" is the longest label.
+- Tiers wear no Reach uniques, but real players at level 55 may wear four (regent-reach4 was about +15 for the Warrior). Region 3 may play easier than measured.
+- Legacy may run out of things to buy. A hero who already bought everything gains nothing new from Region 3 Legacy (candidate follow-up).
+- Blade Echo `levelMax` 60 in 16.4 is a snapshot change. Verify that no capstone, races or Regent cell moves.
+- The web is full, so tier gaps come only from level, item level and quality. The arrived tier will again sit close to prepared.
+
+#### Decisions (user approved every recommended default, 2026-12-20)
+
+- **D1 Theme and name:** The Gloamdeep (default). Alternatives: The Sunless Vault, The Hollow Below as names; the Ashen Steppe or Stormwrack themes are rejected above.
+- **D2 One new mechanic:** Wither (default), or no new mechanic (pure reuse; the Cleric stays an accepted miss).
+- **D3 Entry gate:** Pale Regent beaten in any life, remembered like the Sovereign (default), or this life only.
+- **D4 Material:** new grade-8 gloamsilver, cap 132%, temper still 5 (default), or reuse rimesteel and keep tier quality at 1.28.
+- **D5 Map art:** paint now with a shared paint library (default), or a placeholder filter as in 15.3.
+- **D6 Uniques:** defer to optional Step 16.5 after the boss (default).
+- **D7 Arrived band:** record only for the Gloamdeep (default; all five Reach fights failed it as an accepted miss), or keep it as a band with a pre-accepted miss.
+- **D8 Spellblade:** pre-accept a 25-29.9 floor miss when (a) passes (default yes).
+- **D9 Budget extension:** pre-approve one 15-point extension per fight when the best point misses a single band by 3 points or less (default yes).
+- **D10 Boss Legacy:** +50, range 40-60 (default).
+- **D11 Numbering:** Stage 16, Steps 16.1-16.5, releases 0.38.0-0.41.0 (default).
+- **D12 Level band:** 50-60 with no level-cap change (default).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
@@ -2757,6 +3006,13 @@ Boss status rules:
 - Expose reduces Armor and/or Resistance according to the applying skill.
 - Only the strongest applicable Expose takes effect.
 - New applications refresh its 8-second duration.
+
+#### Wither (Step 16.1)
+
+- One Wither status; only the strongest applies, and a new application refreshes the duration (6 seconds).
+- It reduces all healing the target receives (supply and field heals) by its magnitude.
+- It always rolls against physical status resistance (Staunch and VIT counter it). It is not a contact status, so it applies through barriers.
+- The Antidote removes it.
 
 Elemental identities:
 

@@ -1901,3 +1901,16 @@ Use fixture skills and enemies inside test files where real content doesn't exis
   - 2026-12-19: P8 uniques re-check BLOCKED: alpha-striders Mage +11.0 (G1 +8), regent-rimebrand Warrior +8.3 (G1 +8), regent-reach3 Warrior +12.3 (G3 +10). Stop rule: no re-tune, no release.
   - 2026-12-19: Guards at seed 1 x 100 byte-identical to 19d6d87; browser-checked at 1280 and 375 wide. Release 0.37.0 waits for the user decision on the uniques cells.
   - 2026-12-19: the user accepted the three uniques cells as recorded exceptions; released as 0.37.0 "Reach Balance".
+
+### Stage 16: Third region
+
+Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region shell, Wither, gloamsilver, Sunless Stair and Broodmother (0.38.0); 16.2 Mirelight Grotto and Lantern Oracle (0.39.0); 16.3 Marrow Warrens and Ossuary Warlord (0.40.0); 16.4 First Wound and Lightless Queen (0.41.0); 16.5 uniques (optional, later). Each later step gets its own GAME_DESIGN record before any code. Design in GAME_DESIGN "Third region: The Gloamdeep".
+
+### Step 16.1: Gloamdeep shell and the Sunless Stair
+- Status: `in progress`
+- Depends on: 15.8
+- Goal: open the Gloamdeep with the Sunless Stair, Wither, gloamsilver and the Blightmaw Broodmother; release 0.38.0 "The Gloamdeep". Numbers, ranges, bands, ladder, stop rule and guards in GAME_DESIGN "Third region: The Gloamdeep".
+- Parts: P1 docs; P2 sim Wither (plus early guard check); P3 gloamsilver; P4 Stair content; P5 harness `--matrix deep`; P6 world and persist; P7 map; P8 measure and tune; P9 guide, guards and close.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 3064190.
+- Progress:
+  - 2026-12-20: P1 done (docs).
