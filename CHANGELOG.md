@@ -11,6 +11,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: The Mirelight Grotto, a second place in the Gloamdeep, opens after the Blightmaw Broodmother falls; its elite is the Lantern Oracle. [16.2]
+- Tech: The Grotto has its own route, rewards and Legacy bonuses. [16.2]
 - Tech: The Gloamdeep balance matrix also measures the Mirelight Grotto. [16.2]
 - Tech: The Mirelight Grotto enemies and encounters exist; Spore Tenders now reach level 57. [16.2]
 - Tech: The design and plan record the Mirelight Grotto before its code. [16.2]

@@ -20,12 +20,12 @@ import {
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the fifteen decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'withered-grove'])
+  it('has the sixteen decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'mirelight-grotto', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(15)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(16)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {
@@ -251,7 +251,7 @@ describe('Bloodthorn Barrens', () => {
       ['splintered-road', true],
       ['frontier-breach', false],
     ])
-    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair'])
+    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto'])
   })
 
   it('puts the Shiverglass Mere behind the Rimefang Alpha, with no resource and its own route', () => {

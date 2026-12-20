@@ -104,3 +104,46 @@ describe('Sunless Stair', () => {
     expect(ELITE_ENEMY_IDS).toContain('blightmaw-broodmother')
   })
 })
+
+const grotto = nodes['mirelight-grotto']!
+
+describe('Mirelight Grotto', () => {
+  it('is the second Gloamdeep node, locked until the Broodmother falls in any life', () => {
+    expect(regionOf('mirelight-grotto')?.id).toBe('gloamdeep')
+    expect(ELITE_ENEMY_IDS).toContain('lantern-oracle')
+    const found = withDiscoveries(heroSave(), ['node:mirelight-grotto'])
+    expect(nodeStatus(grotto, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Blightmaw Broodmother first.' })
+    const beaten = withHero(found, { defeatedEnemyIds: ['blightmaw-broodmother'] })
+    expect(nodeStatus(grotto, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const remembered = withHero(found, { lives: 1, rememberedEnemyIds: ['blightmaw-broodmother'] })
+    expect(canStartRoute(remembered, 'mirelight-grotto').ok).toBe(true)
+  })
+
+  it('is not revealed by the Road, but by clearing the Stair', () => {
+    const base = heroSave()
+    const road: SaveData = { ...base, expedition: startExpedition(hero(base), 'splintered-road', 1) }
+    victoryFor(road.expedition!, 3)
+    expect(recordProgress(road).account.discoveries).not.toContain('node:mirelight-grotto')
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'sunless-stair', 1) }
+    victoryFor(save.expedition!, save.expedition!.opening.length)
+    expect(recordProgress(save).account.discoveries).toContain('node:mirelight-grotto')
+  })
+
+  it('runs Greyhaven, the Road and the Grotto with the Oracle last', () => {
+    expect(routes['mirelight-grotto']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'mirelight-grotto'])
+    const base = withDiscoveries(heroSave(), ['node:mirelight-grotto'])
+    const info = routeInfo('mirelight-grotto', base)
+    expect(info.levels).toEqual({ min: 1, max: 57 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Glowcap Wisp', 'Lantern Shade', 'Spore Tender', 'Lantern Oracle']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['blightmaw-broodmother'] })), 'mirelight-grotto', 1)
+    expect(started.opening.at(-1)?.id).toBe('lantern-oracle')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('gloamsilver')
+  })
+
+  it('pays +3 for the first Oracle defeat and +2 for the first Grotto clear', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['lantern-oracle'], firstClearIds: ['mirelight-grotto'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:lantern-oracle')).toMatchObject({ amount: 3, text: 'First defeat of the Lantern Oracle' })
+    expect(due.find((bonus) => bonus.id === 'zone:mirelight-grotto')).toMatchObject({ amount: 2, text: 'First clear of the Mirelight Grotto' })
+  })
+})

@@ -57,6 +57,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     art: 'map/deep.png',
     positions: {
       'sunless-stair': { x: 270, y: 95 },
+      'mirelight-grotto': { x: 140, y: 205 },
     },
     labelAbove: new Set<string>(),
     portals: {
