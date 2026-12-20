@@ -259,7 +259,7 @@ describe('buying materials at the Trading Post', () => {
 
   it('refuses rare or unknown materials, bad quantities and short gold', () => {
     const save = heroSave(100)
-    for (const id of ['riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'nonsense']) expect(buyMaterial(save, id, 1).ok).toBe(false)
+    for (const id of ['riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver', 'nonsense']) expect(buyMaterial(save, id, 1).ok).toBe(false)
     expect(buyMaterial(save, 'scrap', 0).ok).toBe(false)
     expect(buyMaterial(save, 'scrap', 1.5).ok).toBe(false)
     const short = buyMaterial(save, 'scrap', 11)

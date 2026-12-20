@@ -6,37 +6,7 @@ import { createCombat } from '../sim/combat.ts'
 import { ITEM_MODIFIERS, STARTING_MODIFIER_RECIPES } from '../sim/economy.ts'
 
 import { selectedHero } from './character.ts'
-import {
-  CRAFT_MS,
-  UPGRADE_MS,
-  advanceCrafting,
-  buyRecipe,
-  recipePrice,
-  recipesForSale,
-  craftCheck,
-  grantCraftingKit,
-  proficiencyRank,
-  qualityRange,
-  queueCraft,
-  queueUpgrade,
-  craftGold,
-  upgradeGold,
-  upgradedQuality,
-  upgradeCheck,
-  pickMaterialText,
-  recipeLock,
-  requirementLock,
-  upgradeCapFor,
-  upgradeMaterialCost,
-  planUpgradeAll,
-  MATERIAL_QUALITY,
-  spendFreeUpgrade,
-  UPGRADE_QUALITY_POINTS,
-  SOCKET_MATERIALS,
-  materialTemper,
-  rareMaterialsText,
-  temperGrade,
-} from './crafting.ts'
+import { CRAFT_MS, UPGRADE_MS, advanceCrafting, buyRecipe, recipePrice, recipesForSale, craftCheck, grantCraftingKit, proficiencyRank, qualityRange, queueCraft, queueUpgrade, craftGold, upgradeGold, upgradedQuality, upgradeCheck, pickMaterialText, recipeLock, requirementLock, upgradeCapFor, upgradeMaterialCost, planUpgradeAll, MATERIAL_QUALITY, spendFreeUpgrade, UPGRADE_QUALITY_POINTS, SOCKET_MATERIALS, materialTemper, rareMaterialsText, temperGrade } from './crafting.ts'
 import { equipFromArchive, statsFor } from './equipment.ts'
 import { blueprintForHero } from './expeditionSetup.ts'
 import { createHero } from './roster.ts'
@@ -498,7 +468,7 @@ describe('riftglass', () => {
     expect(qualityRange('riftglass', 5)?.low).toBeCloseTo(1.07, 10)
     expect(qualityRange('riftglass', 10)?.low).toBeCloseTo(1.12, 10)
     expect(qualityRange('riftglass', 10)?.high).toBe(1.12)
-    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel'])
+    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver'])
   })
 
   it('adds 3 upgrade points up to 112%, while other materials keep 110% and never lower quality', () => {
@@ -513,7 +483,7 @@ describe('riftglass', () => {
   })
 
   it('lists every material in the pick-a-material message, from the table', () => {
-    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, or rimesteel.')
+    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, or gloamsilver.')
     const save = stocked()
     expect(craftCheck(save, hero(save), { ...bow, materialId: 'iron' })).toBe(pickMaterialText())
     expect(upgradeCheckText(save)).toBe(pickMaterialText())
@@ -660,7 +630,7 @@ describe('bloodstone', () => {
 
   it('opens sockets and names every rare material in the reason', () => {
     expect(SOCKET_MATERIALS).toContain('bloodstone')
-    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone or rimesteel')
+    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone, rimesteel or gloamsilver')
   })
 
   it('a hero with none sees it as 0 and cannot craft', () => {
@@ -905,5 +875,16 @@ describe('free upgrades (Step 13.24)', () => {
     const queued = ok(queueUpgrade(updatePurse(save, { gold: 5000, materials: { scrap: 20 } }), 'hero-1', 'bow', 'scrap'))
     const withToken = { ...queued, heroes: queued.heroes.map((hero) => ({ ...hero, freeUpgrades: 1 })) }
     expect(spendFreeUpgrade(withToken, 'hero-1', 'bow', { kind: 'socket' }).ok).toBe(false)
+  })
+})
+
+describe('gloamsilver', () => {
+  it('crafts at 122% to 132%, upgrades by 8 up to 132% and binds temper 5', () => {
+    expect(qualityRange('gloamsilver', 0)).toEqual({ low: 1.22, high: 1.32 })
+    expect(UPGRADE_QUALITY_POINTS.gloamsilver).toBe(8)
+    expect(upgradedQuality(1.2, 'gloamsilver')).toBeCloseTo(1.28)
+    expect(upgradedQuality(1.3, 'gloamsilver')).toBe(1.32)
+    expect(materialTemper('gloamsilver')).toBe(5)
+    expect(SOCKET_MATERIALS).toContain('gloamsilver')
   })
 })

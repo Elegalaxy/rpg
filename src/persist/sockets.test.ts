@@ -52,7 +52,7 @@ describe('open socket', () => {
       expect(purseOf(queued).archive).toEqual([])
       expect(purseOf(queued).craftQueue[0]).toMatchObject({ kind: 'socket', remainingMs: CRAFT_MS, materialId: gem })
     }
-    expect(queueSocket(save, 'hero-1', 'bow', 'scrap')).toEqual({ ok: false, reason: 'A socket needs riftglass, duskiron, cinderite, bloodstone or rimesteel.' })
+    expect(queueSocket(save, 'hero-1', 'bow', 'scrap')).toEqual({ ok: false, reason: 'A socket needs riftglass, duskiron, cinderite, bloodstone, rimesteel or gloamsilver.' })
     expect(queueSocket(updatePurse(save, { materials: { riftglass: 7 } }), 'hero-1', 'bow', 'riftglass')).toEqual({ ok: false, reason: 'That needs 8 riftglass. You have 7.' })
     expect(queueSocket(updatePurse(save, { gold: 100 }), 'hero-1', 'bow', 'riftglass')).toEqual({ ok: false, reason: 'That costs 680 gold. You have 100.' })
   })
