@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Lantern Oracle is tuned: much more health, a stronger Wither that lands less often, a dodge that helps more, and it grows stronger sooner. Glowcap Wisps poison more often. [16.2]
 - Improved: The Guide explains the Mirelight Grotto and the Lantern Oracle. [16.2]
 - Improved: Lantern lights now glow over the Mirelight Grotto on the map. [16.2]
 - New: The Mirelight Grotto, a second place in the Gloamdeep, opens after the Blightmaw Broodmother falls; its elite is the Lantern Oracle. [16.2]

@@ -2200,7 +2200,7 @@ const sporeFlare: EnemySkillDef = {
   trigger: 'death',
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 0.6 },
-    { kind: 'applyStatus', statusId: 'poison', baseChance: 0.5, coefficient: 0.12, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.12, power: 'physical' },
   ],
 }
 
@@ -2262,11 +2262,11 @@ const lanternRay: EnemySkillDef = {
   canCrit: false,
   telegraphMs: 3000,
   interruptMaxHpFraction: 0.06,
-  dodgedDamageFraction: 0.5,
+  dodgedDamageFraction: 0.3,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 2.8 },
     { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
-    { kind: 'applyStatus', statusId: 'wither', baseChance: 1, healingMagnitude: 0.4 },
+    { kind: 'applyStatus', statusId: 'wither', baseChance: 0.7, healingMagnitude: 0.7 },
   ],
 }
 
@@ -2302,8 +2302,8 @@ export const lanternOracle: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 10500, power: 105, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(200_000),
+  overrides: { maxHp: 13500, power: 105, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(130_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [lanternRay, summonGlowcapWisps],
   drop: { materialId: 'gloamsilver', baseQuantity: 12 },

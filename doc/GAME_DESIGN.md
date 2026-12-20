@@ -2815,6 +2815,49 @@ The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Whe
 
 **Tuning.** The elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs), stop rule and D9 extension above.
 
+#### Step 16.2 results (measured 2026-12-20)
+
+**Regular fights (bands (e) and (f)): pass.** The XP factor stays 3.1 (39.8 `grotto-mixed` fights per level at 56). `--matrix deep`, prepared, rules, seeds 1-3 x 100, with the final Wisp Poison chance: every class wins every regular Grotto fight. Share of max HP lost (W/A/R/M/C/S): `grotto-mixed` 15.4/17.3/2.5/0.1/20.9/8.5, `grotto-deep` 44.4/42.7/29.9/14.0/37.6/47.0, so 5 of the 12 cells sit inside 15-40 (the band asks for 5; there is no spare cell).
+
+**Lantern Oracle: six values changed.**
+
+| Number | Start | Final | Range |
+|---|---|---|---|
+| Max HP | 10,500 | 13,500 | 8,500-13,500 (top) |
+| Power | 105 | 105 | 75-170 |
+| `eliteEnrage` | 200 s | 130 s | 100-200 s |
+| Lantern Ray dodge share | 0.5 | 0.3 | 0.3-0.5 (bottom) |
+| Lantern Ray Wither chance | 100% | 70% | lever |
+| Lantern Ray Wither magnitude | 0.4 | 0.7 | 0.1-0.7 (top) |
+| Glowcap Wisp Spore Flare Poison chance | 50% | 100% | lever |
+
+The telegraph (3.0 s), interrupt share (6%) and summon trigger (60%) stay. The enrage is the Cleric's median kill time at the start values (116 s) plus 10%; it was not re-derived after the HP rose, so the Cleric's prepared fight (143 s) now runs into it.
+
+Acceptance, seeds 1-3 x 100, mean win rate:
+
+| Tier or variant | Mode | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade | Median |
+|---|---|---|---|---|---|---|---|---|
+| Arrived | rules | 41.7 | 55.7 | 25.3 | 100.0 | 36.7 | 36.7 | 39.2 |
+| Arrived | blind | 0.0 | 55.7 | 3.3 | 100.0 | 83.3 | 30.0 | 42.8 |
+| Prepared | rules | 43.0 | 80.0 | 39.3 | 100.0 | 94.7 | 66.0 | 73.0 |
+| Prepared | blind | 0.7 | 72.7 | 7.0 | 100.0 | 100.0 | 55.7 | 64.2 |
+| Over-levelled | rules | 88.7 | 98.3 | 88.3 | 100.0 | 100.0 | 97.3 | 97.8 |
+| Over-levelled | blind | 33.7 | 96.3 | 51.3 | 100.0 | 100.0 | 94.7 | 95.5 |
+| Prepared, no Staunch | rules | 29.0 | 77.0 | 38.3 | 100.0 | 85.7 | 54.7 | 65.8 |
+| Prepared, no Staunch | blind | 0.3 | 70.3 | 6.3 | 100.0 | 98.7 | 44.0 | 57.2 |
+| Prepared, no Antidote | rules | 73.0 | 88.7 | 66.3 | 100.0 | 96.7 | 88.3 | 88.5 |
+| Prepared, no Antidote | blind | 9.7 | 88.7 | 17.3 | 100.0 | 100.0 | 85.0 | 86.8 |
+
+- (a) pass: median 73.0, lowest class 39.3; above 85 excluding the Cleric only the Mage.
+- (b) pass: every class at least 88.3 over-levelled. Arrived is record only.
+- (c) pass: the Staunch gear is worth +14.0 Warrior, +3.0 Assassin, +1.0 Ranger, 0.0 Mage, +9.0 Cleric, +11.3 Spellblade (three classes at +8 or more, none negative).
+- (d) pass: rules beat blind by 42.3 (Warrior) and 32.3 (Ranger).
+- (w) record: Cleric prepared 94.7% with a median fight time of 143 s.
+- Record only: the Antidote row still costs win rate (median 88.5 without it against 73.0).
+- The Mage wins every run at every tier and in blind mode, so the Oracle does not test it.
+
+**Budget.** 55 of the 60 screen points were used. Acceptance runs: one stopped after its first seed (power 110, HP 12,600, failed (c)), then three full ones: HP 12,600 power 115 (failed floors and (c)); HP 13,500 power 104 (only miss: median 76.2, over 75 by 1.2); power 105 (every band passes). The third full run rests on the D9 extension. The budget allows three acceptance runs, so the stopped one puts this step one partial run over.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
