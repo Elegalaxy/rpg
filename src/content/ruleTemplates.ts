@@ -122,6 +122,18 @@ export const ruleTemplates: readonly RuleTemplate[] = [
     unlockHint: UNLOCK_HINTS.group,
   },
   {
+    id: 'assassin-step-aside',
+    name: 'Step aside',
+    classId: 'assassin',
+    kind: 'rows',
+    situation: 'defense',
+    summary: 'Raise your Evasion just before a warned hit lands.',
+    tradeOff: 'Only some warned attacks can be sidestepped, and the step costs a turn of damage.',
+    rows: [{ skillId: 'smoke-step', hint: SLOT_HINT, condition: { type: 'telegraphWithin', operator: 'atMost', value: '', hint: 'How many seconds before the hit to step.' } }],
+    unlock: 'telegraph',
+    unlockHint: UNLOCK_HINTS.telegraph,
+  },
+  {
     id: 'ranger-open-strong',
     name: 'Open strong',
     classId: 'ranger',
