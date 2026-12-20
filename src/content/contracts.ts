@@ -193,8 +193,9 @@ export function boardPool(
   const salvage: Pick[] = []
   for (const node of discoveredZones(discoveries)) {
     if (record !== undefined && gateBlock(node, record) !== null) continue
-    const material = node.resource?.materialId ?? 'scrap'
     const monsters = zoneMonsters(node)
+    // A zone with nothing to gather (Mere, Barrow) pays what its enemies drop.
+    const material = node.resource?.materialId ?? enemies[monsters[0]?.enemyId ?? '']?.drop?.materialId ?? 'scrap'
     for (const monster of monsters) {
       const def = enemies[monster.enemyId]
       if (def === undefined || bounty.some((entry) => entry.key === `kill:${monster.enemyId}`)) continue

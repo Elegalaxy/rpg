@@ -5,7 +5,7 @@ import { createRng, nextFloat } from '../sim/rng.ts'
 import { encounters } from '../content/encounters.ts'
 import { enemies } from '../content/enemies.ts'
 import { gameDefs } from '../content/scenarios.ts'
-import { nodes } from '../content/world.ts'
+import { HAILSTONE_BARROW_NODE, SHIVERGLASS_MERE_NODE, nodes } from '../content/world.ts'
 import { stepExpedition } from '../sim/expedition.ts'
 import { awardXp, xpFromEnemies } from '../sim/progression.ts'
 import { humanOrdinaryXp } from '../sim/races/human.ts'
@@ -735,5 +735,15 @@ describe('Frostfall Pass Salvage', () => {
       expect(offer.description).toBe(`Salvage: bring home ${offer.count} rimesteel (Frostfall Pass).`)
       expect(offer.reward.materialId).toBe('bloodstone')
     }
+  })
+})
+
+describe('contract materials in zones with nothing to gather', () => {
+  it('pays what the Mere and Barrow enemies drop', () => {
+    const discoveries = [nodes[SHIVERGLASS_MERE_NODE]!.discoveryId, nodes[HAILSTONE_BARROW_NODE]!.discoveryId]
+    const pool = boardPool(discoveries)
+    for (const pick of [...pool.patrol, ...pool.elite]) expect(pick.materialId).toBe('rimesteel')
+    expect(pool.patrol).toHaveLength(2)
+    expect(pool.elite).toHaveLength(2)
   })
 })
