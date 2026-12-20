@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The design and plan record the Marrow Warrens before any code. [16.3]
 - Fixed: The Gloamdeep map no longer writes "From Greyhaven" twice in the same place. [16.1]
 - Improved: After you buy a piece of gear, View in Gear opens that exact item in Hero > Gear. [13.44]
 - Tech: The handoff, plan and design record the Mirelight Grotto release. [16.2]

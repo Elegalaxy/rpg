@@ -2864,6 +2864,53 @@ Acceptance, seeds 1-3 x 100, mean win rate:
 
 **Other deviations.** Raising the Spore Tender's `levelMax` to 57 changed no snapshot file, because none holds enemy level ranges.
 
+#### Step 16.3 design record (Marrow Warrens, recorded 2026-12-21 before any code)
+
+The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named. The Hailstone Barrow (Step 15.5), the physical branch zone of the Reach, is the main analogue.
+
+**World.** Node `marrow-warrens` (zone, levels 54-58, physical, name "The Marrow Warrens"), no resource. Fixed fights `ghoul`, `warrens-mixed`, `ossuary-warlord`; draws `warrens-mixed`, `warrens-deep`. Gate: Blightmaw Broodmother defeated (remembered as an elite). Legs, 20 s: Road to Warrens (`travelOnly`), Stair to Warrens (drawn, discovers). Route `marrow-warrens` "Road to the Marrow Warrens": Greyhaven, Splintered Road, Warrens. First clear 1,740 g and 1 free upgrade (from the table). The Warrens joins `LEGACY_ZONES` (+2) and the Warlord `ELITE_ENEMY_IDS` (+3). Contracts pay gloamsilver (the enemies' drop). Map position (400, 205); the existing portals are shared.
+
+**Regular enemies.** XP multiplier 3.1, one shared factor (range 2.6-3.8). Shared Power multiplier 1.0 (range 1.0-1.3, used only if band (e) misses; analogue: Step 15.5).
+
+| Enemy | Levels | Archetype and traits | Skills | Drop |
+|---|---|---|---|---|
+| Ossuary Ghoul `ossuary-ghoul` | 54-58 | Standard, physical filler, `REGENERATION_TRAIT` (analogue: Barrow Wight) | Gnaw: 100% Physical, Bleed 40% (coefficient 0.30, as Rending Bite), 5 s cooldown, cannot crit | 4 (Barrow Wight) |
+| Marrow Slinger `marrow-slinger` | 54-58 | Burst, physical filler (a Cairn Archer copy) | Marrow Shot: 2.5 s telegraph, 220% Physical, can crit, 10 s cooldown, then a 2 s Reload (Evasion -20) | 3 |
+
+**Encounters** (analogue: the Barrow, one at the node minimum, mixed at elite level less 1, deep and elite at elite level):
+
+| Encounter | Members |
+|---|---|
+| `ghoul` | Ossuary Ghoul, L54 |
+| `warrens-mixed` | Ossuary Ghoul and Marrow Slinger, L56 |
+| `warrens-deep` | 2 Ossuary Ghouls and a Marrow Slinger, L57 |
+| `ossuary-warlord` | Ossuary Warlord, L57 |
+
+**Elite: Ossuary Warlord** (L57, standard, physical, consistency 25, action time 2.2 s, filler 70% Physical, guard and assault stance cycle, XP multiplier 1, elite gold rate):
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 9,500 | 8,000-13,500 |
+| Power (before the stance multipliers) | 110 | 75-180 |
+| Bonebreaker (heavy): 280% Physical, Stun, cannot crit, 7 s cooldown (Avalanche Slam) | as stated | fixed |
+| Bonebreaker Stun chance | 40% | 40-100% |
+| Bonebreaker telegraph | 3.0 s | 2.0-3.5 s |
+| Bonebreaker interrupt (share of max HP) | 6% | 4-8% |
+| Bonebreaker `dodgedDamageFraction` (analogue: Gorging Rend) | 0.5 | 0.3-0.5 |
+| Rend: Physical, Bleed, uninterruptible, cannot crit, 6 s cooldown (Cairn Thane's Rend): coefficient | 80% | 80-150% |
+| Rend telegraph | 1.5 s | 1.2-2.0 s |
+| Rend Bleed chance (coefficient 0.30; analogue: Gorging Rend) | 60% | 40-100% |
+| Gnaw Bleed chance (the Ghoul's lever for (c)) | 40% | 40-100% |
+| Summon 2 Ossuary Ghouls (L57, 2 s telegraph) | at 40% HP | fallback 50% |
+| `eliteEnrage` | measured | 100-200 s |
+| Drop | 12 gloamsilver | fixed |
+
+**Harness.** `--matrix deep` gains `ghoul` (L54), `marrow-slinger` (L55, blind variant), `warrens-mixed`, `warrens-deep` and `ossuary-warlord` (blind variant), all at hero levels 54 (arrived), 56 (prepared) and 60 (over). Tiers and variants are unchanged.
+
+**Bands.** The Warlord reuses the Broodmother bands (a)-(d), (w), with the same pre-accepted misses. Regular fights: (e) at least 95% prepared for every class, and `warrens-mixed` and `warrens-deep` lose 15-40% of max HP in at least 5 of the 12 cells; (f) 35-45 `warrens-mixed` fights per level at hero level 57, the elite level (computed before code: 40.1 at XP multiplier 3.1). (g) `--expedition marrow-warrens` seeds 1-5 run cleanly. (h) Guards byte-identical to 5cabe3f, including every earlier `--matrix deep` cell.
+
+**Tuning.** The elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; an aborted run counts), stop rule and D9 extension above.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
