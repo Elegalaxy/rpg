@@ -18,13 +18,13 @@ import { matrixCell } from './shard.ts'
  */
 const REACH_ARRIVED_MODIFIERS: WardenTier['modifiers'] = { ...BARRENS_PREPARED_MODIFIERS, hands: 'nimble', feet: 'nimble' }
 
-const REACH_PREPARED_MODIFIERS: WardenTier['modifiers'] = { ...BARRENS_PREPARED_MODIFIERS, hands: 'emberward', feet: 'emberward' }
+export const REACH_PREPARED_MODIFIERS: WardenTier['modifiers'] = { ...BARRENS_PREPARED_MODIFIERS, hands: 'emberward', feet: 'emberward' }
 
 const PREPARED_SUPPLIES = ['healing-draught', 'healing-draught', 'warming-tonic', 'ward-charm'] as const
 
 const barrensArrived = (): WardenTier => BARRENS_TIERS.find((tier) => tier.id === 'arrived')!
 
-function reachTier(id: string, label: string, level: number, quality: number, modifiers: WardenTier['modifiers'], supplies: readonly string[]): WardenTier {
+export function reachTier(id: string, label: string, level: number, quality: number, modifiers: WardenTier['modifiers'], supplies: readonly string[]): WardenTier {
   return { id, label, level, nodes: 12, quality, burnRow: false, bleedRow: true, modifiers, supplies, classModifiers: barrensArrived().classModifiers }
 }
 

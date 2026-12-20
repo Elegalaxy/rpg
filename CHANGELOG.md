@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: A new harness matrix, --matrix deep, measures the Gloamdeep fights. [16.1]
 - New: The Sunless Stair has its enemies: Gloom Crawlers, Deepstone Sentries, Spore Tenders and the elite Blightmaw Broodmother, who drop gloamsilver. [16.1]
 - New: Gloamsilver, a grade-8 material for crafting, upgrades (to 132%), sockets and Salvage contracts. [16.1]
 - New: A new status, Wither, lowers the healing your hero receives; Staunch helps resist it and the Antidote now removes it. [16.1]
