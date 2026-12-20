@@ -13,6 +13,7 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'cairn-thane',
   'blightmaw-broodmother',
   'lantern-oracle',
+  'ossuary-warlord',
 ]
 
 /**

@@ -28,10 +28,10 @@ export const REGENT_BONUS = 40
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
-/** Legacy for the first clear of each of the nine late zones (Step 13.24, Step 14.5, Steps 15.3-15.5, Steps 16.1-16.2). */
+/** Legacy for the first clear of each of the ten late zones (Step 13.24, Step 14.5, Steps 15.3-15.5, Steps 16.1-16.3). */
 export const ZONE_CLEAR_BONUS = 2
 /** The zones that pay `ZONE_CLEAR_BONUS`, each read from `firstClearIds`. */
-export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto']
+export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto', 'marrow-warrens']
 
 export const ATTRIBUTE_SEED_COST = 3
 export const ATTRIBUTE_SEED_MAX = 10
@@ -106,6 +106,7 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('cairn-thane')) add('elite:cairn-thane', 'First defeat of the Cairn Thane', ELITE_BONUS)
   if (reached('blightmaw-broodmother')) add('elite:blightmaw-broodmother', 'First defeat of the Blightmaw Broodmother', ELITE_BONUS)
   if (reached('lantern-oracle')) add('elite:lantern-oracle', 'First defeat of the Lantern Oracle', ELITE_BONUS)
+  if (reached('ossuary-warlord')) add('elite:ossuary-warlord', 'First defeat of the Ossuary Warlord', ELITE_BONUS)
   if (reached('fractured-warden')) add('boss:fractured-warden', 'First defeat of the Fractured Warden', BOSS_BONUS)
   if (reached('sundered-sovereign')) add('boss:sundered-sovereign', 'First defeat of the Sundered Sovereign', SOVEREIGN_BONUS)
   if (reached('pale-regent')) add('boss:pale-regent', 'First defeat of the Pale Regent', REGENT_BONUS)

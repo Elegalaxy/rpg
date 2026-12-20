@@ -147,3 +147,46 @@ describe('Mirelight Grotto', () => {
     expect(due.find((bonus) => bonus.id === 'zone:mirelight-grotto')).toMatchObject({ amount: 2, text: 'First clear of the Mirelight Grotto' })
   })
 })
+
+const warrens = nodes['marrow-warrens']!
+
+describe('Marrow Warrens', () => {
+  it('is the third Gloamdeep node, locked until the Broodmother falls in any life', () => {
+    expect(regionOf('marrow-warrens')?.id).toBe('gloamdeep')
+    expect(ELITE_ENEMY_IDS).toContain('ossuary-warlord')
+    const found = withDiscoveries(heroSave(), ['node:marrow-warrens'])
+    expect(nodeStatus(warrens, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Blightmaw Broodmother first.' })
+    const beaten = withHero(found, { defeatedEnemyIds: ['blightmaw-broodmother'] })
+    expect(nodeStatus(warrens, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const remembered = withHero(found, { lives: 1, rememberedEnemyIds: ['blightmaw-broodmother'] })
+    expect(canStartRoute(remembered, 'marrow-warrens').ok).toBe(true)
+  })
+
+  it('is not revealed by the Road, but by clearing the Stair', () => {
+    const base = heroSave()
+    const road: SaveData = { ...base, expedition: startExpedition(hero(base), 'splintered-road', 1) }
+    victoryFor(road.expedition!, 3)
+    expect(recordProgress(road).account.discoveries).not.toContain('node:marrow-warrens')
+    const save: SaveData = { ...base, expedition: startExpedition(hero(base), 'sunless-stair', 1) }
+    victoryFor(save.expedition!, save.expedition!.opening.length)
+    expect(recordProgress(save).account.discoveries).toContain('node:marrow-warrens')
+  })
+
+  it('runs Greyhaven, the Road and the Warrens with the Warlord last', () => {
+    expect(routes['marrow-warrens']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'marrow-warrens'])
+    const base = withDiscoveries(heroSave(), ['node:marrow-warrens'])
+    const info = routeInfo('marrow-warrens', base)
+    expect(info.levels).toEqual({ min: 1, max: 58 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Ossuary Ghoul', 'Marrow Slinger', 'Ossuary Warlord']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['blightmaw-broodmother'] })), 'marrow-warrens', 1)
+    expect(started.opening.at(-1)?.id).toBe('ossuary-warlord')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('gloamsilver')
+  })
+
+  it('pays +3 for the first Warlord defeat and +2 for the first Warrens clear', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['ossuary-warlord'], firstClearIds: ['marrow-warrens'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:ossuary-warlord')).toMatchObject({ amount: 3, text: 'First defeat of the Ossuary Warlord' })
+    expect(due.find((bonus) => bonus.id === 'zone:marrow-warrens')).toMatchObject({ amount: 2, text: 'First clear of the Marrow Warrens' })
+  })
+})

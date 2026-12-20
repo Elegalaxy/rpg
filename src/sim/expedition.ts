@@ -137,6 +137,7 @@ export const EXPEDITION_IDS = [
   'throne-via-barrow',
   'sunless-stair',
   'mirelight-grotto',
+  'marrow-warrens',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 
