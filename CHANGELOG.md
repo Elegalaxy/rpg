@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: The Pale Reach has its own map painting, with the Pass, the frozen Mere, the Barrow and the Rime Throne. [15.3]
 - New: An Assassin rule template, Step aside, uses Smoke Step just before a warned hit. [15.8]
 - Fixed: Patrol and elite contracts in the Shiverglass Mere and Hailstone Barrow now pay rimesteel instead of scrap. [15.5]
 - Improved: After you start an expedition on a wide screen, travel status and run controls appear at once, and the route map stays one jump away. [13.9]

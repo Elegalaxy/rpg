@@ -188,7 +188,7 @@ describe('map regions (Step 15.3)', () => {
     expect(html).toContain('aria-label="Fractured Frontier"')
     expect(html).not.toContain('Road to the Frostfall Pass')
     expect(html).toMatch(/Show \d+ locked routes/)
-    expect(html).not.toContain('map-art--reach')
+    expect(html).not.toContain('map/reach.png')
   })
 
   it('follows the chosen Reach route to the Reach map with the portal, the cold art and no Road legs', () => {
@@ -198,7 +198,7 @@ describe('map regions (Step 15.3)', () => {
     expect(html).toContain('<h2>The Pale Reach</h2>')
     expect(html).toContain('aria-label="The Pale Reach"')
     expect(html).toContain('Road to the Frostfall Pass')
-    expect(html).toContain('map-art map-art--reach')
+    expect(html).toContain('map/reach.png')
     expect(html).toContain('From Greyhaven')
     expect(html).toContain('From the Breach')
     expect(html).toContain('Frostfall Pass, locked. Defeat Sundered Sovereign first.')

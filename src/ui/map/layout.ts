@@ -1,4 +1,4 @@
-/** Where each node sits in the map's coordinate space. The painted land is /map/frontier.png. */
+/** Where each node sits in the map's coordinate space. The Frontier is painted in /map/frontier.png. */
 export const MAP_WIDTH = 540
 export const MAP_HEIGHT = 330
 
@@ -27,8 +27,6 @@ export type Portal = Point & { label: string }
 export type RegionLayout = {
   /** The painted land, under `BASE_URL`. */
   art: string
-  /** Extra class on the art image: the placeholder Reach art is the Frontier painting with a cold filter. */
-  artClass: string
   positions: { readonly [nodeId: string]: Point }
   labelAbove: ReadonlySet<string>
   portals: { readonly [nodeId: string]: Portal }
@@ -37,10 +35,10 @@ export type RegionLayout = {
 const FROM_GREYHAVEN: Portal = { x: 62, y: 250, label: 'From Greyhaven' }
 
 export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
-  'fractured-frontier': { art: 'map/frontier.png', artClass: '', positions: NODE_POSITIONS, labelAbove: LABEL_ABOVE, portals: {} },
+  'fractured-frontier': { art: 'map/frontier.png', positions: NODE_POSITIONS, labelAbove: LABEL_ABOVE, portals: {} },
   'pale-reach': {
-    art: 'map/frontier.png',
-    artClass: 'map-art--reach',
+    // Painted by tools/paint-reach-map.mjs; its features sit at the positions below.
+    art: 'map/reach.png',
     positions: {
       'frostfall-pass': { x: 270, y: 160 },
       'shiverglass-mere': { x: 430, y: 90 },

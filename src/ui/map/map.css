@@ -245,7 +245,7 @@
   content: '▴';
 }
 
-/* ---- Regions (Step 15.3): tabs above the map, grouped route list, placeholder Reach art ---- */
+/* ---- Regions (Step 15.3): tabs above the map, grouped route list ---- */
 
 .region-tabs {
   display: flex;
@@ -277,11 +277,6 @@
 .region-tabs button:focus-visible {
   outline: 2px solid #f0c040;
   outline-offset: 2px;
-}
-
-/* The placeholder Reach painting is the Frontier painting turned cold, until real art is made. */
-.map-art--reach {
-  filter: hue-rotate(150deg) saturate(0.45) brightness(1.15);
 }
 
 .map-portal {

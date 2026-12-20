@@ -98,7 +98,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const mapArt = (
     <>
       <div className="map-frame">
-        <img className={`map-art${layout.artClass === '' ? '' : ` ${layout.artClass}`}`} src={`${import.meta.env.BASE_URL}${layout.art}`} alt="" />
+        <img className="map-art" src={`${import.meta.env.BASE_URL}${layout.art}`} alt="" />
         <svg className="world-map" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label="Map nodes">
           {legs.map((leg) => {
           if (leg.travelOnly === true) return null
