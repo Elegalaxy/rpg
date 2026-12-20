@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup } from '../sim/types.ts'
 
-import { broodmotherEncounter, crawlerPair, encounters, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter } from './encounters.ts'
-import { blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, sporeTender } from './enemies.ts'
+import { broodmotherEncounter, crawlerPair, encounters, glowcapSwarm, grottoDeep, grottoMixed, oracleEncounter, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter } from './encounters.ts'
+import { blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, glowcapWisp, lanternOracle, lanternShade, sporeTender } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -19,7 +19,7 @@ describe('Sunless Stair enemies', () => {
     }
     expect([gloomCrawler.levelMin, gloomCrawler.levelMax]).toEqual([50, 54])
     expect([deepstoneSentry.levelMin, deepstoneSentry.levelMax]).toEqual([51, 54])
-    expect([sporeTender.levelMin, sporeTender.levelMax]).toEqual([50, 54])
+    expect([sporeTender.levelMin, sporeTender.levelMax]).toEqual([50, 57])
     expect(blightmawBroodmother.level).toBe(53)
     expect(blightmawBroodmother.elite).toBe(true)
   })
@@ -91,6 +91,59 @@ describe('Sunless Stair enemies', () => {
     )
     const fights = perLevel / xp
     console.log('stair-mixed fights per level', fights)
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Mirelight Grotto enemies', () => {
+  it('registers the three enemies with their level ranges and gloamsilver drops', () => {
+    for (const def of [glowcapWisp, lanternShade, lanternOracle]) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('gloamsilver')
+    }
+    expect([glowcapWisp.levelMin, glowcapWisp.levelMax]).toEqual([53, 57])
+    expect([lanternShade.levelMin, lanternShade.levelMax]).toEqual([53, 57])
+    expect(lanternOracle.level).toBe(56)
+    expect(lanternOracle.elite).toBe(true)
+  })
+
+  it('keeps the Oracle inside its ranges', () => {
+    const [ray, summon] = lanternOracle.skills ?? []
+    expect(ray?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(ray?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(ray?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(ray?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(ray?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+    expect(ray?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    expect(ray?.effects.flatMap((effect) => (effect.kind === 'applyStatus' ? [effect.statusId] : []))).toEqual(['expose', 'wither'])
+    expect(summon?.effects).toEqual([0, 1, 2].map(() => ({ kind: 'summon', enemyId: 'glowcap-wisp', level: 56 })))
+    expect(lanternOracle.overrides?.maxHp).toBeGreaterThanOrEqual(8500)
+    expect(lanternOracle.overrides?.maxHp).toBeLessThanOrEqual(13500)
+    expect(lanternOracle.overrides?.power).toBeGreaterThanOrEqual(75)
+    expect(lanternOracle.overrides?.power).toBeLessThanOrEqual(170)
+  })
+
+  it('builds the four encounters', () => {
+    expect(glowcapSwarm.members.map((member) => member.level)).toEqual([53, 53, 53, 53])
+    expect(grottoMixed.members.map((member) => [member.enemyId, member.level])).toEqual([['lantern-shade', 55], ['spore-tender', 55]])
+    expect(grottoDeep.members.map((member) => member.level)).toEqual([56, 56, 56, 56])
+    for (const id of ['glowcap-swarm', 'grotto-mixed', 'grotto-deep', 'lantern-oracle']) expect(encounters[id], id).toBeDefined()
+    expect(toExpeditionEncounter(oracleEncounter).enemies[0]).toMatchObject({ materialId: 'gloamsilver', baseQuantity: 12, gold: 168 })
+  })
+
+  it('pays about 35-45 grotto-mixed fights per level at level 56', () => {
+    const level = 56
+    const hero = referenceHeroAtLevel('warrior', level)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      grottoMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = Math.round(50 * level ** 1.5) / xp
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
   })

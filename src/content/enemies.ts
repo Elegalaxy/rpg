@@ -2097,13 +2097,13 @@ const blightBolt: EnemySkillDef = {
   ],
 }
 
-/** Levels 50-54. Support defense is replaced by 0.5x Armor and 1.5x Resistance. Spore Veil shields an ally, then Blight Bolt poisons and withers. Drops 3 gloamsilver. */
+/** Levels 50-57 (the Grotto reuses it, Step 16.2). Support defense is replaced by 0.5x Armor and 1.5x Resistance. Spore Veil shields an ally, then Blight Bolt poisons and withers. Drops 3 gloamsilver. */
 export const sporeTender: EnemyDef = {
   id: 'spore-tender',
   name: 'Spore Tender',
   level: 50,
   levelMin: 50,
-  levelMax: 54,
+  levelMax: 57,
   archetype: 'support',
   school: 'magical',
   filler: { school: 'magical' },
@@ -2187,6 +2187,128 @@ export const blightmawBroodmother: EnemyDef = {
   drop: { materialId: 'gloamsilver', baseQuantity: 10 },
 }
 
+const sporeFlare: EnemySkillDef = {
+  id: 'spore-flare',
+  name: 'Spore Flare',
+  coefficient: 0.6,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 1000,
+  tag: 'spore-flare',
+  tags: ['fracture-burst', 'magical'],
+  canCrit: false,
+  trigger: 'death',
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 0.6 },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 0.5, coefficient: 0.12, power: 'physical' },
+  ],
+}
+
+/** Levels 53-57, the Mirelight Grotto (Step 16.2). Swarm with a magical filler. Spore Flare fires on death and can poison. Drops 1 gloamsilver. */
+export const glowcapWisp: EnemyDef = {
+  id: 'glowcap-wisp',
+  name: 'Glowcap Wisp',
+  level: 53,
+  levelMin: 53,
+  levelMax: 57,
+  archetype: 'swarm',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 3.1 },
+  traitIds: [FRACTURE_BURST_TRAIT],
+  skills: [sporeFlare],
+  drop: { materialId: 'gloamsilver', baseQuantity: 1 },
+}
+
+const glimmerRay: EnemySkillDef = {
+  id: 'glimmer-ray',
+  name: 'Glimmer Ray',
+  coefficient: 1.8,
+  school: 'magical',
+  cooldownSeconds: 9,
+  telegraphMs: 2000,
+  tag: 'glimmer-ray',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.8 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
+  ],
+}
+
+/** Levels 53-57. Skirmisher with a magical filler. Glimmer Ray is a 2.0 s wind-up that exposes Resistance. Drops 3 gloamsilver. */
+export const lanternShade: EnemyDef = {
+  id: 'lantern-shade',
+  name: 'Lantern Shade',
+  level: 53,
+  levelMin: 53,
+  levelMax: 57,
+  archetype: 'skirmisher',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 3.1 },
+  skills: [glimmerRay],
+  drop: { materialId: 'gloamsilver', baseQuantity: 3 },
+}
+
+const lanternRay: EnemySkillDef = {
+  id: 'lantern-ray',
+  name: 'Lantern Ray',
+  coefficient: 2.8,
+  school: 'magical',
+  cooldownSeconds: 7,
+  tag: 'lantern-ray',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
+    { kind: 'applyStatus', statusId: 'wither', baseChance: 1, healingMagnitude: 0.4 },
+  ],
+}
+
+const summonGlowcapWisps: EnemySkillDef = {
+  id: 'summon-glowcap-wisps',
+  name: 'Summon Glowcap Wisps',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-wisps',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.6,
+  effects: [
+    { kind: 'summon', enemyId: 'glowcap-wisp', level: 56 },
+    { kind: 'summon', enemyId: 'glowcap-wisp', level: 56 },
+    { kind: 'summon', enemyId: 'glowcap-wisp', level: 56 },
+  ],
+}
+
+/**
+ * Level 56 standard elite, the Mirelight Grotto (Step 16.2). Lantern Ray is a telegraphed heavy hit that exposes Resistance, withers and
+ * can be interrupted or partly dodged. At 60% HP it summons 3 level-56 Glowcap Wisps. No stance. Late enrage. Drops 12 gloamsilver.
+ * Numbers in GAME_DESIGN "Step 16.2 design record".
+ */
+export const lanternOracle: EnemyDef = {
+  id: 'lantern-oracle',
+  name: 'Lantern Oracle',
+  level: 56,
+  archetype: 'standard',
+  elite: true,
+  school: 'magical',
+  filler: { school: 'magical', coefficient: 0.7 },
+  overrides: { maxHp: 10500, power: 105, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [lanternRay, summonGlowcapWisps],
+  drop: { materialId: 'gloamsilver', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2235,4 +2357,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [deepstoneSentry.id]: deepstoneSentry,
   [sporeTender.id]: sporeTender,
   [blightmawBroodmother.id]: blightmawBroodmother,
+  [glowcapWisp.id]: glowcapWisp,
+  [lanternShade.id]: lanternShade,
+  [lanternOracle.id]: lanternOracle,
 }

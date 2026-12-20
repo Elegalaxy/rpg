@@ -494,6 +494,47 @@ export const broodmotherEncounter: EncounterDef = {
   ],
 }
 
+/** Four level-53 Glowcap Wisps. */
+export const glowcapSwarm: EncounterDef = {
+  id: 'glowcap-swarm',
+  name: 'Glowcap Wisp Swarm',
+  members: [
+    { enemyId: 'glowcap-wisp', slot: 0, level: 53 },
+    { enemyId: 'glowcap-wisp', slot: 1, level: 53 },
+    { enemyId: 'glowcap-wisp', slot: 2, level: 53 },
+    { enemyId: 'glowcap-wisp', slot: 3, level: 53 },
+  ],
+}
+
+/** Level-55 Lantern Shade and Spore Tender. */
+export const grottoMixed: EncounterDef = {
+  id: 'grotto-mixed',
+  name: 'Mirelight Grotto Mixed',
+  members: [
+    { enemyId: 'lantern-shade', slot: 0, level: 55 },
+    { enemyId: 'spore-tender', slot: 1, level: 55 },
+  ],
+}
+
+/** Two level-56 Glowcap Wisps, a Lantern Shade and a Spore Tender. */
+export const grottoDeep: EncounterDef = {
+  id: 'grotto-deep',
+  name: 'Mirelight Grotto Deep',
+  members: [
+    { enemyId: 'glowcap-wisp', slot: 0, level: 56 },
+    { enemyId: 'glowcap-wisp', slot: 1, level: 56 },
+    { enemyId: 'lantern-shade', slot: 2, level: 56 },
+    { enemyId: 'spore-tender', slot: 3, level: 56 },
+  ],
+}
+
+/** The Mirelight Grotto elite, level 56. */
+export const oracleEncounter: EncounterDef = {
+  id: 'lantern-oracle',
+  name: 'Lantern Oracle',
+  members: [{ enemyId: 'lantern-oracle', slot: 0, level: 56 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -546,6 +587,10 @@ export const encounters: { [id: string]: EncounterDef } = {
   [stairMixed.id]: stairMixed,
   [stairDeep.id]: stairDeep,
   [broodmotherEncounter.id]: broodmotherEncounter,
+  [glowcapSwarm.id]: glowcapSwarm,
+  [grottoMixed.id]: grottoMixed,
+  [grottoDeep.id]: grottoDeep,
+  [oracleEncounter.id]: oracleEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */
