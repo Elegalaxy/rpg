@@ -156,6 +156,19 @@ for (const [x, y] of [[374, 236], [428, 238], [404, 240]]) {
   ellipse(x + 2, y, 1.2, 1.2, (d) => (d > 1 ? null : ROCK[0]))
 }
 
+// The Warrens' burrow mouths and bone fires, the marrow light under the mounds (Step 16.3).
+const EMBER = [[96, 52, 20], [160, 92, 30], [214, 148, 54], [246, 204, 112], [255, 236, 180]]
+for (const [x, y, rx] of [[362, 221, 6], [440, 223, 6.5]]) {
+  ellipse(x, y, rx, 6, (d) => (d > 1 || d < 0.7 ? null : BONE[2]))
+  ellipse(x, y, rx * 0.72, 4.4, (d) => (d > 1 ? null : ROCK[0]))
+}
+for (const [x, y] of [[332, 214], [468, 216], [400, 186], [389, 246], [418, 247]]) {
+  halo(x, y, 18, EMBER[2], 0.75)
+  ellipse(x, y, 3, 4.4, (d) => (d > 1 ? null : d > 0.55 ? EMBER[2] : EMBER[4]))
+  ellipse(x, y - 5, 1.4, 2.6, (d) => (d > 1 ? null : EMBER[3]))
+  ellipse(x, y + 5, 4.4, 1.6, (d) => (d > 1 ? null : BONE[3]))
+}
+
 // The First Wound: a jagged rift that glows from below.
 ellipse(270, 282, 66, 20, (d, x, y) => {
   const jag = (noise(x * 3, y, 14) - 0.5) * 0.9

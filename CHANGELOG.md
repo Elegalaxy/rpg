@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: Bone fires and burrow mouths mark the Marrow Warrens on the Gloamdeep map. [16.3]
 - New: The Marrow Warrens opens in the Gloamdeep after the Blightmaw Broodmother: Ossuary Ghouls, Marrow Slingers and the elite Ossuary Warlord. [16.3]
 - Tech: The Gloamdeep harness matrix measures the Marrow Warrens fights. [16.3]
 - Tech: The Marrow Warrens enemies and encounters are in the game data, not yet on the map. [16.3]
