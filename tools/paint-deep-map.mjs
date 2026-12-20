@@ -124,6 +124,12 @@ const mushroom = (cx, cy, tall, wide) => {
   ellipse(cx, cy - tall + 2, wide * 0.8, 2, (d) => (d > 1 ? null : GLOW[3]))
 }
 for (const [x, y, t, w] of [[86, 212, 34, 15], [104, 198, 46, 19], [184, 200, 40, 17], [198, 218, 24, 11], [122, 234, 14, 8], [168, 236, 18, 9]]) mushroom(x, y, t, w)
+// The lantern lights over the pool, each with its glow and its reflection (Step 16.2).
+for (const [x, y] of [[122, 176], [141, 160], [161, 178], [70, 196], [214, 190]]) {
+  halo(x, y, 17, GLOW[3], 0.75)
+  ellipse(x, y, 3.4, 4.2, (d) => (d > 1 ? null : d > 0.55 ? GLOW[3] : GLOW[4]))
+  for (const [dy, half] of [[0, 3], [5, 2], [9, 1.2]]) ellipse(x, 214 + (y - 160) / 3 + dy, half * 1.6, 0.8, (d) => (d > 1 ? null : GLOW[3]))
+}
 
 // Marrow Warrens: burrow mounds with rib arches and skulls.
 const mound = (cx, cy, rx, ry) =>

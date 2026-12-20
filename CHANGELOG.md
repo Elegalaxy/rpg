@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: Lantern lights now glow over the Mirelight Grotto on the map. [16.2]
 - New: The Mirelight Grotto, a second place in the Gloamdeep, opens after the Blightmaw Broodmother falls; its elite is the Lantern Oracle. [16.2]
 - Tech: The Grotto has its own route, rewards and Legacy bonuses. [16.2]
 - Tech: The Gloamdeep balance matrix also measures the Mirelight Grotto. [16.2]
