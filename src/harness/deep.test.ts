@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { HERO_CLASSES } from '../sim/constants.ts'
 
-import { DEEP_FIGHTS, DEEP_TIERS, DEEP_TIER_IDS, DEEP_VARIANTS, deepSetup, formatDeepTable, runDeepMatrix } from './deep.ts'
+import { DEEP_FIGHTS, DEEP_TIERS, DEEP_TIER_IDS, DEEP_VARIANTS, GROTTO_LEVELS, WARRENS_LEVELS, deepSetup, formatDeepTable, runDeepMatrix } from './deep.ts'
 import { tierFor } from './reach.ts'
 
 describe('deep matrix', () => {
@@ -39,9 +39,15 @@ describe('deep matrix', () => {
   })
 
   it('measures the Grotto at its own hero levels', () => {
-    const fights = DEEP_FIGHTS.filter((fight) => fight.levels !== undefined)
+    const fights = DEEP_FIGHTS.filter((fight) => fight.levels === GROTTO_LEVELS)
     expect(fights.map((fight) => fight.id)).toEqual(['glowcap-wisp', 'glowcap-swarm', 'lantern-shade', 'grotto-mixed', 'grotto-deep', 'lantern-oracle'])
     for (const fight of fights) expect([...DEEP_TIERS, ...DEEP_VARIANTS].map((tier) => tierFor(tier, fight).level)).toEqual([53, 55, 59, 55, 55])
+  })
+
+  it('measures the Warrens at its own hero levels', () => {
+    const fights = DEEP_FIGHTS.filter((fight) => fight.levels === WARRENS_LEVELS)
+    expect(fights.map((fight) => fight.id)).toEqual(['ghoul', 'marrow-slinger', 'warrens-mixed', 'warrens-deep', 'ossuary-warlord'])
+    for (const fight of fights) expect([...DEEP_TIERS, ...DEEP_VARIANTS].map((tier) => tierFor(tier, fight).level)).toEqual([54, 56, 60, 56, 56])
   })
 
   it('runs a filtered row and prints it', () => {

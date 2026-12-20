@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Gloamdeep harness matrix measures the Marrow Warrens fights. [16.3]
 - Tech: The Marrow Warrens enemies and encounters are in the game data, not yet on the map. [16.3]
 - Tech: The design and plan record the Marrow Warrens before any code. [16.3]
 - Fixed: The Gloamdeep map no longer writes "From Greyhaven" twice in the same place. [16.1]

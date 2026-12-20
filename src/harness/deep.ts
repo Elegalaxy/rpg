@@ -49,6 +49,9 @@ export const DEEP_TIER_IDS: readonly string[] = [...DEEP_TIERS, ...DEEP_VARIANTS
 /** Grotto hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
 export const GROTTO_LEVELS: { readonly [tierId: string]: number } = { arrived: 53, prepared: 55, over: 59 }
 
+/** Warrens hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
+export const WARRENS_LEVELS: { readonly [tierId: string]: number } = { arrived: 54, prepared: 56, over: 60 }
+
 /** The Sunless Stair uses the base tier levels; later nodes give their own `levels`. */
 export const DEEP_FIGHTS: readonly ReachFight[] = [
   { id: 'crawler', enemies: [{ defId: 'gloom-crawler', slot: 0, level: 52 }], blind: false },
@@ -109,6 +112,28 @@ export const DEEP_FIGHTS: readonly ReachFight[] = [
     levels: GROTTO_LEVELS,
   },
   { id: 'lantern-oracle', enemies: [{ defId: 'lantern-oracle', slot: 0, level: 56 }], blind: true, levels: GROTTO_LEVELS },
+  { id: 'ghoul', enemies: [{ defId: 'ossuary-ghoul', slot: 0, level: 54 }], blind: false, levels: WARRENS_LEVELS },
+  { id: 'marrow-slinger', enemies: [{ defId: 'marrow-slinger', slot: 0, level: 55 }], blind: true, levels: WARRENS_LEVELS },
+  {
+    id: 'warrens-mixed',
+    enemies: [
+      { defId: 'ossuary-ghoul', slot: 0, level: 56 },
+      { defId: 'marrow-slinger', slot: 1, level: 56 },
+    ],
+    blind: false,
+    levels: WARRENS_LEVELS,
+  },
+  {
+    id: 'warrens-deep',
+    enemies: [
+      { defId: 'ossuary-ghoul', slot: 0, level: 57 },
+      { defId: 'ossuary-ghoul', slot: 1, level: 57 },
+      { defId: 'marrow-slinger', slot: 2, level: 57 },
+    ],
+    blind: false,
+    levels: WARRENS_LEVELS,
+  },
+  { id: 'ossuary-warlord', enemies: [{ defId: 'ossuary-warlord', slot: 0, level: 57 }], blind: true, levels: WARRENS_LEVELS },
 ]
 
 export const DEEP_FIGHT_IDS: readonly string[] = DEEP_FIGHTS.map((fight) => fight.id)
