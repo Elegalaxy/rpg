@@ -1918,10 +1918,11 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-20: P9 done. Released as 0.38.0 "The Gloamdeep". Bands all pass (GAME_DESIGN "Step 16.1 results"); guards against 3064190 are byte-identical.
 
 ### Step 16.2: Mirelight Grotto and the Lantern Oracle
-- Status: `in-progress`
+- Status: `done`
 - Depends on: 16.1
 - Goal: add the magical branch zone of the Gloamdeep and its elite; release 0.39.0 "Mirelight Grotto". Numbers in GAME_DESIGN "Step 16.2 design record"; bands, ladder, stop rule and guards in "Third region: The Gloamdeep".
 - Parts: P1 docs; P2 content (enemies, encounters); P3 harness fights; P4 world and persist; P5 map; P6 measure and tune; P7 guide, guards and close.
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 4da35e3.
 - Progress:
   - 2026-12-20: P1 done (docs).
+  - 2026-12-21: P2 to P7 done; released as 0.39.0 "Mirelight Grotto". The Oracle passes every band; guards byte-identical (GAME_DESIGN "Step 16.2 results").

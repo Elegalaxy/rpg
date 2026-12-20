@@ -2858,6 +2858,12 @@ Acceptance, seeds 1-3 x 100, mean win rate:
 
 **Budget.** 55 of the 60 screen points were used. Acceptance runs: one stopped after its first seed (power 110, HP 12,600, failed (c)), then three full ones: HP 12,600 power 115 (failed floors and (c)); HP 13,500 power 104 (only miss: median 76.2, over 75 by 1.2); power 105 (every band passes). The third full run rests on the D9 extension. The budget allows three acceptance runs, so the stopped one puts this step one partial run over.
 
+**Guards (seed 1 x 100 against 4da35e3): byte-identical.** The `reference`, `reach`, `capstone`, `elites`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `late`, `races`, `uniques` and `combos` matrices (30 pairs, 0 errors), the seven earlier `--matrix deep` fights (re-run on the final code), `duel-basic`, `frontier-breach` seed 5, and the `sunless-stair`, `pale-pass`, `throne-via-mere` and `throne-via-barrow` expeditions on seeds 1-5. The baseline matrices are the Step 16.1 "after" outputs from 8f2c8fd (same source as 4da35e3); the `deep` baseline was generated at 4da35e3.
+
+**Record only.** `--expedition mirelight-grotto` seeds 1-5 runs cleanly; its default low-level hero retreats or falls at `glowcap-swarm`.
+
+**Other deviations.** Raising the Spore Tender's `levelMax` to 57 changed no snapshot file, because none holds enemy level ranges.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
