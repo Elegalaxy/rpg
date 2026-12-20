@@ -46,6 +46,9 @@ export const DEEP_VARIANTS: readonly WardenTier[] = [nostaunchVariant(preparedTi
 
 export const DEEP_TIER_IDS: readonly string[] = [...DEEP_TIERS, ...DEEP_VARIANTS].map((tier) => tier.id)
 
+/** Grotto hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
+export const GROTTO_LEVELS: { readonly [tierId: string]: number } = { arrived: 53, prepared: 55, over: 59 }
+
 /** The Sunless Stair uses the base tier levels; later nodes give their own `levels`. */
 export const DEEP_FIGHTS: readonly ReachFight[] = [
   { id: 'crawler', enemies: [{ defId: 'gloom-crawler', slot: 0, level: 52 }], blind: false },
@@ -77,6 +80,35 @@ export const DEEP_FIGHTS: readonly ReachFight[] = [
     blind: false,
   },
   { id: 'blightmaw-broodmother', enemies: [{ defId: 'blightmaw-broodmother', slot: 0, level: 53 }], blind: true },
+  { id: 'glowcap-wisp', enemies: [{ defId: 'glowcap-wisp', slot: 0, level: 55 }], blind: false, levels: GROTTO_LEVELS },
+  {
+    id: 'glowcap-swarm',
+    enemies: [0, 1, 2, 3].map((slot) => ({ defId: 'glowcap-wisp', slot, level: 53 })),
+    blind: false,
+    levels: GROTTO_LEVELS,
+  },
+  { id: 'lantern-shade', enemies: [{ defId: 'lantern-shade', slot: 0, level: 54 }], blind: true, levels: GROTTO_LEVELS },
+  {
+    id: 'grotto-mixed',
+    enemies: [
+      { defId: 'lantern-shade', slot: 0, level: 55 },
+      { defId: 'spore-tender', slot: 1, level: 55 },
+    ],
+    blind: false,
+    levels: GROTTO_LEVELS,
+  },
+  {
+    id: 'grotto-deep',
+    enemies: [
+      { defId: 'glowcap-wisp', slot: 0, level: 56 },
+      { defId: 'glowcap-wisp', slot: 1, level: 56 },
+      { defId: 'lantern-shade', slot: 2, level: 56 },
+      { defId: 'spore-tender', slot: 3, level: 56 },
+    ],
+    blind: false,
+    levels: GROTTO_LEVELS,
+  },
+  { id: 'lantern-oracle', enemies: [{ defId: 'lantern-oracle', slot: 0, level: 56 }], blind: true, levels: GROTTO_LEVELS },
 ]
 
 export const DEEP_FIGHT_IDS: readonly string[] = DEEP_FIGHTS.map((fight) => fight.id)

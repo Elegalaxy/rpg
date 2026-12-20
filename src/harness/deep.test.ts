@@ -38,6 +38,12 @@ describe('deep matrix', () => {
     }
   })
 
+  it('measures the Grotto at its own hero levels', () => {
+    const fights = DEEP_FIGHTS.filter((fight) => fight.levels !== undefined)
+    expect(fights.map((fight) => fight.id)).toEqual(['glowcap-wisp', 'glowcap-swarm', 'lantern-shade', 'grotto-mixed', 'grotto-deep', 'lantern-oracle'])
+    for (const fight of fights) expect([...DEEP_TIERS, ...DEEP_VARIANTS].map((tier) => tierFor(tier, fight).level)).toEqual([53, 55, 59, 55, 55])
+  })
+
   it('runs a filtered row and prints it', () => {
     const rows = runDeepMatrix(1, 3, { classes: ['warrior'], tiers: ['prepared'], fights: ['crawler'] })
     expect(rows).toHaveLength(1)
