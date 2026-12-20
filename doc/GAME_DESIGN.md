@@ -2771,6 +2771,50 @@ Acceptance, seeds 1-3 x 100, mean win rate:
 - (w) record: Cleric prepared 98.0% with a kill time of 133 s, so the enrage (130 s) barely reaches it. The pre-accepted Cleric miss applies.
 - Record only: the Antidote row costs win rate. With the Antidote swapped for a third Healing Draught the prepared median rises from 71.5 to 90.3. A later step should look at when the Antidote rule drinks before Wither is reused.
 
+#### Step 16.2 design record (Mirelight Grotto, recorded 2026-12-20 before any code)
+
+The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named.
+
+**World.** Node `mirelight-grotto` (zone, levels 53-57, magical), no resource. Fixed fights `glowcap-swarm`, `grotto-mixed`, `lantern-oracle`; draws `grotto-mixed`, `grotto-deep`. Gate: Blightmaw Broodmother defeated (remembered as an elite). Legs, 20 s: Road to Grotto (`travelOnly`), Stair to Grotto (drawn, discovers). Route `mirelight-grotto` "Road to the Mirelight Grotto": Greyhaven, Splintered Road, Grotto. First clear 1,710 g and 1 free upgrade (from the table). The Grotto joins `LEGACY_ZONES` (+2) and the Oracle `ELITE_ENEMY_IDS` (+3). Contracts pay gloamsilver (the enemies' drop).
+
+**Regular enemies.** XP multiplier 3.1 (analogue: the Stair regulars).
+
+| Enemy | Levels | Archetype and traits | Skills | Drop |
+|---|---|---|---|---|
+| Glowcap Wisp `glowcap-wisp` | 53-57 | Swarm, magical filler, `FRACTURE_BURST_TRAIT` (analogue: Shiverglass Wisp) | Spore Flare on death: 1.0 s telegraph, 60% Magical, Poison 50% (Poison coefficient 0.12 of Physical Power, as Blight Bolt) | 1 |
+| Lantern Shade `lantern-shade` | 53-57 | Skirmisher, magical filler (analogue: Mirror Shade) | Glimmer Ray: 180% Magical, 2.0 s telegraph, Expose 20% Resistance at 100%, 9 s cooldown, cannot crit | 3 |
+| Spore Tender `spore-tender` | 50-57 (was 50-54) | Unchanged | Unchanged | 3 |
+
+**Encounters** (analogue: the Mere, four swarm at the node minimum, mixed at elite level less 1, deep at elite level):
+
+| Encounter | Members |
+|---|---|
+| `glowcap-swarm` | 4 Glowcap Wisps, L53 |
+| `grotto-mixed` | Lantern Shade and Spore Tender, L55 |
+| `grotto-deep` | 2 Glowcap Wisps, Lantern Shade, Spore Tender, L56 |
+| `lantern-oracle` | Lantern Oracle, L56 |
+
+**Elite: Lantern Oracle** (L56, standard, magical, consistency 25, action time 2.2 s, filler 70% Magical, no stance, XP multiplier 1, elite gold rate):
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 10,500 | 8,500-13,500 |
+| Power | 105 | 75-170 |
+| Lantern Ray (heavy): 280% Magical, Expose 20% Resistance at 100%, Wither at 100%, cannot crit, 7 s cooldown (cooldown: Gorging Rend) | as stated | fixed |
+| Lantern Ray telegraph | 3.0 s | 2.0-3.5 s |
+| Lantern Ray interrupt (share of max HP) | 6% | 4-8% |
+| Lantern Ray `dodgedDamageFraction` | 0.5 | 0.3-0.5 |
+| Lantern Ray Wither magnitude (analogue: Gorging Rend) | 0.4 | 0.1-0.7 |
+| Summon 3 Glowcap Wisps (L56, 2 s telegraph) | at 60% HP | fallback 50% |
+| `eliteEnrage` | measured | 100-200 s |
+| Drop | 12 gloamsilver | fixed |
+
+**Harness.** `--matrix deep` gains `glowcap-wisp` (lone, L55), `glowcap-swarm`, `lantern-shade` (L54, blind variant), `grotto-mixed`, `grotto-deep` and `lantern-oracle` (blind variant), all at hero levels 53 (arrived), 55 (prepared) and 59 (over). Tiers and variants are unchanged.
+
+**Bands.** The Oracle reuses the Broodmother bands (a)-(d), (w), with the same pre-accepted misses. Regular fights: (e) at least 95% prepared for every class, and `grotto-mixed` and `grotto-deep` lose 15-40% of max HP in at least 5 of the 12 cells; (f) 35-45 `grotto-mixed` fights per level at hero level 56, the elite level (computed before code: 39.8 at XP multiplier 3.1). (g) `--expedition mirelight-grotto` seeds 1-5 run cleanly. (h) Guards byte-identical to 4da35e3, including every Stair `--matrix deep` cell.
+
+**Tuning.** The elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs), stop rule and D9 extension above.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
