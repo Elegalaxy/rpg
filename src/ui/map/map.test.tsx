@@ -6,6 +6,7 @@ import { acceptContract } from '../../persist/contracts.ts'
 import { createHero } from '../../persist/roster.ts'
 import { newSave, updatePurse } from '../../persist/save.ts'
 import { commitSave } from '../store.ts'
+import { REGION_LAYOUTS } from './layout.ts'
 import { MapView } from './MapView.tsx'
 
 // The picked route comes from the last route the player started; a test can pin it here.
@@ -204,5 +205,12 @@ describe('map regions (Step 15.3)', () => {
     expect(html).toContain('Frostfall Pass, locked. Defeat Sundered Sovereign first.')
     expect(html).not.toContain('aria-label="Withered Grove')
     expect(html.match(/class="map-leg/g)).toHaveLength(5)
+  })
+})
+
+describe('region layouts', () => {
+  it.each(Object.entries(REGION_LAYOUTS))('draws each portal label of %s once', (_id, layout) => {
+    const labels = [...new Set(Object.values(layout.portals))].map((portal) => portal.label)
+    expect(new Set(labels).size).toBe(labels.length)
   })
 })

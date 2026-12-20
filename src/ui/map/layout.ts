@@ -33,6 +33,7 @@ export type RegionLayout = {
 }
 
 const FROM_GREYHAVEN: Portal = { x: 62, y: 250, label: 'From Greyhaven' }
+const DEEP_FROM_GREYHAVEN: Portal = { x: 62, y: 60, label: 'From Greyhaven' }
 
 export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
   'fractured-frontier': { art: 'map/frontier.png', positions: NODE_POSITIONS, labelAbove: LABEL_ABOVE, portals: {} },
@@ -61,8 +62,8 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     },
     labelAbove: new Set<string>(),
     portals: {
-      greyhaven: { x: 62, y: 60, label: 'From Greyhaven' },
-      'splintered-road': { x: 62, y: 60, label: 'From Greyhaven' },
+      greyhaven: DEEP_FROM_GREYHAVEN,
+      'splintered-road': DEEP_FROM_GREYHAVEN,
       'rime-throne': { x: 400, y: 60, label: 'From the Rime Throne' },
     },
   },
