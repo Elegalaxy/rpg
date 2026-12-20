@@ -52,6 +52,19 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
       'frontier-breach': { x: 62, y: 90, label: 'From the Breach' },
     },
   },
+  gloamdeep: {
+    // Painted by tools/paint-deep-map.mjs; its features sit at the positions below.
+    art: 'map/deep.png',
+    positions: {
+      'sunless-stair': { x: 270, y: 95 },
+    },
+    labelAbove: new Set<string>(),
+    portals: {
+      greyhaven: { x: 62, y: 60, label: 'From Greyhaven' },
+      'splintered-road': { x: 62, y: 60, label: 'From Greyhaven' },
+      'rime-throne': { x: 400, y: 60, label: 'From the Rime Throne' },
+    },
+  },
 }
 
 /** The layout for a region id, falling back to the Frontier's. */

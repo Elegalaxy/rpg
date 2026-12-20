@@ -11,13 +11,14 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'rimefang-alpha',
   'glass-hierophant',
   'cairn-thane',
+  'blightmaw-broodmother',
 ]
 
 /**
- * Bosses a zone gate also remembers (Step 15.3, GAME_DESIGN "Second region: The Pale Reach"): the Sundered Sovereign, the gate of
- * the Frostfall Pass. Fracture gates (the Breach, the Throne) still read this life only. Their claim ids start with `boss:`.
+ * Bosses a zone gate also remembers: the Sundered Sovereign, the gate of the Frostfall Pass (Step 15.3), and the Pale Regent, the
+ * gate of the Sunless Stair (Step 16.1). Fracture gates (the Breach, the Throne) still read this life only. Their claim ids start with `boss:`.
  */
-export const REMEMBERED_BOSS_IDS: readonly string[] = ['sundered-sovereign']
+export const REMEMBERED_BOSS_IDS: readonly string[] = ['sundered-sovereign', 'pale-regent']
 
 const ELITE_BONUS_PREFIX = 'elite:'
 const BOSS_BONUS_PREFIX = 'boss:'

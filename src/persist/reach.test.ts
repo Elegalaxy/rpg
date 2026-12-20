@@ -67,7 +67,7 @@ describe('Frostfall Pass gate', () => {
   })
 
   it('remembers the Sovereign and the Alpha in the lists', () => {
-    expect(REMEMBERED_BOSS_IDS).toEqual(['sundered-sovereign'])
+    expect(REMEMBERED_BOSS_IDS).toEqual(['sundered-sovereign', 'pale-regent'])
     expect(ELITE_ENEMY_IDS).toContain('rimefang-alpha')
     expect(unionElites(undefined, ['sundered-sovereign', 'fractured-warden', 'rimefang-alpha'])).toEqual(['sundered-sovereign', 'rimefang-alpha'])
   })
@@ -284,13 +284,13 @@ describe('The Rime Throne', () => {
     }
   })
 
-  it('pays +40 Legacy once for the first Regent defeat, with no zone credit, and does not remember the Regent', () => {
+  it('pays +40 Legacy once for the first Regent defeat, with no zone credit, and remembers the Regent for the Gloamdeep', () => {
     expect(REGENT_BONUS).toBe(40)
     const beaten = withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'], firstClearIds: ['rime-throne'] })
     const due = bonusesDue(hero(beaten))
     expect(due.find((bonus) => bonus.id === 'boss:pale-regent')).toMatchObject({ amount: 40, text: 'First defeat of the Pale Regent' })
     expect(due.some((bonus) => bonus.id === 'zone:rime-throne')).toBe(false)
-    expect(REMEMBERED_BOSS_IDS).not.toContain('pale-regent')
+    expect(REMEMBERED_BOSS_IDS).toContain('pale-regent')
     const claimed = withHero(heroSave(), { defeatedEnemyIds: ['pale-regent'], claimedBonuses: ['boss:pale-regent'] })
     expect(bonusesDue(hero(claimed))).toEqual([])
   })
@@ -308,6 +308,6 @@ describe('The Rime Throne', () => {
     if (!result.ok) throw new Error(result.reason)
     expect(hero(result.save).defeatedEnemyIds).toEqual([])
     expect(hero(result.save).claimedBonuses).toContain('boss:pale-regent')
-    expect(hero(result.save).rememberedEnemyIds ?? []).not.toContain('pale-regent')
+    expect(hero(result.save).rememberedEnemyIds).toEqual(['pale-regent'])
   })
 })

@@ -80,6 +80,7 @@ export const FROSTFALL_PASS_NODE = 'frostfall-pass'
 export const SHIVERGLASS_MERE_NODE = 'shiverglass-mere'
 export const HAILSTONE_BARROW_NODE = 'hailstone-barrow'
 export const RIME_THRONE_NODE = 'rime-throne'
+export const SUNLESS_STAIR_NODE = 'sunless-stair'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -203,6 +204,18 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['rimefang-alpha'] },
     discoveryId: 'node:hailstone-barrow',
   },
+  [SUNLESS_STAIR_NODE]: {
+    id: SUNLESS_STAIR_NODE,
+    name: 'The Sunless Stair',
+    kind: 'zone',
+    levels: { min: 50, max: 54 },
+    encounterIds: ['crawler-pair', 'sentry', 'stair-mixed', 'blightmaw-broodmother'],
+    drawEncounterIds: ['stair-mixed', 'stair-deep', 'crawler-pair'],
+    resource: { id: 'gloam-seam', name: 'Gloam Seam', materialId: 'gloamsilver', quantity: 3 },
+    eliteEnemyId: 'blightmaw-broodmother',
+    gate: { defeatedEnemyIds: ['pale-regent'] },
+    discoveryId: 'node:sunless-stair',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -258,6 +271,9 @@ export const legs: readonly Leg[] = [
   // Step 15.6: the Throne is found by clearing the Mere or the Barrow (both legs are drawn and discover).
   { from: SHIVERGLASS_MERE_NODE, to: RIME_THRONE_NODE, travelMs: LEG_TRAVEL_MS },
   { from: HAILSTONE_BARROW_NODE, to: RIME_THRONE_NODE, travelMs: LEG_TRAVEL_MS },
+  // The Gloamdeep (Step 16.1). Walked from the Road, found by clearing the Rime Throne.
+  { from: SPLINTERED_ROAD_NODE, to: SUNLESS_STAIR_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: RIME_THRONE_NODE, to: SUNLESS_STAIR_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -337,10 +353,16 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Rime Throne through the Barrow',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE],
   },
+  'sunless-stair': {
+    id: 'sunless-stair',
+    name: 'Road to the Sunless Stair',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, SUNLESS_STAIR_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
 export const PALE_REACH_REGION_ID = 'pale-reach'
+export const GLOAMDEEP_REGION_ID = 'gloamdeep'
 
 /** The map regions in display order. Every node except Greyhaven and the Road (the Reach's portal) belongs to one. */
 export const regions: readonly Region[] = [
@@ -361,6 +383,7 @@ export const regions: readonly Region[] = [
     ],
   },
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
+  { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

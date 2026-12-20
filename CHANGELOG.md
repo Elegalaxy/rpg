@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: The Gloamdeep opens: clear the Rime Throne to find the Sunless Stair (Pale Regent beaten, in any life). The Stair pays first-clear rewards, +2 Legacy, and +3 for the first Blightmaw Broodmother. [16.1]
 - Tech: A new harness matrix, --matrix deep, measures the Gloamdeep fights. [16.1]
 - New: The Sunless Stair has its enemies: Gloom Crawlers, Deepstone Sentries, Spore Tenders and the elite Blightmaw Broodmother, who drop gloamsilver. [16.1]
 - New: Gloamsilver, a grade-8 material for crafting, upgrades (to 132%), sockets and Salvage contracts. [16.1]

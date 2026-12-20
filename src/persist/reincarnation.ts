@@ -28,10 +28,10 @@ export const REGENT_BONUS = 40
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
-/** Legacy for the first clear of each of the seven late zones (Step 13.24, Step 14.5, Steps 15.3-15.5). */
+/** Legacy for the first clear of each of the eight late zones (Step 13.24, Step 14.5, Steps 15.3-15.5, Step 16.1). */
 export const ZONE_CLEAR_BONUS = 2
 /** The zones that pay `ZONE_CLEAR_BONUS`, each read from `firstClearIds`. */
-export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow']
+export const LEGACY_ZONES: readonly string[] = ['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair']
 
 export const ATTRIBUTE_SEED_COST = 3
 export const ATTRIBUTE_SEED_MAX = 10
@@ -104,12 +104,13 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('rimefang-alpha')) add('elite:rimefang-alpha', 'First defeat of the Rimefang Alpha', ELITE_BONUS)
   if (reached('glass-hierophant')) add('elite:glass-hierophant', 'First defeat of the Glass Hierophant', ELITE_BONUS)
   if (reached('cairn-thane')) add('elite:cairn-thane', 'First defeat of the Cairn Thane', ELITE_BONUS)
+  if (reached('blightmaw-broodmother')) add('elite:blightmaw-broodmother', 'First defeat of the Blightmaw Broodmother', ELITE_BONUS)
   if (reached('fractured-warden')) add('boss:fractured-warden', 'First defeat of the Fractured Warden', BOSS_BONUS)
   if (reached('sundered-sovereign')) add('boss:sundered-sovereign', 'First defeat of the Sundered Sovereign', SOVEREIGN_BONUS)
   if (reached('pale-regent')) add('boss:pale-regent', 'First defeat of the Pale Regent', REGENT_BONUS)
   for (const nodeId of LEGACY_ZONES) {
     // Reads firstClearIds (paid on a safe return), not clearedNodeIds, so a defeated run cannot bank it early.
-    if ((hero.firstClearIds ?? []).includes(nodeId)) add(`zone:${nodeId}`, `First clear of the ${nodes[nodeId]?.name ?? nodeId}`, ZONE_CLEAR_BONUS)
+    if ((hero.firstClearIds ?? []).includes(nodeId)) add(`zone:${nodeId}`, `First clear of the ${(nodes[nodeId]?.name ?? nodeId).replace(/^The /, '')}`, ZONE_CLEAR_BONUS)
   }
   for (let rank = 1; rank <= hero.echoRank; rank += 1) {
     const milestone = isEchoMilestone(rank)
