@@ -2864,6 +2864,33 @@ Acceptance, seeds 1-3 x 100, mean win rate:
 
 **Other deviations.** Raising the Spore Tender's `levelMax` to 57 changed no snapshot file, because none holds enemy level ranges.
 
+#### Step 16.6 design record (Lantern Oracle Mage pass, recorded 2026-12-22 before any code)
+
+The rules of "Third region: The Gloamdeep" apply unchanged except for one small new mechanic.
+
+**Evidence.** At the Lantern Oracle the Mage wins 100% at every tier. Mana Ward barrier (about 2,022 a fight, 3x its HP) absorbs about 61% of the damage, and barrier is spent before Resistance applies (`src/sim/damage.ts`). Lantern Ray is too small to break the ward (74% of its damage absorbed). No number in range fixes it (screens at seed 1 x 50, about 8 points off the 3-seed means).
+
+**Mechanic.** Enemy skills may set `breaksBarrier`. When such a skill resolves against a hero and is not dodged, warded or interrupted, the hero's barrier is removed before the skill's damage. No RNG draw. The log shows the existing barrier-expired event with the reason "broken". Only Lantern Ray uses it.
+
+**Start values and ranges** (Wither chance and dodge share as in the Step 16.2 record):
+
+| Number | Start (16.2 final) | Range |
+|---|---|---|
+| Lantern Ray `breaksBarrier` | on | fixed |
+| Lantern Ray telegraph | 3.5 s (3.0 s) | 2.0-3.5 s |
+| Lantern Ray interrupt (share of max HP) | 4% (6%) | 4-8% |
+| Power | 115 (105) | 75-170 |
+| Max HP | 13,500 | 8,500-13,500 |
+| `eliteEnrage` | 130 s | 100-200 s |
+
+**Bands.** (a)-(d) and (w) as at Step 16.2 (the Oracle reuses the Broodmother bands), plus a Mage band: prepared rules win rate 40-75, at most 85 in any other tier or variant except over-levelled, at least 30 in every cell.
+
+**Tuning.** Budget 30 screen points (seed 1 x 50, prepared, rules, six classes) plus 3 acceptance runs; one pre-approved extension of 15 screen points when the best point misses one band by 3 or less. Order: Power in steps of 5 (110-125), then HP {12,600, 13,500} x Power +/-5, then interrupt 4-5%, then the Wither chance for band (c). The enrage stays near the Cleric's median kill time (+10%, rounded to 5 s). Never loosen a band.
+
+**Harness note.** The Mage harness rule "Mana Ward when a telegraph has 1 s or less left" now wastes the ward against the break, so the blind Mage may beat the rules Mage. The rule is not changed; the gap is recorded in the results.
+
+**Guards.** Byte-identical to the base commit (13077ec) at seed 1 x 100 for every matrix, every `--matrix deep` cell except `lantern-oracle`, and the expeditions that do not meet the Oracle.
+
 #### Step 16.3 design record (Marrow Warrens, recorded 2026-12-21 before any code)
 
 The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named. The Hailstone Barrow (Step 15.5), the physical branch zone of the Reach, is the main analogue.
