@@ -1,13 +1,14 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code (2026-12-21, Step 16.3 released as 0.40.0 "Marrow Warrens")
-- **Current Goal:** Step 16.3 is done. Next is Step 16.4 (First Wound and the Lightless Queen), not started.
+- **Last Updated By:** Claude Code (2026-12-21, Step 16.4 released as 0.41.0 "The Lightless Queen")
+- **Current Goal:** Step 16.4 is done; the Gloamdeep (Region 3) is complete. Next is optional Step 16.5 (Gloamdeep uniques), not started.
 - **Recent Changes & Files Touched:**
-  - Marrow Warrens: Ossuary Ghoul, Marrow Slinger, Ossuary Warlord (`src/content/enemies.ts`, `encounters.ts`, `world.ts`, `src/persist`, `src/sim/expedition.ts`), map bone fires (`tools/paint-deep-map.mjs`, `public/map/deep.png`), Guide.
-  - `src/harness/deep.ts`: Warrens fights in `--matrix deep` (node levels 54/56/60).
-- **Results (prepared, seeds 1-3 x 100, W/A/R/M/C/S):** Warlord 79/99/67/59/99/42; all bands pass (GAME_DESIGN "Step 16.3 results"). The lever was the interrupt share (7%) with the 3.5 s telegraph.
-- **Guards:** seed 1 x 100 byte-identical to 5cabe3f (matrices, every earlier deep fight, duel-basic, frontier-breach seed 5, expeditions seeds 1-5, combos 0 errors).
-- **Faster harness:** `--jobs 4` on any `--matrix` run. Each harness process uses about one core here, so run several commands side by side; the full guard set took about 2.5 h that way.
-- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (keep a Tech line there). `npm test` rewrites the scenarios snapshot (line endings only): restore it. The races, jobs and CLI tests can time out under load: run them as separate commands.
-- **Risks / follow-ups:** Without the Antidote the prepared heroes win more (median 90 against 73): review the Antidote rule before reusing Wither. The Warlord's Mage over-levelled sits at 81.7 and the Warrior's rules-minus-blind at +23.7, both with little spare. A save that cleared the Rime Throne before 0.38.0 must clear it again. Step 15.9 has no plan entry.
-- **Exact Next Step:** Ask the user whether to start Step 16.4 (design record first; GAME_DESIGN "Third region: The Gloamdeep"). It needs both elites defeated this life to open the Wound.
+  - Lightless Queen (boss, L60, three phases, no Echo ranks) and encounter (`src/content/enemies.ts`, `encounters.ts`); Blade Echo `levelMax` 60.
+  - First Wound fracture node, legs from the Grotto and Warrens, routes `wound-via-grotto` and `wound-via-warrens` (`src/content/world.ts`, `src/sim/expedition.ts`, `src/persist/guidance.ts`, `src/ui/map/layout.ts`); Legacy `QUEEN_BONUS` 50 and boss-faced text (`src/persist/reincarnation.ts`, Legacy, Guide); map art (`tools/paint-deep-map.mjs`, `public/map/deep.png`).
+  - `src/harness/deep.ts`: `lightless-queen` in `--matrix deep` (node levels 59/60/63).
+- **Results (prepared, seeds 1-3 x 100, W/A/R/M/C/S):** Queen 50/78/56/72/100/43, median 64; all boss bands pass in one acceptance run (GAME_DESIGN "Step 16.4 results"). Final values: HP 11x, Power 1.45x, Armor 2.0x, Resistance 0.4x. Cleric prepared kill time 102 s.
+- **Guards:** seed 1 x 100 byte-identical to a0adffc (46 outputs).
+- **Faster harness:** `--jobs 4` on any `--matrix` run. A full guard set (two lists in parallel, plus a baseline) takes about 5 hours.
+- **Active Decisions / Constraints:** Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased` (keep a Tech line there). `npm test` rewrites the scenarios snapshot (line endings only): restore it. The races, jobs and CLI tests can time out under load. Edit CRLF files with a line-ending-aware tool: a mixed-ending file makes git diff the whole file.
+- **Risks / follow-ups:** the Spellblade (42.7) is 2.7 over the R1 floor and the median (64.0) is 1.0 under its edge. Armor sits at the top of its range and Resistance at the bottom. Without the Antidote the prepared median rises (85.8 against 64.0): review the Antidote rule. A save that cleared the Rime Throne before 0.38.0 must clear it again. Step 15.9 has no plan entry.
+- **Exact Next Step:** Ask the user whether to start Step 16.5 (Gloamdeep uniques, optional) or a balance pass.

@@ -3087,6 +3087,10 @@ Median fight time, prepared rules, seconds (W / A / R / M / C / S): 112 / 53 / 8
 
 **Budget.** 11 of the 70 screen points (the two 100-run reads cost 2 each) and 1 of the 3 acceptance runs. The D9 extension was not needed. Three values moved, two of them to an edge of their range (Armor at the top, Resistance at the bottom); nothing left a range.
 
+**Guards (seed 1 x 100 against a0adffc): byte-identical.** The `reference`, `reach`, `capstone`, `elites`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `late`, `races`, `uniques` and `combos` matrices (30 pairs, 0 errors), the eighteen earlier `--matrix deep` fights (all tiers and variants), `duel-basic`, `frontier-breach` seed 5, and the `sunless-stair`, `mirelight-grotto`, `marrow-warrens`, `pale-pass`, `throne-via-mere` and `throne-via-barrow` expeditions on seeds 1-5 (46 outputs compared, 0 different). The Blade Echo `levelMax` 60 change moved no capstone, races, Regent or earlier deep cell, and no snapshot. The baseline was generated from a worktree at a0adffc, the new outputs at c4527f6 (the final Queen values; later commits touch only docs).
+
+**Record only.** `--expedition wound-via-grotto` and `wound-via-warrens` seeds 1-5 run cleanly; the default low-level hero retreats or falls at the fourth fight. The browser check also ran the Warrens route to the Wound with a boosted test hero and the Queen fight completed.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

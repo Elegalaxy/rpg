@@ -1938,10 +1938,11 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-21: P2 to P7 done; released as 0.40.0 "Marrow Warrens". The Warlord passes every band in one acceptance run (48 of 60 screen points); guards byte-identical (GAME_DESIGN "Step 16.3 results").
 
 ### Step 16.4: The First Wound and the Lightless Queen
-- Status: `in progress`
+- Status: `done`
 - Depends on: 16.3
 - Goal: add the Gloamdeep's fracture node and its capstone boss; release 0.41.0 "The Lightless Queen". Numbers in GAME_DESIGN "Step 16.4 design record"; bands, ladder, stop rule and guards in "Third region: The Gloamdeep".
 - Parts: P1 docs; P2 content (Queen, encounter, Blade Echo `levelMax` 60); P3 harness fight; P4 world and persist (node, legs, routes, Legacy +50, boss faced); P5 map; P6 measure and tune; P7 guide, guards and close.
 - Acceptance: the boss bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to a0adffc.
 - Progress:
   - 2026-12-21: P1 done (docs).
+  - 2026-12-21: P2 to P7 done; released as 0.41.0 "The Lightless Queen". The Queen passes every boss band in one acceptance run (11 of 70 screen points); guards byte-identical to a0adffc (GAME_DESIGN "Step 16.4 results").

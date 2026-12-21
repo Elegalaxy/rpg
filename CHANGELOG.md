@@ -17,14 +17,19 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Improved: After you buy a piece of gear, View in Gear opens that exact item in Hero > Gear. [13.44]
 - Tech: The handoff, plan and design record the Mirelight Grotto release. [16.2]
 - Tech: The handoff, plan and design record the Marrow Warrens release. [16.3]
-- Tech: The design and plan record the First Wound and the Lightless Queen before any code. [16.4]
-- Tech: The Lightless Queen, her encounter and the level-60 Blade Echo are in the game data, not yet on the map. [16.4]
+- Tech: Step 16.4 is released; the handoff and plan record it. [16.4]
+
+## 0.41.0 · 2026-12-21 · The Lightless Queen
+
 - New: The First Wound opens at the bottom of the Gloamdeep once you have beaten the Lantern Oracle and the Ossuary Warlord in this life: the Lightless Queen waits there, and you can reach it through the Grotto or the Warrens. [16.4]
 - New: The first defeat of the Lightless Queen pays 50 Legacy, and facing her counts as facing a boss for reincarnation. [16.4]
 - New: Pale spires and a cold light ring the First Wound on the Gloamdeep map. [16.4]
 - Balance: The Lightless Queen is tuned: she is harder to hurt with weapons, easier to hurt with magic and hits a little softer. [16.4]
 - Improved: The Guide describes the First Wound and the Lightless Queen. [16.4]
+- Tech: The design and plan record the First Wound and the Lightless Queen before any code. [16.4]
+- Tech: The Lightless Queen, her encounter and the level-60 Blade Echo are in the game data, not yet on the map. [16.4]
 - Tech: The Gloamdeep harness matrix measures the Lightless Queen at the First Wound hero levels. [16.4]
+- Tech: The design record, plan and handoff record the Lightless Queen release and its guard results. [16.4]
 
 ## 0.40.0 · 2026-12-21 · Marrow Warrens
 
