@@ -406,7 +406,8 @@ describe('Pale Regent', () => {
     expect(paleRegent.echoRank).toBeUndefined()
     expect(paleRegent.timePressure).toBeUndefined()
     expect(paleRegent.drop).toEqual({ materialId: 'rimesteel', baseQuantity: 15 })
-    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 50])
+    // Step 16.4 raised the ceiling to 60 for the Lightless Queen's Court; the Regent still summons it at level 50.
+    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 60])
     expect(toExpeditionEncounter(regentEncounter).enemies[0]).toMatchObject({ gold: 150, materialId: 'rimesteel', baseQuantity: 15 })
   })
 

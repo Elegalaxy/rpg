@@ -611,9 +611,9 @@ export const bladeEcho: EnemyDef = {
   id: 'blade-echo',
   name: 'Blade Echo',
   level: 20,
-  // The Sundered Sovereign summons it at level 40 (Step 14.7), the Pale Regent at level 50 (Step 15.6).
+  // The Sundered Sovereign summons it at level 40 (Step 14.7), the Pale Regent at level 50 (Step 15.6), the Lightless Queen at level 60 (Step 16.4).
   levelMin: 20,
-  levelMax: 50,
+  levelMax: 60,
   archetype: 'standard',
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
@@ -2443,6 +2443,146 @@ export const ossuaryWarlord: EnemyDef = {
   drop: { materialId: 'gloamsilver', baseQuantity: 12 },
 }
 
+const hollowingGrasp: EnemySkillDef = {
+  id: 'hollowing-grasp',
+  name: 'Hollowing Grasp',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 8,
+  telegraphMs: 3000,
+  tag: 'hollowing-grasp',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'physical', coefficient: 2.8 },
+    { kind: 'applyStatus', statusId: 'wither', baseChance: 1, healingMagnitude: 0.4 },
+  ],
+}
+
+const veiledCourt: EnemySkillDef = {
+  id: 'veiled-court',
+  name: 'Veiled Court',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'veiled-court',
+  tags: ['defense'],
+  canCrit: false,
+  phases: [1],
+  effects: [{ kind: 'defenseBonus', multiplier: 1.5, durationSeconds: 4 }],
+}
+
+const sporeLance: EnemySkillDef = {
+  id: 'spore-lance',
+  name: 'Spore Lance',
+  coefficient: 2,
+  school: 'magical',
+  cooldownSeconds: 7,
+  telegraphMs: 2500,
+  tag: 'spore-lance',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [2],
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 2 },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.12, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.12, power: 'physical' },
+  ],
+}
+
+const gloamPulse: EnemySkillDef = {
+  id: 'gloam-pulse',
+  name: 'Gloam Pulse',
+  coefficient: 1.6,
+  school: 'magical',
+  cooldownSeconds: 6,
+  telegraphMs: 2000,
+  tag: 'gloam-pulse',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  phases: [3],
+  dodgedDamageFraction: 0.5,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.6 },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.12, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.12, power: 'physical' },
+  ],
+}
+
+/** The Queen's Court: one Blade Echo at level 60, built from the Queen's stats with the Warden's fractions (the Regent's Court at level 60). */
+const summonLightlessCourt: EnemySkillDef = {
+  id: 'summon-lightless-court',
+  name: 'Call the Court',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  tag: 'summon-court',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'phase',
+  phase: 2,
+  effects: [
+    {
+      kind: 'summon',
+      enemyId: 'blade-echo',
+      level: 60,
+      fromSummoner: {
+        hpFraction: 0.15,
+        armorFraction: 0.75,
+        resistanceFraction: 0.75,
+        powerFraction: 0.7,
+        actionTime: 1.65,
+      },
+    },
+  ],
+}
+
+/**
+ * Level 60 Gloamdeep boss (Step 16.4), without Echo ranks. The Veiled Court filler is the 70% Physical filler; most of its damage is in
+ * three telegraphed heavy hits (Hollowing Grasp, Spore Lance, Gloam Pulse). Phase 3's pressure is its only enrage (a boss cannot combine
+ * phase pressure with time pressure). Drops 15 gloamsilver. Numbers in GAME_DESIGN "Step 16.4 design record".
+ */
+export const lightlessQueen: EnemyDef = {
+  id: 'lightless-queen',
+  name: 'Lightless Queen',
+  level: 60,
+  archetype: 'standard',
+  boss: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: {
+    hpMultiplier: 11,
+    powerMultiplier: 1.55,
+    armorMultiplier: 1.5,
+    resistanceMultiplier: 0.75,
+    accuracy: 60,
+    evasion: 35,
+    consistency: 50,
+    actionTime: 2.2,
+  },
+  traitIds: [BOSS_PHASES_TRAIT],
+  phases: [
+    { phase: 1, name: 'Veiled Court' },
+    { phase: 2, name: 'Spore Court', atOrBelowHpFraction: 0.65 },
+    {
+      phase: 3,
+      name: 'Gloam Pulse',
+      atOrBelowHpFraction: 0.3,
+      pressureIntervalMs: 3000,
+      pressureMaxStacks: 10,
+      pressurePower: 1.1,
+      pressureDefense: 0.95,
+      pressureActionSpeed: 1.05,
+    },
+  ],
+  skills: [hollowingGrasp, veiledCourt, sporeLance, gloamPulse, summonLightlessCourt],
+  drop: { materialId: 'gloamsilver', baseQuantity: 15 },
+}
+
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2497,4 +2637,5 @@ export const enemies: { [id: string]: EnemyDef } = {
   [ossuaryGhoul.id]: ossuaryGhoul,
   [marrowSlinger.id]: marrowSlinger,
   [ossuaryWarlord.id]: ossuaryWarlord,
+  [lightlessQueen.id]: lightlessQueen,
 }

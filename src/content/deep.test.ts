@@ -4,10 +4,10 @@ import { createCombat, stepCombat } from '../sim/combat.ts'
 import { onEnemyHpChanged } from '../sim/enemyAi.ts'
 import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
-import type { CombatSetup } from '../sim/types.ts'
+import type { CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
 
-import { broodmotherEncounter, crawlerPair, encounters, ghoulEncounter, glowcapSwarm, grottoDeep, grottoMixed, oracleEncounter, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter, warlordEncounter, warrensDeep, warrensMixed } from './encounters.ts'
-import { blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, glowcapWisp, lanternOracle, lanternShade, marrowSlinger, ossuaryGhoul, ossuaryWarlord, sporeTender } from './enemies.ts'
+import { broodmotherEncounter, crawlerPair, encounters, ghoulEncounter, glowcapSwarm, grottoDeep, grottoMixed, oracleEncounter, queenEncounter, sentryEncounter, stairDeep, stairMixed, toExpeditionEncounter, warlordEncounter, warrensDeep, warrensMixed } from './encounters.ts'
+import { bladeEcho, blightmawBroodmother, deepstoneSentry, enemies, gloomCrawler, glowcapWisp, lanternOracle, lanternShade, lightlessQueen, marrowSlinger, ossuaryGhoul, ossuaryWarlord, sporeTender } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -207,5 +207,108 @@ describe('Marrow Warrens enemies', () => {
     const fights = Math.round(50 * level ** 1.5) / xp
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Lightless Queen', () => {
+  function openQueen(): { state: CombatState; defs: GameDefs } {
+    const defs = gameDefs()
+    const hero = referenceHeroes.warrior
+    const state = createCombat(
+      { hero: { id: hero.id, name: 'Warrior', level: hero.level, classId: hero.classId, attributes: hero.attributes, gear: hero.gear }, enemies: [{ defId: 'lightless-queen', slot: 0, level: 60 }] },
+      defs,
+      1,
+    )
+    state.hero.maxHp = 1_000_000
+    state.hero.hp = 1_000_000
+    return { state, defs }
+  }
+
+  function dropTo(state: CombatState, defs: GameDefs, fraction: number): void {
+    const boss = state.enemies[0]!
+    boss.hp = Math.floor(boss.maxHp * fraction)
+    onEnemyHpChanged(state, boss, state.timeMs)
+    const until = state.timeMs + 100
+    while (state.outcome === 'ongoing' && state.timeMs < until) stepCombat(state, defs)
+  }
+
+  it('registers the boss, its level-60 encounter and the Blade Echo level range', () => {
+    expect(enemies['lightless-queen']).toBe(lightlessQueen)
+    expect(encounters['lightless-queen']).toBe(queenEncounter)
+    expect(queenEncounter.members).toEqual([{ enemyId: 'lightless-queen', slot: 0, level: 60 }])
+    expect(lightlessQueen.boss).toBe(true)
+    expect(lightlessQueen.echoRank).toBeUndefined()
+    expect(lightlessQueen.timePressure).toBeUndefined()
+    expect(lightlessQueen.drop).toEqual({ materialId: 'gloamsilver', baseQuantity: 15 })
+    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 60])
+    expect(toExpeditionEncounter(queenEncounter).enemies[0]).toMatchObject({ gold: 180, materialId: 'gloamsilver', baseQuantity: 15 })
+  })
+
+  it('has the designed starting stats at level 60 inside the recorded ranges', () => {
+    const stats = deriveEnemyStats({ level: 60, archetype: 'standard', overrides: lightlessQueen.overrides })
+    expect([stats.accuracy, stats.evasion, stats.consistency, stats.actionTime]).toEqual([60, 35, 50, 2.2])
+    expect(stats.maxHp).toBeGreaterThanOrEqual(8 * 1280)
+    expect(stats.maxHp).toBeLessThanOrEqual(14 * 1280)
+    expect(stats.power).toBeGreaterThanOrEqual(Math.floor(1.2 * 68))
+    expect(stats.power).toBeLessThanOrEqual(Math.ceil(2.0 * 68))
+    expect(stats.armor).toBeGreaterThanOrEqual(125)
+    expect(stats.armor).toBeLessThanOrEqual(250)
+    expect(stats.resistance).toBeGreaterThanOrEqual(50)
+    expect(stats.resistance).toBeLessThanOrEqual(188)
+  })
+
+  it('limits its skills to their phases, keeps its heavy hits telegraphed and inside their ranges', () => {
+    expect(lightlessQueen.skills?.map((skill) => [skill.id, skill.phases ?? null])).toEqual([
+      ['hollowing-grasp', null],
+      ['veiled-court', [1]],
+      ['spore-lance', [2]],
+      ['gloam-pulse', [3]],
+      ['summon-lightless-court', null],
+    ])
+    const [grasp, , lance, pulse] = lightlessQueen.skills ?? []
+    expect(grasp?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(grasp?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(grasp?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(grasp?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    const wither = grasp?.effects.find((effect) => effect.kind === 'applyStatus' && effect.statusId === 'wither')
+    expect(wither?.kind === 'applyStatus' ? wither.healingMagnitude : 0).toBeGreaterThanOrEqual(0.1)
+    expect(wither?.kind === 'applyStatus' ? wither.healingMagnitude : 1).toBeLessThanOrEqual(0.7)
+    expect(lance?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(lance?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(lance?.coefficient).toBeGreaterThanOrEqual(1.6)
+    expect(lance?.coefficient).toBeLessThanOrEqual(2.4)
+    expect(pulse?.telegraphMs).toBeGreaterThanOrEqual(1500)
+    expect(pulse?.telegraphMs).toBeLessThanOrEqual(2500)
+    // One shared dodge share of at most 0.5 (the Ward Charm share).
+    for (const skill of [grasp, lance, pulse]) {
+      expect(skill?.dodgedDamageFraction).toBe(grasp?.dodgedDamageFraction)
+      expect(skill?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+      expect(skill?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    }
+    expect(lance?.effects.filter((effect) => effect.kind === 'applyStatus' && effect.statusId === 'poison')).toHaveLength(2)
+    expect(pulse?.effects.filter((effect) => effect.kind === 'applyStatus' && effect.statusId === 'poison')).toHaveLength(2)
+    expect(lightlessQueen.phases?.map((phase) => [phase.phase, phase.atOrBelowHpFraction ?? 1])).toEqual([
+      [1, 1],
+      [2, 0.65],
+      [3, 0.3],
+    ])
+  })
+
+  it('summons one level-60 Blade Echo at phase 2, and phase 3 starts the pressure', () => {
+    const { state, defs } = openQueen()
+    dropTo(state, defs, 0.64)
+    const boss = state.enemies[0]!
+    expect(boss.bossPhase).toBe(2)
+    const court = state.enemies.slice(1)
+    expect(court.map((actor) => [actor.defId, actor.level, actor.summon])).toEqual([['blade-echo', 60, true]])
+    expect(court[0]!.maxHp).toBe(Math.round(boss.maxHp * 0.15))
+    expect(court[0]!.actionTimeMs).toBe(1650)
+    dropTo(state, defs, 0.29)
+    expect(boss.bossPhase).toBe(3)
+    expect(boss.pressureMaxStacks).toBeGreaterThanOrEqual(6)
+    expect(boss.pressureMaxStacks).toBeLessThanOrEqual(10)
+    expect(boss.pressureIntervalMs).toBeGreaterThanOrEqual(2000)
+    expect(boss.pressureIntervalMs).toBeLessThanOrEqual(4000)
+    expect(state.enemies).toHaveLength(2)
   })
 })

@@ -574,6 +574,13 @@ export const warlordEncounter: EncounterDef = {
   ],
 }
 
+/** The Gloamdeep capstone boss, level 60. */
+export const queenEncounter: EncounterDef = {
+  id: 'lightless-queen',
+  name: 'Lightless Queen',
+  members: [{ enemyId: 'lightless-queen', slot: 0, level: 60 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -634,6 +641,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [warrensMixed.id]: warrensMixed,
   [warrensDeep.id]: warrensDeep,
   [warlordEncounter.id]: warlordEncounter,
+  [queenEncounter.id]: queenEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */
