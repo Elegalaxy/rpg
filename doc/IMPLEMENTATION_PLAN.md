@@ -1947,11 +1947,12 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-21: P1 done (docs).
   - 2026-12-21: P2 to P7 done; released as 0.41.0 "The Lightless Queen". The Queen passes every boss band in one acceptance run (11 of 70 screen points); guards byte-identical to a0adffc (GAME_DESIGN "Step 16.4 results").
 ### Step 16.6: Lantern Oracle Mage pass
-- Status: `in progress`
+- Status: `done`
 - Depends on: 16.2
 - Goal: the Mage wins every Lantern Oracle run through Mana Ward; add the `breaksBarrier` enemy skill flag, give it to Lantern Ray and retune the Oracle; release 0.41.1 "Oracle Mage Pass". Numbers, bands, budget and guards in GAME_DESIGN "Step 16.6 design record".
 - Parts: P1 docs; P2 sim (flag, log, tests); P3 content; P4 tune; P5 guards and close.
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 13077ec.
 - Progress:
   - 2026-12-22: P1 done (docs).
+  - 2026-12-22: P2 to P5 done; released as 0.41.1 "Oracle Mage Pass". Lantern Ray breaks barriers (`breaksBarrier`); Oracle Power 115, HP 12,600, interrupt 4.5%, telegraph 3.5 s. Every band passes, the Mage prepared at 65.7 (GAME_DESIGN "Step 16.6 results"); guards byte-identical to 13077ec.
 
