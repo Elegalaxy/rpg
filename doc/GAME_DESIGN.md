@@ -2891,6 +2891,50 @@ The rules of "Third region: The Gloamdeep" apply unchanged except for one small 
 
 **Guards.** Byte-identical to the base commit (13077ec) at seed 1 x 100 for every matrix, every `--matrix deep` cell except `lantern-oracle`, and the expeditions that do not meet the Oracle.
 
+#### Step 16.6 results (measured 2026-12-22)
+
+**Lantern Oracle: five changes from the Step 16.2 final (the break, telegraph, interrupt, Power, HP); two from the 16.6 start values (interrupt 4% to 4.5%, HP 13,500 to 12,600).**
+
+| Number | 16.2 final | 16.6 start | Final | Range |
+|---|---|---|---|---|
+| Lantern Ray `breaksBarrier` | none | on | on | fixed |
+| Lantern Ray telegraph | 3.0 s | 3.5 s | 3.5 s | 2.0-3.5 s (top) |
+| Lantern Ray interrupt (share of max HP) | 6% | 4% | 4.5% | 4-8% |
+| Power | 105 | 115 | 115 | 75-170 |
+| Max HP | 13,500 | 13,500 | 12,600 | 8,500-13,500 |
+| `eliteEnrage` | 130 s | 130 s | 130 s | 100-200 s |
+| Lantern Ray Wither chance, dodge share | 70%, 0.3 | same | same | as 16.2 |
+
+**Acceptance (seeds 1-3 x 100, mean win rate):**
+
+| Tier or variant | Mode | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade | Median |
+|---|---|---|---|---|---|---|---|---|
+| Arrived | rules | 21.0 | 91.3 | 43.7 | 23.7 | 28.0 | 17.3 | 25.8 |
+| Arrived | blind | 6.3 | 91.3 | 25.3 | 64.7 | 93.3 | 39.3 | 52.0 |
+| Prepared | rules | 53.0 | 99.0 | 52.0 | 65.7 | 85.7 | 42.0 | 59.3 |
+| Prepared | blind | 11.0 | 98.3 | 49.0 | 82.0 | 99.7 | 58.7 | 70.3 |
+| Over-levelled | rules | 97.7 | 100.0 | 98.0 | 93.7 | 100.0 | 89.7 | 97.8 |
+| Over-levelled | blind | 73.3 | 100.0 | 84.3 | 95.0 | 100.0 | 83.3 | 89.7 |
+| Prepared, no Staunch | rules | 39.3 | 97.7 | 49.7 | 58.7 | 67.0 | 33.3 | 54.2 |
+| Prepared, no Staunch | blind | 7.0 | 97.0 | 40.7 | 69.7 | 98.7 | 45.3 | 57.5 |
+| Prepared, no Antidote | rules | 76.0 | 99.7 | 76.0 | 84.0 | 87.0 | 66.7 | 80.0 |
+| Prepared, no Antidote | blind | 35.7 | 99.0 | 63.3 | 89.3 | 99.7 | 79.3 | 84.3 |
+
+- (a) pass: prepared median 59.3, lowest class 42.0 (Spellblade); above 85 only the Assassin (the Cleric, 85.7, is excluded).
+- (b) pass: every class at least 89.7 over-levelled. Arrived is record only.
+- (c) pass: the Staunch gear is worth +13.7 Warrior, +1.3 Assassin, +2.3 Ranger, +7.0 Mage, +18.7 Cleric, +8.7 Spellblade (three classes at +8 or more, none negative).
+- (d) Warrior pass (+42.0); the Ranger is +3.0, the pre-accepted miss.
+- (w) record: Cleric prepared 85.7% with a median fight time of 144 s. The enrage stays at 130 s on purpose: at the Cleric's median kill time plus 10% (170 s) the Cleric's Staunch value falls to +2 and (c) fails (screen, seed 1 x 100: Warrior +17, Cleric +2, Spellblade +12 only). The Oracle's median kill time is unchanged by the break (153 s with the enrage at 200 s).
+- **Mage band: pass.** Prepared 65.7 (40-75), no rules cell above 85 outside over-levelled (the no-Antidote cell is 84.0), every prepared-family cell at least 58.7. Reading used: the Mage band applies to rules mode in the prepared tier and its two variants; arrived (record only, 23.7) and over-levelled are excluded as in (b), and blind is record only.
+- Record only, Q2 note: blind Mage 82.0 beats rules Mage 65.7 (prepared), 89.3 against 84.0 without the Antidote. The rule "Mana Ward when a telegraph has 1 s or less left" now wastes the ward against the break; the harness rule is not changed.
+- Record only: without the Antidote the prepared median is 80.0 against 59.3.
+
+**Budget.** 14 screen points (configurations; the screens ran seed 1 x 50 and then seed 1 x 100, later seeds 1-3 x 100 on the prepared and no-Staunch tiers, so a point is more reliable than the plan's seed 1 x 50) and 2 of 3 acceptance runs. No extension was used. Screen path: start values (Staunch check +2 Mage, +6 Spellblade, 2 classes at +8: fail at acceptance 1); Wither chance 100% and 50%, Power 110 and 120, enrage 170 and 200 each failed or traded one band for another; HP 12,600 with Power 115 passed (c) but the Mage sat at 78 (over 75); interrupt 5% dropped the Mage to 48 and the median to 47; interrupt 4.5% passed every band.
+
+**Guards (seed 1 x 100 against 13077ec): byte-identical.** The `reference`, `reach`, `capstone`, `elites` (`reach`, `capstone` and `elites` ran on the sim change alone, before the content change; the others on the final code), `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `late`, `races` and `uniques` matrices, `combos` (30 pairs, 0 errors), every `--matrix deep` cell except `lantern-oracle`, `duel-basic`, `frontier-breach` seed 5, and the `mirelight-grotto`, `wound-via-grotto`, `sunless-stair`, `pale-pass`, `throne-via-mere`, `throne-via-barrow` and `marrow-warrens` expeditions on seeds 1-5 (no output differs, also the two that pass the Grotto).
+
+**Record only.** The break is a no-op for every fight without the flag; the Oracle's sim change was byte-identical to the base before any content landed.
+
 #### Step 16.3 design record (Marrow Warrens, recorded 2026-12-21 before any code)
 
 The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named. The Hailstone Barrow (Step 15.5), the physical branch zone of the Reach, is the main analogue.

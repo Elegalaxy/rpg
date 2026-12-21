@@ -114,6 +114,7 @@ describe('Mirelight Grotto enemies', () => {
     expect(ray?.telegraphMs).toBeLessThanOrEqual(3500)
     expect(ray?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
     expect(ray?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(ray?.breaksBarrier).toBe(true)
     expect(ray?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
     expect(ray?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
     expect(ray?.effects.flatMap((effect) => (effect.kind === 'applyStatus' ? [effect.statusId] : []))).toEqual(['expose', 'wither'])

@@ -2260,9 +2260,10 @@ const lanternRay: EnemySkillDef = {
   tag: 'lantern-ray',
   tags: ['magical', 'attack'],
   canCrit: false,
-  telegraphMs: 3000,
-  interruptMaxHpFraction: 0.06,
+  telegraphMs: 3500,
+  interruptMaxHpFraction: 0.045,
   dodgedDamageFraction: 0.3,
+  breaksBarrier: true,
   effects: [
     { kind: 'damage', school: 'magical', coefficient: 2.8 },
     { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
@@ -2290,8 +2291,8 @@ const summonGlowcapWisps: EnemySkillDef = {
 }
 
 /**
- * Level 56 standard elite, the Mirelight Grotto (Step 16.2). Lantern Ray is a telegraphed heavy hit that exposes Resistance, withers and
- * can be interrupted or partly dodged. At 60% HP it summons 3 level-56 Glowcap Wisps. No stance. Late enrage. Drops 12 gloamsilver.
+ * Level 56 standard elite, the Mirelight Grotto (Step 16.2). Lantern Ray is a telegraphed heavy hit that breaks the hero's barrier, exposes Resistance, withers and
+ * can be interrupted or partly dodged (Step 16.6). At 60% HP it summons 3 level-56 Glowcap Wisps. No stance. Late enrage. Drops 12 gloamsilver.
  * Numbers in GAME_DESIGN "Step 16.2 design record".
  */
 export const lanternOracle: EnemyDef = {
@@ -2302,7 +2303,7 @@ export const lanternOracle: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 13500, power: 105, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 12600, power: 115, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(130_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [lanternRay, summonGlowcapWisps],

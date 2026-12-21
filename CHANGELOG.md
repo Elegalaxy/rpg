@@ -11,7 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
-- Tech: Enemy skills can now break the hero's barrier when they resolve (`breaksBarrier`); the combat log shows "barrier is broken". [16.6]
+- Tech: Step 16.6 is released; the handoff, plan and design record it. [16.6]
 - Fixed: Saves that cleared the Rime Throne before the Gloamdeep opened now find the Sunless Stair without clearing it again. [16.1]
 - Improved: Combat setup marks rules that use supplies you do not have, so you can see which rules are live. [13.38]
 - Improved: On a phone, Welcome has Accessibility settings so you can set Text, Contrast and Motion before you create a hero. [13.38]
@@ -20,6 +20,14 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: The handoff, plan and design record the Mirelight Grotto release. [16.2]
 - Tech: The handoff, plan and design record the Marrow Warrens release. [16.3]
 - Tech: Step 16.4 is released; the handoff and plan record it. [16.4]
+
+## 0.41.1 · 2026-12-22 · Oracle Mage Pass
+
+- Balance: The Lantern Oracle's Lantern Ray now breaks barriers; its wind-up is longer and easier to interrupt, and it hits a little harder. [16.6]
+- Balance: The Lantern Oracle has a little less health than before, so the fight sits in the same range for every class. [16.6]
+- Improved: The Guide says the Lantern Ray breaks a barrier. [16.6]
+- Tech: Enemy skills can now break the hero's barrier when they resolve (`breaksBarrier`); the combat log shows "barrier is broken". [16.6]
+- Tech: The Lantern Oracle fight is re-measured; the Mage now sits inside the band with every other class. [16.6]
 
 ## 0.41.0 · 2026-12-21 · The Lightless Queen
 
