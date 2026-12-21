@@ -188,6 +188,23 @@ for (const [ax, ay, bx, by] of [[206, 282, 172, 296], [334, 280, 372, 292], [252
 }
 for (const [x, y, h, s] of [[198, 274, 26, 41], [344, 272, 30, 43], [216, 268, 14, 47], [326, 266, 16, 53]]) spike(x, y, 6, h, -1, s)
 
+// The Lightless Queen's mark: a ring of pale, unlit spires round the rift and a cold glow where she waits (Step 16.4).
+const COLD = [[34, 36, 58], [66, 72, 104], [116, 124, 160], [182, 190, 218], [238, 242, 255]]
+halo(270, 280, 58, COLD[3], 0.5)
+for (let i = 0; i < 12; i += 1) {
+  const a = (i / 12) * Math.PI * 2 + 0.26
+  const x = 270 + Math.cos(a) * 84
+  const y = 283 + Math.sin(a) * 26
+  if (y < 262 && Math.abs(x - 270) < 24) continue
+  spike(x, y, 3.2, 20 + hash(i, 11) * 14, -1, 60 + i, COLD)
+}
+// Her crown: three bright points over the rift, each with a thin pale reflection below it.
+for (const [x, y] of [[252, 270], [270, 264], [288, 270]]) {
+  halo(x, y, 10, COLD[4], 0.8)
+  ellipse(x, y, 2.2, 3.2, (d) => (d > 1 ? null : d > 0.5 ? COLD[3] : COLD[4]))
+  ellipse(x, y + 17, 1.6, 4.4, (d) => (d > 1 ? null : COLD[2]))
+}
+
 // Scattered stalagmites, keeping clear of places and roads.
 for (let i = 0; i < 90; i += 1) {
   const x = hash(i, 1) * 540

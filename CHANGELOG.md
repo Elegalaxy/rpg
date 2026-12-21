@@ -21,6 +21,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Tech: The Lightless Queen, her encounter and the level-60 Blade Echo are in the game data, not yet on the map. [16.4]
 - New: The First Wound opens at the bottom of the Gloamdeep once you have beaten the Lantern Oracle and the Ossuary Warlord in this life: the Lightless Queen waits there, and you can reach it through the Grotto or the Warrens. [16.4]
 - New: The first defeat of the Lightless Queen pays 50 Legacy, and facing her counts as facing a boss for reincarnation. [16.4]
+- New: Pale spires and a cold light ring the First Wound on the Gloamdeep map. [16.4]
 - Tech: The Gloamdeep harness matrix measures the Lightless Queen at the First Wound hero levels. [16.4]
 
 ## 0.40.0 · 2026-12-21 · Marrow Warrens
