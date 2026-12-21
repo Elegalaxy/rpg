@@ -5,11 +5,11 @@ import type { ExpeditionState } from '../sim/expedition.ts'
 
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
-import { bonusesDue, reincarnate } from './reincarnation.ts'
+import { QUEEN_BONUS, bonusesDue, bossFaced, reincarnate } from './reincarnation.ts'
 import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS } from './remembered.ts'
 import { createHero } from './roster.ts'
 import { newSave, parseSave, serializeSave, type SaveData } from './save.ts'
-import { canStartRoute, nodeStatus, recordProgress, routeInfo, visibleRegions } from './world.ts'
+import { canStartRoute, fightNodeIds, nodeStatus, recordProgress, routeInfo, visibleRegions } from './world.ts'
 
 function heroSave(): SaveData {
   const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
@@ -188,5 +188,81 @@ describe('Marrow Warrens', () => {
     const due = bonusesDue(hero(beaten))
     expect(due.find((bonus) => bonus.id === 'elite:ossuary-warlord')).toMatchObject({ amount: 3, text: 'First defeat of the Ossuary Warlord' })
     expect(due.find((bonus) => bonus.id === 'zone:marrow-warrens')).toMatchObject({ amount: 2, text: 'First clear of the Marrow Warrens' })
+  })
+})
+
+describe('The First Wound', () => {
+  const wound = nodes['first-wound']!
+
+  it('is the fourth Gloamdeep node, a fracture node that reveals its boss on arrival', () => {
+    expect(regionOf('first-wound')?.id).toBe('gloamdeep')
+    expect(wound).toMatchObject({ kind: 'fracture', levels: { min: 59, max: 60 }, encounterIds: ['lightless-queen'], bossRevealedOn: 'arrival' })
+    expect(wound.resource).toBeUndefined()
+    expect(wound.eliteEnemyId).toBeUndefined()
+  })
+
+  it('opens only for a hero who has beaten the Oracle and the Warlord this life, and memory does not open it', () => {
+    const found = withDiscoveries(heroSave(), ['node:first-wound'])
+    expect(nodeStatus(wound, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Lantern Oracle and Ossuary Warlord first.' })
+    const half = withHero(found, { defeatedEnemyIds: ['lantern-oracle'] })
+    expect(nodeStatus(wound, half, hero(half)).state).toBe('locked')
+    const both = withHero(found, { defeatedEnemyIds: ['lantern-oracle', 'ossuary-warlord'] })
+    expect(nodeStatus(wound, both, hero(both))).toEqual({ state: 'discovered', reason: null })
+    const save = withHero(found, { defeatedEnemyIds: ['sundered-sovereign', 'lantern-oracle', 'ossuary-warlord'], bossLossThisLife: true })
+    const result = reincarnate(save, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(hero(result.save).rememberedEnemyIds).toEqual(expect.arrayContaining(['lantern-oracle', 'ossuary-warlord']))
+    expect(nodeStatus(wound, result.save, hero(result.save)).state).toBe('locked')
+    expect(canStartRoute(result.save, 'wound-via-grotto').ok).toBe(false)
+  })
+
+  it('is revealed by clearing the Grotto or the Warrens', () => {
+    for (const route of ['mirelight-grotto', 'marrow-warrens']) {
+      const base = withDiscoveries(heroSave(), [`node:${route}`])
+      const save: SaveData = { ...base, expedition: startExpedition(hero(base), route, 1) }
+      victoryFor(save.expedition!, save.expedition!.opening.length)
+      expect(recordProgress(save).account.discoveries, route).toContain('node:first-wound')
+    }
+  })
+
+  it('runs each Wound route through the Grotto or the Warrens with the Queen last and her gloamsilver drop', () => {
+    const base = withDiscoveries(heroSave(), ['node:first-wound'])
+    for (const [id, via, elite, last] of [
+      ['wound-via-grotto', 'mirelight-grotto', 'lantern-oracle', 'Lantern Oracle'],
+      ['wound-via-warrens', 'marrow-warrens', 'ossuary-warlord', 'Ossuary Warlord'],
+    ] as const) {
+      const fights = fightNodeIds(routes[id]!)
+      expect(fights.at(-1), id).toBe('first-wound')
+      expect(fights.filter((node) => node === via), id).toHaveLength(3)
+      const info = routeInfo(id, base)
+      expect(info.levels).toEqual({ min: 1, max: 60 })
+      expect(info.enemyNames).toEqual(expect.arrayContaining([last, 'Lightless Queen']))
+      const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['blightmaw-broodmother', 'lantern-oracle', 'ossuary-warlord'] })), id, 1)
+      expect(started.opening.at(-1)?.id).toBe('lightless-queen')
+      expect(started.opening.at(-2)?.id).toBe(elite)
+      expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('gloamsilver')
+    }
+  })
+
+  it('pays +50 Legacy once for the first Queen defeat, with no zone credit, and does not remember her', () => {
+    expect(QUEEN_BONUS).toBe(50)
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], firstClearIds: ['first-wound'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'boss:lightless-queen')).toMatchObject({ amount: 50, text: 'First defeat of the Lightless Queen' })
+    expect(due.some((bonus) => bonus.id === 'zone:first-wound')).toBe(false)
+    expect(REMEMBERED_BOSS_IDS).not.toContain('lightless-queen')
+    const claimed = withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], claimedBonuses: ['boss:lightless-queen'] })
+    expect(bonusesDue(hero(claimed))).toEqual([])
+  })
+
+  it('counts a Queen win or loss as a boss faced this life, and reincarnation resets the win and keeps the claim', () => {
+    expect(bossFaced(hero(heroSave()))).toBeNull()
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'] })))).toBe('won')
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], bossLossThisLife: true })))).toBe('both')
+    const result = reincarnate(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'] }), 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(hero(result.save).defeatedEnemyIds).toEqual([])
+    expect(hero(result.save).claimedBonuses).toContain('boss:lightless-queen')
+    expect(hero(result.save).rememberedEnemyIds).not.toContain('lightless-queen')
   })
 })

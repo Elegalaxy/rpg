@@ -20,12 +20,12 @@ import {
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the seventeen decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'marrow-warrens', 'mirelight-grotto', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'withered-grove'])
+  it('has the eighteen decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'first-wound', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'marrow-warrens', 'mirelight-grotto', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(17)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(18)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {

@@ -83,6 +83,7 @@ export const RIME_THRONE_NODE = 'rime-throne'
 export const SUNLESS_STAIR_NODE = 'sunless-stair'
 export const MIRELIGHT_GROTTO_NODE = 'mirelight-grotto'
 export const MARROW_WARRENS_NODE = 'marrow-warrens'
+export const FIRST_WOUND_NODE = 'first-wound'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -240,6 +241,16 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['blightmaw-broodmother'] },
     discoveryId: 'node:marrow-warrens',
   },
+  [FIRST_WOUND_NODE]: {
+    id: FIRST_WOUND_NODE,
+    name: 'The First Wound',
+    kind: 'fracture',
+    levels: { min: 59, max: 60 },
+    encounterIds: ['lightless-queen'],
+    gate: { defeatedEnemyIds: ['lantern-oracle', 'ossuary-warlord'] },
+    bossRevealedOn: 'arrival',
+    discoveryId: 'node:first-wound',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -304,6 +315,9 @@ export const legs: readonly Leg[] = [
   // Step 16.3: the Warrens is walked from the Road and found by clearing the Stair.
   { from: SPLINTERED_ROAD_NODE, to: MARROW_WARRENS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: SUNLESS_STAIR_NODE, to: MARROW_WARRENS_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 16.4: the Wound is found by clearing the Grotto or the Warrens (both legs are drawn and discover).
+  { from: MIRELIGHT_GROTTO_NODE, to: FIRST_WOUND_NODE, travelMs: LEG_TRAVEL_MS },
+  { from: MARROW_WARRENS_NODE, to: FIRST_WOUND_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -398,6 +412,16 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Marrow Warrens',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, MARROW_WARRENS_NODE],
   },
+  'wound-via-grotto': {
+    id: 'wound-via-grotto',
+    name: 'First Wound through the Grotto',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, MIRELIGHT_GROTTO_NODE, FIRST_WOUND_NODE],
+  },
+  'wound-via-warrens': {
+    id: 'wound-via-warrens',
+    name: 'First Wound through the Warrens',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -423,7 +447,7 @@ export const regions: readonly Region[] = [
     ],
   },
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
-  { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE] },
+  { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

@@ -60,6 +60,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
       'sunless-stair': { x: 270, y: 95 },
       'mirelight-grotto': { x: 140, y: 205 },
       'marrow-warrens': { x: 400, y: 205 },
+      'first-wound': { x: 270, y: 278 },
     },
     labelAbove: new Set<string>(),
     portals: {
