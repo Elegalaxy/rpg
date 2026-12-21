@@ -11,17 +11,21 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
-- Improved: The Guide describes the Marrow Warrens. [16.3]
 - Improved: On a phone, Welcome has Accessibility settings so you can set Text, Contrast and Motion before you create a hero. [13.38]
-- Balance: The Ossuary Warlord is tuned: he hits harder with less health, warns longer before Bonebreaker, needs a heavier hit to interrupt and grows stronger sooner. Ghoul Gnaw and his Rend always cause Bleed. [16.3]
-- New: Bone fires and burrow mouths mark the Marrow Warrens on the Gloamdeep map. [16.3]
-- New: The Marrow Warrens opens in the Gloamdeep after the Blightmaw Broodmother: Ossuary Ghouls, Marrow Slingers and the elite Ossuary Warlord. [16.3]
-- Tech: The Gloamdeep harness matrix measures the Marrow Warrens fights. [16.3]
-- Tech: The Marrow Warrens enemies and encounters are in the game data, not yet on the map. [16.3]
-- Tech: The design and plan record the Marrow Warrens before any code. [16.3]
 - Fixed: The Gloamdeep map no longer writes "From Greyhaven" twice in the same place. [16.1]
 - Improved: After you buy a piece of gear, View in Gear opens that exact item in Hero > Gear. [13.44]
 - Tech: The handoff, plan and design record the Mirelight Grotto release. [16.2]
+- Tech: The handoff, plan and design record the Marrow Warrens release. [16.3]
+
+## 0.40.0 · 2026-12-21 · Marrow Warrens
+
+- New: Bone fires and burrow mouths mark the Marrow Warrens on the Gloamdeep map. [16.3]
+- New: The Marrow Warrens opens in the Gloamdeep after the Blightmaw Broodmother: Ossuary Ghouls, Marrow Slingers and the elite Ossuary Warlord. [16.3]
+- Balance: The Ossuary Warlord is tuned: he hits harder with less health, warns longer before Bonebreaker, needs a heavier hit to interrupt and grows stronger sooner. Ghoul Gnaw and his Rend always cause Bleed. [16.3]
+- Improved: The Guide describes the Marrow Warrens. [16.3]
+- Tech: The Gloamdeep harness matrix measures the Marrow Warrens fights. [16.3]
+- Tech: The Marrow Warrens enemies and encounters are in the game data, not yet on the map. [16.3]
+- Tech: The design and plan record the Marrow Warrens before any code. [16.3]
 
 ## 0.39.0 · 2026-12-21 · Mirelight Grotto
 

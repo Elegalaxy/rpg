@@ -1928,10 +1928,11 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-21: P2 to P7 done; released as 0.39.0 "Mirelight Grotto". The Oracle passes every band; guards byte-identical (GAME_DESIGN "Step 16.2 results").
 
 ### Step 16.3: Marrow Warrens and the Ossuary Warlord
-- Status: `in progress`
+- Status: `done`
 - Depends on: 16.2
 - Goal: add the physical branch zone of the Gloamdeep and its elite; release 0.40.0 "Marrow Warrens". Numbers in GAME_DESIGN "Step 16.3 design record"; bands, ladder, stop rule and guards in "Third region: The Gloamdeep".
 - Parts: P1 docs; P2 content (enemies, encounters); P3 harness fights; P4 world and persist; P5 map; P6 measure and tune; P7 guide, guards and close.
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; guards byte-identical to 5cabe3f.
 - Progress:
   - 2026-12-21: P1 done (docs).
+  - 2026-12-21: P2 to P7 done; released as 0.40.0 "Marrow Warrens". The Warlord passes every band in one acceptance run (48 of 60 screen points); guards byte-identical (GAME_DESIGN "Step 16.3 results").
