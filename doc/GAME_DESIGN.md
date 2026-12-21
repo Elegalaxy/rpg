@@ -2958,6 +2958,71 @@ Acceptance, seeds 1-3 x 100, mean win rate:
 
 **Record only.** `--expedition marrow-warrens` seeds 1-5 runs cleanly; its default low-level hero retreats or falls at `ghoul`.
 
+#### Step 16.4 design record (First Wound and the Lightless Queen, recorded 2026-12-21 before any code)
+
+The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named. The Reach boss (Pale Regent, Step 15.6, with its 15.7-15.8 balance values) is the model: its skills, phases and pressure are copied, and Wither and Poison replace Chill.
+
+**World.** Node `first-wound` (kind `fracture`, levels 59-60, name "The First Wound"), no resource. Fixed fight `lightless-queen`, no draws, no elite, `bossRevealedOn: 'arrival'`. Gate: `defeatedEnemyIds: ['lantern-oracle', 'ossuary-warlord']`; a fracture gate reads this life only, as at the Rime Throne. Legs, 20 s, drawn and discovering: Grotto to Wound, Warrens to Wound (the same shape as Mere to Throne and Barrow to Throne; no `travelOnly` leg). Discovery id `node:first-wound`. Routes `wound-via-grotto` "First Wound through the Grotto" (Greyhaven, Splintered Road, Grotto, Wound) and `wound-via-warrens` "First Wound through the Warrens" (Greyhaven, Splintered Road, Warrens, Wound). The node joins the `gloamdeep` region (a fracture node carries no zone credit, so `LEGACY_ZONES` is unchanged). First clear 1,800 g and 1 free upgrade, from the table (gold only; the table gives no material to nodes without a resource). Contracts: none (fracture nodes post none, as at the Throne). Map position (270, 278), where the roads already end; the existing portals are shared and none is added.
+
+**Rewards and Legacy.** `QUEEN_BONUS = 50` (range 40-60, decision D10), `boss:lightless-queen`, paid once for the first defeat. The Queen is not remembered (`REMEMBERED_BOSS_IDS` unchanged) and joins `bossFaced` and the `reincarnationBlock` text. Drop 15 gloamsilver. No unique (Step 16.5). No save version bump.
+
+**Boss: Lightless Queen** (`lightless-queen`, level 60, standard archetype, boss, school physical, filler 70% Physical, `BOSS_PHASES_TRAIT`; analogue: Pale Regent). Phase pressure is its only enrage.
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP (multiplier of the standard L60 value, 1,280) | 11x (14,080) | 8x-14x |
+| Power (multiplier of 68) | 1.55x (105) | 1.2x-2.0x |
+| Armor multiplier | 1.5x | 1.0x-2.0x |
+| Resistance multiplier | 0.75x | 0.4x-1.5x |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed |
+| Action time | 2.2 s | fixed |
+| Hollowing Grasp (every phase): 280% Physical, Wither at 100%, cannot crit, 8 s cooldown (analogue: Glacial Verdict) | as stated | fixed |
+| Grasp telegraph | 3.0 s | 2.0-3.5 s |
+| Grasp interrupt (share of max HP) | 6% | 4-8% |
+| Grasp Wither magnitude (analogue: Gorging Rend) | 0.4 | 0.1-0.7 |
+| `dodgedDamageFraction` on Grasp, Lance and Pulse (one shared value) | 0.5 | 0.3-0.5 (no higher, so a dodge is never worse than the Ward Charm) |
+| Phase 1 Veiled Court (100-65%): defense bonus x1.5 for 4 s, 10 s cooldown (a copy of Rime Mantle) | as stated | fixed |
+| Phase 2 (65-30%) Spore Lance: 200% Magical (160-240%), two Poison at 100% (coefficient 0.12 of Physical Power, as Spore Burst; the chance is the Pulse's), 7 s cooldown (Hoarfrost Lance), cannot crit | 200% | 160-240% |
+| Spore Lance telegraph | 2.5 s | 2.0-3.5 s |
+| Phase 2 entry: summon one Blade Echo, level 60, `fromSummoner` HP 0.15, Armor and Resistance 0.75, Power 0.7, action time 1.65 (the Regent's Court) | as stated | fixed |
+| Phase 3 (below 30%) Gloam Pulse: 160% Magical, two Poison at 100%, 6 s cooldown (Whiteout Pulse), cannot crit | 160% | fixed |
+| Gloam Pulse telegraph | 2.0 s | 1.5-2.5 s |
+| Phase 3 pressure interval | 3 s | 2-4 s |
+| `pressureMaxStacks` | 10 | 6-10 |
+| Pressure Power / defense / action speed per stack | 1.1 / 0.95 / 1.05 (the Regent's) | fixed |
+| Drop | 15 gloamsilver | fixed |
+
+Blade Echo `levelMax` goes 50 to 60 (the Queen's summon is level 60). This is a deliberate change with 15.6 as precedent; the Regent's summon stays level 50. The Echo's rank-0 stats are the level-20 overrides, so no existing fight moves. The scenarios snapshot is checked and recorded.
+
+**Encounter** `lightless-queen`: Lightless Queen, level 60, slot 0 (analogue: `pale-regent`).
+
+**Map.** `tools/paint-deep-map.mjs` already paints the rift at the Wound (centre (270, 282) in map units). 16.4 adds the Queen's mark: a ring of pale, unlit spires round the rift and a cold glow where the Queen waits, as the Warrens and Grotto lights were added in 16.2 and 16.3. `public/map/reach.png` and `frontier.png` must not change (checked by hash).
+
+**Harness.** `--matrix deep` gains the fight `lightless-queen` (blind variant), with `levels` `WOUND_LEVELS` = arrived 59 / prepared 60 / over 63 (the node minimum, the boss level, and the boss level plus 3). Tiers and variants are unchanged (12 nodes, no keystone, quality 1.28 / 1.30 / 1.32, Emberward when arrived, Staunch and an Antidote when prepared). Every earlier `deep` cell stays byte-identical.
+
+**Bands (Queen).** Mean of seeds 1-3 x 100, rules mode, six classes, with the 15.6 lettering. The Staunch check and the Antidote row are record only.
+
+- **(a)** Prepared median 35-65%.
+- **(b)** Every class at least 20% prepared.
+- **(c)** At most 2 classes at 85% or more prepared (the Cleric and the Assassin are excluded).
+- **(d)** Spread (best minus worst) of Warrior, Ranger and Mage prepared at most 50 points.
+- **(e)** Arrived is record only (decision D7). Over-levelled at least 75% for at least 4 classes. **(e2)** Over-levelled at least 85% for every class, the Ranger and Mage down to 80 (the Region 3 over-levelled allowance).
+- **(f)** Rules minus blind (prepared) at least +5 points for at least 2 classes. **(f2)** At least +10 for the Warrior and the Ranger. No Ranger miss is pre-accepted here: the boss line asks for both classes, and "never loosen a band" governs.
+- **R1** Warrior, Mage and Spellblade each at least 40% prepared. **R3** Spread of Warrior, Ranger, Mage and Spellblade prepared at most 35 points.
+- **(w) Record only:** the Cleric's prepared win rate and median kill time. **(g) Record only:** the median prepared fight lasts 60-150 s. **Record only:** the Staunch check (prepared minus `prepared-nostaunch`) and the `prepared-noantidote` row. **(h) Record only:** `--expedition wound-via-grotto` and `wound-via-warrens` seeds 1-5 run cleanly. **(i) Guards** byte-identical (below).
+
+Pre-accepted misses (all from the Region 3 list): the Cleric at 85% or more; the Assassin at 85% or more; arrived (record only); the Ranger and Mage over-levelled down to 80. Any other miss, or a number outside its range, triggers the stop rule.
+
+**Tuning.** The boss ladder, budget and stop rule in "Tuning ladders, budgets and stop rules" above, with these readings fixed before the first screen:
+
+- A screen point is one setting run at seed 1 x 50, prepared, rules, six classes (the elite definition). Checks that decide whether a point goes to acceptance, namely the over-levelled rules screen (for (e) and (e2)) and the prepared blind screen of the Warrior and Ranger (for (f2)), are run only on a point that already passes (a), (b), (c), (d), R1 and R3 at the screen. They are not counted as points. Acceptance (seeds 1-3 x 100, every tier and variant, blind where it applies) is one run; three runs are allowed, and an aborted run counts.
+- Screens read about 8 points below three-seed means (seen at the Regent), so a screen within 3 points of a band edge may go straight to acceptance.
+- Step 2, the Power ladder, runs 1.3x to 1.9x in steps of about 0.1x (Power is a whole number, so equal values are not re-run). Step 3, the HP x Power grid, is {9x, 11x, 13x} x {1.3x, 1.6x, 1.9x}, then single-step refinement. Step 4 moves Armor and Resistance. Step 5 moves, one at a time and then combined, the Grasp telegraph (3.0 to 3.5 s, then 2.5 s), the Grasp interrupt share (4-8%), the dodge share (0.3-0.5), the Wither magnitude (0.1-0.7), the Lance telegraph (2.0-3.5 s), the Pulse telegraph (1.5-2.5 s), the pressure interval (2-4 s) and the pressure stacks (6-10). The Lance's damage coefficient (160-240%) is the last lever, used only if the others are spent.
+- D9: one 15-point extension is allowed when the best point misses a single band by 3 points or less. It is spent at most once.
+- Every screen script reads the values back from the file before it runs. The Cleric's prepared kill time is read at the start point (point 1) and recorded beside the results.
+
+**Guards (against a0adffc, seed 1 x 100, the runs/sec line ignored).** Byte-identical: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, `--matrix combos` (30 pairs, 0 errors), every `--matrix reach` cell, and every existing `--matrix deep` cell (18 fights, all tiers and variants). The Blade Echo `levelMax` change must not move any of them; if one moves, stop and report. Record only: the `sunless-stair`, `mirelight-grotto`, `marrow-warrens`, `pale-pass`, `throne-via-mere` and `throne-via-barrow` expeditions on seeds 1-5 must match.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

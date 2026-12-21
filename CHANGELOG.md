@@ -16,6 +16,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 - Improved: After you buy a piece of gear, View in Gear opens that exact item in Hero > Gear. [13.44]
 - Tech: The handoff, plan and design record the Mirelight Grotto release. [16.2]
 - Tech: The handoff, plan and design record the Marrow Warrens release. [16.3]
+- Tech: The design and plan record the First Wound and the Lightless Queen before any code. [16.4]
 
 ## 0.40.0 · 2026-12-21 · Marrow Warrens
 
