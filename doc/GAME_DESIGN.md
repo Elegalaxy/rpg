@@ -3023,6 +3023,70 @@ Pre-accepted misses (all from the Region 3 list): the Cleric at 85% or more; the
 
 **Guards (against a0adffc, seed 1 x 100, the runs/sec line ignored).** Byte-identical: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, uniques, duel-basic, `--expedition frontier-breach --seed 5`, `--matrix combos` (30 pairs, 0 errors), every `--matrix reach` cell, and every existing `--matrix deep` cell (18 fights, all tiers and variants). The Blade Echo `levelMax` change must not move any of them; if one moves, stop and report. Record only: the `sunless-stair`, `mirelight-grotto`, `marrow-warrens`, `pale-pass`, `throne-via-mere` and `throne-via-barrow` expeditions on seeds 1-5 must match.
 
+#### Step 16.4 results (measured 2026-12-21)
+
+**Lightless Queen: three values changed (Power, Armor, Resistance); everything else stays at its start value.**
+
+| Number | Start | Final | Range |
+|---|---|---|---|
+| Max HP | 11x (14,080) | 11x (14,080) | 8x-14x |
+| Power | 1.55x (105) | 1.45x (99) | 1.2x-2.0x |
+| Armor | 1.5x (188) | 2.0x (250) | 1.0x-2.0x (top) |
+| Resistance | 0.75x (94) | 0.4x (50) | 0.4x-1.5x (bottom) |
+| Grasp telegraph / interrupt / Wither magnitude | 3.0 s / 6% / 0.4 | unchanged | 2.0-3.5 s / 4-8% / 0.1-0.7 |
+| Shared dodge share | 0.5 | unchanged | 0.3-0.5 |
+| Lance telegraph / Pulse telegraph | 2.5 s / 2.0 s | unchanged | 2.0-3.5 s / 1.5-2.5 s |
+| Pressure interval / stacks | 3 s / 10 | unchanged | 2-4 s / 6-10 |
+
+**Cleric's prepared kill time (record, w).** The median fight time of the prepared Cleric (98% wins) was 115 s at the start values (screen, seed 1 x 50) and 102 s at the final values (acceptance, 100% wins). Phase 3's pressure is the only enrage; at 3 s a stack it reaches its 10 stacks 30 s after the 30% line.
+
+Screens (seed 1 x 50 unless noted, prepared, rules; W / A / R / M / C / S wins; median fight time in seconds for the Cleric):
+
+| Point | Setting | Wins | Median |
+|---|---|---|---|
+| 1 | Start: Power 105, Armor 1.5x, Resistance 0.75x | 66 / 96 / 64 / 16 / 98 / 30 | 65.0 (fails (b) and R1: Mage 16, Spellblade 30; Cleric 115 s) |
+| 2 | Power 1.3x (88) | 100 / 100 / 100 / 86 / 100 / 98 | 100 |
+| 3 | Power 1.4x (95) | 92 / 100 / 92 / 54 / 98 / 72 | 92 |
+| 4 | Power 1.5x (102) | 60 / 98 / 76 / 32 / 98 / 28 | 68 |
+| 5 | Power 1.45x (99) | 74 / 98 / 84 / 44 / 100 / 48 | 79 |
+| 6 | Power 99, Armor 1.8x, Resistance 0.5x | 58 / 80 / 70 / 64 / 100 / 40 | 67 |
+| 7 | Power 99, Armor 2.0x, Resistance 0.4x | 46 / 80 / 48 / 68 / 100 / 40 | 58, every screen band passes |
+| 8-9 | Point 7, seed 2 x 100 (2 points) | 52 / 77 / 55 / 70 / 100 / 45 | 62.5 |
+| 10-11 | Point 7, seed 3 x 100 (2 points) | 49 / 78 / 55 / 74 / 100 / 43 | 64.5 |
+
+The checks on point 7 (not counted as points, as recorded above): over-levelled 84 / 100 / 92 / 98 / 100 / 92, prepared blind 18 / 66 / 20 / 52 / 100 / 20 (Warrior +28, Ranger +28 over the rules row), arrived 20 / 74 / 38 / 50 / 100 / 20. Reading: the Warrior and the Ranger lose most to Armor, the Mage and the Spellblade gain most from low Resistance, and Power moves everyone together and steeply (about 4-5 points of Warrior win rate per point of Power between 95 and 102). Armor 2.0x with Resistance 0.4x is what lets the Warrior and the Ranger come down to the Mage's and Spellblade's level.
+
+Acceptance, seeds 1-3 x 100, mean win rate (one run of the three allowed; the first):
+
+| Tier or variant | Mode | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade | Median |
+|---|---|---|---|---|---|---|---|---|
+| Arrived | rules | 22.7 | 75.0 | 43.0 | 45.0 | 100.0 | 22.0 | 44.0 |
+| Arrived | blind | 1.7 | 75.0 | 8.3 | 25.3 | 99.3 | 16.7 | 21.0 |
+| Prepared | rules | 50.0 | 78.0 | 56.0 | 72.0 | 100.0 | 42.7 | 64.0 |
+| Prepared | blind | 12.0 | 69.0 | 17.0 | 44.0 | 100.0 | 23.0 | 33.5 |
+| Over-levelled | rules | 90.7 | 98.3 | 95.7 | 98.0 | 100.0 | 93.7 | 96.8 |
+| Over-levelled | blind | 68.0 | 96.0 | 59.0 | 87.0 | 100.0 | 79.0 | 83.0 |
+| Prepared, no Staunch | rules | 35.3 | 74.3 | 46.0 | 68.0 | 99.3 | 29.0 | 57.0 |
+| Prepared, no Staunch | blind | 5.7 | 60.7 | 12.7 | 37.0 | 100.0 | 12.7 | 24.8 |
+| Prepared, no Antidote | rules | 70.3 | 91.0 | 82.3 | 89.3 | 100.0 | 75.0 | 85.8 |
+| Prepared, no Antidote | blind | 24.3 | 89.0 | 39.7 | 61.7 | 100.0 | 55.3 | 58.5 |
+
+Median fight time, prepared rules, seconds (W / A / R / M / C / S): 112 / 53 / 81 / 87 / 102 / 106.
+
+- (a) pass: median 64.0 (35-65), 1.0 under the edge.
+- (b) pass: lowest class 42.7 (Spellblade).
+- (c) pass: no Warrior, Ranger, Mage or Spellblade at 85 or more (the Assassin 78.0 and the Cleric 100.0 are excluded).
+- (d) pass: spread of Warrior, Ranger and Mage 22.0 (at most 50).
+- (e) and (e2) pass: all six classes at least 90.7 over-levelled. Arrived is record only.
+- (f) and (f2) pass: rules minus blind is +38.0 Warrior, +9.0 Assassin, +39.0 Ranger, +28.0 Mage, 0.0 Cleric, +19.7 Spellblade.
+- R1 pass: Warrior 50.0, Mage 72.0, Spellblade 42.7 (each at least 40). R3 pass: spread of Warrior, Ranger, Mage and Spellblade 29.3 (at most 35).
+- (g) record: the median of the six prepared median fight times is 94.5 s (60-150 s).
+- (w) record: the Cleric wins 100% with a median fight time of 102 s.
+- Staunch check (record): the Staunch gear is worth +14.7 Warrior, +3.7 Assassin, +10.0 Ranger, +4.0 Mage, +0.7 Cleric, +13.7 Spellblade.
+- Antidote row (record): with the Antidote swapped for a Healing Draught the prepared median rises from 64.0 to 85.8, the same finding as the Oracle and the Warlord. Its rule is not changed here.
+
+**Budget.** 11 of the 70 screen points (the two 100-run reads cost 2 each) and 1 of the 3 acceptance runs. The D9 extension was not needed. Three values moved, two of them to an edge of their range (Armor at the top, Resistance at the bottom); nothing left a range.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

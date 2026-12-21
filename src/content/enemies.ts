@@ -2555,9 +2555,9 @@ export const lightlessQueen: EnemyDef = {
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
     hpMultiplier: 11,
-    powerMultiplier: 1.55,
-    armorMultiplier: 1.5,
-    resistanceMultiplier: 0.75,
+    powerMultiplier: 1.45,
+    armorMultiplier: 2.0,
+    resistanceMultiplier: 0.4,
     accuracy: 60,
     evasion: 35,
     consistency: 50,
