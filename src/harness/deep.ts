@@ -52,6 +52,9 @@ export const GROTTO_LEVELS: { readonly [tierId: string]: number } = { arrived: 5
 /** Warrens hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
 export const WARRENS_LEVELS: { readonly [tierId: string]: number } = { arrived: 54, prepared: 56, over: 60 }
 
+/** First Wound hero levels: Arrived is the node minimum, Prepared the boss level, Over-levelled the boss level plus 3. */
+export const WOUND_LEVELS: { readonly [tierId: string]: number } = { arrived: 59, prepared: 60, over: 63 }
+
 /** The Sunless Stair uses the base tier levels; later nodes give their own `levels`. */
 export const DEEP_FIGHTS: readonly ReachFight[] = [
   { id: 'crawler', enemies: [{ defId: 'gloom-crawler', slot: 0, level: 52 }], blind: false },
@@ -134,6 +137,7 @@ export const DEEP_FIGHTS: readonly ReachFight[] = [
     levels: WARRENS_LEVELS,
   },
   { id: 'ossuary-warlord', enemies: [{ defId: 'ossuary-warlord', slot: 0, level: 57 }], blind: true, levels: WARRENS_LEVELS },
+  { id: 'lightless-queen', enemies: [{ defId: 'lightless-queen', slot: 0, level: 60 }], blind: true, levels: WOUND_LEVELS },
 ]
 
 export const DEEP_FIGHT_IDS: readonly string[] = DEEP_FIGHTS.map((fight) => fight.id)
