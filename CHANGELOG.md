@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: The Guide describes the Marrow Warrens. [16.3]
 - Improved: On a phone, Welcome has Accessibility settings so you can set Text, Contrast and Motion before you create a hero. [13.38]
 - Balance: The Ossuary Warlord is tuned: he hits harder with less health, warns longer before Bonebreaker, needs a heavier hit to interrupt and grows stronger sooner. Ghoul Gnaw and his Rend always cause Bleed. [16.3]
 - New: Bone fires and burrow mouths mark the Marrow Warrens on the Gloamdeep map. [16.3]
