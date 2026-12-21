@@ -1449,7 +1449,7 @@ function applyEnemySkill(
     const amount = hero.barrier
     hero.barrier = 0
     hero.barrierExpiresMs = 0
-    state.log.push({ type: 'barrierExpired', timeMs, actorId: hero.id, actorName: hero.name, amount, reason: 'broken' })
+    state.log.push({ type: 'barrierExpired', timeMs, actorId: hero.id, actorName: hero.name, amount: Math.round(amount), reason: 'broken' })
   }
   for (const effect of skill.effects) {
     if (state.outcome !== 'ongoing') break
