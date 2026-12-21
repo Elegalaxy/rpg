@@ -64,6 +64,14 @@ describe('rule chain', () => {
     expect(html).toContain('Never reached: rule 1 always wins')
   })
 
+  it('badges a supply rule the hero has none of, and leaves a combat skill unmarked', () => {
+    const html = chain([{ skillId: 'healing-draught', conditions: [], targetPriority: '' }, blow])
+    console.log('[ui]', 'rule chain no-supply badge', { shown: html.includes('No supply') })
+    expect(html).toContain('No supply')
+    expect(html).toContain('You have none of this supply, so the hero skips this rule. Buy it in the Potion Shop and pack it on the Map under Pack for the road.')
+    expect(chain([blow])).not.toContain('No supply')
+  })
+
   it('shows what the picked skill costs and does inside the open node only', () => {
     expect(chain([blow])).not.toContain('rule-skill-facts')
     const html = chain([blow], { open: 0 })

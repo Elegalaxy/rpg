@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
+import { supplyTable } from '../../content/supplies.ts'
 import { selectedHero } from '../../persist/character.ts'
+import { draftsFromRows } from '../../persist/loadout.ts'
 import { createHero } from '../../persist/roster.ts'
 import { newSave } from '../../persist/save.ts'
 import type { LogEvent } from '../../sim/types.ts'
 
-import { buildChain, fallbackText, fireCount, remapFireCounts, ruleFireCounts, skillOptions, stackFireTotal } from './chainModel.ts'
+import { buildChain, buildRules, fallbackText, fireCount, remapFireCounts, ruleFireCounts, skillOptions, stackFireTotal } from './chainModel.ts'
 
 function warrior() {
   const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
@@ -114,5 +116,30 @@ describe('waiting rules (Step 13.37)', () => {
       { id: 'cleave', label: 'Cleave (not relearned)' },
     ])
     expect(skillOptions(['cleave'], ['cleave'])).toEqual([{ id: 'cleave', label: 'Cleave' }])
+  })
+})
+
+describe('unstocked supply rules', () => {
+  const draught = { skillId: 'healing-draught', conditions: [hp('40')], targetPriority: '' as const }
+
+  it('marks a fresh warrior starting supply rows and leaves combat skills unmarked', () => {
+    const hero = warrior()
+    const rules = buildRules(hero, draftsFromRows(hero.priorityRows))
+    const unstocked = rules.filter((rule) => rule.noSupply)
+    console.log('[ui]', 'fresh warrior unstocked rules', { total: rules.length, unstocked: unstocked.length, ids: unstocked.map((rule) => rule.skillId) })
+    expect(unstocked).toHaveLength(8)
+    expect(rules.filter((rule) => supplyTable[rule.skillId] === undefined).every((rule) => !rule.noSupply)).toBe(true)
+    expect(buildRules(hero, [{ skillId: '', conditions: [], targetPriority: '' }])[0]!.noSupply).toBe(false)
+    expect(buildRules(hero, [draught], ['healing-draught'])[0]!.noSupply).toBe(false)
+  })
+
+  it('clears the mark when the hero has the supply in the stash or packed', () => {
+    const hero = warrior()
+    expect(buildRules(hero, [draught, ready])[0]!.noSupply).toBe(true)
+    expect(buildRules(hero, [draught, ready])[1]!.noSupply).toBe(false)
+    const stashed = { ...hero, purse: { ...hero.purse, supplies: { 'healing-draught': 1 } } }
+    expect(buildRules(stashed, [draught])[0]!.noSupply).toBe(false)
+    const packed = { ...hero, packedSupplies: ['healing-draught'] }
+    expect(buildRules(packed, [draught])[0]!.noSupply).toBe(false)
   })
 })

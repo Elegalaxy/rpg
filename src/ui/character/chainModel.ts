@@ -1,3 +1,4 @@
+import { supplyTable } from '../../content/supplies.ts'
 import {
   TARGET_LABELS,
   skillName,
@@ -40,6 +41,8 @@ export type ChainRule = {
   shadowedBy: number | null
   /** The name of the skill this rule waits for, or null when it works (Step 13.37). */
   waitingFor: string | null
+  /** True when this row names a supply the hero has none of in the stash or packed slots. */
+  noSupply: boolean
 }
 
 export type ChainModel = {
@@ -120,6 +123,12 @@ export function buildRules(hero: SavedHero, rows: readonly RowDraft[], waiting: 
         }
       }
     }
+    const noSupply =
+      !blank &&
+      waitingFor === null &&
+      supplyTable[row.skillId] !== undefined &&
+      (hero.purse.supplies[row.skillId] ?? 0) === 0 &&
+      !hero.packedSupplies.includes(row.skillId)
     return {
       index,
       skillId: row.skillId,
@@ -130,6 +139,7 @@ export function buildRules(hero: SavedHero, rows: readonly RowDraft[], waiting: 
       alwaysReady: !blank && unconditional(row),
       shadowedBy,
       waitingFor: waitingFor === null ? null : skillName(waitingFor),
+      noSupply,
     }
   })
 }

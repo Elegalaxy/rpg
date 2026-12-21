@@ -48,6 +48,63 @@ describe('loadout and rules screens without a hero', () => {
   })
 })
 
+describe('rules screen unstocked supplies', () => {
+  function freshWarrior() {
+    const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+    if (!made.ok) throw new Error(made.reason)
+    const hero = selectedHero(made.save)
+    if (hero === null) throw new Error('no hero')
+    return hero
+  }
+
+  it('shows eight No supply badges and the summary on a fresh warrior', () => {
+    const html = renderToStaticMarkup(<RulesForm hero={freshWarrior()} />)
+    const badges = html.match(/>No supply</g) ?? []
+    console.log('[ui]', 'fresh warrior no-supply badges', { badges: badges.length, summary: html.includes('8 of these rules use supplies you have none of') })
+    expect(badges).toHaveLength(8)
+    expect(html).toContain('8 of these rules use supplies you have none of, so the hero skips them for now. Stock and pack them to switch them on, or remove them to make room.')
+    expect(html).toContain('Rules: 12 of 12')
+  })
+
+  it('drops the badge and the count after the hero has that supply in the stash or packed', () => {
+    const hero = freshWarrior()
+    const stashed = { ...hero, purse: { ...hero.purse, supplies: { 'healing-draught': 1 } } }
+    const stashHtml = renderToStaticMarkup(<RulesForm hero={stashed} />)
+    const stashBadges = stashHtml.match(/>No supply</g) ?? []
+    console.log('[ui]', 'after stash healing-draught', { badges: stashBadges.length })
+    expect(stashBadges).toHaveLength(7)
+    expect(stashHtml).toContain('7 of these rules use supplies you have none of')
+    const packed = { ...hero, packedSupplies: ['healing-draught'] }
+    const packedHtml = renderToStaticMarkup(<RulesForm hero={packed} />)
+    expect((packedHtml.match(/>No supply</g) ?? []).length).toBe(7)
+    expect(packedHtml).toContain('7 of these rules use supplies you have none of')
+  })
+
+  it('never badges a combat skill as No supply', () => {
+    const hero = {
+      ...freshWarrior(),
+      priorityRows: [{ skillId: 'driving-blow', conditions: [] }],
+    }
+    const html = renderToStaticMarkup(<RulesForm hero={hero} />)
+    expect(html).toContain('Driving Blow')
+    expect(html).not.toContain('No supply')
+    expect(html).not.toContain('of these rules use supplies you have none of')
+  })
+
+  it('counts unstocked rules from the active stack', () => {
+    const hero = {
+      ...freshWarrior(),
+      ruleStacks: [{ id: 'stack-1', name: 'Fight', when: [], rows: [{ skillId: 'driving-blow', conditions: [] }] }],
+    }
+    const defaultHtml = renderToStaticMarkup(<RulesForm hero={hero} />)
+    expect(defaultHtml).toContain('8 of these rules use supplies you have none of')
+    const stackHtml = renderToStaticMarkup(<RulesForm hero={hero} initialTab="stack-1" />)
+    console.log('[ui]', 'active stack unstocked summary', { defaultHas: defaultHtml.includes('8 of these rules'), stackHas: stackHtml.includes('of these rules use supplies you have none of') })
+    expect(stackHtml).not.toContain('of these rules use supplies you have none of')
+    expect(stackHtml).not.toContain('No supply')
+  })
+})
+
 describe('rules screen telegraph hint', () => {
   it('explains a telegraph condition in the open rule', () => {
     const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })

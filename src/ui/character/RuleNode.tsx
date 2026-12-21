@@ -56,6 +56,11 @@ export function RuleNode({ rule, row, rowCount, open, used, classId, skillIds, w
                   Waiting for {rule.waitingFor}
                 </Tag>
               ) : null}
+              {rule.noSupply ? (
+                <Tag kind="info" title="You have none of this supply, so the hero skips this rule. Buy it in the Potion Shop and pack it on the Map under Pack for the road.">
+                  No supply
+                </Tag>
+              ) : null}
               {rule.blank ? <Tag kind="bad">Needs a skill</Tag> : null}
             </span>
           </span>

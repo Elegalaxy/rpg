@@ -192,6 +192,10 @@
   overflow-wrap: anywhere;
 }
 
+.rc-unstocked {
+  overflow-wrap: anywhere;
+}
+
 .rc-used {
   flex: none;
   min-width: 4.5rem;

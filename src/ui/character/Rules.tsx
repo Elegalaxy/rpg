@@ -21,12 +21,13 @@ import { activeRowIndexes } from '../../persist/pastSetup.ts'
 import { applyTemplate, templatesFor } from '../../persist/ruleTemplates.ts'
 import type { SaveData, SavedHero } from '../../persist/save.ts'
 import type { RuleTemplate } from '../../content/ruleTemplates.ts'
+import { debugLog } from '../debug.ts'
 import { Help } from '../Help.tsx'
 import { GuideLink } from '../guide/GuideLink.tsx'
 import { saveRulesFromUi, useSaveStatus } from '../store.ts'
 
 import { ConditionList } from './ConditionList.tsx'
-import { buildRouter, draftWaitingFor, remapFireCounts } from './chainModel.ts'
+import { buildRouter, buildRules, draftWaitingFor, remapFireCounts } from './chainModel.ts'
 import { useFireCounts } from './useFireCounts.ts'
 import { RuleChain } from './RuleChain.tsx'
 import { DEFAULT_TAB, RuleRouter } from './RuleRouter.tsx'
@@ -78,6 +79,8 @@ export function RulesForm({
   const stackIndex = stack === undefined ? -1 : stacks.indexOf(stack)
   const activeRows = stack === undefined ? rows : stack.rows
   const waitingRules = activeRows.filter((row) => draftWaitingFor(row, waiting) !== null).length
+  const unstockedRules = buildRules(hero, activeRows, waiting).filter((rule) => rule.noSupply).length
+  debugLog('[ui]', 'unstocked supply rules', { heroId: hero.id, tab, unstocked: unstockedRules, rules: activeRows.length })
   const atStackLimit = stacks.length >= MAX_RULE_STACKS
   const limitText = `A hero can have at most ${MAX_RULE_STACKS + 1} stacks.`
 
@@ -304,6 +307,13 @@ export function RulesForm({
           </Help>
           <GuideLink id="topic-rules" label="How rules work" />
         </p>
+        {unstockedRules > 0 ? (
+          <p className="muted-inline rc-unstocked">
+            {unstockedRules === 1
+              ? '1 of these rules uses supplies you have none of, so the hero skips it for now. Stock and pack it to switch it on, or remove it to make room.'
+              : `${unstockedRules} of these rules use supplies you have none of, so the hero skips them for now. Stock and pack them to switch them on, or remove them to make room.`}
+          </p>
+        ) : null}
         <RuleChain
           hero={hero}
           rows={activeRows}
