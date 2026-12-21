@@ -10,6 +10,7 @@ import { createHero } from './roster.ts'
 import { assertSaveData, newSave, type SaveData, purseOf } from './save.ts'
 import {
   canStartRoute,
+  discoverBeyondCleared,
   fightNodeIds,
   markerPosition,
   newlyDiscovered,
@@ -518,5 +519,25 @@ describe('Bloodthorn Barrens in the save', () => {
     expect(info.levels).toEqual({ min: 1, max: 40 })
     expect(info.resources.map((entry) => entry.materialId)).toEqual(['scrap', 'bloodstone'])
     expect(info.fights).toBe(7)
+  })
+})
+
+describe('discovering beyond cleared nodes', () => {
+  it('opens the Sunless Stair for a save that cleared the Rime Throne before it existed', () => {
+    const save = withHero()
+    const hero = selectedHero(save)!
+    const old: SaveData = {
+      ...save,
+      heroes: save.heroes.map((item) => (item.id === hero.id ? { ...item, clearedNodeIds: [...item.clearedNodeIds, 'rime-throne'] } : item)),
+    }
+    expect(old.account.discoveries).not.toContain('node:sunless-stair')
+    const next = discoverBeyondCleared(old)
+    expect(next.account.discoveries).toContain('node:sunless-stair')
+    expect(discoverBeyondCleared(next)).toBe(next)
+  })
+
+  it('changes nothing when no hero has cleared a node with a place beyond it', () => {
+    const save = withHero()
+    expect(discoverBeyondCleared(save)).toBe(save)
   })
 })

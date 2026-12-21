@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Fixed: Saves that cleared the Rime Throne before the Gloamdeep opened now find the Sunless Stair without clearing it again. [16.1]
 - Improved: Combat setup marks rules that use supplies you do not have, so you can see which rules are live. [13.38]
 - Improved: On a phone, Welcome has Accessibility settings so you can set Text, Contrast and Motion before you create a hero. [13.38]
 - Fixed: The Gloamdeep map no longer writes "From Greyhaven" twice in the same place. [16.1]

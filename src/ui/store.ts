@@ -18,7 +18,7 @@ import { STEP_MS } from '../sim/constants.ts'
 import { savePreparation, type PreparationDraft } from '../persist/preparation.ts'
 import { autoContractsStep } from '../persist/autoContracts.ts'
 import { autoRepairStep, repairLine } from '../persist/autoRepair.ts'
-import { autoRerunRefusal, autoRunDefeatNote, beginExpedition, canStartRoute, climbEchoDuringRun, newlyDiscovered, outcomeStats, recordProgress, routeMastery, settleExpedition, shouldHold, decideHold } from '../persist/world.ts'
+import { autoRerunRefusal, autoRunDefeatNote, beginExpedition, canStartRoute, climbEchoDuringRun, discoverBeyondCleared, newlyDiscovered, outcomeStats, recordProgress, routeMastery, settleExpedition, shouldHold, decideHold } from '../persist/world.ts'
 import { requestEscapeNow, returnToTown, stepExpedition, type ExpeditionState } from '../sim/expedition.ts'
 import { restoreNotice, combatRules } from '../persist/pastSetup.ts'
 import { saveLoadout, saveRuleStacks, saveRules, type RowDraft, type StackDraft } from '../persist/loadout.ts'
@@ -134,7 +134,7 @@ function initialSaveStatus(): SaveStatus {
     return { save: newSave(), loadError: message, backupKey: null, writeError: null, bytes: null, storageAvailable: true }
   }
   if (result.kind === 'loaded') {
-    return { save: result.data, loadError: null, backupKey: null, writeError: null, bytes: result.bytes, storageAvailable: true }
+    return { save: discoverBeyondCleared(result.data), loadError: null, backupKey: null, writeError: null, bytes: result.bytes, storageAvailable: true }
   }
   if (result.kind === 'corrupt') {
     return { save: newSave(), loadError: result.reason, backupKey: result.backupKey, writeError: null, bytes: null, storageAvailable: true }

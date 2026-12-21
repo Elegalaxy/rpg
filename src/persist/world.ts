@@ -315,6 +315,21 @@ export function recordProgress(save: SaveData): SaveData {
   }
 }
 
+/**
+ * Discover every place beyond a node that any hero has cleared. A save from before a new region opened
+ * (the Sunless Stair beyond the Rime Throne) finds it without clearing the old node again. Only adds.
+ */
+export function discoverBeyondCleared(save: SaveData): SaveData {
+  const cleared = new Set(save.heroes.flatMap((hero) => hero.clearedNodeIds))
+  let discoveries = save.account.discoveries
+  for (const leg of legs) {
+    if (leg.travelOnly === true || !cleared.has(leg.from)) continue
+    const next = nodes[leg.to]
+    if (next !== undefined) discoveries = add(discoveries, next.discoveryId)
+  }
+  return discoveries === save.account.discoveries ? save : { ...save, account: { ...save.account, discoveries } }
+}
+
 /** Names of the places whose discovery ids are in `after` but not in `before`. */
 export function newlyDiscovered(before: readonly string[], after: readonly string[]): string[] {
   return after.filter((id) => !before.includes(id)).flatMap((id) => {
