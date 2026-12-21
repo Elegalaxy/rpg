@@ -2322,7 +2322,7 @@ const gnaw: EnemySkillDef = {
   canCrit: false,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 1 },
-    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.4, coefficient: 0.30, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 1, coefficient: 0.30, power: 'physical' },
   ],
 }
 
@@ -2380,8 +2380,8 @@ const bonebreaker: EnemySkillDef = {
   tag: 'bonebreaker',
   tags: ['physical', 'attack'],
   canCrit: false,
-  telegraphMs: 3000,
-  interruptMaxHpFraction: 0.06,
+  telegraphMs: 3500,
+  interruptMaxHpFraction: 0.07,
   dodgedDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.8 },
@@ -2401,7 +2401,7 @@ const ossuaryRend: EnemySkillDef = {
   canCrit: false,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 0.8 },
-    { kind: 'applyStatus', statusId: 'bleed', baseChance: 0.6, coefficient: 0.30, power: 'physical' },
+    { kind: 'applyStatus', statusId: 'bleed', baseChance: 1, coefficient: 0.30, power: 'physical' },
   ],
 }
 
@@ -2436,8 +2436,8 @@ export const ossuaryWarlord: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
-  overrides: { maxHp: 9500, power: 110, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(200_000),
+  overrides: { maxHp: 8360, power: 124, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(120_000),
   traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
   skills: [bonebreaker, ossuaryRend, summonOssuaryGhouls],
   drop: { materialId: 'gloamsilver', baseQuantity: 12 },

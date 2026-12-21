@@ -2911,6 +2911,53 @@ The rules of "Third region: The Gloamdeep" apply unchanged. No new mechanic. Whe
 
 **Tuning.** The elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; an aborted run counts), stop rule and D9 extension above.
 
+#### Step 16.3 results (measured 2026-12-21)
+
+**Regular fights (bands (e) and (f)): pass.** The XP factor stays 3.1 (40.1 `warrens-mixed` fights per level at 57) and the shared regular Power multiplier stays 1.0. `--matrix deep`, prepared, rules, seeds 1-3 x 100, with the final Bleed chances: every class wins every regular Warrens fight. Share of max HP lost (W/A/R/M/C/S): `warrens-mixed` 17.3/31.0/8.3/8.7/31.3/18.7, `warrens-deep` 44.7/43.7/35.3/42.0/37.0/45.7, so 6 of the 12 cells sit inside 15-40.
+
+**Ossuary Warlord: seven values changed.**
+
+| Number | Start | Final | Range |
+|---|---|---|---|
+| Max HP | 9,500 | 8,360 | 8,000-13,500 |
+| Power | 110 | 124 | 75-180 |
+| `eliteEnrage` | 200 s | 120 s | 100-200 s |
+| Bonebreaker telegraph | 3.0 s | 3.5 s | 2.0-3.5 s (top) |
+| Bonebreaker interrupt share | 6% | 7% | 4-8% |
+| Rend Bleed chance | 60% | 100% | 40-100% (top) |
+| Gnaw Bleed chance | 40% | 100% | 40-100% (top) |
+
+The Stun chance (40%), dodge share (0.5), Rend coefficient (80%) and telegraph (1.5 s) and summon trigger (40%) stay. The enrage is the Cleric's median kill time at the start values (111 s) plus 10%, rounded to 5 s.
+
+Acceptance, seeds 1-3 x 100, mean win rate:
+
+| Tier or variant | Mode | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade | Median |
+|---|---|---|---|---|---|---|---|---|
+| Arrived | rules | 60.3 | 90.7 | 50.7 | 18.3 | 85.7 | 17.0 | 55.5 |
+| Arrived | blind | 48.0 | 90.7 | 16.7 | 20.0 | 73.0 | 33.3 | 40.7 |
+| Prepared | rules | 78.7 | 98.7 | 66.7 | 58.7 | 99.0 | 41.7 | 72.7 |
+| Prepared | blind | 55.0 | 94.3 | 52.7 | 50.7 | 88.0 | 43.3 | 53.8 |
+| Over-levelled | rules | 100.0 | 99.7 | 92.7 | 81.7 | 100.0 | 90.0 | 96.2 |
+| Over-levelled | blind | 99.0 | 100.0 | 91.0 | 93.3 | 100.0 | 75.7 | 96.2 |
+| Prepared, no Staunch | rules | 65.7 | 97.0 | 51.7 | 44.3 | 96.3 | 32.0 | 58.7 |
+| Prepared, no Staunch | blind | 40.3 | 89.7 | 36.7 | 40.7 | 81.0 | 34.7 | 40.5 |
+| Prepared, no Antidote | rules | 95.3 | 100.0 | 85.7 | 79.3 | 100.0 | 68.0 | 90.5 |
+| Prepared, no Antidote | blind | 84.7 | 99.0 | 68.3 | 78.7 | 96.3 | 73.0 | 81.7 |
+
+- (a) pass: median 72.7, lowest class 41.7; above 85 excluding the Cleric only the Assassin.
+- (b) pass: every class at least 90 over-levelled except the Mage at 81.7 (down to 80 accepted). Arrived is record only.
+- (c) pass: the Staunch gear is worth +13.0 Warrior, +1.7 Assassin, +15.0 Ranger, +14.4 Mage, +2.7 Cleric, +9.7 Spellblade (four classes at +8 or more, none negative).
+- (d) pass: rules beat blind by 23.7 (Warrior) and 14.0 (Ranger).
+- (w) record: Cleric prepared 99.0% with a median fight time of 101 s.
+- Record only: the Antidote row still costs win rate (median 90.5 without it against 72.7).
+- Interrupt share is the steepest lever here. No Warrior row interrupts; hits during the wind-up do it. At 4-6% blind rows match or beat the rules for the Warrior, because Shield Brace also answers Rend's wind-up and takes hits away.
+
+**Budget.** 48 of the 60 screen points and 1 of the 3 acceptance runs. The D9 extension was not needed.
+
+**Guards (seed 1 x 100 against 5cabe3f): byte-identical.** The `reference`, `reach`, `capstone`, `elites`, `warden`, `causeway`, `hollows`, `cinder`, `barrens`, `late`, `races`, `uniques` and `combos` matrices (30 pairs, 0 errors), the thirteen earlier `--matrix deep` fights, `duel-basic`, `frontier-breach` seed 5, and the `sunless-stair`, `mirelight-grotto`, `pale-pass`, `throne-via-mere` and `throne-via-barrow` expeditions on seeds 1-5. The guards ran on 7b5d25f; the final code differs from it only in the Ossuary Warlord and Ossuary Ghoul values, which no earlier fight uses. The `deep` baseline was generated at 5cabe3f; the others are the Step 16.2 baselines (same sim and content).
+
+**Record only.** `--expedition marrow-warrens` seeds 1-5 runs cleanly; its default low-level hero retreats or falls at `ghoul`.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
