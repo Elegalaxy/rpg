@@ -219,6 +219,9 @@ function assertEnemySkill(value: unknown, enemyId: string): EnemySkillDef {
       )
     }
   }
+  if (value.breaksBarrier !== undefined && typeof value.breaksBarrier !== 'boolean') {
+    throw new Error(`enemy skill '${id}' breaksBarrier must be a boolean, received ${describeValue(value.breaksBarrier)}`)
+  }
   if (value.sidestepDamageFraction !== undefined) {
     if (
       typeof value.sidestepDamageFraction !== 'number' ||

@@ -617,6 +617,8 @@ export type BarrierExpiredEvent = {
   actorId: string
   actorName: string
   amount: number
+  /** `broken`: an enemy skill with `breaksBarrier` removed it. Omitted: it ran out. */
+  reason?: 'broken'
 }
 
 export type UntilNextActionBuff = 'damageReduction' | 'evasion' | 'incomingDamage' | 'defense'
@@ -1747,6 +1749,8 @@ export type EnemySkillDef = {
   interruptMaxHpFraction?: number
   /** Share of each damage effect that still lands when the hero's readied dodge takes this skill; statuses and supply theft are still avoided. Omitted: a full dodge. */
   dodgedDamageFraction?: number
+  /** When the skill resolves against the hero (not dodged, sidestepped or warded off), the hero's barrier is removed before its effects. Omitted: barrier stays. */
+  breaksBarrier?: boolean
   /** Share of each damage effect that still lands when a hero with an Evasion buff (Smoke Step) sidesteps this skill; the buff is consumed and statuses are skipped. Omitted: Evasion does nothing against it. */
   sidestepDamageFraction?: number
   /** Ally chosen when the skill resolves. Omitted skills do not need an ally. */

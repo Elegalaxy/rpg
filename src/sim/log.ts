@@ -268,6 +268,7 @@ export function formatEvent(event: LogEvent): string {
     case 'barrier':
       return `At ${seconds(event.timeMs)}s, ${event.actorName} gains a barrier of ${event.amount} until ${seconds(event.expiresMs)}s.`
     case 'barrierExpired':
+      if (event.reason === 'broken') return `At ${seconds(event.timeMs)}s, ${event.actorName}'s barrier of ${event.amount} is broken.`
       return `At ${seconds(event.timeMs)}s, ${event.actorName}'s barrier of ${event.amount} expires.`
     case 'buff':
       if (event.kind === 'damageReduction') {

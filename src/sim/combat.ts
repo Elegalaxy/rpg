@@ -1444,6 +1444,13 @@ function applyEnemySkill(
   const wardShare = dodged || sidestepShare !== null || !telegraphed ? null : spendTelegraphWard(state, actor, skill, timeMs)
   const blocked = dodged || sidestepShare !== null || wardShare !== null
   const dodgedShare = dodged ? (skill.dodgedDamageFraction ?? 0) : (sidestepShare ?? wardShare ?? 1)
+  if (skill.breaksBarrier === true && !blocked && state.hero.alive && state.hero.barrier > 0) {
+    const hero = state.hero
+    const amount = hero.barrier
+    hero.barrier = 0
+    hero.barrierExpiresMs = 0
+    state.log.push({ type: 'barrierExpired', timeMs, actorId: hero.id, actorName: hero.name, amount, reason: 'broken' })
+  }
   for (const effect of skill.effects) {
     if (state.outcome !== 'ongoing') break
     if (blocked && (effect.kind === 'applyStatus' || effect.kind === 'stealSupply')) continue
