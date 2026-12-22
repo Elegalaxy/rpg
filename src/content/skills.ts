@@ -628,7 +628,11 @@ const antidote = {
   tags: ['supply'],
   target: 'single',
   supply: true,
-  effects: [{ kind: 'cleanse', statusIds: ['poison', 'bleed', 'wither'] }],
+  effects: [
+    { kind: 'cleanse', statusIds: ['poison', 'bleed', 'wither'] },
+    { kind: 'heal', maxHpFraction: 0.25, healingCoefficient: 0 },
+    { kind: 'statusImmunity', statusIds: ['poison', 'bleed', 'wither'], durationSeconds: 10 },
+  ],
 } satisfies SkillDef
 
 const warmingTonic = {

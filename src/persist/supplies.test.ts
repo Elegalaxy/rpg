@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ANTIDOTE_BLEED_ROW, DEFAULT_SUPPLY_ROWS, startingRules, withAntidoteBleedRow, WARD_CHARM_ROW, supplyTable, type SupplyDef } from '../content/supplies.ts'
+import { ANTIDOTE_HURT_ROW, DEFAULT_SUPPLY_ROWS, startingRules, withAntidoteHurtRow, WARD_CHARM_ROW, WARMING_TONIC_BURN_ROW, supplyTable, type SupplyDef } from '../content/supplies.ts'
 import { SMOKE_BOMB_ID, SPLINTERED_ROAD_ID } from '../sim/expedition.ts'
 
 import { buildCondition, draftsFromRows, describeCondition, summarizeRule } from './loadout.ts'
@@ -34,7 +34,7 @@ describe('buying supplies', () => {
     expect(purseOf(bought).supplies).toEqual({ 'healing-draught': 2 })
     expect(purseOf(bought, 'hero-2').supplies).toEqual({})
     expect(buySupply(bought, SMOKE_BOMB_ID)).toEqual({ ok: true, save: expect.anything() })
-    expect(buySupply(bought, 'antidote', 3)).toEqual({ ok: false, reason: 'That costs 30 gold. You have 20.' })
+    expect(buySupply(bought, 'antidote', 3)).toEqual({ ok: false, reason: 'That costs 45 gold. You have 20.' })
     expect(buySupply(bought, 'elixir')).toEqual({ ok: false, reason: 'Greyhaven does not sell that.' })
     expect(buySupply(bought, 'antidote', 0)).toEqual({ ok: false, reason: 'Buy at least 1.' })
   })
@@ -77,24 +77,35 @@ describe('packing supplies', () => {
 describe('supply rules', () => {
   it('gives a new hero the supply rules on top', () => {
     const hero = heroSave().heroes[0]!
-    expect(hero.priorityRows.slice(0, 3)).toEqual(DEFAULT_SUPPLY_ROWS.slice(0, 3))
-    expect(hero.priorityRows[3]).toEqual(ANTIDOTE_BLEED_ROW)
+    expect(hero.priorityRows.slice(0, 4)).toEqual([DEFAULT_SUPPLY_ROWS[0], ANTIDOTE_HURT_ROW, DEFAULT_SUPPLY_ROWS[1], DEFAULT_SUPPLY_ROWS[2]])
     expect(hero.packedSupplies).toEqual([])
     expect(purseOf(heroSave()).supplies).toEqual({})
   })
 
-  it('adds the Antidote Bleed row after the Poison row when the 12-rule limit leaves room, and not for a hero with no room', () => {
+  it('adds the Antidote HP row above the Healing Draught row, and drops the Burn Tonic row when the 12 rules are full', () => {
     const classRows = [{ skillId: 'driving-blow' }]
     const rows = startingRules(classRows)
-    expect(rows[2]).toEqual(DEFAULT_SUPPLY_ROWS[2])
-    expect(rows[3]).toEqual(ANTIDOTE_BLEED_ROW)
-    expect(ANTIDOTE_BLEED_ROW.conditions).toEqual([{ kind: 'status', who: 'hero', statusId: 'bleed', measure: 'stacks', operator: 'atLeast', value: 3 }])
+    expect(rows[1]).toEqual(ANTIDOTE_HURT_ROW)
+    expect(rows[2]).toEqual(DEFAULT_SUPPLY_ROWS[1])
+    expect(rows[3]).toEqual(DEFAULT_SUPPLY_ROWS[2])
+    expect(ANTIDOTE_HURT_ROW.conditions).toEqual([{ kind: 'hpPercent', who: 'hero', operator: 'atMost', value: 50 }])
     expect(rows).toHaveLength(DEFAULT_SUPPLY_ROWS.length + 2)
+    expect(rows).toContainEqual(WARMING_TONIC_BURN_ROW)
     const full = startingRules(Array.from({ length: 12 - DEFAULT_SUPPLY_ROWS.length }, () => ({ skillId: 'driving-blow' })))
     expect(full).toHaveLength(12)
-    expect(full).not.toContainEqual(ANTIDOTE_BLEED_ROW)
-    expect(withAntidoteBleedRow([{ skillId: 'driving-blow' }])).toEqual([{ skillId: 'driving-blow' }])
-    expect(withAntidoteBleedRow(withAntidoteBleedRow(rows)).filter((row) => row.skillId === 'antidote')).toHaveLength(2)
+    expect(full).toContainEqual(ANTIDOTE_HURT_ROW)
+    expect(full).not.toContainEqual(WARMING_TONIC_BURN_ROW)
+    expect(withAntidoteHurtRow([{ skillId: 'driving-blow' }])).toEqual([{ skillId: 'driving-blow' }])
+    expect(withAntidoteHurtRow(withAntidoteHurtRow(rows)).filter((row) => row.skillId === 'antidote')).toHaveLength(2)
+  })
+
+  it('gives a new Mage the Antidote HP row in place of the Burn Tonic row', () => {
+    const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'mage' })
+    if (!made.ok) throw new Error(made.reason)
+    const rows = made.save.heroes[0]!.priorityRows
+    expect(rows).toHaveLength(12)
+    expect(rows).toContainEqual(ANTIDOTE_HURT_ROW)
+    expect(rows).not.toContainEqual(WARMING_TONIC_BURN_ROW)
   })
 
   it('starts the Ward Charm rule on a telegraph while the hero is at 70% HP or less', () => {

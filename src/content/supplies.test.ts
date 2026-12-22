@@ -53,7 +53,7 @@ describe('supplies', () => {
   it('lists the decided supplies with their brew costs, and the ones a rule uses are supply skills', () => {
     expect(SUPPLIES.map((supply) => [supply.id, supply.price, supply.ruleUsed, supply.brew])).toEqual([
       ['healing-draught', 15, true, { materialId: 'hide', quantity: 3, gold: 5 }],
-      ['antidote', 10, true, { materialId: 'shard', quantity: 2, gold: 3 }],
+      ['antidote', 15, true, { materialId: 'shard', quantity: 2, gold: 3 }],
       ['smoke-bomb', 20, false, { materialId: 'scrap', quantity: 3, gold: 8 }],
       ['ward-charm', 20, true, { materialId: 'shard', quantity: 3, gold: 8 }],
       ['warming-tonic', 15, true, { materialId: 'hide', quantity: 2, gold: 5 }],
@@ -101,6 +101,24 @@ describe('supplies', () => {
     const cleared = state.log.filter((event) => event.type === 'statusCleared' && event.timeMs === used.timeMs)
     expect(cleared.map((event) => (event.type === 'statusCleared' ? event.statusId : ''))).toContain('poison')
     expect(state.hero.supplies).toEqual([])
+  })
+
+  it('heals 25% of maximum HP with an Antidote and blocks new Poison, Bleed and Wither for 10 seconds', () => {
+    const defs = gameDefs()
+    const row: PriorityRow = { skillId: 'antidote', conditions: [{ kind: 'telegraph', operator: 'present' }] }
+    const setup = withSupplies(ROOTMAW_ID, ['antidote'], [row])
+    const state = createCombat({ ...setup, enemies: [{ defId: 'blightmaw-broodmother', slot: 0, level: 53 }] }, defs, 4)
+    state.hero.maxHp = 1_000_000
+    state.hero.hp = 500_000
+    while (state.outcome === 'ongoing' && state.timeMs < 60_000 && !state.log.some((event) => event.type === 'supplyUse')) stepCombat(state, defs)
+    const used = firstOf(state.log, 'supplyUse', (event) => event.supplyId === 'antidote')
+    if (used === undefined) throw new Error('the antidote was never used')
+    expect(firstOf(state.log, 'heal', (event) => event.timeMs === used.timeMs)).toMatchObject({ amount: 250_000 })
+    expect(state.hero.statusImmunity).toMatchObject({ statusIds: ['poison', 'bleed', 'wither'], untilMs: used.timeMs + 10_000 })
+    while (state.outcome === 'ongoing' && state.timeMs < used.timeMs + 9_000) stepCombat(state, defs)
+    const blocked = state.log.filter((event) => event.type === 'statusAttempt' && event.result === 'immune' && event.timeMs > used.timeMs)
+    expect(blocked.map((event) => (event.type === 'statusAttempt' ? event.statusId : ''))).toContain('wither')
+    expect(state.hero.statuses.wither).toBeNull()
   })
 
   it('is a half-time action with no cost or cooldown, tagged as a supply', () => {

@@ -33,7 +33,7 @@ function capstoneTier(id: string, label: string, level: number, modifiers: Warde
     nodes: 12,
     quality: 1.24,
     burnRow: false,
-    bleedRow: true,
+    antidoteRow: true,
     modifiers,
     supplies,
     classModifiers: barrensArrived().classModifiers,

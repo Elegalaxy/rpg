@@ -1,3 +1,4 @@
+import { MAX_PRIORITY_ROWS } from '../sim/automation.ts'
 import { SMOKE_BOMB_ID } from '../sim/expedition.ts'
 import type { ModifierRequirement } from '../sim/economy.ts'
 import type { PriorityRow } from '../sim/types.ts'
@@ -31,8 +32,8 @@ export const SUPPLIES: readonly SupplyDef[] = [
   {
     id: 'antidote',
     name: 'Antidote',
-    price: 10,
-    effect: 'Removes all Poison, Bleed and Wither from the hero.',
+    price: 15,
+    effect: 'Removes all Poison, Bleed and Wither, restores 25% of maximum HP, and stops new Poison, Bleed and Wither for 10 seconds.',
     ruleUsed: true,
     brew: { materialId: 'shard', quantity: 2, gold: 3 },
   },
@@ -113,10 +114,16 @@ export const WARMING_TONIC_BURN_ROW: PriorityRow = {
   conditions: [{ kind: 'status', who: 'hero', statusId: 'burn', measure: 'stacks', operator: 'atLeast', value: 3 }],
 }
 
-/** The Antidote's second default rule: drink it at 3 Bleed stacks (it removes Poison, Bleed and Wither alike; decided 2026-11-24, Step 14.5). Not in `DEFAULT_SUPPLY_ROWS`: `startingRules` adds it right after the Poison row when the 12-rule limit leaves room (a Mage keeps all five class rows and gets no room). */
+/** The Antidote's second default rule until 2026-12-22 (Step 14.5 to 16.7): drink it at 3 Bleed stacks. Only the one-time hero updates still read it. */
 export const ANTIDOTE_BLEED_ROW: PriorityRow = {
   skillId: 'antidote',
   conditions: [{ kind: 'status', who: 'hero', statusId: 'bleed', measure: 'stacks', operator: 'atLeast', value: 3 }],
+}
+
+/** The Antidote's second default rule: drink it at 50% HP or less, for the heal (decided 2026-12-22, Step 16.7). Not in `DEFAULT_SUPPLY_ROWS`: `startingRules` adds it above the Healing Draught row. */
+export const ANTIDOTE_HURT_ROW: PriorityRow = {
+  skillId: 'antidote',
+  conditions: [{ kind: 'hpPercent', who: 'hero', operator: 'atMost', value: 50 }],
 }
 
 /** The Greater Draught's default rule: drink it at 40% HP or less, above the Healing Draught row (30% until 2026-11-09). */
@@ -145,20 +152,34 @@ export const DEFAULT_SUPPLY_ROWS: readonly PriorityRow[] = [
   WARMING_TONIC_BURN_ROW,
 ]
 
-/** The rows with the Antidote Bleed row right after the first Antidote row, unless a row already reads Bleed for the Antidote or there is no Antidote row. */
-export function withAntidoteBleedRow(rows: readonly PriorityRow[]): PriorityRow[] {
-  const copy = (row: PriorityRow): PriorityRow => ({ ...row, ...(row.conditions === undefined ? {} : { conditions: row.conditions.map((condition) => ({ ...condition })) }) })
-  const has = rows.some((row) => row.skillId === ANTIDOTE_BLEED_ROW.skillId && JSON.stringify(row.conditions) === JSON.stringify(ANTIDOTE_BLEED_ROW.conditions))
-  const at = rows.findIndex((row) => row.skillId === ANTIDOTE_BLEED_ROW.skillId)
-  if (has || at < 0) return rows.map(copy)
-  return [...rows.slice(0, at + 1).map(copy), copy(ANTIDOTE_BLEED_ROW), ...rows.slice(at + 1).map(copy)]
+const copyRow = (row: PriorityRow): PriorityRow => ({
+  ...row,
+  ...(row.conditions === undefined ? {} : { conditions: row.conditions.map((condition) => ({ ...condition })) }),
+})
+
+/** The rows with the Antidote HP row above the first Healing Draught row (else above the first Antidote row), unless it is already there or there is no Antidote row. */
+export function withAntidoteHurtRow(rows: readonly PriorityRow[]): PriorityRow[] {
+  const has = rows.some((row) => row.skillId === ANTIDOTE_HURT_ROW.skillId && JSON.stringify(row.conditions) === JSON.stringify(ANTIDOTE_HURT_ROW.conditions))
+  const antidote = rows.findIndex((row) => row.skillId === ANTIDOTE_HURT_ROW.skillId)
+  if (has || antidote < 0) return rows.map(copyRow)
+  const draught = rows.findIndex((row) => row.skillId === 'healing-draught')
+  const at = draught < 0 ? antidote : draught
+  return [...rows.slice(0, at).map(copyRow), copyRow(ANTIDOTE_HURT_ROW), ...rows.slice(at).map(copyRow)]
 }
 
-/** A hero's starting rules: the supply rules, then the class rules, with the Antidote Bleed row after the Poison row when it fits in 12. */
+/** The supply rules, then the class rules, copied. */
+export function supplyAndClassRows(classRows: readonly PriorityRow[]): PriorityRow[] {
+  return [...DEFAULT_SUPPLY_ROWS, ...classRows].map(copyRow)
+}
+
+/**
+ * A hero's starting rules: the supply rules, then the class rules, with the Antidote HP row. When the 12 rules are
+ * already full (the Mage) the Warming Tonic's Burn row is left out to make room for it.
+ */
 export function startingRules(classRows: readonly PriorityRow[]): PriorityRow[] {
-  const rows = [...DEFAULT_SUPPLY_ROWS, ...classRows].map((row) => ({
-    ...row,
-    ...(row.conditions === undefined ? {} : { conditions: row.conditions.map((condition) => ({ ...condition })) }),
-  }))
-  return rows.length < 12 ? withAntidoteBleedRow(rows) : rows
+  let rows = supplyAndClassRows(classRows)
+  if (rows.length >= MAX_PRIORITY_ROWS) {
+    rows = rows.filter((row) => !(row.skillId === WARMING_TONIC_BURN_ROW.skillId && JSON.stringify(row.conditions) === JSON.stringify(WARMING_TONIC_BURN_ROW.conditions)))
+  }
+  return rows.length < MAX_PRIORITY_ROWS ? withAntidoteHurtRow(rows) : rows
 }

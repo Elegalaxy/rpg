@@ -6,7 +6,7 @@ import { REACH_FIGHTS, REACH_TIERS, REACH_TIER_IDS, REACH_VARIANTS, formatReachT
 
 describe('reach matrix', () => {
   it('uses the planned tiers and variants', () => {
-    expect(REACH_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.bleedRow, tier.burnRow])).toEqual([
+    expect(REACH_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.antidoteRow, tier.burnRow])).toEqual([
       ['arrived', 40, 12, 1.24, 3, true, false],
       ['prepared', 42, 12, 1.26, 4, true, false],
       ['over', 46, 12, 1.28, 4, true, false],

@@ -7,7 +7,7 @@ import { tierFor } from './reach.ts'
 
 describe('deep matrix', () => {
   it('uses the planned tiers and variants', () => {
-    expect(DEEP_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.bleedRow, tier.burnRow])).toEqual([
+    expect(DEEP_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.antidoteRow, tier.burnRow])).toEqual([
       ['arrived', 50, 12, 1.28, 3, true, false],
       ['prepared', 52, 12, 1.3, 4, true, false],
       ['over', 56, 12, 1.32, 4, true, false],

@@ -1,5 +1,5 @@
 import { contracts } from '../content/contracts.ts'
-import { ANTIDOTE_BLEED_ROW, DEFAULT_SUPPLY_ROWS, GREATER_DRAUGHT_ROW, RIFTGLASS_WARD_ROW, RULE_SUPPLY_IDS, WARD_CHARM_ROW, WARMING_TONIC_BURN_ROW, WARMING_TONIC_ROW } from '../content/supplies.ts'
+import { ANTIDOTE_BLEED_ROW, ANTIDOTE_HURT_ROW, DEFAULT_SUPPLY_ROWS, GREATER_DRAUGHT_ROW, RIFTGLASS_WARD_ROW, RULE_SUPPLY_IDS, WARD_CHARM_ROW, WARMING_TONIC_BURN_ROW, WARMING_TONIC_ROW } from '../content/supplies.ts'
 import { referenceLoadoutFor } from '../content/scenarios.ts'
 import { classWebs } from '../content/webs/index.ts'
 import { MAX_PRIORITY_ROWS } from '../sim/automation.ts'
@@ -13,7 +13,7 @@ import type { SaveData, SavedHero } from './save.ts'
  * lists the ones it already has, so a rule the player later removes does not come back. New heroes
  * start with every id.
  */
-export const HERO_UPDATES = ['supply-rules', 'ranger-fade-back', 'contract-board', 'ward-charm-rule', 'warming-tonic-rule', 'crafted-supply-rules', 'warming-tonic-burn-rule', 'assassin-venom-passive', 'antidote-bleed-rule'] as const
+export const HERO_UPDATES = ['supply-rules', 'ranger-fade-back', 'contract-board', 'ward-charm-rule', 'warming-tonic-rule', 'crafted-supply-rules', 'warming-tonic-burn-rule', 'assassin-venom-passive', 'antidote-bleed-rule', 'antidote-hurt-rule'] as const
 
 const FADE_BACK = 'fade-back'
 const VOLLEY = 'volley'
@@ -139,6 +139,33 @@ function addAntidoteBleedRule(hero: SavedHero): SavedHero {
   return { ...hero, priorityRows: [...hero.priorityRows.slice(0, antidote + 1), copyRow(row), ...hero.priorityRows.slice(antidote + 1)] }
 }
 
+/** True when the row is the old Antidote Bleed default, unchanged: same single condition and no target priority. */
+function isDefaultBleedRow(row: PriorityRow): boolean {
+  const canonical = (value: object): string => JSON.stringify(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+  const [condition, ...rest] = row.conditions ?? []
+  const [expected] = ANTIDOTE_BLEED_ROW.conditions!
+  return row.skillId === ANTIDOTE_BLEED_ROW.skillId && row.targetPriority === undefined && rest.length === 0 && condition !== undefined && canonical(condition) === canonical(expected!)
+}
+
+/**
+ * The Antidote gained a heal on 2026-12-22 (Step 16.7) and its Bleed rule became "HP 50% or less". A Bleed row the
+ * player never changed is swapped for it, above the Healing Draught row (else where the Bleed row was). A changed or
+ * removed row is left alone, and so is a hero that already has the HP row.
+ */
+function swapAntidoteBleedRule(hero: SavedHero): SavedHero {
+  const old = hero.priorityRows.findIndex(isDefaultBleedRow)
+  if (old < 0) return hero
+  const [expected] = ANTIDOTE_HURT_ROW.conditions!
+  const hasHurt = hero.priorityRows.some(
+    (row) => row.skillId === ANTIDOTE_HURT_ROW.skillId && JSON.stringify(row.conditions) === JSON.stringify([expected]),
+  )
+  if (hasHurt) return hero
+  const rest = hero.priorityRows.filter((_, index) => index !== old)
+  const draught = rest.findIndex((row) => row.skillId === 'healing-draught')
+  const at = draught < 0 ? old : draught
+  return { ...hero, priorityRows: [...rest.slice(0, at), copyRow(ANTIDOTE_HURT_ROW), ...rest.slice(at)] }
+}
+
 const VENOM_EDGE = 'venom-edge'
 
 const namesVenomEdge = (condition: AutomationCondition): boolean => condition.kind === 'skillReady' && condition.skillId === VENOM_EDGE
@@ -201,6 +228,7 @@ const APPLY: { [id in (typeof HERO_UPDATES)[number]]: (hero: SavedHero, save: Sa
   'warming-tonic-burn-rule': addWarmingTonicBurnRule,
   'assassin-venom-passive': removeVenomEdge,
   'antidote-bleed-rule': addAntidoteBleedRule,
+  'antidote-hurt-rule': swapAntidoteBleedRule,
 }
 
 /** Apply every update a hero does not have yet, in order, and record it. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ANTIDOTE_BLEED_ROW, DEFAULT_SUPPLY_ROWS, GREATER_DRAUGHT_ROW, RIFTGLASS_WARD_ROW, WARD_CHARM_ROW, WARMING_TONIC_BURN_ROW, WARMING_TONIC_ROW } from '../content/supplies.ts'
+import { ANTIDOTE_BLEED_ROW, ANTIDOTE_HURT_ROW, DEFAULT_SUPPLY_ROWS, GREATER_DRAUGHT_ROW, RIFTGLASS_WARD_ROW, WARD_CHARM_ROW, WARMING_TONIC_BURN_ROW, WARMING_TONIC_ROW } from '../content/supplies.ts'
 import { classWebs } from '../content/webs/index.ts'
 import type { PriorityRow } from '../sim/types.ts'
 
@@ -43,7 +43,7 @@ describe('one-time hero updates', () => {
   it('puts the crafted supply rules just above their basic counterparts, once', () => {
     const own: PriorityRow[] = [{ skillId: 'healing-draught' }, { skillId: 'antidote' }, { skillId: 'ward-charm' }, { skillId: 'driving-blow' }]
     const rows = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: own })).heroes[0]!.priorityRows
-    expect(rows.map((row) => row.skillId)).toEqual(['greater-draught', 'healing-draught', 'antidote', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'driving-blow'])
+    expect(rows.map((row) => row.skillId)).toEqual(['greater-draught', 'antidote', 'healing-draught', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'driving-blow'])
     const named = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: [{ skillId: 'greater-draught' }, ...own] })).heroes[0]!.priorityRows
     expect(named.filter((row) => row.skillId === 'greater-draught')).toHaveLength(1)
   })
@@ -52,7 +52,7 @@ describe('one-time hero updates', () => {
     const plain = [{ skillId: 'driving-blow' }]
     const loaded = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: plain }))
     const hero = loaded.heroes[0]!
-    expect(hero.priorityRows).toEqual([...DEFAULT_SUPPLY_ROWS.slice(0, 3), ANTIDOTE_BLEED_ROW, ...DEFAULT_SUPPLY_ROWS.slice(3), ...plain])
+    expect(hero.priorityRows).toEqual([DEFAULT_SUPPLY_ROWS[0], ANTIDOTE_HURT_ROW, ...DEFAULT_SUPPLY_ROWS.slice(1), ...plain])
     expect(hero.updates).toEqual([...HERO_UPDATES])
 
     const removed = { ...loaded, heroes: [{ ...hero, priorityRows: plain }] }
@@ -63,7 +63,7 @@ describe('one-time hero updates', () => {
 
   it('leaves a hero that already names a supply alone, and fits the 12-rule limit', () => {
     const own: PriorityRow[] = [{ skillId: 'antidote' }, { skillId: 'driving-blow' }]
-    expect(loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: own })).heroes[0]!.priorityRows).toEqual([own[0], ANTIDOTE_BLEED_ROW, RIFTGLASS_WARD_ROW, WARD_CHARM_ROW, WARMING_TONIC_ROW, WARMING_TONIC_BURN_ROW, GREATER_DRAUGHT_ROW, own[1]])
+    expect(loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: own })).heroes[0]!.priorityRows).toEqual([own[0], ANTIDOTE_HURT_ROW, RIFTGLASS_WARD_ROW, WARD_CHARM_ROW, WARMING_TONIC_ROW, WARMING_TONIC_BURN_ROW, GREATER_DRAUGHT_ROW, own[1]])
     const eleven = Array.from({ length: 11 }, () => ({ skillId: 'driving-blow' }))
     const rows = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: eleven })).heroes[0]!.priorityRows
     expect(rows.map((row) => row.skillId)).toEqual(['greater-draught', ...eleven.map((row) => row.skillId)])
@@ -72,11 +72,50 @@ describe('one-time hero updates', () => {
   it('adds the Antidote Bleed row right after an existing Antidote row, once, and nothing for a hero with no Antidote row', () => {
     const own: PriorityRow[] = [{ skillId: 'healing-draught' }, { skillId: 'antidote' }, { skillId: 'driving-blow' }]
     const rows = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: own })).heroes[0]!.priorityRows
-    const at = rows.findIndex((row) => row.skillId === 'antidote')
-    expect(rows[at + 1]).toEqual(ANTIDOTE_BLEED_ROW)
+    // The old save gets the Bleed row and the 16.7 update swaps it for the HP row, above the Healing Draught row.
+    const at = rows.findIndex((row) => row.skillId === 'healing-draught')
+    expect(rows[at - 1]).toEqual(ANTIDOTE_HURT_ROW)
+    expect(rows).not.toContainEqual(ANTIDOTE_BLEED_ROW)
     expect(rows.filter((row) => row.skillId === 'antidote')).toHaveLength(2)
     const none = loadOld(fresh('warrior'), (hero) => ({ ...hero, priorityRows: [{ skillId: 'healing-draught' }, { skillId: 'driving-blow' }] })).heroes[0]!.priorityRows
     expect(none.some((row) => row.skillId === 'antidote' && (row.conditions ?? []).some((c) => c.kind === 'status' && c.statusId === 'bleed'))).toBe(false)
+  })
+
+  describe('the Antidote Bleed row swap (Step 16.7)', () => {
+    const draught: PriorityRow = { skillId: 'healing-draught' }
+    const blow: PriorityRow = { skillId: 'driving-blow' }
+    /** A save from just before the update: every earlier update is done. */
+    const before = (rows: PriorityRow[]): SaveData => {
+      const save = fresh('warrior')
+      return { ...save, heroes: save.heroes.map((hero) => ({ ...hero, priorityRows: rows, updates: HERO_UPDATES.filter((id) => id !== 'antidote-hurt-rule') })) }
+    }
+    const load = (rows: PriorityRow[]): SaveData => {
+      const parsed = parseSave(serializeSave(before(rows)))
+      if (!parsed.ok) throw new Error(parsed.reason)
+      return parsed.data
+    }
+
+    it('swaps an unchanged Bleed row for the HP row above the Healing Draught row, once', () => {
+      const loaded = load([draught, ANTIDOTE_BLEED_ROW, blow])
+      expect(loaded.heroes[0]!.priorityRows).toEqual([ANTIDOTE_HURT_ROW, draught, blow])
+      expect(loaded.heroes[0]!.updates).toEqual([...HERO_UPDATES])
+      expect(applyHeroUpdates(loaded)).toBe(loaded)
+      const removed = { ...loaded, heroes: loaded.heroes.map((hero) => ({ ...hero, priorityRows: [draught, blow] })) }
+      expect(applyHeroUpdates(removed).heroes[0]!.priorityRows).toEqual([draught, blow])
+    })
+
+    it('keeps the Bleed row place when there is no Healing Draught row', () => {
+      expect(load([blow, ANTIDOTE_BLEED_ROW]).heroes[0]!.priorityRows).toEqual([blow, ANTIDOTE_HURT_ROW])
+    })
+
+    it('leaves an edited Bleed row, a removed one, and a hero who already has the HP row alone', () => {
+      const changed: PriorityRow = { skillId: 'antidote', conditions: [{ kind: 'status', who: 'hero', statusId: 'bleed', measure: 'stacks', operator: 'atLeast', value: 2 }] }
+      const targeted: PriorityRow = { ...ANTIDOTE_BLEED_ROW, targetPriority: 'lowestHpPercent' }
+      const extra: PriorityRow = { ...ANTIDOTE_BLEED_ROW, conditions: [...ANTIDOTE_BLEED_ROW.conditions!, ...ANTIDOTE_HURT_ROW.conditions!] }
+      for (const rows of [[draught, changed], [draught, targeted], [draught, extra], [draught, blow], [ANTIDOTE_HURT_ROW, draught, ANTIDOTE_BLEED_ROW]]) {
+        expect(load(rows).heroes[0]!.priorityRows).toEqual(rows)
+      }
+    })
   })
 
   it('adds the Burn Tonic row right after an existing Tonic row, once, and not when a Burn row exists', () => {
@@ -93,7 +132,7 @@ describe('one-time hero updates', () => {
     const hero = loadOld(fresh('ranger'), (entry) => oldRanger(entry)).heroes[0]!
     expect(hero.progress.learnedSkillIds).toEqual(['aimed-shot', 'piercing-arrow', 'volley', 'snare-trap', 'fade-back'])
     expect(hero.progress.loadout).toEqual(['aimed-shot', 'piercing-arrow', 'fade-back', 'snare-trap'])
-    expect(hero.priorityRows.map((row) => row.skillId)).toEqual(['greater-draught', 'healing-draught', 'antidote', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'fade-back', 'snare-trap', 'aimed-shot', 'piercing-arrow'])
+    expect(hero.priorityRows.map((row) => row.skillId)).toEqual(['greater-draught', 'antidote', 'healing-draught', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'fade-back', 'snare-trap', 'aimed-shot', 'piercing-arrow'])
     expect(hero.priorityRows[8]).toEqual({ skillId: 'fade-back', conditions: [{ kind: 'telegraph', operator: 'present' }] })
   })
 
@@ -102,7 +141,7 @@ describe('one-time hero updates', () => {
     const hero = loadOld(fresh('ranger'), (entry) => oldRanger(entry, [volleyNode])).heroes[0]!
     expect(hero.progress.learnedSkillIds).toContain('fade-back')
     expect(hero.progress.loadout).toEqual(['aimed-shot', 'piercing-arrow', 'volley', 'snare-trap'])
-    expect(hero.priorityRows.map((row) => row.skillId)).toEqual(['greater-draught', 'healing-draught', 'antidote', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'snare-trap', 'volley', 'aimed-shot', 'piercing-arrow'])
+    expect(hero.priorityRows.map((row) => row.skillId)).toEqual(['greater-draught', 'antidote', 'healing-draught', 'antidote', 'riftglass-ward', 'ward-charm', 'warming-tonic', 'warming-tonic', 'snare-trap', 'volley', 'aimed-shot', 'piercing-arrow'])
   })
 
   it('changes nothing for a new hero', () => {

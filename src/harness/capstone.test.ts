@@ -6,7 +6,7 @@ import { CAPSTONE_ENEMIES, CAPSTONE_TIERS, capstoneSetup, formatCapstoneTable, r
 
 describe('capstone matrix', () => {
   it('uses the planned tiers', () => {
-    expect(CAPSTONE_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.bleedRow, tier.burnRow])).toEqual([
+    expect(CAPSTONE_TIERS.map((tier) => [tier.id, tier.level, tier.nodes, tier.quality, tier.supplies.length, tier.antidoteRow, tier.burnRow])).toEqual([
       ['arrived', 38, 12, 1.24, 3, true, false],
       ['prepared', 40, 12, 1.24, 4, true, false],
       ['over', 43, 12, 1.24, 4, true, false],

@@ -25,7 +25,7 @@ const PREPARED_SUPPLIES = ['healing-draught', 'healing-draught', 'warming-tonic'
 const barrensArrived = (): WardenTier => BARRENS_TIERS.find((tier) => tier.id === 'arrived')!
 
 export function reachTier(id: string, label: string, level: number, quality: number, modifiers: WardenTier['modifiers'], supplies: readonly string[]): WardenTier {
-  return { id, label, level, nodes: 12, quality, burnRow: false, bleedRow: true, modifiers, supplies, classModifiers: barrensArrived().classModifiers }
+  return { id, label, level, nodes: 12, quality, burnRow: false, antidoteRow: true, modifiers, supplies, classModifiers: barrensArrived().classModifiers }
 }
 
 export const REACH_TIERS: readonly WardenTier[] = [
