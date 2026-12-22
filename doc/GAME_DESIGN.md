@@ -3295,6 +3295,30 @@ Three values changed: Power 124 to 151 (range 75-180), Max HP 8,360 to 8,000 (ra
 - (w) record: Cleric 74.7 with a median fight time of 98 s.
 - The arrived tier falls with the higher Power (record only). The Antidote is worth its slot again for every class but the Cleric.
 
+#### Step 16.7 results: Blightmaw Broodmother (measured 2026-12-22)
+
+Two values changed: Power 120 to 127 (range 85-180) and `eliteEnrage` 130 s to 110 s (range 100-200 s). Power alone cannot hold the median and the Mage and Spellblade floors together: at 127 and 130 s the median is 79.5, and at 135 the Mage falls to 10. Screens used 15 of the 40 settings (Power 127-165, HP 13,000, enrage 110 and 115 s, interrupt 8%, dodge share 0.3, Bleed 100%, Spore Poison 100%, Wither 0.7; seed 1 x 100, the last round at seeds 1-3 x 100); the first acceptance run passed. Wins %, W/A/R/M/C/S, seeds 1-3 x 100; "before" is the Step 16.1 table above (old Antidote):
+
+| Tier or variant | Mode | Before (old Antidote) | After (new Antidote) | Median after |
+|---|---|---|---|---|
+| Arrived | rules | 61.3/53.7/18.0/1.0/65.0/8.7 | 40.7/44.7/11.0/0.7/7.0/2.7 | 9.0 |
+| Arrived | blind | 5.7/53.7/3.3/0.0/97.0/9.0 | 0.7/44.7/1.7/0.0/42.0/1.7 | 1.7 |
+| Prepared | rules | 98.3/84.0/59.0/43.7/98.0/47.7 | 98.3/92.3/66.7/38.0/66.0/63.0 | 66.3 |
+| Prepared | blind | 47.0/78.0/26.3/1.7/99.7/38.7 | 54.0/94.3/36.0/1.0/92.7/41.0 | 47.5 |
+| Over-levelled | rules | 100.0/98.3/90.7/99.3/100.0/96.7 | 100.0/99.7/98.3/99.7/99.7/99.3 | 99.7 |
+| Over-levelled | blind | 100.0/95.0/85.0/40.7/100.0/90.0 | 99.3/99.7/90.7/47.7/99.7/94.7 | 97.0 |
+| Prepared, no Staunch | rules | 84.0/78.7/41.7/9.3/94.0/17.7 | 88.3/88.3/56.3/9.7/46.3/27.7 | 51.3 |
+| Prepared, no Staunch | blind | 12.7/66.7/11.7/0.3/99.3/13.7 | 24.0/88.0/22.7/0.3/82.7/17.0 | 23.3 |
+| Prepared, no Antidote | rules | 99.7/93.7/76.3/73.0/99.0/87.0 | 99.0/90.3/65.3/40.3/65.0/57.0 | 65.2 |
+| Prepared, no Antidote | blind | 79.7/91.7/46.7/10.0/100.0/75.0 | 56.0/87.0/31.7/2.0/95.0/47.0 | 51.5 |
+
+- (a) pass: median 66.3, lowest 38.0 (Mage), above 85 excluding the Cleric only the Warrior and the Assassin.
+- (b) pass: every class at least 98 over-levelled. Arrived is record only and falls with the shorter enrage.
+- (c) pass: Staunch is worth +10.0 Warrior, +4.0 Assassin, +10.4 Ranger, +28.3 Mage, +19.7 Cleric, +35.3 Spellblade (five classes at +8 or more, none negative).
+- (d) pass: rules minus blind +44.3 Warrior, +30.7 Ranger.
+- (w) record: the Cleric now loses to the clock (66.0 rules against 92.7 blind, median fight 133 s against a 110 s enrage), so for this class drinking and healing on the rules costs time.
+- The Antidote is now about even with a third Healing Draught (median 66.3 against 65.2) and no longer a cost.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
