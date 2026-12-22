@@ -2303,7 +2303,7 @@ export const lanternOracle: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 12600, power: 115, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 12600, power: 121, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(130_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [lanternRay, summonGlowcapWisps],

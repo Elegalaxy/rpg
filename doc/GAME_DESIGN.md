@@ -3223,6 +3223,30 @@ Boss Power is the first lever for the Oracle and the Queen.
 
 **Guards** (seed 1 x 100 against fdfc6ba). Byte-identical: `reference`, `warden`, `causeway`, `hollows`, `cinder`, `capstone`, `reach`, every arrived tier, every `uniques` and `elites` cell that carries no Antidote, `late`, `built`, `telegraph`, `duel-basic`, `frontier-breach` seed 5 and `combos` (30 pairs, 0 errors). Cells that carry an Antidote are recorded before and after. If a cell that should not move does, stop.
 
+#### Step 16.7 results: Lantern Oracle (measured 2026-12-22)
+
+One value changed: Power 115 to 121. All other values stay at the 16.6 finals. Screens (seed 1 x 100, prepared and no-Staunch, rules) used 4 of the 40 points (Power 115, 121, 126, 132); acceptance used 1 of 3 runs. Wins %, W/A/R/M/C/S, seeds 1-3 x 100:
+
+| Tier or variant | Mode | Before (old Antidote, Power 115) | After (new Antidote, Power 121) | Median after |
+|---|---|---|---|---|
+| Arrived | rules | 21.0/91.3/43.7/23.7/28.0/17.3 | 11.3/89.3/33.0/24.0/18.0/11.0 | 21.0 |
+| Arrived | blind | 6.3/91.3/25.3/64.7/93.3/39.3 | 4.7/89.3/18.0/62.3/87.7/26.3 | 44.3 |
+| Prepared | rules | 53.0/99.0/52.0/65.7/85.7/42.0 | 65.7/100.0/75.7/73.0/83.7/60.7 | 74.3 |
+| Prepared | blind | 11.0/98.3/49.0/82.0/99.7/58.7 | 27.7/100.0/60.7/94.3/100.0/70.3 | 82.3 |
+| Over-levelled | rules | 97.7/100.0/98.0/93.7/100.0/89.7 | 95.7/100.0/99.0/97.3/99.7/97.7 | 98.3 |
+| Over-levelled | blind | 73.3/100.0/84.3/95.0/100.0/83.3 | 82.7/100.0/86.3/100.0/100.0/89.7 | 94.8 |
+| Prepared, no Staunch | rules | 39.3/97.7/49.7/58.7/67.0/33.3 | 44.7/100.0/75.0/72.7/65.3/52.7 | 69.0 |
+| Prepared, no Staunch | blind | 7.0/97.0/40.7/69.7/98.7/45.3 | 22.3/100.0/59.3/90.3/97.3/69.0 | 79.7 |
+| Prepared, no Antidote | rules | 76.0/99.7/76.0/84.0/87.0/66.7 | 59.7/99.3/72.7/73.3/87.3/57.0 | 73.0 |
+| Prepared, no Antidote | blind | 35.7/99.0/63.3/89.3/99.7/79.3 | 22.0/99.3/55.0/86.0/100.0/71.7 | 78.8 |
+
+- (a) pass: median 74.3 (50-75, 0.7 under the edge), lowest 60.7, only the Assassin above 85.
+- (b) pass: every class at least 95.7 over-levelled.
+- (c) pass: Staunch is worth +21.0 Warrior, 0.0 Assassin, +0.7 Ranger, +0.3 Mage, +18.4 Cleric, +8.0 Spellblade (three classes at +8 or more, none below -3). The Spellblade is exactly at the line.
+- (d) pass: rules minus blind +38.0 Warrior, +15.0 Ranger.
+- Mage band pass: prepared 73.0 (40-75), no-Staunch 72.7 and no-Antidote 73.3 (at most 85).
+- The Antidote is now worth its slot: prepared beats no-Antidote for the Warrior (+6.0), Ranger (+3.0) and Spellblade (+3.7), with the Mage and Cleric within a few points.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
