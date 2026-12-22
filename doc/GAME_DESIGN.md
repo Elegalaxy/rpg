@@ -2633,7 +2633,7 @@ Regular enemies:
 - Rewards: Legacy +50 (`QUEEN_BONUS`).
 
 **16.5 Gloamdeep uniques (optional, later).** Deferred, for two reasons:
-- Every slot already holds two uniques.
+- Every slot already holds two uniques. (Wrong: head, hands and the accessories had room; see "Gloamdeep uniques (Step 16.5)".)
 - Uniques gates move whenever their fights are retuned (the 15.8 lesson), so they should be measured after the boss and any balance pass.
 
 #### Harness
@@ -5058,6 +5058,37 @@ Record only: `regent-reach4` +13.0 / +0.7 / +8.3 / +9.3 / -1.0 / +13.3; `warden-
 **Result 2026-12-17: BLOCKED on one cell.** Shipped signatures: Striders +2 Evasion and +5 magical status resistance, Prism +2 points magical penetration, Hauberk +3 points armor penetration and +5 physical status resistance, Rimebrand +1 point critical chance and +5 points critical damage. G1, G2 and G3 pass for every class. G4 passes except `sovereign-rimebrand-sig` for the Warrior (+10.0 against +8; Assassin +6.7, Ranger +3.7, Mage +6.0, Cleric +0.3, Spellblade +1.7). Both Rimebrand figures are at the bottom of their tuning ranges, so the ladder has no further in-range move and the stop rule applies; no bound was loosened. Warrior Sovereign prepared is 32 and its win curve there is steep. Options for the user: (a) accept the Warrior +10.0 as a recorded exception (like the Warden Colossus cell at 14.6); (b) drop the Rimebrand's critical damage below its range (for example +2.5); (c) move the Rimebrand's item level up so heirloom scaling at level 40 cuts the signature (50 is already the top of the Reach). The release is not cut and the changelog lines stay under Unreleased until the user picks.
 
 **Decision 2026-12-18** (user): the Rimebrand Warrior G4 cell is accepted as a recorded exception (+10.0 against +8 on seeds 1-3 x 100), and the step ships with the tuned numbers, with no further tuning. The bound itself is unchanged. The signatures that shipped, which replace the proposed ones in the table above: Pack Stride +2 Evasion and +5 magical status resistance; Refraction +2 points magical penetration (no cooldown reduction); Cairnbreaker +3 points armor penetration and +5 physical status resistance; Whiteout +1 point critical chance and +5 points critical damage.
+
+### Gloamdeep uniques (Step 16.5)
+
+Decided 2026-12-22 (user approved with the recommended defaults). The Blightmaw Broodmother, the Lantern Oracle, the Ossuary Warlord and the Lightless Queen each pay one unique, with the rules of Steps 14.6, 15.0 and 15.7. Four table rows using existing stats only: no sim mechanic, no RNG change, no save field and no save version bump. Release 0.43.0 "Gloam Relics".
+
+The four go into the head, hands and two accessory slots. Before this step feet, chest, main hand and off hand held two uniques each, while head (Echoing Visor), hands (Sovereign's Grasp) and accessory (Briarheart Talisman, of two places) held one.
+
+| Source (zone) | Unique | Slot, base | Item level / sale | Fixed modifier | Signature (tuning range) |
+|---|---|---|---|---|---|
+| Blightmaw Broodmother (Sunless Stair) | Blightmaw Grips (`blightmaw-grips`) | hands (Sovereign's Grasp) | 53 / 1,060 | Staunch | Rotproof: +3 physical status resistance (2-5), +1% maximum HP (0-2) |
+| Lantern Oracle (Mirelight Grotto) | Wickless Crown (`wickless-crown`) | head (Echoing Visor) | 56 / 1,120 | Stalwart | Snuffed Light: +1.5% maximum HP (1-2.5), +5 magical status resistance (2.5-10) |
+| Ossuary Warlord (Marrow Warrens) | Marrowbone Charm (`marrowbone-charm`) | accessory (`accessory-amulet`) | 57 / 1,140 | Quick | Pack Reader: +2 Evasion (1-3), +2 Accuracy (1-3) |
+| Lightless Queen (The First Wound) | Hollow Eye (`hollow-eye`) | accessory (`accessory-talisman`) | 60 / 1,200 | Vicious | Unveil: +2 points armor and magical penetration (1-3) |
+
+Quality 1.10. Each fixed modifier is one the deep prepared tier already wears in that slot (the Cleric's second accessory is Devout), so only the signature adds power. A hero may now wear eight uniques at once (these four and the Reach four); that is recorded (`queen-all8`), not gated. If any class gains more than +30 there, the release waits for a report to the user.
+
+Measurement (`--matrix uniques`). New zones `broodmother`, `oracle`, `warlord` and `queen`: the deep prepared tier at the level of its fight (52, 55, 56, 60) against that fight in rules mode. Every new cell is signature only (decision 2026-11-28: the accessory base's built-in stat is left out, as the tiers give no accessory a base stat).
+
+| Gate | Cells | Bound (each class) |
+|---|---|---|
+| G1 own fight | `broodmother-grips`, `oracle-crown`, `warlord-charm`, `queen-eye` | at most +8 |
+| G2 carried | `oracle-grips`, `warlord-grips` | at most +8 |
+| G3 three together | `queen-gloam3` (Grips, Crown, Charm) | at most +10 |
+| G4 alone at the Sovereign (level 40, scaled down) | `sovereign-grips-sig`, `sovereign-crown-sig`, `sovereign-charm-sig`, `sovereign-eye-sig` | at most +8 |
+| Record only | `queen-gloam4`, `queen-all8`, `warden-gloam-sig` | none |
+
+Gates are the mean of seeds 1-3 x 100 runs, rules, win points over the matching prepared baseline (W/A/R/M/C/S). Pre-accepted (decided before measuring): the Spellblade by up to +12 on G1, G2 and G4. Close calls (fixed before measuring): a gated class within 2 points of its bound, on either side, also runs seeds 4-6, baseline included, and the six-seed mean decides. The bound does not move.
+
+Budget: 12 screen points (seed 1 x 50, one configuration each), at most 3 full three-seed rounds, and one close-call run per round. Ladder (recorded before running): round 0 as proposed; round 1 halves each failing signature once, clamped to its range; round 2 is one in-range nudge of the larger figure (if only G3 fails, halve the Grips, then the Crown). Stop rule: still failing, out of range or out of budget means record it, mark the step blocked and report. A bound is never loosened, and no fight or older unique is retuned.
+
+Guards (seed 1 x 100 against the last commit before the table rows, runs/sec line ignored, byte-identical): matrices reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, reach and deep; uniques with the pre-step ids on both sides; duel-basic and `--expedition frontier-breach --seed 5`; combos 30 pairs with 0 errors.
 
 ## 10. Reincarnation and Long-Term Progression
 

@@ -1969,3 +1969,11 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: guards against fdfc6ba at seed 1 x 100 pass: `reference`, `warden`, `causeway`, `hollows`, `cinder`, `capstone`, `reach`, `late`, `built`, `telegraph`, `duel-basic`, `frontier-breach` seed 5 and `combos` (0 errors) are byte-identical; `elites`, `races` and `uniques` move only in Matriarch cells, `barrens` in Matriarch and `barrens-deep`, `deep` in the four retuned bosses (arrived and no-Antidote cells included) and in regular fights where the carried Antidote now fires (still 100%).
   - 2026-12-22: the user chose to apply the Matriarch best point (Power 74, interrupt 4.3%), accepting the over-levelled Mage at 80.3; released as 0.42.0 "Stronger Antidote".
 
+### Step 16.5: Gloamdeep uniques
+- Status: `in progress`
+- Depends on: 16.7
+- Goal: the Blightmaw Broodmother, Lantern Oracle, Ossuary Warlord and Lightless Queen each pay one unique (Blightmaw Grips, Wickless Crown, Marrowbone Charm, Hollow Eye), release 0.43.0 "Gloam Relics". Rules, numbers, gates, ladder, stop rule and guards in GAME_DESIGN section 9 "Gloamdeep uniques (Step 16.5)". No save version bump.
+- Parts: P1 docs; P2 table rows and tests; P3 harness cells; P4 Guide and browser check; P5 measure and tune; P6 guards and close.
+- Acceptance: gates G1-G4 pass or carry a user-accepted exception; typecheck, lint, npm test and architecture test pass; guards byte-identical to the last commit before P2.
+- Progress:
+  - 2026-12-22: P1 done (docs).
