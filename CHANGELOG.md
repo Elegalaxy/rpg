@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The slow harness tests get longer time limits, so a full test run no longer fails on a busy machine.
 - Tech: Step 16.6 is released; the handoff, plan and design record it. [16.6]
 - Fixed: Saves that cleared the Rime Throne before the Gloamdeep opened now find the Sunless Stair without clearing it again. [16.1]
 - Improved: Combat setup marks rules that use supplies you do not have, so you can see which rules are live. [13.38]

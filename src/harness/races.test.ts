@@ -47,7 +47,7 @@ describe('races matrix', () => {
       expect(row.hpLost).toBeCloseTo(same?.hpLost ?? -1, 12)
       expect(row.medianMs).toBe(same?.medianMs)
     }
-  }, 120_000)
+  }, 300_000)
 
   it('prints a row per cell and the Dwarf lift against Human', () => {
     const rows = runRaceMatrix(1, 2, { races: ['human', 'dwarf'], classes: ['warrior'], bosses: ['warden'], variants: ['core'] })

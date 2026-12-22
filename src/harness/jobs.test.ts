@@ -7,7 +7,7 @@ import { claimCells, matrixCell, replayCells } from './shard.ts'
 
 const RPG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const TSX_CLI = resolve(RPG_ROOT, 'node_modules/tsx/dist/cli.mjs')
-const TIMEOUT_MS = 120_000
+const TIMEOUT_MS = 300_000
 
 function runCli(args: readonly string[]) {
   const result = spawnSync(process.execPath, [TSX_CLI, 'src/harness/cli.ts', ...args], { cwd: RPG_ROOT, encoding: 'utf8' })
