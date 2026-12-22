@@ -103,7 +103,7 @@ describe('Bloodthorn Barrens enemies', () => {
     expect(matriarch.level).toBe(38)
     expect(matriarch.elite).toBe(true)
     expect(matriarch.stance).toBeNull()
-    expect(briarMatriarch.overrides).toMatchObject({ maxHp: 6800, power: 72, consistency: 25, actionTime: 2.2 })
+    expect(briarMatriarch.overrides).toMatchObject({ maxHp: 6800, power: 74, consistency: 25, actionTime: 2.2 })
     expect(matriarch.maxHp).toBe(6800)
     expect(briarMatriarch.timePressure).toMatchObject({ startMs: 90_000, intervalMs: 3000, maxStacks: 10, power: 1.1, defense: 0.95, actionSpeed: 1.05 })
     expect(briarMatriarch.drop).toEqual({ materialId: 'bloodstone', baseQuantity: 10 })
@@ -113,7 +113,7 @@ describe('Bloodthorn Barrens enemies', () => {
     const [lash, burst, summon] = briarMatriarch.skills ?? []
     expect(lash).toMatchObject({ id: 'hemorrhage-lash', coefficient: 1.1, school: 'physical', cooldownSeconds: 6 })
     expect(lash?.effects[1]).toMatchObject({ statusId: 'bleed', baseChance: 0.75, coefficient: 0.1, power: 'physical' })
-    expect(burst).toMatchObject({ id: 'venom-burst', coefficient: 2.6, school: 'physical', telegraphMs: 2500, canCrit: true, cooldownSeconds: 10, interruptMaxHpFraction: 0.04 })
+    expect(burst).toMatchObject({ id: 'venom-burst', coefficient: 2.6, school: 'physical', telegraphMs: 2500, canCrit: true, cooldownSeconds: 10, interruptMaxHpFraction: 0.043 })
     const poisons = burst?.effects.filter((effect) => effect.kind === 'applyStatus') ?? []
     expect(poisons).toHaveLength(5)
     expect(poisons[0]).toMatchObject({ statusId: 'poison', baseChance: 1, coefficient: 0.3, power: 'physical' })

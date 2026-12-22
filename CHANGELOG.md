@@ -11,6 +11,11 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 16.7 is released; the handoff, plan and design record it. [16.7]
+
+## 0.42.0 · 2026-12-22 · Stronger Antidote
+
+- Balance: The Briar Matriarch hits a little harder and its Venom Burst is slightly harder to interrupt, to match the stronger Antidote. [16.7]
 - Balance: The Blightmaw Broodmother hits a little harder and enrages sooner, to match the stronger Antidote. [16.7]
 - Balance: The Ossuary Warlord hits much harder and Stuns twice as often, with a little less health, to match the stronger Antidote. [16.7]
 - Balance: The Lightless Queen hits a little harder and resists magic a little more, to match the stronger Antidote. [16.7]

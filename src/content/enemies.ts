@@ -1272,7 +1272,7 @@ const venomBurst: EnemySkillDef = {
   tag: 'venom-burst',
   tags: ['physical', 'attack'],
   canCrit: true,
-  interruptMaxHpFraction: 0.04,
+  interruptMaxHpFraction: 0.043,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.6 },
     { kind: 'applyStatus', statusId: 'poison', baseChance: 1, coefficient: 0.30, power: 'physical' },
@@ -1303,8 +1303,8 @@ const summonBarbedStalkers: EnemySkillDef = {
 
 /**
  * Level 38 standard elite. Hemorrhage Lash bleeds, Venom Burst is a 2.5 s wind-up that poisons five times (the stack cap) and
- * can be interrupted by a small hit (4%). At 50% HP it summons 2 level-35 Barbed Stalkers. No stance. Late enrage (90 s).
- * Drops 10 bloodstone. Numbers tuned in Step 14.5 part 9, GAME_DESIGN "Fifth zone".
+ * can be interrupted by a small hit (4.3%). At 50% HP it summons 2 level-35 Barbed Stalkers. No stance. Late enrage (90 s).
+ * Drops 10 bloodstone. Numbers tuned in Step 14.5 part 9, GAME_DESIGN "Fifth zone", and retuned in Step 16.7.
  */
 export const briarMatriarch: EnemyDef = {
   id: 'briar-matriarch',
@@ -1314,7 +1314,7 @@ export const briarMatriarch: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical' },
-  overrides: { maxHp: 6800, power: 72, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 6800, power: 74, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(90_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [hemorrhageLash, venomBurst, summonBarbedStalkers],
