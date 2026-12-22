@@ -3247,6 +3247,30 @@ One value changed: Power 115 to 121. All other values stay at the 16.6 finals. S
 - Mage band pass: prepared 73.0 (40-75), no-Staunch 72.7 and no-Antidote 73.3 (at most 85).
 - The Antidote is now worth its slot: prepared beats no-Antidote for the Warrior (+6.0), Ranger (+3.0) and Spellblade (+3.7), with the Mage and Cleric within a few points.
 
+#### Step 16.7 results: Lightless Queen (measured 2026-12-22)
+
+Two values changed: Power 1.45x to 1.55x (99 to 105) and Resistance 0.4x to 0.52x (range 0.4x-1.5x). Screens used 12 of the 40 settings (Power 1.45 to 1.60, Armor 1.7-1.8x, Resistance 0.5-0.54x; seed 1 x 100, the 1.56, 1.57 and last Resistance pair at seeds 1-3 x 100); acceptance used 2 of 3 runs (the first, at Resistance 0.5x, missed only (a) with a median of 65.3 against 65). Wins %, W/A/R/M/C/S, seeds 1-3 x 100:
+
+| Tier or variant | Mode | Before (old Antidote) | After (new Antidote) | Median after |
+|---|---|---|---|---|
+| Arrived | rules | 22.7/75.0/43.0/45.0/100.0/22.0 | 9.3/60.0/26.0/10.0/94.0/4.0 | 18.0 |
+| Arrived | blind | 1.7/75.0/8.3/25.3/99.3/16.7 | 0.3/60.0/3.7/6.3/98.7/3.7 | 5.0 |
+| Prepared | rules | 50.0/78.0/56.0/72.0/100.0/42.7 | 40.7/93.0/69.3/57.3/98.7/43.3 | 63.3 |
+| Prepared | blind | 12.0/69.0/17.0/44.0/100.0/23.0 | 11.3/89.0/25.7/17.7/100.0/21.0 | 23.3 |
+| Over-levelled | rules | 90.7/98.3/95.7/98.0/100.0/93.7 | 91.3/99.7/97.3/95.7/99.7/92.3 | 96.5 |
+| Over-levelled | blind | 68.0/96.0/59.0/87.0/100.0/79.0 | 68.0/98.7/79.7/68.7/100.0/78.7 | 79.2 |
+| Prepared, no Staunch | rules | 35.3/74.3/46.0/68.0/99.3/29.0 | 24.0/90.3/60.7/45.7/98.0/29.0 | 53.2 |
+| Prepared, no Staunch | blind | 5.7/60.7/12.7/37.0/100.0/12.7 | 3.3/84.3/17.7/16.0/98.7/15.7 | 16.8 |
+| Prepared, no Antidote | rules | 70.3/91.0/82.3/89.3/100.0/75.0 | 38.7/86.7/69.0/60.3/99.7/41.7 | 64.7 |
+| Prepared, no Antidote | blind | 24.3/89.0/39.7/61.7/100.0/55.3 | 13.0/83.3/17.0/20.0/99.7/21.0 | 20.5 |
+
+- (a) pass: median 63.3 (35-65). (b) pass: lowest 40.7 (Warrior). (c) pass: no Warrior, Ranger, Mage or Spellblade at 85 or more.
+- (d) pass: spread of Warrior, Ranger and Mage 28.6. (e), (e2) pass: every class at least 91.3 over-levelled.
+- (f), (f2) pass: rules minus blind +29.4 Warrior, +4.0 Assassin, +43.6 Ranger, +39.6 Mage, -1.3 Cleric, +22.3 Spellblade.
+- R1 pass with little room: Warrior 40.7 (at least 40), Mage 57.3, Spellblade 43.3. R3 pass: spread 28.6.
+- Staunch (record): +16.7 Warrior, +2.7 Assassin, +8.6 Ranger, +11.6 Mage, +0.7 Cleric, +14.3 Spellblade.
+- Antidote (record): prepared now matches or beats no-Antidote for every class but the Cleric and Mage (both within 3.0).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

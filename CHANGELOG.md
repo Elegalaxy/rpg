@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Lightless Queen hits a little harder and resists magic a little more, to match the stronger Antidote. [16.7]
 - Balance: The Lantern Oracle hits a little harder, to match the stronger Antidote. [16.7]
 - Balance: The Antidote now restores 25% of maximum HP and stops new Poison, Bleed and Wither for 10 seconds, besides removing them. It costs 15 gold, was 10. [16.7]
 - Improved: New heroes drink an Antidote at half health as well as at 3 Poison stacks; the old Bleed rule is gone, and an unchanged one on an existing hero is swapped for the new rule. A new Mage leaves out the Warming Tonic Burn rule to make room. [16.7]
