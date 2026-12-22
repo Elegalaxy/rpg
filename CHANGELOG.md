@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: Blightmaw Grips and Wickless Crown have smaller signature bonuses than first planned, so the Gloamdeep set does not make its own fights much easier. [16.5]
 - Improved: The Guide names the four Gloamdeep uniques, where they come from and which older uniques they compete with. [16.5]
 - Tech: The harness measures the Gloamdeep uniques at their own fights and at the Sovereign. [16.5]
 - New: The four great foes of the Gloamdeep each pay a named item the first time they fall and you get home: Blightmaw Grips, Wickless Crown, Marrowbone Charm and Hollow Eye. [16.5]

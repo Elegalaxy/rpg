@@ -1970,7 +1970,7 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: the user chose to apply the Matriarch best point (Power 74, interrupt 4.3%), accepting the over-levelled Mage at 80.3; released as 0.42.0 "Stronger Antidote".
 
 ### Step 16.5: Gloamdeep uniques
-- Status: `in progress`
+- Status: `blocked` (gates pass; the release waits for the user on the `queen-all8` report line)
 - Depends on: 16.7
 - Goal: the Blightmaw Broodmother, Lantern Oracle, Ossuary Warlord and Lightless Queen each pay one unique (Blightmaw Grips, Wickless Crown, Marrowbone Charm, Hollow Eye), release 0.43.0 "Gloam Relics". Rules, numbers, gates, ladder, stop rule and guards in GAME_DESIGN section 9 "Gloamdeep uniques (Step 16.5)". No save version bump.
 - Parts: P1 docs; P2 table rows and tests; P3 harness cells; P4 Guide and browser check; P5 measure and tune; P6 guards and close.
@@ -1980,3 +1980,4 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: P2 done (four table rows and tests).
   - 2026-12-22: P3 done (harness cells).
   - 2026-12-22: P4 done (Guide paragraph, browser check).
+  - 2026-12-23: P5 done. Round 2 passes G1-G4 (GAME_DESIGN "Step 16.5 results"). `queen-all8` Warrior is +37.0 (six seeds +28.5), over the +30 report line, so P6 (full guards and release) waits for the user.

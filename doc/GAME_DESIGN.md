@@ -5090,6 +5090,87 @@ Budget: 12 screen points (seed 1 x 50, one configuration each), at most 3 full t
 
 Guards (seed 1 x 100 against the last commit before the table rows, runs/sec line ignored, byte-identical): matrices reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, reach and deep; uniques with the pre-step ids on both sides; duel-basic and `--expedition frontier-breach --seed 5`; combos 30 pairs with 0 errors.
 
+#### Step 16.5 results
+
+**Round 0, values as proposed** (2026-12-22; `--matrix uniques`, seeds 1-3 x 100, rules, mean; win points over the matching prepared baseline, W/A/R/M/C/S; `*` fails its bound). Baselines: Warden 40.7 / 24.0 / 48.3 / 37.3 / 46.3 / 75.3, Sovereign 32.0 / 53.3 / 57.0 / 42.3 / 99.3 / 65.3, Broodmother 98.3 / 92.3 / 66.7 / 38.0 / 66.0 / 63.0, Oracle 65.7 / 100.0 / 75.7 / 73.0 / 83.7 / 60.7, Warlord 74.7 / 99.3 / 76.3 / 36.7 / 74.7 / 36.3, Queen 40.7 / 93.0 / 69.3 / 57.3 / 98.7 / 43.3.
+
+| Cell | Gate | Seeds 1-3 |
+|---|---|---|
+| `broodmother-grips` | G1 +8 | +0.0 / +1.0 / +6.0 / +9.3 / -2.0 / +2.3 |
+| `oracle-crown` | G1 +8 | +6.0 / +0.0 / +1.7 / +2.0 / -3.0 / +3.0 |
+| `warlord-charm` | G1 +8 | +1.0 / +0.3 / +3.0 / +0.0 / +1.3 / +1.0 |
+| `queen-eye` | G1 +8 | +5.3 / -0.7 / +5.0 / +2.3 / +0.0 / +3.0 |
+| `oracle-grips` | G2 +8 | +8.0 / +0.0 / +1.0 / +1.0 / +0.3 / -0.7 |
+| `warlord-grips` | G2 +8 | +5.0 / +0.3 / +3.0 / -1.0 / +8.3 / +8.3 |
+| `queen-gloam3` | G3 +10 | +17.7 / +0.3 / +8.3 / +8.3 / +1.0 / +13.0 |
+| `sovereign-grips-sig` | G4 +8 | +0.7 / +0.3 / +3.3 / +1.7 / +0.0 / +3.0 |
+| `sovereign-crown-sig` | G4 +8 | +4.0 / +1.3 / +3.7 / +5.0 / +0.0 / +1.0 |
+| `sovereign-charm-sig` | G4 +8 | +3.0 / +2.0 / +8.0 / +0.3 / +0.0 / +2.0 |
+| `sovereign-eye-sig` | G4 +8 | +5.0 / +1.3 / +4.0 / +1.3 / +0.0 / -0.7 |
+
+Record only: `queen-gloam4` +21.0 / +0.3 / +10.7 / +8.7 / +0.7 / +12.0; `queen-all8` +37.3 / +5.3 / +22.0 / +13.7 / +1.0 / +24.3 (the Warrior is over the +30 report line); `warden-gloam-sig` +12.3 / +1.3 / +4.0 / +7.0 / +3.7 / +5.3.
+
+Close calls, seeds 1-6 (these decide):
+
+| Cell | Gate | Seeds 1-6 |
+|---|---|---|
+| `broodmother-grips` | G1 +8 | +0.3 / +0.3 / +5.2 / +6.2 / +1.5 / +2.7 |
+| `oracle-crown` | G1 +8 | +6.7 / +0.0 / +1.7 / +3.5 / -1.2 / +3.8 |
+| `oracle-grips` | G2 +8 | +8.5\* / +0.0 / +1.0 / +2.7 / +0.2 / +2.0 |
+| `warlord-grips` | G2 +8 | +7.2 / +0.3 / +3.3 / +1.0 / +7.3 / +7.5 |
+| `queen-gloam3` | G3 +10 | +12.5\* / +1.8 / +6.2 / +5.3 / +0.3 / +9.3 |
+| `sovereign-charm-sig` | G4 +8 | +2.5 / +2.7 / +6.5 / +0.0 / +0.0 / +1.3 |
+
+Failing: the Warrior on `oracle-grips` (+8.5) and `queen-gloam3` (+12.5).
+
+**Round 1 ladder step (recorded before running).** Halve the Grips' Rotproof once, clamped to its ranges: physical status resistance +3 to +2 (1.5 would leave 2-5), maximum HP +1% to +0.5%. The other three signatures stay.
+
+**Round 1** (Grips +2 physical status resistance and +0.5% maximum HP), seeds 1-3 x 100, same baselines (W/A/R/M/C/S):
+
+| Cell | Gate | Seeds 1-3 |
+|---|---|---|
+| `broodmother-grips` | G1 +8 | -0.3 / +1.0 / +2.7 / +6.3 / -1.3 / +1.7 |
+| `oracle-crown` | G1 +8 | +6.0 / +0.0 / +1.7 / +2.0 / -3.0 / +3.0 |
+| `warlord-charm` | G1 +8 | +1.0 / +0.3 / +3.0 / +0.0 / +1.3 / +1.0 |
+| `queen-eye` | G1 +8 | +5.3 / -0.7 / +5.0 / +2.3 / +0.0 / +3.0 |
+| `oracle-grips` | G2 +8 | +5.3 / +0.0 / +1.3 / +1.7 / -1.0 / +0.0 |
+| `warlord-grips` | G2 +8 | +3.7 / +0.3 / +0.3 / -1.0 / +4.7 / +4.0 |
+| `queen-gloam3` | G3 +10 | +16.7\* / +0.3 / +6.3 / +3.7 / +0.7 / +9.7 |
+| `sovereign-grips-sig` | G4 +8 | +0.7 / +0.3 / -0.3 / +0.0 / +0.0 / +0.0 |
+| `sovereign-crown-sig` | G4 +8 | +4.0 / +1.3 / +3.7 / +5.0 / +0.0 / +1.0 |
+| `sovereign-charm-sig` | G4 +8 | +3.0 / +2.0 / +8.0 / +0.3 / +0.0 / +2.0 |
+| `sovereign-eye-sig` | G4 +8 | +5.0 / +1.3 / +4.0 / +1.3 / +0.0 / -0.7 |
+
+Record only: `queen-gloam4` +19.0 / +0.7 / +9.7 / +7.0 / +1.0 / +10.0; `queen-all8` +34.7 / +5.0 / +22.3 / +14.7 / +1.0 / +22.0; `warden-gloam-sig` +10.3 / +1.3 / +3.7 / +7.0 / +3.7 / +5.3.
+
+Close calls, seeds 1-6: `broodmother-grips` +0.0 / +0.3 / +2.7 / +5.2 / +0.5 / +1.8; `oracle-crown` +6.7 / +0.0 / +1.7 / +3.5 / -1.2 / +3.8; `queen-gloam3` +11.2\* / +1.3 / +4.7 / +2.0 / +0.2 / +7.0; `sovereign-charm-sig` +2.5 / +2.7 / +6.5 / +0.0 / +0.0 / +1.3.
+
+Only G3 fails (the Warrior, +11.2 against +10).
+
+**Round 2 ladder step (recorded before running).** Halve the Grips, then the Crown, both in this round because it is the last full round allowed. Grips: maximum HP +0.5% to +0.25%; physical status resistance is already at the bottom of its range (2). Crown: maximum HP +1.5% to +1% (0.75% would leave 1-2.5), magical status resistance +5 to +2.5 (the bottom of 2.5-10).
+
+**Round 2** (2026-12-23; Grips +2 physical status resistance and +0.25% maximum HP, Crown +1% maximum HP and +2.5 magical status resistance), seeds 1-3 x 100 unless marked, same baselines (W/A/R/M/C/S). `queen-gloam3` and `broodmother-grips` were close calls, so their six-seed means are shown. `warlord-charm`, `queen-eye` and the Charm and Eye cells at the Sovereign do not use the changed items and are as in round 1.
+
+| Cell | Gate | Result |
+|---|---|---|
+| `broodmother-grips` (seeds 1-6) | G1 +8 | +0.0 / +0.5 / +2.3 / +5.5 / +0.5 / +1.2 |
+| `oracle-crown` | G1 +8 | +4.0 / +0.0 / +1.3 / +1.3 / -1.3 / +0.0 |
+| `warlord-charm` | G1 +8 | +1.0 / +0.3 / +3.0 / +0.0 / +1.3 / +1.0 |
+| `queen-eye` | G1 +8 | +5.3 / -0.7 / +5.0 / +2.3 / +0.0 / +3.0 |
+| `oracle-grips` | G2 +8 | +4.7 / +0.0 / +0.7 / +2.0 / -0.7 / +1.0 |
+| `warlord-grips` | G2 +8 | +3.3 / +0.0 / +1.3 / -1.0 / +5.3 / +3.7 |
+| `queen-gloam3` (seeds 1-6) | G3 +10 | +7.0 / +0.7 / +3.2 / +2.3 / +0.0 / +4.7 |
+| `sovereign-grips-sig` | G4 +8 | -0.7 / +0.3 / -0.7 / -0.3 / +0.3 / +0.0 |
+| `sovereign-crown-sig` | G4 +8 | +1.0 / +0.3 / +0.7 / +2.0 / +0.0 / +3.3 |
+| `sovereign-charm-sig` (seeds 1-6) | G4 +8 | +2.5 / +2.7 / +6.5 / +0.0 / +0.0 / +1.3 |
+| `sovereign-eye-sig` | G4 +8 | +5.0 / +1.3 / +4.0 / +1.3 / +0.0 / -0.7 |
+
+**All four gates pass.** The `queen-gloam3` Warrior reads +11.0 on seeds 1-3 and +7.0 on seeds 1-6; the close-call rule makes the six-seed mean decide.
+
+Record only: `queen-gloam4` +16.0 / +0.0 / +8.3 / +6.0 / +1.0 / +12.3; `warden-gloam-sig` +6.7 / +0.7 / +2.0 / +4.7 / +1.7 / +6.3; `queen-all8` +37.0 / +4.7 / +22.3 / +14.0 / +1.3 / +22.7 (Queen prepared 40.7 / 93.0 / 69.3 / 57.3 / 98.7 / 43.3 on seeds 1-3). Seeds 4-6 were also run for `queen-all8`, for information: the six-seed mean is +28.5 / +6.2 / +19.7 / +12.0 / +0.8 / +21.8.
+
+**Release held.** The `queen-all8` Warrior is over the +30 report line on the recorded seeds 1-3, so 0.43.0 is not released until the user decides. The signatures in the code are those of round 2.
+
 ## 10. Reincarnation and Long-Term Progression
 
 ### Trigger

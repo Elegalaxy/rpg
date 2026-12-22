@@ -181,8 +181,8 @@ describe('Gloamdeep uniques (Step 16.5)', () => {
   })
 
   it('has the signatures at full strength at the table level', () => {
-    expect(uniqueSignature(unique('blightmaw-grips', 53))).toEqual({ physicalStatusResistanceBonus: 3, maxHpBonus: 0.01 })
-    expect(uniqueSignature(unique('wickless-crown', 56))).toEqual({ maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 })
+    expect(uniqueSignature(unique('blightmaw-grips', 53))).toEqual({ physicalStatusResistanceBonus: 2, maxHpBonus: 0.0025 })
+    expect(uniqueSignature(unique('wickless-crown', 56))).toEqual({ maxHpBonus: 0.01, magicalStatusResistanceBonus: 2.5 })
     expect(uniqueSignature(unique('marrowbone-charm', 57, 'talisman'))).toEqual({ evasionBonus: 2, accuracyBonus: 2 })
     expect(uniqueSignature(unique('hollow-eye', 60, 'talisman'))).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 })
     expect(uniqueSignatureText(unique('hollow-eye', 60, 'talisman'))).toBe('+2 points armor and magical penetration')
@@ -190,7 +190,7 @@ describe('Gloamdeep uniques (Step 16.5)', () => {
 
   it('keeps half the signature at half the table level', () => {
     expect(uniqueScale(unique('wickless-crown', 28))).toBe(0.5)
-    expect(uniqueSignature(unique('wickless-crown', 28))).toEqual({ maxHpBonus: 0.0075, magicalStatusResistanceBonus: 2.5 })
+    expect(uniqueSignature(unique('wickless-crown', 28))).toEqual({ maxHpBonus: 0.005, magicalStatusResistanceBonus: 1.3 })
     expect(uniqueSignature(unique('hollow-eye', 30, 'talisman'))).toEqual({ armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
   })
 })

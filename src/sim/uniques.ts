@@ -162,8 +162,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'hands',
     modifier: 'staunch',
     signatureName: 'Rotproof',
-    signature: { physicalStatusResistanceBonus: 3, maxHpBonus: 0.01 },
-    signatureText: '+3 physical status resistance, +1% maximum HP',
+    signature: { physicalStatusResistanceBonus: 2, maxHpBonus: 0.0025 },
+    signatureText: '+2 physical status resistance, +0.25% maximum HP',
   },
   {
     id: 'wickless-crown',
@@ -173,8 +173,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'head',
     modifier: 'stalwart',
     signatureName: 'Snuffed Light',
-    signature: { maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 },
-    signatureText: '+1.5% maximum HP, +5 magical status resistance',
+    signature: { maxHpBonus: 0.01, magicalStatusResistanceBonus: 2.5 },
+    signatureText: '+1% maximum HP, +2.5 magical status resistance',
   },
   {
     id: 'marrowbone-charm',
