@@ -3162,6 +3162,67 @@ Median fight time, prepared rules, seconds (W / A / R / M / C / S): 112 / 53 / 8
 
 **Record only.** `--expedition wound-via-grotto` and `wound-via-warrens` seeds 1-5 run cleanly; the default low-level hero retreats or falls at the fourth fight. The browser check also ran the Warrens route to the Wound with a boosted test hero and the Queen fight completed.
 
+#### Step 16.7 design record (Antidote rework, recorded 2026-12-22 before any code)
+
+The user approved the plan with its defaults. It changes one supply, its price and its default rules, then retunes the five fights that lean on the old Antidote. No boss gets a new mechanic.
+
+**Evidence** (read-only measurement pass on fdfc6ba, seeds and scripts outside the repository). The Antidote removes Poison, Bleed and Wither and does nothing else; the default rules fire it only at 3 stacks of Poison or Bleed, nothing reacts to Wither, and it is drunk in 0-10% of Gloamdeep boss runs. A third Healing Draught therefore wins far more. Prepared, rules, median win rate with the Antidote / without it: Broodmother 71.5 / 90.3, Lantern Oracle 59.3 / 80.0, Ossuary Warlord 72.7 / 90.5, Lightless Queen 64.0 / 85.8, Briar Matriarch 51.8 / 58.3. With the new item (screens at seed 1 x 100) the medians are 90.0 / 86.0 / 95.8 / 86.5 / 63.3, so all five need retuning.
+
+**Design.**
+
+| Item | Old | New |
+|---|---|---|
+| Antidote effect | Removes all Poison, Bleed and Wither | Removes all Poison, Bleed and Wither, restores 25% of maximum HP and stops new Poison, Bleed and Wither for 10 seconds |
+| Price | 10 gold | 15 gold (the brew recipe, 2 shard + 3 gold, is unchanged) |
+| Default rules | Poison at least 3 stacks; Bleed at least 3 stacks | Poison at least 3 stacks; hero HP at most 50% (this row sits above the Healing Draught row) |
+| New Mage | 12 rules, no Antidote row besides Poison | The Warming Tonic's Burn row is left out of the defaults to make room for the HP row |
+
+- Both new effects already exist on supplies (`heal`, `statusImmunity`). Wither is applied after the immunity check in `sim/statuses.ts`, so no sim change is needed.
+- An existing hero's Antidote Bleed row is swapped for the HP row once, only if the row is exactly the old default (hero update `antidote-hurt-rule`). A changed or removed row is left alone, so a Mage and a hero without the row get nothing.
+- The harness tiers that carried the Bleed row carry the HP row instead.
+
+**Fights to retune, in this order.** Lantern Oracle, Lightless Queen, Ossuary Warlord, Blightmaw Broodmother, Briar Matriarch. Also re-checked: the other Barrens bands and the Matriarch cells of `--matrix uniques`, `elites` and `races`.
+
+**Bands to hold (none is loosened).**
+
+- **Lantern Oracle:** bands (a)-(d) and (w) as recorded for Step 16.2 (the Broodmother bands) with the same pre-accepted misses, plus the Step 16.6 Mage band: prepared rules 40-75, at most 85 in any other tier or variant except over-levelled, at least 30 in every cell (read for rules mode in the prepared tier and its two variants).
+- **Lightless Queen:** the Step 16.4 bands (a)-(f2), R1, R3 and their pre-accepted misses; (w), (g), the Staunch check and the Antidote row stay record only.
+- **Ossuary Warlord and Blightmaw Broodmother:** (a)-(d) and (w) of "Third region: The Gloamdeep": prepared median 50-75, every class at least 30, at most 2 classes above 85 (Cleric excluded); over-levelled at least 85 (Ranger and Mage down to 80); Staunch check: prepared minus no-Staunch at least +8 for at least 3 classes and no class below -3; rules minus blind at least +10 for the Warrior and Ranger. Pre-accepted: the Cleric at 85 or more, arrived record only, the Ranger in (d), the Spellblade at 25-29.9 when (a) passes.
+- **Briar Matriarch:** the Step 14.5 bands as they stand on the shipped tree: prepared median 50-75, every class at least 30, at most 2 classes above 85, and the recorded ceilings Warrior 57, Ranger 66 and Cleric 50 (the 0.7-over Cleric miss stays accepted), Assassin 30-85, Mage at most 98, Spellblade 30-85; over-levelled at least 85 (the Ranger and Mage 84 is the recorded miss); arrived at most 25 for at least 4 classes; the Staunch check at least +8 for at least 3 classes; rules minus blind at least +10 for the Warrior (the Ranger miss is recorded). Misses already recorded at the shipped numbers stay recorded; no new one is accepted.
+
+**Staunch check.** The Antidote now does part of Staunch's job, and only two classes passed the check in screens. Each fight is retuned for it. A fight that cannot pass it is recorded and reported; the check is not made record only.
+
+**Ranges** (values at fdfc6ba; the ranges are those of each fight's own design record).
+
+| Fight | Value | Now | Range |
+|---|---|---|---|
+| Lantern Oracle | Power / Max HP | 115 / 12,600 | 75-170 / 8,500-13,500 |
+| | `eliteEnrage` / Lantern Ray telegraph | 130 s / 3.5 s | 100-200 s / 2.0-3.5 s |
+| | Ray interrupt / dodge share / Wither magnitude | 4.5% / 0.3 / 0.7 | 4-8% / 0.3-0.5 / 0.1-0.7 |
+| | Ray Wither chance / Wisp Poison chance / summon | 70% / 100% / 60% | lever / lever / 60% or 50% |
+| Lightless Queen | Power / HP (multipliers) | 1.45x / 11x | 1.2x-2.0x / 8x-14x |
+| | Armor / Resistance | 2.0x / 0.4x | 1.0x-2.0x / 0.4x-1.5x |
+| | Grasp telegraph / interrupt / Wither | 3.0 s / 6% / 0.4 | 2.0-3.5 s / 4-8% / 0.1-0.7 |
+| | Dodge share / Lance coefficient / Lance telegraph | 0.5 / 200% / 2.5 s | 0.3-0.5 / 160-240% / 2.0-3.5 s |
+| | Pulse telegraph / pressure interval / stacks | 2.0 s / 3 s / 10 | 1.5-2.5 s / 2-4 s / 6-10 |
+| Ossuary Warlord | Power / Max HP / enrage | 124 / 8,360 / 120 s | 75-180 / 8,000-13,500 / 100-200 s |
+| | Bonebreaker telegraph / interrupt / Stun / dodge | 3.5 s / 7% / 40% / 0.5 | 2.0-3.5 s / 4-8% / 40-100% / 0.3-0.5 |
+| | Rend coefficient / telegraph / Bleed; Gnaw Bleed; summon | 80% / 1.5 s / 100%; 100%; 40% | 80-150% / 1.2-2.0 s / 40-100%; 40-100%; 40% or 50% |
+| Blightmaw Broodmother | Power / Max HP / enrage | 120 / 11,760 / 130 s | 85-180 / 8,000-13,500 / 100-200 s |
+| | Rend telegraph / interrupt / Wither / dodge | 3.0 s / 6% / 0.4 / 0.5 | 2.0-3.5 s / 4-8% / 0.1-0.7 / 0.3-0.5 |
+| | Spore Burst Poison / interrupt; summon | 60% / 5%; 40% | 40-100% / 4-8%; 40% or 50% |
+| Briar Matriarch | Power / Max HP / enrage | 72 / 6,800 / 90 s | 66-84 / 5,800-6,800 / 90-120 s |
+| | Venom Burst interrupt; status coefficients | 4%; Lash 0.10, Burst 0.30 | 4-8%; up to 0.30 |
+| | Summon / Stalker level | 50% / 35 | 40-50% / 34-38 |
+
+Boss Power is the first lever for the Oracle and the Queen.
+
+**Budget per fight.** 40 screen points (prepared, rules, six classes, seed 1 x 50, or more runs where noise needs it) plus 3 acceptance runs (seeds 1-3 x 100, every tier and variant, blind where it applies). One extension of 15 screen points when the best point misses a single band by 3 or less.
+
+**Stop rule.** A fight that cannot pass inside its ranges and budget gets its best point recorded and is marked blocked, and the other fights carry on. If any fight is blocked the 0.42.0 release stays open.
+
+**Guards** (seed 1 x 100 against fdfc6ba). Byte-identical: `reference`, `warden`, `causeway`, `hollows`, `cinder`, `capstone`, `reach`, every arrived tier, every `uniques` and `elites` cell that carries no Antidote, `late`, `built`, `telegraph`, `duel-basic`, `frontier-breach` seed 5 and `combos` (30 pairs, 0 errors). Cells that carry an Antidote are recorded before and after. If a cell that should not move does, stop.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
@@ -4600,14 +4661,14 @@ First-playable supplies, decided 2026-11-03:
 | Supply | Effect | Price | Default rule for a new hero |
 |---|---|---|---|
 | Healing Draught | Restores 30% of maximum HP. No roll, no Healing Power, no healing-received change. | 15 gold | Hero HP at most 40% |
-| Antidote | Removes every Poison and Bleed stack from the hero. | 10 gold | Hero Poison at least 3 stacks |
+| Antidote (changed 2026-12-22, Step 16.7) | Removes all Poison, Bleed and Wither, restores 25% of maximum HP, and stops new Poison, Bleed and Wither for 10 seconds. | 15 gold | Hero Poison at least 3 stacks; hero HP at most 50% (above the Healing Draught row) |
 | Smoke Bomb | +15 percentage points on the next escape roll, then used up, whether the roll succeeds or fails. | 20 gold | None: it is used by the escape roll |
 | Ward Charm (added 2026-11-04) | Wards off the next telegraphed enemy attack with a damage effect that lands within 5 seconds: no damage and no statuses; an elite or boss still deals 50% of each damage effect, with no statuses. Changed 2026-11-17 (Step 13.20); it was a barrier of 20% of maximum HP for 8 seconds. | 20 gold | When an enemy telegraph is present and hero HP is at most 70% (changed 2026-11-08) |
 
 - Supplies are bought in Greyhaven with the hero's own gold and kept in the hero's stash. They are not shared between heroes.
 - Before a run the player picks what goes in each of the 4 slots. The run takes the picked items out of the stash. A pick the stash cannot cover leaves that slot empty.
 - Healing Draught and Antidote are used by priority rules. A rule can name a supply instead of a skill. The row is usable only while a slot holds that supply, and otherwise skips with `none left`. Using one is a hero action at 0.5× action time with no cost and no cooldown. It needs no target, is not a skill for class or race effects, and is not part of the skill loadout (four skills, five with the Fifth Skill Slot, §10).
-- An Antidote with no Poison or Bleed on the hero still uses the action and the item, so its rule should say when.
+- An Antidote used at full HP with no Poison, Bleed or Wither still uses the action and the item, so its rules say when.
 - New heroes start with the two default rules at the top of their rules. A hero made before supplies gets them once when the save loads, unless a rule already names a supply; one the player removes later does not come back.
 - Added 2026-11-04 (user approved):
   - Ward Charm: a barrier of 20% of maximum HP for 8 seconds, used by a rule at the same 0.5× action time. 20 gold. Default rule for a new hero: when an enemy telegraph is present. Existing heroes get the rule once, unless a rule already names it.
