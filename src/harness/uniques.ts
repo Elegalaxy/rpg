@@ -11,6 +11,7 @@ import { BARRENS_FIGHTS, BARRENS_TIERS, barrensSetup } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAPSTONE_TIERS, capstoneSetup } from './capstone.ts'
 import { CINDER_FIGHTS, CINDER_TIERS, cinderSetup } from './cinder.ts'
+import { DEEP_FIGHTS, DEEP_TIERS, deepSetup } from './deep.ts'
 import { HOLLOWS_FIGHTS, HOLLOWS_TIERS, hollowsSetup } from './hollows.ts'
 import { REACH_FIGHTS, REACH_TIERS, reachSetup, tierFor, type ReachFight } from './reach.ts'
 import { WARDEN_TIERS, wardenSetup, type WardenTier } from './warden.ts'
@@ -30,10 +31,14 @@ import { matrixCell } from './shard.ts'
  * Reach uniques (Step 15.7): the zones `alpha`, `hierophant`, `thane` and `regent` are the Reach prepared tier at the level of its fight
  * (42, 45, 46, 50) against that fight in rules mode. Their cells come after the older ones.
  *
+ * Gloamdeep uniques (Step 16.5): the zones `broodmother`, `oracle`, `warlord` and `queen` are the deep prepared tier at the level of
+ * its fight (52, 55, 56, 60) against that fight in rules mode. Every one of their cells, and their cells at the Sovereign and the
+ * Warden, is signature only. Their cells come after the Reach ones.
+ *
  * Gates (decision 2026-11-25) apply at a unique's own zone tier and later. At the level 20 Warden tier a later-zone unique is
  * gated on its signature-only cell, and every Warden cell that carries a later-zone fixed modifier is record only.
  */
-export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign' | 'alpha' | 'hierophant' | 'thane' | 'regent'
+export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign' | 'alpha' | 'hierophant' | 'thane' | 'regent' | 'broodmother' | 'oracle' | 'warlord' | 'queen'
 
 export type UniqueVariant = {
   id: string
@@ -72,6 +77,20 @@ const reachPrepared =
 
 const isReachZone = (zone: UniqueZone): zone is ReachZone => zone in REACH_ZONE_FIGHTS
 
+/** The Gloamdeep fight of a deep zone (Step 16.5). */
+const DEEP_ZONE_FIGHTS = { broodmother: 'blightmaw-broodmother', oracle: 'lantern-oracle', warlord: 'ossuary-warlord', queen: 'lightless-queen' } as const
+type DeepZone = keyof typeof DEEP_ZONE_FIGHTS
+
+const deepFight = (zone: DeepZone): ReachFight => DEEP_FIGHTS.find((fight) => fight.id === DEEP_ZONE_FIGHTS[zone])!
+
+/** The deep prepared tier at the level of the zone's fight. */
+const deepPrepared =
+  (zone: DeepZone) =>
+  (): WardenTier =>
+    tierFor(DEEP_TIERS.find((tier) => tier.id === 'prepared')!, deepFight(zone))
+
+const isDeepZone = (zone: UniqueZone): zone is DeepZone => zone in DEEP_ZONE_FIGHTS
+
 /** The prepared tier of each zone, which is the baseline of its cells. */
 export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => WardenTier } = {
   warden: wardenPrepared,
@@ -83,6 +102,10 @@ export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => Warde
   hierophant: reachPrepared('hierophant'),
   thane: reachPrepared('thane'),
   regent: reachPrepared('regent'),
+  broodmother: deepPrepared('broodmother'),
+  oracle: deepPrepared('oracle'),
+  warlord: deepPrepared('warlord'),
+  queen: deepPrepared('queen'),
 }
 
 export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
@@ -95,6 +118,10 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   hierophant: 'hierophant-prepared',
   thane: 'thane-prepared',
   regent: 'regent-prepared',
+  broodmother: 'broodmother-prepared',
+  oracle: 'oracle-prepared',
+  warlord: 'warlord-prepared',
+  queen: 'queen-prepared',
 }
 
 /** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). Frozen so later table rows (Step 15.7) do not move them. */
@@ -122,6 +149,10 @@ const STRIDERS = ID_BY_ENEMY('rimefang-alpha')
 const PRISM = ID_BY_ENEMY('glass-hierophant')
 const HAUBERK = ID_BY_ENEMY('cairn-thane')
 const RIMEBRAND = ID_BY_ENEMY('pale-regent')
+const GRIPS = ID_BY_ENEMY('blightmaw-broodmother')
+const CROWN = ID_BY_ENEMY('lantern-oracle')
+const CHARM = ID_BY_ENEMY('ossuary-warlord')
+const EYE = ID_BY_ENEMY('lightless-queen')
 
 /** The cells that also get a signature-only and a modifier-only split. */
 const SPLIT_CELLS: readonly { id: string; zone: UniqueZone; uniques: readonly string[] }[] = [
@@ -180,6 +211,22 @@ export const UNIQUE_VARIANTS: readonly UniqueVariant[] = [
   variant('sovereign-prism-sig', 'sovereign', [PRISM], false, 'signature'),
   variant('sovereign-hauberk-sig', 'sovereign', [HAUBERK], false, 'signature'),
   variant('sovereign-rimebrand-sig', 'sovereign', [RIMEBRAND], false, 'signature'),
+  // The Gloamdeep uniques (Step 16.5), all signature only. G1: each at its own tier. G2: the Grips carried to the next two tiers. G3: three together at the Queen.
+  variant('broodmother-grips', 'broodmother', [GRIPS], false, 'signature'),
+  variant('oracle-crown', 'oracle', [CROWN], false, 'signature'),
+  variant('warlord-charm', 'warlord', [CHARM], false, 'signature'),
+  variant('queen-eye', 'queen', [EYE], false, 'signature'),
+  variant('oracle-grips', 'oracle', [GRIPS], false, 'signature'),
+  variant('warlord-grips', 'warlord', [GRIPS], false, 'signature'),
+  variant('queen-gloam3', 'queen', [GRIPS, CROWN, CHARM], false, 'signature'),
+  // G4: each signature alone at the capstone prepared tier (level 40, scaled down).
+  variant('sovereign-grips-sig', 'sovereign', [GRIPS], false, 'signature'),
+  variant('sovereign-crown-sig', 'sovereign', [CROWN], false, 'signature'),
+  variant('sovereign-charm-sig', 'sovereign', [CHARM], false, 'signature'),
+  variant('sovereign-eye-sig', 'sovereign', [EYE], false, 'signature'),
+  variant('queen-gloam4', 'queen', [GRIPS, CROWN, CHARM, EYE], true, 'signature'),
+  variant('queen-all8', 'queen', [STRIDERS, PRISM, HAUBERK, RIMEBRAND, GRIPS, CROWN, CHARM, EYE], true, 'signature'),
+  variant('warden-gloam-sig', 'warden', [GRIPS, CROWN, CHARM, EYE], true, 'signature'),
 ]
 
 export type UniqueRow = {
@@ -252,7 +299,9 @@ export function uniqueBonuses(uniqueIds: readonly string[], level: number, facto
 /** The fight of a zone for a class, with the uniques worn. An empty list is the plain prepared tier. */
 export function uniqueSetup(classId: HeroClass, zone: UniqueZone, uniqueIds: readonly string[], id: string, factor = 1, part?: UniquePart): CombatSetup {
   const tier = uniqueIds.length === 0 || part === 'signature' ? { ...UNIQUE_BASELINE_TIERS[zone](), id } : uniqueTier(zone, uniqueIds, id)
-  const setup = isReachZone(zone)
+  const setup = isDeepZone(zone)
+    ? deepSetup(classId, tier, deepFight(zone), 'rules')
+    : isReachZone(zone)
     ? reachSetup(classId, tier, reachFight(zone), 'rules')
     : zone === 'warden'
       ? wardenSetup(classId, tier)

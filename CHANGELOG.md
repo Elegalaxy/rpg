@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The harness measures the Gloamdeep uniques at their own fights and at the Sovereign. [16.5]
 - New: The four great foes of the Gloamdeep each pay a named item the first time they fall and you get home: Blightmaw Grips, Wickless Crown, Marrowbone Charm and Hollow Eye. [16.5]
 - Tech: The Gloamdeep uniques are planned: the design record and the plan entry. [16.5]
 - Tech: Step 16.7 is released; the handoff, plan and design record it. [16.7]

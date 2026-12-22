@@ -4,6 +4,7 @@ import { HERO_CLASSES } from '../sim/constants.ts'
 import { ITEM_MODIFIERS } from '../sim/economy.ts'
 
 import { UNIQUE_BASELINE_IDS, UNIQUE_BASELINE_TIERS, UNIQUE_MATRIX_IDS, UNIQUE_VARIANTS, formatUniquesTable, runUniquesMatrix, uniqueBonuses, uniqueSetup, uniqueTier } from './uniques.ts'
+import { uniqueDef } from '../sim/uniques.ts'
 
 describe('the uniques matrix', () => {
   it('gates the early uniques and the later-zone signatures at the Warden, and the later tiers; the rest is record only', () => {
@@ -30,6 +31,17 @@ describe('the uniques matrix', () => {
       'sovereign-prism-sig',
       'sovereign-hauberk-sig',
       'sovereign-rimebrand-sig',
+      'broodmother-grips',
+      'oracle-crown',
+      'warlord-charm',
+      'queen-eye',
+      'oracle-grips',
+      'warlord-grips',
+      'queen-gloam3',
+      'sovereign-grips-sig',
+      'sovereign-crown-sig',
+      'sovereign-charm-sig',
+      'sovereign-eye-sig',
     ])
     expect(UNIQUE_VARIANTS.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toContain('matriarch-u-all')
     for (const entry of UNIQUE_VARIANTS) expect(UNIQUE_BASELINE_IDS[entry.zone]).toBe(entry.baseline)
@@ -130,7 +142,8 @@ describe('the uniques matrix', () => {
 describe('the Reach unique cells (Step 15.7)', () => {
   it('appends the cells after the older ones and keeps the u-all rows at their earlier id lists', () => {
     const ids = UNIQUE_VARIANTS.map((entry) => entry.id)
-    expect(ids.slice(-13)).toEqual([
+    const start = ids.indexOf('alpha-striders')
+    expect(ids.slice(start, start + 13)).toEqual([
       'alpha-striders',
       'hierophant-prism',
       'thane-hauberk',
@@ -181,5 +194,60 @@ describe('the Reach unique cells (Step 15.7)', () => {
   it('runs a limited Reach cell', () => {
     const rows = runUniquesMatrix(1, 1, ['warrior'], ['regent-reach3'])
     expect(rows.map((row) => row.id)).toEqual(['regent-prepared', 'regent-reach3'])
+  }, 60_000)
+})
+
+describe('the Gloamdeep unique cells (Step 16.5)', () => {
+  const zones = ['broodmother', 'oracle', 'warlord', 'queen'] as const
+  const gear = ['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye']
+
+  it('appends fourteen signature-only cells at the end, three of them record only', () => {
+    const added = UNIQUE_VARIANTS.slice(-14)
+    expect(added.map((entry) => entry.id)).toEqual([
+      'broodmother-grips',
+      'oracle-crown',
+      'warlord-charm',
+      'queen-eye',
+      'oracle-grips',
+      'warlord-grips',
+      'queen-gloam3',
+      'sovereign-grips-sig',
+      'sovereign-crown-sig',
+      'sovereign-charm-sig',
+      'sovereign-eye-sig',
+      'queen-gloam4',
+      'queen-all8',
+      'warden-gloam-sig',
+    ])
+    expect(added.every((entry) => entry.part === 'signature')).toBe(true)
+    expect(added.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toEqual(['queen-gloam4', 'queen-all8', 'warden-gloam-sig'])
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'queen-all8')?.uniques).toHaveLength(8)
+  })
+
+  it('measures each deep zone at its fight level, against its boss', () => {
+    const levels = { broodmother: 52, oracle: 55, warlord: 56, queen: 60 } as const
+    const fights = { broodmother: 'blightmaw-broodmother', oracle: 'lantern-oracle', warlord: 'ossuary-warlord', queen: 'lightless-queen' } as const
+    for (const zone of zones) {
+      expect(UNIQUE_BASELINE_TIERS[zone]().level).toBe(levels[zone])
+      for (const classId of HERO_CLASSES) {
+        const plain = uniqueSetup(classId, zone, [], 'p')
+        expect(plain.enemies[0]?.defId).toBe(fights[zone])
+        expect(plain.hero.level).toBe(levels[zone])
+      }
+    }
+  })
+
+  it('gives each unique a fixed modifier the deep prepared tier already wears in that slot', () => {
+    const tier = UNIQUE_BASELINE_TIERS.queen()
+    for (const id of gear) {
+      const def = uniqueDef(id)!
+      const worn = def.slot === 'accessory' ? [tier.modifiers.accessory0, tier.modifiers.accessory1] : [tier.modifiers[def.slot]]
+      expect(worn, id).toContain(def.modifier)
+    }
+  })
+
+  it('runs a limited deep cell', () => {
+    const rows = runUniquesMatrix(1, 1, ['warrior'], ['queen-gloam3'])
+    expect(rows.map((row) => row.id)).toEqual(['queen-prepared', 'queen-gloam3'])
   }, 60_000)
 })
