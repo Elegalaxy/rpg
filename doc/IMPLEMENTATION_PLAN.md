@@ -1979,3 +1979,4 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: P1 done (docs). Guard base (origin/main right before P2): 2d9e433.
   - 2026-12-22: P2 done (four table rows and tests).
   - 2026-12-22: P3 done (harness cells).
+  - 2026-12-22: P4 done (Guide paragraph, browser check).
