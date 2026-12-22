@@ -151,6 +151,24 @@ describe('route Unique KPI', () => {
     }
   })
 
+  it('shows each Gloamdeep unique on its route (Step 16.5)', () => {
+    const cases = [
+      ['sunless-stair', 'Blightmaw Grips', 'blightmaw-grips'],
+      ['mirelight-grotto', 'Wickless Crown', 'wickless-crown'],
+      ['marrow-warrens', 'Marrowbone Charm', 'marrowbone-charm'],
+      ['wound-via-grotto', 'Hollow Eye', 'hollow-eye'],
+    ] as const
+    for (const [route, name, id] of cases) {
+      pinned.route = route
+      commitSave(heroSave(), 'test', false)
+      const open = renderToStaticMarkup(<MapView />)
+      expect(uniqueKpi(open), route).toContain(name)
+      expect(uniqueKpi(open), route).toContain('Not claimed yet')
+      commitSave(heroSave({ firstClearIds: [`unique:${id}`] }), 'test', false)
+      expect(uniqueKpi(renderToStaticMarkup(<MapView />)), route).toContain('Claimed')
+    }
+  })
+
   it('shows nothing on a route whose last node holds no unique source', () => {
     pinned.route = 'splintered-road'
     commitSave(heroSave(), 'test', false)

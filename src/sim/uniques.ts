@@ -30,7 +30,7 @@ export type UniqueItemDef = {
   signatureText: string
 }
 
-/** The eleven uniques: the six elites in order, the capstone boss's (Step 15.0), then the four of the Pale Reach (Step 15.7). Slots are shared: a hero wears one item per slot. */
+/** The fifteen uniques: the six elites in order, the capstone boss's (Step 15.0), the four of the Pale Reach (Step 15.7), then the four of the Gloamdeep (Step 16.5). Slots are shared: a hero wears one item per slot. */
 export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
   {
     id: 'rootmaw-treads',
@@ -153,6 +153,52 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     signatureName: 'Whiteout',
     signature: { critChanceBonus: 0.01, critDamageBonus: 0.05 },
     signatureText: '+1 point critical chance, +5 points critical damage',
+  },
+  {
+    id: 'blightmaw-grips',
+    name: 'Blightmaw Grips',
+    enemyId: 'blightmaw-broodmother',
+    itemLevel: 53,
+    slot: 'hands',
+    modifier: 'staunch',
+    signatureName: 'Rotproof',
+    signature: { physicalStatusResistanceBonus: 3, maxHpBonus: 0.01 },
+    signatureText: '+3 physical status resistance, +1% maximum HP',
+  },
+  {
+    id: 'wickless-crown',
+    name: 'Wickless Crown',
+    enemyId: 'lantern-oracle',
+    itemLevel: 56,
+    slot: 'head',
+    modifier: 'stalwart',
+    signatureName: 'Snuffed Light',
+    signature: { maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 },
+    signatureText: '+1.5% maximum HP, +5 magical status resistance',
+  },
+  {
+    id: 'marrowbone-charm',
+    name: 'Marrowbone Charm',
+    enemyId: 'ossuary-warlord',
+    itemLevel: 57,
+    slot: 'accessory',
+    baseId: 'accessory-amulet',
+    modifier: 'quick',
+    signatureName: 'Pack Reader',
+    signature: { evasionBonus: 2, accuracyBonus: 2 },
+    signatureText: '+2 Evasion, +2 Accuracy',
+  },
+  {
+    id: 'hollow-eye',
+    name: 'Hollow Eye',
+    enemyId: 'lightless-queen',
+    itemLevel: 60,
+    slot: 'accessory',
+    baseId: 'accessory-talisman',
+    modifier: 'vicious',
+    signatureName: 'Unveil',
+    signature: { armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 },
+    signatureText: '+2 points armor and magical penetration',
   },
 ]
 

@@ -103,6 +103,29 @@ describe('unique items: content', () => {
     }
   })
 
+  it('makes the four Gloamdeep uniques, sold at item level x 20, with their source and zone (Step 16.5)', () => {
+    const expected = [
+      ['blightmaw-grips', 'Blightmaw Grips · Staunch', 1060, 'Blightmaw Broodmother', 'The Sunless Stair'],
+      ['wickless-crown', 'Wickless Crown · Stalwart', 1120, 'Lantern Oracle', 'Mirelight Grotto'],
+      ['marrowbone-charm', 'Marrowbone Charm · Quick', 1140, 'Ossuary Warlord', 'The Marrow Warrens'],
+      ['hollow-eye', 'Hollow Eye · Vicious', 1200, 'Lightless Queen', 'The First Wound'],
+    ] as const
+    for (const [id, name, price, source, zone] of expected) {
+      const def = uniqueDef(id)!
+      for (const classId of HERO_CLASSES) {
+        const item = uniqueItemFor('hero-1', def, classId)
+        expect(itemBase(item.baseId)).toBeDefined()
+        if (def.baseId !== undefined) expect(item.baseId).toBe(def.baseId)
+        expect(item.quality).toBe(1.1)
+        expect(item.uniqueId).toBe(id)
+        expect(itemName(item)).toBe(name)
+        expect(itemSellPrice(item)).toBe(price)
+      }
+      expect(uniqueSourceName(def)).toBe(source)
+      expect(uniqueZoneName(def)).toBe(zone)
+    }
+  })
+
   it('treats an unknown unique id as a plain item with the base name and no signature', () => {
     const odd = treads({ uniqueId: 'not-a-unique' })
     expect(itemName(odd)).toBe('Nimble Heavy Boots')

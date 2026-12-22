@@ -240,6 +240,30 @@ describe('Reach uniques (Step 15.7)', () => {
   })
 })
 
+describe('Gloamdeep uniques (Step 16.5)', () => {
+  const DEEP = ['blightmaw-broodmother', 'lantern-oracle', 'ossuary-warlord', 'lightless-queen']
+  const ids = (h: SavedHero) => h.purse.archive.map((item) => item.uniqueId)
+
+  it('pays each on a safe return after its source was beaten, once, with a ledger id', () => {
+    for (const [index, id] of ['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye'].entries()) {
+      const home = settleExpedition(finished(withHero({ defeatedEnemyIds: [DEEP[index]!] }), 'returned'), 1)
+      expect(ids(hero(home))).toEqual([id])
+      expect(hero(home).firstClearIds).toContain(`unique:${id}`)
+      expect(() => assertSaveData(home)).not.toThrow()
+      expect(ids(hero(settleExpedition(finished(home, 'returned'), 1)))).toEqual([id])
+    }
+  })
+
+  it('keeps one due after a defeat, and pays an old save retroactively in table order', () => {
+    const lost = settleExpedition(finished(withHero({ defeatedEnemyIds: ['lightless-queen'] }), 'defeat'), 1)
+    expect(ids(hero(lost))).toEqual([])
+    expect(uniquesDue(hero(lost)).map((def) => def.id)).toEqual(['hollow-eye'])
+    expect(ids(hero(settleExpedition(finished(lost, 'returned'), 1)))).toEqual(['hollow-eye'])
+    const old = withHero({ defeatedEnemyIds: ['lightless-queen', 'blightmaw-broodmother', 'pale-regent'] })
+    expect(ids(hero(settleExpedition(finished(old, 'returned'), 1)))).toEqual(['regents-rimebrand', 'blightmaw-grips', 'hollow-eye'])
+  })
+})
+
 describe('away runs pay uniques like live runs', () => {
   it('banks the item and reports it apart from the first clears', () => {
     const save = withHero()

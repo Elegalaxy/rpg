@@ -19,15 +19,16 @@ function unique(id: string, itemLevel: number, baseId = 'boots', extra: Partial<
 }
 
 describe('unique table', () => {
-  it('has eleven rows with distinct ids and enemies, seven slots shared by the Reach uniques, and a fixed modifier that unlocks at the item level', () => {
-    expect(UNIQUE_ITEMS).toHaveLength(11)
+  it('has fifteen rows with distinct ids and enemies, seven slots shared by the later uniques, and a fixed modifier that unlocks at the item level', () => {
+    expect(UNIQUE_ITEMS).toHaveLength(15)
     // Step 15.7: the four Reach uniques share a slot with an older unique (all seven slots were taken), so the slots are not distinct any more.
     expect(new Set(UNIQUE_ITEMS.map((def) => def.slot)).size).toBe(7)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(11)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(11)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(15)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(15)
     expect(UNIQUE_ITEMS[6]?.id).toBe('sovereigns-grasp')
     expect(UNIQUE_ITEMS[6]?.enemyId).toBe('sundered-sovereign')
-    expect(UNIQUE_ITEMS.slice(7).map((def) => def.id)).toEqual(['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand'])
+    expect(UNIQUE_ITEMS.slice(7, 11).map((def) => def.id)).toEqual(['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand'])
+    expect(UNIQUE_ITEMS.slice(11).map((def) => def.id)).toEqual(['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye'])
     for (const def of UNIQUE_ITEMS) {
       const modifier = ITEM_MODIFIERS[def.modifier]!
       expect(modifier.minLevel).toBeLessThanOrEqual(def.itemLevel)
@@ -160,5 +161,36 @@ describe('Reach uniques (Step 15.7)', () => {
   it('keeps a fraction of the signature below the table level', () => {
     expect(uniqueScale(unique('regents-rimebrand', 25, 'sword'))).toBe(0.5)
     expect(uniqueSignature(unique('regents-rimebrand', 25, 'sword'))).toEqual({ critChanceBonus: 0.005, critDamageBonus: 0.025 })
+  })
+})
+
+describe('Gloamdeep uniques (Step 16.5)', () => {
+  const rows = [
+    ['blightmaw-grips', 'blightmaw-broodmother', 'hands', undefined, 53, 'staunch'],
+    ['wickless-crown', 'lantern-oracle', 'head', undefined, 56, 'stalwart'],
+    ['marrowbone-charm', 'ossuary-warlord', 'accessory', 'accessory-amulet', 57, 'quick'],
+    ['hollow-eye', 'lightless-queen', 'accessory', 'accessory-talisman', 60, 'vicious'],
+  ] as const
+
+  it('has the four rows with their source, slot, base, item level and fixed modifier, which is unlocked', () => {
+    for (const [id, enemyId, slot, baseId, itemLevel, modifier] of rows) {
+      const def = uniqueDef(id)!
+      expect([def.enemyId, def.slot, def.baseId, def.itemLevel, def.modifier]).toEqual([enemyId, slot, baseId, itemLevel, modifier])
+      expect(ITEM_MODIFIERS[modifier]!.minLevel).toBeLessThanOrEqual(itemLevel)
+    }
+  })
+
+  it('has the signatures at full strength at the table level', () => {
+    expect(uniqueSignature(unique('blightmaw-grips', 53))).toEqual({ physicalStatusResistanceBonus: 3, maxHpBonus: 0.01 })
+    expect(uniqueSignature(unique('wickless-crown', 56))).toEqual({ maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 })
+    expect(uniqueSignature(unique('marrowbone-charm', 57, 'talisman'))).toEqual({ evasionBonus: 2, accuracyBonus: 2 })
+    expect(uniqueSignature(unique('hollow-eye', 60, 'talisman'))).toEqual({ armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 })
+    expect(uniqueSignatureText(unique('hollow-eye', 60, 'talisman'))).toBe('+2 points armor and magical penetration')
+  })
+
+  it('keeps half the signature at half the table level', () => {
+    expect(uniqueScale(unique('wickless-crown', 28))).toBe(0.5)
+    expect(uniqueSignature(unique('wickless-crown', 28))).toEqual({ maxHpBonus: 0.0075, magicalStatusResistanceBonus: 2.5 })
+    expect(uniqueSignature(unique('hollow-eye', 30, 'talisman'))).toEqual({ armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
   })
 })

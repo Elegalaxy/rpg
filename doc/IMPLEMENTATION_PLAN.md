@@ -1976,4 +1976,5 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
 - Parts: P1 docs; P2 table rows and tests; P3 harness cells; P4 Guide and browser check; P5 measure and tune; P6 guards and close.
 - Acceptance: gates G1-G4 pass or carry a user-accepted exception; typecheck, lint, npm test and architecture test pass; guards byte-identical to the last commit before P2.
 - Progress:
-  - 2026-12-22: P1 done (docs).
+  - 2026-12-22: P1 done (docs). Guard base (origin/main right before P2): 2d9e433.
+  - 2026-12-22: P2 done (four table rows and tests).
