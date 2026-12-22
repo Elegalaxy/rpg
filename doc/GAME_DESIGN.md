@@ -3319,6 +3319,31 @@ Two values changed: Power 120 to 127 (range 85-180) and `eliteEnrage` 130 s to 1
 - (w) record: the Cleric now loses to the clock (66.0 rules against 92.7 blind, median fight 133 s against a 110 s enrage), so for this class drinking and healing on the rules costs time.
 - The Antidote is now about even with a third Healing Draught (median 66.3 against 65.2) and no longer a cost.
 
+#### Step 16.7 results: Briar Matriarch (measured 2026-12-22, BLOCKED)
+
+No point inside the ranges passes every band, so **no Matriarch number changed** and the 0.42.0 release stays open. All 40 screen points were used (Power 72-84, Max HP 5,800-6,800, Venom Burst interrupt 4-5%, summon 40-50%, Stalker level 34-38, Lash and Venom Burst status coefficients, and Lash and Serrated Rake hit coefficients; the last rounds at seeds 1-3 x 100) and 1 of 3 acceptance runs. The one-band-by-3 extension does not apply (the best point misses by 3.7 to 4.7).
+
+**Best point: Power 74 and Venom Burst interrupt 4.3% (not applied).** It passes every band but one: the over-levelled Mage is 80.3 (band at least 85; the recorded miss is 84). Wins %, W/A/R/M/C/S:
+
+| Tier or variant | Mode | Shipped numbers, old Antidote (seed 1) | Shipped numbers, new Antidote (seed 1) | Best point (seeds 1-3) |
+|---|---|---|---|---|
+| Arrived | rules | 0/32/1/5/0/0 | 0/32/1/5/0/0 | 0.0/22.0/2.0/0.3/0.0/0.0 |
+| Arrived | blind | 11/32/3/0/5/0 | 11/32/3/0/5/0 | 3.3/22.0/0.0/0.0/1.3/0.3 |
+| Prepared | rules | 54/78/32/49/48/31 | 76/85/67/51/63/56 | 55.0/80.3/58.7/32.7/48.0/36.3 |
+| Prepared | blind | 42/81/35/30/89/26 | 50/93/57/32/92/49 | 43.7/87.7/46.0/13.3/84.0/28.3 |
+| Over-levelled | rules | 100/99/84/84/99/87 | 100/100/96/91/99/94 | 99.0/99.7/94.0/80.3/97.0/88.7 |
+| Over-levelled | blind | 97/99/79/83/100/95 | 99/100/92/81/100/100 | 97.7/98.3/89.3/67.0/100.0/98.7 |
+| Prepared, no Staunch | rules | 23/82/28/30/34/18 | 27/85/63/33/27/31 | 18.3/74.0/58.7/18.7/24.0/17.0 |
+| Prepared, no Staunch | blind | 9/86/35/11/80/6 | 31/89/56/17/84/13 | 17.3/84.3/39.3/7.7/76.7/7.7 |
+| Prepared, no Antidote | rules | 63/87/41/50/72/47 | 63/87/41/50/72/47 | 55.3/80.0/33.0/38.7/52.0/27.0 |
+| Prepared, no Antidote | blind | 56/83/43/28/94/38 | 56/83/43/28/94/38 | 39.3/80.0/33.3/15.3/91.3/28.0 |
+
+- At the shipped numbers with the new Antidote the Warrior (76, ceiling 57), Ranger (67, ceiling 66) and Cleric (63, ceiling 50) are over their ceilings.
+- At the best point: prepared median 51.5, every class at least 32.7, ceilings met (W 55, R 58.7, C 48), Assassin 80.3; Warrior rules minus blind +11.3; Staunch +36.7/+6.3/+0.0/+14.0/+24.0/+19.3; arrived at most 25 for all six.
+- Why it is blocked: the Warrior's rules-over-blind lead needs a Venom Burst interrupt above 4% (at 4% it is about +3 to +8), and the same rise takes the over-levelled Mage under 85. Lower HP or a lower Stalker level raises the over-levelled Mage but puts the Warrior or Cleric over its ceiling (Stalker 34 at the best point: W 61, C 52).
+- `barrens-deep` regular fight: still 100% for every class; the Antidote's HP rule now fires there (Assassin prepared loses 36% of max HP instead of 44%).
+- Options for the user: (1) apply the best point and accept the over-levelled Mage at 80.3; (2) drop the Warrior rules-over-blind check for this fight and tune at interrupt 4% (not measured at seeds 1-3); (3) widen a range or add a lever that is not in the record; (4) keep the shipped numbers and record the three ceiling misses.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

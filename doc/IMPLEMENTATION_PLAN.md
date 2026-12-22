@@ -1957,7 +1957,7 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: P2 to P5 done; released as 0.41.1 "Oracle Mage Pass". Lantern Ray breaks barriers (`breaksBarrier`); Oracle Power 115, HP 12,600, interrupt 4.5%, telegraph 3.5 s. Every band passes, the Mage prepared at 65.7 (GAME_DESIGN "Step 16.6 results"); guards byte-identical to 13077ec.
 
 ### Step 16.7: Antidote rework
-- Status: `in progress`
+- Status: `blocked`
 - Depends on: 16.6
 - Goal: make the Antidote worth its slot (25% heal and a 10 s block, price 15, a "HP 50% or less" default rule), then retune the Lantern Oracle, Lightless Queen, Ossuary Warlord, Blightmaw Broodmother and Briar Matriarch; release 0.42.0. Numbers, bands, ranges, budget and guards in GAME_DESIGN "Step 16.7 design record".
 - Parts: P1 docs; P2 item, rules, price, hero update, tests, Guide; one part per retuned fight; guards and close.
@@ -1965,4 +1965,5 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
 - Progress:
   - 2026-12-22: P1 done (docs).
   - 2026-12-22: P2 done (item, price, default rules, hero update, tests, Guide). Retuning next.
+  - 2026-12-22: Lantern Oracle, Lightless Queen, Ossuary Warlord and Blightmaw Broodmother retuned and pass their bands. Briar Matriarch blocked (GAME_DESIGN "Step 16.7 results: Briar Matriarch"); no Matriarch number changed; 0.42.0 stays open for the user's choice.
 
