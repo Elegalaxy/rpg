@@ -3271,6 +3271,30 @@ Two values changed: Power 1.45x to 1.55x (99 to 105) and Resistance 0.4x to 0.52
 - Staunch (record): +16.7 Warrior, +2.7 Assassin, +8.6 Ranger, +11.6 Mage, +0.7 Cleric, +14.3 Spellblade.
 - Antidote (record): prepared now matches or beats no-Antidote for every class but the Cleric and Mage (both within 3.0).
 
+#### Step 16.7 results: Ossuary Warlord (measured 2026-12-22)
+
+Three values changed: Power 124 to 151 (range 75-180), Max HP 8,360 to 8,000 (range 8,000-13,500, bottom) and the Bonebreaker Stun chance 40% to 80% (range 40-100%). Screens used 31 of the 40 settings (Power 136-166, HP 8,000-9,500, Stun 40-100%, interrupt 4-8%, telegraph, dodge share, Rend coefficient; seed 1 x 100, the last two rounds at seeds 1-3 x 100); acceptance used 2 of 3 runs (the first, at Power 150 and HP 8,360, missed the Mage floor (28.3) and the Mage and Spellblade over-levelled floors). Wins %, W/A/R/M/C/S, seeds 1-3 x 100:
+
+| Tier or variant | Mode | Before (old Antidote) | After (new Antidote) | Median after |
+|---|---|---|---|---|
+| Arrived | rules | 60.3/90.7/50.7/18.3/85.7/17.0 | 16.7/64.3/27.7/11.0/23.7/1.3 | 20.2 |
+| Arrived | blind | 48.0/90.7/16.7/20.0/73.0/33.3 | 12.7/64.3/7.7/5.3/18.3/11.7 | 12.2 |
+| Prepared | rules | 78.7/98.7/66.7/58.7/99.0/41.7 | 74.7/99.3/76.3/36.7/74.7/36.3 | 74.7 |
+| Prepared | blind | 55.0/94.3/52.7/50.7/88.0/43.3 | 46.3/96.7/61.0/62.7/60.0/40.7 | 60.5 |
+| Over-levelled | rules | 100.0/99.7/92.7/81.7/100.0/90.0 | 100.0/100.0/95.7/82.7/99.3/87.0 | 97.5 |
+| Over-levelled | blind | 99.0/100.0/91.0/93.3/100.0/75.7 | 97.0/100.0/94.3/89.7/97.7/77.7 | 95.7 |
+| Prepared, no Staunch | rules | 65.7/97.0/51.7/44.3/96.3/32.0 | 51.0/99.0/67.0/29.7/51.7/24.3 | 51.3 |
+| Prepared, no Staunch | blind | 40.3/89.7/36.7/40.7/81.0/34.7 | 29.7/95.3/48.7/47.7/39.7/25.7 | 43.7 |
+| Prepared, no Antidote | rules | 95.3/100.0/85.7/79.3/100.0/68.0 | 66.0/99.0/73.0/34.7/83.3/29.3 | 69.5 |
+| Prepared, no Antidote | blind | 84.7/99.0/68.3/78.7/96.3/73.0 | 47.3/89.3/54.7/47.7/70.0/37.3 | 51.2 |
+
+- (a) pass with 0.3 to spare: median 74.7 (50-75), lowest 36.3 (Spellblade), only the Assassin above 85.
+- (b) pass: every class at least 85 over-levelled except the Mage at 82.7 (down to 80 accepted).
+- (c) pass: Staunch is worth +23.7 Warrior, +0.3 Assassin, +9.3 Ranger, +7.0 Mage, +23.0 Cleric, +12.0 Spellblade (four classes at +8 or more, none negative).
+- (d) pass: rules minus blind +28.4 Warrior, +15.3 Ranger.
+- (w) record: Cleric 74.7 with a median fight time of 98 s.
+- The arrived tier falls with the higher Power (record only). The Antidote is worth its slot again for every class but the Cleric.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

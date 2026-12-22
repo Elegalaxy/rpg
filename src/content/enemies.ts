@@ -2386,7 +2386,7 @@ const bonebreaker: EnemySkillDef = {
   dodgedDamageFraction: 0.5,
   effects: [
     { kind: 'damage', school: 'physical', coefficient: 2.8 },
-    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.4 },
+    { kind: 'applyStatus', statusId: 'stun', baseChance: 0.8 },
   ],
 }
 
@@ -2437,7 +2437,7 @@ export const ossuaryWarlord: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
-  overrides: { maxHp: 8360, power: 124, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 8000, power: 151, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(120_000),
   traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
   skills: [bonebreaker, ossuaryRend, summonOssuaryGhouls],
