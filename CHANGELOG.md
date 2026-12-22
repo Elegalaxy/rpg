@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - Tech: Step 16.7 is released; the handoff, plan and design record it. [16.7]
+- Tech: The design record marks the small Dwarf miss at the Briar Matriarch as accepted. [16.7]
 
 ## 0.42.0 · 2026-12-22 · Stronger Antidote
 
