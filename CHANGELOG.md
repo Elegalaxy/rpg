@@ -11,15 +11,19 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 17.1 is released; the handoff, plan and design record it. [17.1]
+
+## 0.44.0 · 2026-12-24 · The Brass Assize
+
 - Improved: The Guide explains Reprisal, the Tollgate Steps and stacks that stop basic attacks. [17.1]
 - New: Tollbrass, a grade-9 crafting material: it crafts at 126 to 136% quality and upgrades add 9 points up to 136%. Greyhaven buys it for 18 gold but does not sell it. [17.1]
 - New: The Brass Assize region opens after the Lightless Queen, starting with the Tollgate Steps and the Brazen Bailiff. [17.1]
 - New: A rule stack can now stop basic attacks too, and the 'Hold your blows' template uses it to stop striking during a wind-up that cannot be interrupted. [17.1]
 - New: The Brass Assize has a painted map, and a Reprisal wind-up shows 'Do not strike' with the Power it has stored. [17.1]
 - Tech: A harness matrix measures heroes against the Tollgate Steps fights, with a rule stack that holds back during a Reprisal. [17.1]
-- Tech: The Toll Hound, Stone Juror, Writ Keeper and the elite Brazen Bailiff are ready for the Tollgate Steps, which is not on the map yet. [17.1]
-- Tech: The combat rules can now wind up a Reprisal, an attack that hits harder the more damage lands while it winds up. No enemy uses it yet. [17.1]
-- Tech: The design record and plan describe the fourth region, the Brass Assize; nothing changes yet. [17.1]
+- Tech: The Toll Hound, Stone Juror, Writ Keeper and the elite Brazen Bailiff are built for the Tollgate Steps and tuned with the harness. [17.1]
+- Tech: The combat rules can now wind up a Reprisal, an attack that hits harder the more damage lands while it winds up. [17.1]
+- Tech: The design record and plan describe the fourth region, the Brass Assize. [17.1]
 - Tech: The design record holds a measurement of the Antidote against the Healing Draught; nothing changes. [16.7]
 - Tech: Step 16.5 is released; the handoff, plan and design record it. [16.5]
 
