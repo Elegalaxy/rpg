@@ -26,7 +26,7 @@ import { useCount } from '../useCount.ts'
 import { noteHeroQueue } from '../store.ts'
 import type { ImbueView } from './imbueMeter.ts'
 import type { RaceMeterView } from './raceMeter.ts'
-import { interruptText, isHeavy, telegraphSkill } from './telegraphInfo.ts'
+import { interruptText, isHeavy, reprisalText, telegraphSkill } from './telegraphInfo.ts'
 
 const missingSprites = new Set<string>()
 let nextFloater = 1
@@ -387,6 +387,7 @@ function TimingBar({
   const remaining = telegraph.resolvesAtMs - timeMs
   const skill = telegraphSkill(defId, telegraph)
   const interrupt = interruptText(telegraph, maxHp)
+  const reprisal = reprisalText(skill, telegraph, maxHp)
   return (
     <div className={`timing timing-${kind}`}>
       <div className="timing-row">
@@ -407,6 +408,14 @@ function TimingBar({
       {interrupt !== null ? (
         <div className="timing-row timing-interrupt" data-testid="interrupt-progress">
           <span className="timing-label">{interrupt}</span>
+        </div>
+      ) : null}
+      {reprisal !== null ? (
+        <div className="timing-row timing-reprisal" data-testid="reprisal-progress" title="Reprisal: damage you deal during this wind-up makes it hit harder. It cannot be interrupted.">
+          <span className="timing-label">
+            <span aria-hidden="true">⚠ </span>Do not strike
+          </span>
+          <span className="timing-reprisal-value">{reprisal}</span>
         </div>
       ) : null}
       <div className="timing-track" aria-hidden="true">

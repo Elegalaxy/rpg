@@ -1,4 +1,5 @@
 import { enemies } from '../../content/enemies.ts'
+import { reprisalBonus } from '../../sim/combat.ts'
 import type { ActorTelegraph, EnemySkillDef } from '../../sim/types.ts'
 
 /** A damage coefficient at or above this makes a telegraphed skill a heavy attack. */
@@ -22,4 +23,10 @@ export function interruptText(telegraph: ActorTelegraph, maxHp: number): string 
   const needed = Math.ceil(maxHp * telegraph.interruptMaxHpFraction)
   const taken = Math.min(needed, Math.floor(telegraph.hpTaken ?? 0))
   return `Interrupt ${taken}/${needed} HP`
+}
+
+/** The Power a Reprisal wind-up has stored so far, as "+90%", or null for any other telegraph. */
+export function reprisalText(skill: EnemySkillDef | null, telegraph: ActorTelegraph, maxHp: number): string | null {
+  if (skill?.reprisal === undefined) return null
+  return `+${Math.round(reprisalBonus(skill.reprisal, telegraph.hpTaken ?? 0, maxHp) * 100)}%`
 }

@@ -538,6 +538,18 @@
   font-size: 0.75rem;
 }
 
+.timing-reprisal {
+  color: var(--warn);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* Wide enough for "+350%", so the stored bonus never shifts the row. */
+.timing-reprisal-value {
+  min-width: 6ch;
+  text-align: right;
+}
+
 /* ---- Fixed heights and widths, so queueing never moves the layout ---- */
 
 .skill-queue {
