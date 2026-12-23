@@ -299,6 +299,7 @@
 
 .rc-router-btn {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
   width: 100%;
@@ -327,7 +328,8 @@
 
 .rc-router-main {
   display: flex;
-  flex: 1 1 auto;
+  /* Wide enough to read; on a narrow screen the tags and the count wrap below it. */
+  flex: 1 1 12rem;
   flex-direction: column;
   min-width: 0;
 }

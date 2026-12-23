@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: The Guide explains Reprisal, the Tollgate Steps and stacks that stop basic attacks. [17.1]
 - New: Tollbrass, a grade-9 crafting material: it crafts at 126 to 136% quality and upgrades add 9 points up to 136%. Greyhaven buys it for 18 gold but does not sell it. [17.1]
 - New: The Brass Assize region opens after the Lightless Queen, starting with the Tollgate Steps and the Brazen Bailiff. [17.1]
 - New: A rule stack can now stop basic attacks too, and the 'Hold your blows' template uses it to stop striking during a wind-up that cannot be interrupted. [17.1]
