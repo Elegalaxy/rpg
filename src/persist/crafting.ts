@@ -30,9 +30,9 @@ export const SOCKET_GOLD_PER_LEVEL = 40
 /** Units of a rare material an open-socket job costs. */
 export const SOCKET_MATERIAL_COST = 8
 /** The materials a socket can be paid with. */
-export const SOCKET_MATERIALS: readonly string[] = ['riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver']
+export const SOCKET_MATERIALS: readonly string[] = ['riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver', 'tollbrass']
 
-/** "riftglass, duskiron, cinderite, bloodstone, rimesteel or gloamsilver", built from `SOCKET_MATERIALS`. */
+/** "riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver or tollbrass", built from `SOCKET_MATERIALS`. */
 export function rareMaterialsText(): string {
   return `${SOCKET_MATERIALS.slice(0, -1).join(', ')} or ${SOCKET_MATERIALS[SOCKET_MATERIALS.length - 1]}`
 }
@@ -47,11 +47,11 @@ export const INFUSE_MATERIAL_COST = 6
 type UpgradeJob = Extract<CraftJob, { kind: 'upgrade' }>
 export const MAX_RANK = 10
 /** Percentage points of quality an upgrade adds, by the material spent (GAME_DESIGN crafting). */
-export const UPGRADE_QUALITY_POINTS: { readonly [materialId: string]: number } = { scrap: 0, hide: 1, shard: 2, witherbark: 2, oathsteel: 2, riftglass: 3, duskiron: 4, cinderite: 5, bloodstone: 6, rimesteel: 7, gloamsilver: 8 }
+export const UPGRADE_QUALITY_POINTS: { readonly [materialId: string]: number } = { scrap: 0, hide: 1, shard: 2, witherbark: 2, oathsteel: 2, riftglass: 3, duskiron: 4, cinderite: 5, bloodstone: 6, rimesteel: 7, gloamsilver: 8, tollbrass: 9 }
 /** An upgrade never lifts quality above this, except with a material that has its own cap. */
 export const UPGRADE_QUALITY_CAP = 1.1
 /** Materials whose upgrades may go higher than `UPGRADE_QUALITY_CAP`. */
-export const UPGRADE_QUALITY_CAP_BY_MATERIAL: { readonly [materialId: string]: number } = { witherbark: 1.1, oathsteel: 1.11, riftglass: 1.12, duskiron: 1.16, cinderite: 1.2, bloodstone: 1.24, rimesteel: 1.28, gloamsilver: 1.32 }
+export const UPGRADE_QUALITY_CAP_BY_MATERIAL: { readonly [materialId: string]: number } = { witherbark: 1.1, oathsteel: 1.11, riftglass: 1.12, duskiron: 1.16, cinderite: 1.2, bloodstone: 1.24, rimesteel: 1.28, gloamsilver: 1.32, tollbrass: 1.36 }
 
 /** The highest quality an upgrade with this material can reach. */
 export function upgradeCapFor(materialId: string): number {
@@ -70,7 +70,7 @@ export function materialIds(): string[] {
   return Object.keys(MATERIAL_QUALITY)
 }
 
-/** "Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, or gloamsilver.", built from the table. */
+/** "Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, or tollbrass.", built from the table. */
 export function pickMaterialText(): string {
   const ids = materialIds()
   return `Pick ${ids.slice(0, -1).join(', ')}, or ${ids[ids.length - 1]}.`
@@ -91,6 +91,7 @@ export const MATERIAL_QUALITY: { readonly [materialId: string]: { low: number; h
   bloodstone: { low: 1.14, high: 1.24 },
   rimesteel: { low: 1.18, high: 1.28 },
   gloamsilver: { low: 1.22, high: 1.32 },
+  tollbrass: { low: 1.26, high: 1.36 },
 }
 
 export function proficiencyRank(xp: number): number {
@@ -594,7 +595,7 @@ function withRanks(item: ItemInstance, ranks: number[]): ItemInstance {
   return filled.every((rank) => rank === 1) ? rest : { ...rest, modifierRanks: filled }
 }
 
-/** The temper a material binds: its grade, never above the modifier temper maximum (bloodstone, rimesteel and gloamsilver are grades 6 to 8 and bind 5). */
+/** The temper a material binds: its grade, never above the modifier temper maximum (bloodstone, rimesteel, gloamsilver and tollbrass are grades 6 to 9 and bind 5). */
 export function materialTemper(materialId: string): number {
   return Math.min(UPGRADE_QUALITY_POINTS[materialId] ?? 0, MODIFIER_TEMPER_MAX)
 }
@@ -734,7 +735,7 @@ export function spendFreeUpgrade(save: SaveData, heroId: string, itemId: string,
 
 /** The item a finished socket, infuse or rank job hands back. */
 function afterItemJob(job: Extract<CraftJob, { kind: 'socket' | 'infuse' | 'rank' }>): ItemInstance {
-  // The socket's material also lifts quality as an upgrade would (riftglass +3 up to 112%, duskiron +4 up to 116%, cinderite +5 up to 120%, bloodstone +6 up to 124%, rimesteel +7 up to 128%, gloamsilver +8 up to 132%).
+  // The socket's material also lifts quality as an upgrade would (riftglass +3 up to 112%, duskiron +4 up to 116%, cinderite +5 up to 120%, bloodstone +6 up to 124%, rimesteel +7 up to 128%, gloamsilver +8 up to 132%, tollbrass +9 up to 136%).
   if (job.kind === 'socket') return { ...job.item, socketed: true, quality: upgradedQuality(job.item.quality, job.materialId) }
   const tempers = job.item.modifiers.map((_id, index) => modifierTemperAt(job.item, index))
   if (job.kind === 'rank') {

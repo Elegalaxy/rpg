@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: Tollbrass, a grade-9 crafting material: it crafts at 126 to 136% quality and upgrades add 9 points up to 136%. Nothing drops it yet. [17.1]
 - Tech: The combat rules can now wind up a Reprisal, an attack that hits harder the more damage lands while it winds up. No enemy uses it yet. [17.1]
 - Tech: The design record and plan describe the fourth region, the Brass Assize; nothing changes yet. [17.1]
 - Tech: The design record holds a measurement of the Antidote against the Healing Draught; nothing changes. [16.7]

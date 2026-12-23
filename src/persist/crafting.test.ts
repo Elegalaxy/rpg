@@ -468,7 +468,7 @@ describe('riftglass', () => {
     expect(qualityRange('riftglass', 5)?.low).toBeCloseTo(1.07, 10)
     expect(qualityRange('riftglass', 10)?.low).toBeCloseTo(1.12, 10)
     expect(qualityRange('riftglass', 10)?.high).toBe(1.12)
-    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver'])
+    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver', 'tollbrass'])
   })
 
   it('adds 3 upgrade points up to 112%, while other materials keep 110% and never lower quality', () => {
@@ -483,7 +483,7 @@ describe('riftglass', () => {
   })
 
   it('lists every material in the pick-a-material message, from the table', () => {
-    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, or gloamsilver.')
+    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, or tollbrass.')
     const save = stocked()
     expect(craftCheck(save, hero(save), { ...bow, materialId: 'iron' })).toBe(pickMaterialText())
     expect(upgradeCheckText(save)).toBe(pickMaterialText())
@@ -630,7 +630,7 @@ describe('bloodstone', () => {
 
   it('opens sockets and names every rare material in the reason', () => {
     expect(SOCKET_MATERIALS).toContain('bloodstone')
-    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone, rimesteel or gloamsilver')
+    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver or tollbrass')
   })
 
   it('a hero with none sees it as 0 and cannot craft', () => {
@@ -886,5 +886,16 @@ describe('gloamsilver', () => {
     expect(upgradedQuality(1.3, 'gloamsilver')).toBe(1.32)
     expect(materialTemper('gloamsilver')).toBe(5)
     expect(SOCKET_MATERIALS).toContain('gloamsilver')
+  })
+})
+
+describe('tollbrass', () => {
+  it('crafts at 126% to 136%, upgrades by 9 up to 136% for 3 units and binds temper 5', () => {
+    expect(qualityRange('tollbrass', 0)).toEqual({ low: 1.26, high: 1.36 })
+    expect(UPGRADE_QUALITY_POINTS.tollbrass).toBe(9)
+    expect(upgradedQuality(1.25, 'tollbrass')).toBeCloseTo(1.34)
+    expect(upgradedQuality(1.34, 'tollbrass')).toBe(1.36)
+    expect(materialTemper('tollbrass')).toBe(5)
+    expect(SOCKET_MATERIALS).toContain('tollbrass')
   })
 })
