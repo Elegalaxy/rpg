@@ -13,7 +13,6 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 - Tech: A harness matrix measures heroes against the Tollgate Steps fights, with a rule stack that holds back during a Reprisal. [17.1]
 - Tech: The Toll Hound, Stone Juror, Writ Keeper and the elite Brazen Bailiff are ready for the Tollgate Steps, which is not on the map yet. [17.1]
-- Tech: Tollbrass, a grade-9 crafting material: it crafts at 126 to 136% quality and upgrades add 9 points up to 136%. Greyhaven buys it for 18 gold but does not sell it. [17.1]
 - Tech: The combat rules can now wind up a Reprisal, an attack that hits harder the more damage lands while it winds up. No enemy uses it yet. [17.1]
 - Tech: The design record and plan describe the fourth region, the Brass Assize; nothing changes yet. [17.1]
 - Tech: The design record holds a measurement of the Antidote against the Healing Draught; nothing changes. [16.7]

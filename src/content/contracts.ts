@@ -114,7 +114,6 @@ export const SALVAGE_BY_MATERIAL: {
   bloodstone: { count: { min: 5, max: 10 }, level: 37, rewardMaterialId: 'cinderite', name: 'Salvage: Bloodstone' },
   rimesteel: { count: { min: 5, max: 10 }, level: 42, rewardMaterialId: 'bloodstone', name: 'Salvage: Rimesteel' },
   gloamsilver: { count: { min: 5, max: 10 }, level: 52, rewardMaterialId: 'rimesteel', name: 'Salvage: Gloamsilver' },
-  tollbrass: { count: { min: 5, max: 10 }, level: 62, rewardMaterialId: 'gloamsilver', name: 'Salvage: Tollbrass' },
 }
 export const SALVAGE_CHANCE = 1 / 6
 export const REWARD_ROLL = { min: 0.8, max: 1.3 } as const
