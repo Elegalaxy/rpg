@@ -61,7 +61,7 @@ import {
   incomingDamageFactor,
   resolveHeal,
 } from './skills.ts'
-import { activeRules, applyStackPick, pickStack } from './stacks.ts'
+import { activeRules, applyStackPick, pickStack, stackName, withholdsBasicAttack } from './stacks.ts'
 import {
   applicationChance,
   assertStatusBook,
@@ -2132,6 +2132,10 @@ function resolveHeroAction(state: CombatState, defs: GameDefs): void {
       : chooseHeroAction(state, defs, hero, scheduled, stackPick === null ? undefined : activeRules(hero, stackPick.id))
   for (const event of choice.events) state.log.push(event)
   if (choice.kind === 'basicAttack') {
+    if (stackPick !== null && withholdsBasicAttack(state, defs, hero, stackPick.id, scheduled)) {
+      logWait(state, scheduled, `${stackName(hero, stackPick.id)} makes no basic attack`)
+      return
+    }
     const decision = decideFallback(state, defs, scheduled)
     if (decision.kind === 'wait') {
       logWait(state, scheduled, decision.reason)
@@ -2246,6 +2250,7 @@ function waitingCanAct(state: CombatState, defs: GameDefs, timeMs: number): bool
     const stackPick = pickStack(state, defs, hero, timeMs)
     const choice = chooseHeroAction(state, defs, hero, timeMs, stackPick === null ? undefined : activeRules(hero, stackPick.id))
     if (choice.kind === 'skill') return true
+    if (stackPick !== null && withholdsBasicAttack(state, defs, hero, stackPick.id, timeMs)) return false
     const decision = decideFallback(state, defs, timeMs)
     if (decision.kind === 'wait') return false
     if (decision.kind === 'basicAttack') return true

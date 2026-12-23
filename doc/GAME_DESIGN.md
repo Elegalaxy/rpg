@@ -3573,7 +3573,7 @@ Bands (a), (b), (d)-(f) and the elite ladder were not run: the plan freezes the 
 The user chose option 1 ("Yes, stop basic attacks"). Recorded before code.
 
 - **Model:** one optional field on an extra rule stack, `noBasicAttack: true`. Absent means off, so old saves and existing stacks behave as before. The Default rules cannot have it.
-- **When it applies:** only to the stack in force, and only while that stack's switch conditions pass at this moment, or while the player holds the stack by hand. It does not apply during the 2 s wait before switching back down, so the hero strikes again as soon as the wind-up resolves.
+- **When it applies:** only to the stack in force, and only while that stack's switch conditions pass at this moment, or while the player holds the stack by hand. It does not apply while the conditions fail but the 2 s hold still keeps the stack in force, so the hero strikes again as soon as the wind-up resolves.
 - **What it does:** when no rule can be used, the hero waits instead of using the basic attack. This covers the class's own filler too (the Mage's Arcane Bolt). A wait spends no action time; damage over time already on an enemy still ticks.
 - **Save:** an additive field, no save version bump. The stack parser accepts only true or false and keeps the field only when true. A build from before this change would refuse a save that uses it.
 - **Editor and template:** a checkbox on each extra stack, in plain words; the "Hold your blows" template sets it.

@@ -139,6 +139,16 @@ function triggerText(stack: RuleStack): string {
 }
 
 /**
+ * True when the stack in force forbids the basic attack right now: it says so, and it is picked by hand or its switch
+ * conditions pass. During the hold before switching back down the conditions fail, so the hero strikes again.
+ */
+export function withholdsBasicAttack(state: CombatState, defs: GameDefs, hero: CombatHero, stackId: string, timeMs: number): boolean {
+  const stack = stacksOf(hero).find((entry) => entry.id === stackId)
+  if (stack?.noBasicAttack !== true) return false
+  return stateOf(hero).manualId === stack.id || triggerFailure(state, defs, hero, stack, timeMs) === null
+}
+
+/**
  * Choose the stack for this action evaluation. Pure: reads the state, never touches the RNG, and
  * commits nothing. Null when the hero has no extra stacks, which leaves today's code path alone.
  */

@@ -233,3 +233,57 @@ describe('rule stacks', () => {
     expect(parseRuleStacks([GROUP, GROUP], defs).ok).toBe(false)
   })
 })
+
+describe('a stack that makes no basic attack', () => {
+  const idle = (extra: Partial<RuleStack>): RuleStack => ({ id: 'hold', name: 'Hold', when: [{ kind: 'enemyCount', operator: 'atLeast', value: 3 }], rows: [], ...extra })
+  const run = (stack: RuleStack, enemies: number, manual = false): CombatState => {
+    const state = createCombat(setupWith([stack], enemies), defs, 7)
+    if (manual) setManualStack(state, defs, stack.id)
+    for (let i = 0; i < 1000; i += 1) stepCombat(state, defs)
+    return state
+  }
+  const strikes = (state: CombatState): number => state.log.filter((event) => event.type === 'damage' && event.actorId === state.hero.id).length
+
+  it('waits while its trigger passes, and strikes as before without the flag', () => {
+    const held = run(idle({ noBasicAttack: true }), 3)
+    expect(held.hero.waiting).toBe(true)
+    expect(held.log.filter((event) => event.type === 'wait')).toHaveLength(1)
+    const free = run(idle({}), 3)
+    expect(free.hero.waiting).toBe(false)
+    expect(free.log.filter((event) => event.type === 'wait')).toHaveLength(0)
+    expect(strikes(free)).toBeGreaterThan(strikes(held))
+  })
+
+  it('does nothing for a stack that is not in force', () => {
+    const state = run(idle({ noBasicAttack: true }), 2)
+    expect(state.hero.waiting).toBe(false)
+    expect(state.log.filter((event) => event.type === 'wait')).toHaveLength(0)
+  })
+
+  it('waits under a hand pick even when the trigger fails, and acts again on Auto', () => {
+    const state = run(idle({ noBasicAttack: true }), 2, true)
+    expect(state.hero.waiting).toBe(true)
+    const before = strikes(state)
+    setManualStack(state, defs, null)
+    for (let i = 0; i < 300; i += 1) stepCombat(state, defs)
+    expect(strikes(state)).toBeGreaterThan(before)
+  })
+
+  it('strikes as soon as the trigger stops passing, without the 2 s wait before switching down', () => {
+    const state = createCombat(setupWith([idle({ noBasicAttack: true })], 3), defs, 7)
+    while (!state.hero.waiting) stepCombat(state, defs)
+    const before = strikes(state)
+    state.enemies[2]!.alive = false
+    stepCombat(state, defs)
+    expect(state.hero.stackState?.activeId).toBe('hold')
+    expect(strikes(state)).toBeGreaterThan(before)
+  })
+
+  it('keeps the flag only when true, and refuses anything else', () => {
+    const parsed = (value: unknown) => parseRuleStacks([{ id: 'a', name: 'A', when: [], rows: [], noBasicAttack: value }], defs)
+    expect(parsed(true)).toMatchObject({ ok: true, stacks: [{ noBasicAttack: true }] })
+    const off = parsed(false)
+    expect(off.ok && 'noBasicAttack' in off.stacks[0]!).toBe(false)
+    expect(parsed('yes').ok).toBe(false)
+  })
+})

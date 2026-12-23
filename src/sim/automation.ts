@@ -397,7 +397,7 @@ export function parseRuleStacks(value: unknown, defs: GameDefs): RuleStacksParse
     const label = `stack ${index + 1}`
     const record = asRecord(value[index], label)
     if (typeof record === 'string') return { ok: false, reason: record }
-    const extra = unexpectedKey(record, ['id', 'name', 'when', 'rows'])
+    const extra = unexpectedKey(record, ['id', 'name', 'when', 'rows', 'noBasicAttack'])
     if (extra !== null) return { ok: false, reason: `${label} has unknown field '${extra}'` }
     const id = record.id
     if (typeof id !== 'string' || id.length === 0) return { ok: false, reason: `${label} is missing an id` }
@@ -420,7 +420,11 @@ export function parseRuleStacks(value: unknown, defs: GameDefs): RuleStacksParse
     if (record.rows === undefined) return { ok: false, reason: `${label} is missing rows` }
     const rows = parsePriorityRules({ rows: record.rows }, defs)
     if (!rows.ok) return { ok: false, reason: `${label}: ${rows.reason}` }
-    stacks.push({ id, name, when, rows: rows.rows })
+    const noBasicAttack = record.noBasicAttack
+    if (noBasicAttack !== undefined && typeof noBasicAttack !== 'boolean') {
+      return { ok: false, reason: `${label} noBasicAttack must be true or false` }
+    }
+    stacks.push({ id, name, when, rows: rows.rows, ...(noBasicAttack === true ? { noBasicAttack: true } : {}) })
   }
   return { ok: true, stacks }
 }

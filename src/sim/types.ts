@@ -509,6 +509,11 @@ export type RuleStack = {
   name: string
   when: readonly AutomationCondition[]
   rows: readonly PriorityRow[]
+  /**
+   * Make no basic attack (or class filler) while the stack is in force and its switch conditions pass, or while it is
+   * picked by hand: the hero waits instead (Step 17.1). Absent means off.
+   */
+  noBasicAttack?: boolean
 }
 
 /** Which stack is in force. `sinceMs` is null until the first switch, so the first pick has no hold. */
