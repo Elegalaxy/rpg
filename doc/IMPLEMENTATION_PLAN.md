@@ -1997,3 +1997,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-23: P1 done (docs). Guard base: dc0cd87.
 - 2026-12-23: P2 (full x100 guard byte-identical), P4 and P5 done and pushed. P3 (tollbrass) and P6-P8 (map, world wiring, hold template) are done on the local branch `brass-assize-held`, not pushed, so nothing in the region is reachable. P9 hold audit FAILED (GAME_DESIGN "Step 17.1 hold audit"); no tuning and no release. Waiting for the user to choose an option.
 - 2026-12-23: user chose "a hold stack also withholds the basic attack" (GAME_DESIGN "Step 17.1 decision"). Resumed: P2b sim flag and full x100 guard, then P9 and P10.
+- 2026-12-24: the flag passed the full x100 guard. Bailiff tuned (46 of 60 screen points, 2 of 3 acceptance runs): every band passes (GAME_DESIGN "Step 17.1 tuned values").

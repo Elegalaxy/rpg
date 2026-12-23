@@ -51,7 +51,8 @@ describe('Tollgate Steps enemies', () => {
 
   it('keeps the Bailiff inside its ranges, and the Juror Reprisal small', () => {
     const [mace, distraint, summon] = brazenBailiff.skills ?? []
-    expect(mace?.telegraphMs).toBe(3000)
+    expect(mace?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(mace?.telegraphMs).toBeLessThanOrEqual(3500)
     expect(mace?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
     expect(mace?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
     expect(distraint?.interruptMaxHpFraction).toBeUndefined()

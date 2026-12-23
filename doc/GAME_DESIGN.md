@@ -3581,6 +3581,46 @@ The user chose option 1 ("Yes, stop basic attacks"). Recorded before code.
 - **Guard:** full x100 after the combat commit, before any tuning.
 - **Order:** rerun the hold audit; if band (c) fails, move the Reprisal rate or cap inside their ranges (not boss Power first); then the other bands on the elite ladder.
 
+#### Step 17.1 tuned values (2026-12-24)
+
+The x100 guard for the hold flag passed: 36 outputs byte-identical to dc0cd87.
+
+Hold audit with the flag, start values, prepared, seed 1 x 50: the change from holding (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade) was 0 / +2 / +10 / +12 / 0 / 0, so only two classes reached +8. Rate 60% with cap 350% gave 0 / +10 / +20 / +8 / 0 / +20 (four classes). Rate and cap were settled first, then the elite ladder.
+
+| Brazen Bailiff | Start | Tuned | Range |
+|---|---|---|---|
+| Max HP | 12,730 (9.5x) | 15,600 (11.6x) | 6-13x |
+| Power | 135 (1.9x) | 166 (2.3x) | 1.2-3.0x |
+| Reprisal rate / cap | 45% / 270% | 60% / 300% | 20-80% / 150-350% |
+| Bailiff's Mace wind-up | 3.0 s | 3.3 s | 2.0-3.5 s (Region 3 lever) |
+| Enrage | 200 s | 175 s | 100-200 s (Cleric median 159 s plus 10%) |
+
+Power 170 was the first point to pass, but over seeds 1-6 x 100 its median was 52.2 and the Spellblade 26.0 and Ranger 33.0, short of the 3-point aim. Power 166 is the final value. 46 of the 60 screen points were used.
+
+**Acceptance (PASSES).** `--matrix assize`, seeds 1-3 x 100, mean. Two of the 3 acceptance runs were used. Win % (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade) at the Bailiff:
+
+| Tier or variant | Win % | Median |
+|---|---|---|
+| Prepared | 100 / 72 / 43 / 56 / 100 / 40 | 64 |
+| Prepared, no hold stack | 100 / 20 / 21 / 1 / 100 / 1 | 21 |
+| Prepared, blind | 26 / 28 / 4 / 0 / 100 / 0 | 15 |
+| Over-levelled | 100 / 99 / 93 / 99 / 100 / 100 | 100 |
+| Arrived (record) | 100 / 22 / 4 / 1 / 95 / 1 | 13 |
+| `all8` (record) | 100 / 87 / 59 / 70 / 100 / 60 | 79 |
+| No Ironbound (record) | 100 / 48 / 18 / 21 / 100 / 11 | 35 |
+
+| Band | Result |
+|---|---|
+| (a) | Pass: median 64, lowest class 40, only the Warrior above 85 (Cleric excluded) |
+| (b) | Pass: every class at 93 or more |
+| (c) | Pass: +52, +22, +55 and +40 (Assassin, Ranger, Mage, Spellblade), Warrior and Cleric 0 |
+| (d) | Pass: Warrior +74, Ranger +40 |
+| (e) | Pass: every regular fight won; 6 of the 12 prepared mixed and deep cells cost 15-40% HP |
+| (f) | Pass (content test) |
+| Record | Assassin 72 (target 85 or less) |
+
+Notes: the Warrior and Cleric win every fight with or without the hold stack. The Mage and Spellblade cannot win without it. Supplies move the Bailiff widely (mixes from 37 to 96 median).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
