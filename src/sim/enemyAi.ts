@@ -249,6 +249,21 @@ function assertEnemySkill(value: unknown, enemyId: string): EnemySkillDef {
       throw new Error(`enemy skill '${id}' interrupt needs a telegraph`)
     }
   }
+  if (value.reprisal !== undefined) {
+    assertObject(value.reprisal, `enemy skill '${id}' reprisal`)
+    for (const key of ['perMaxHpPercent', 'maxCoefficient'] as const) {
+      const amount = value.reprisal[key]
+      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
+        throw new Error(`enemy skill '${id}' reprisal ${key} must be greater than 0, received ${describeValue(amount)}`)
+      }
+    }
+    if (typeof value.telegraphMs !== 'number' || value.telegraphMs < 1) {
+      throw new Error(`enemy skill '${id}' reprisal needs a telegraph`)
+    }
+    if (value.interruptMaxHpFraction !== undefined) {
+      throw new Error(`enemy skill '${id}' reprisal cannot be interrupted`)
+    }
+  }
   if (!Array.isArray(value.effects) || value.effects.length === 0) {
     throw new Error(`enemy skill '${id}' has no effects`)
   }

@@ -380,6 +380,9 @@ export function formatEvent(event: LogEvent): string {
       if (event.phase === 'cancel') {
         return `At ${seconds(event.timeMs)}s, ${event.actorName}'s ${event.tag} telegraph is cancelled.`
       }
+      if (event.reprisalCoefficient !== undefined) {
+        return `At ${seconds(event.timeMs)}s, ${event.actorName}'s ${event.tag} telegraph resolves with a Reprisal of +${plainNumber(Math.round(event.reprisalCoefficient * 100))}% Power (${plainNumber(Math.round(event.hpTaken ?? 0))} HP taken).`
+      }
       return `At ${seconds(event.timeMs)}s, ${event.actorName}'s ${event.tag} telegraph resolves.`
     case 'stance':
       return `At ${seconds(event.timeMs)}s, ${event.actorName} enters ${stanceName(event.stance)}. Power ${plainNumber(event.power)}, Armor ${plainNumber(event.armor)}, Resistance ${plainNumber(event.resistance)}.`

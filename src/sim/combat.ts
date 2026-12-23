@@ -228,17 +228,19 @@ function cancelPendingTelegraphs(state: CombatState, actor: CombatActor, timeMs:
 }
 
 /**
- * Add hero HP damage to an interruptible telegraph.
+ * Add hero HP damage to an interruptible telegraph, or to a Reprisal (which stores it and is never cancelled).
  * Barrier damage that never reaches HP is not passed in. A foreign damage-over-time tick is not either.
  */
 function noteHeroHpDamage(state: CombatState, target: CombatActor, hpLost: number, timeMs: number): void {
   if (hpLost <= 0) return
   const telegraph = target.telegraph
-  const fraction = telegraph?.interruptMaxHpFraction
-  if (telegraph === null || fraction === undefined) return
+  if (telegraph === null) return
+  const fraction = telegraph.interruptMaxHpFraction
+  // Only an interruptible or a Reprisal wind-up starts with `hpTaken`.
+  if (fraction === undefined && telegraph.hpTaken === undefined) return
   const taken = (telegraph.hpTaken ?? 0) + hpLost
   telegraph.hpTaken = taken
-  if (!reachedFraction(taken, target.maxHp, fraction)) return
+  if (fraction === undefined || !reachedFraction(taken, target.maxHp, fraction)) return
   cancelTelegraph(state, target, timeMs, 'interrupt')
 }
 
@@ -973,6 +975,7 @@ function resolveEnemyStrike(
   effect: DamageEffect,
   timeMs: number,
   scale = 1,
+  bonusCoefficient = 0,
 ): DamageResult {
   const bounds = consistencyBounds(actor.consistency)
   const consistencyRoll = centeredRoll(state.rng, bounds.floor, bounds.ceiling)
@@ -981,7 +984,7 @@ function resolveEnemyStrike(
     accuracy: actor.accuracy,
     evasion: effectiveEvasion(target, timeMs),
     power: actor.power,
-    coefficient: effect.coefficient,
+    coefficient: effect.coefficient + bonusCoefficient,
     outgoingModifier: scale,
     consistency: actor.consistency,
     critChance: skill.canCrit === true ? CRIT_CHANCE_BASE : 0,
@@ -1434,6 +1437,7 @@ function applyEnemySkill(
   skill: EnemySkillDef,
   timeMs: number,
   telegraphed = false,
+  bonusCoefficient = 0,
 ): void {
   const deaths: PendingDeath[] = []
   const view = enemySkillView(skill)
@@ -1462,7 +1466,7 @@ function applyEnemySkill(
     if (effect.kind === 'damage') {
       const target = state.hero
       if (!target.alive) continue
-      const result = resolveEnemyStrike(state, actor, target, skill, effect, timeMs, dodgedShare)
+      const result = resolveEnemyStrike(state, actor, target, skill, effect, timeMs, dodgedShare, bonusCoefficient)
       applyHit(state, defs, actor, target, timeMs, result, deaths)
       hpDamageDealt[target.id] = (hpDamageDealt[target.id] ?? 0) + result.hpDamage
       continue
@@ -1614,6 +1618,7 @@ function startEnemyTelegraph(state: CombatState, actor: CombatActor, skill: Enem
     ...(skill.interruptMaxHpFraction !== undefined
       ? { hpTaken: 0, interruptMaxHpFraction: skill.interruptMaxHpFraction }
       : {}),
+    ...(skill.reprisal !== undefined ? { hpTaken: 0 } : {}),
   }
   state.log.push({
     type: 'telegraph',
@@ -1686,6 +1691,15 @@ function resolveEnemyAction(state: CombatState, defs: GameDefs, actor: CombatAct
   resolveEnemySkillNow(state, defs, actor, skill)
 }
 
+/** The coefficient a Reprisal adds for the HP damage it stored. */
+export function reprisalBonus(
+  reprisal: NonNullable<EnemySkillDef['reprisal']>,
+  hpTaken: number,
+  maxHp: number,
+): number {
+  return Math.min(reprisal.maxCoefficient, (reprisal.perMaxHpPercent * 100 * hpTaken) / maxHp)
+}
+
 function resolveOneTelegraph(state: CombatState, defs: GameDefs, actor: CombatActor): void {
   const telegraph = actor.telegraph
   if (telegraph === null || telegraph.skillId === undefined) return
@@ -1694,6 +1708,8 @@ function resolveOneTelegraph(state: CombatState, defs: GameDefs, actor: CombatAc
   const timeMs = telegraph.resolvesAtMs
   const cooldownReadyMs = armEnemyCooldown(actor, skill, timeMs)
   actor.telegraph = null
+  const hpTaken = telegraph.hpTaken ?? 0
+  const bonus = skill.reprisal === undefined ? 0 : reprisalBonus(skill.reprisal, hpTaken, actor.maxHp)
   state.log.push({
     type: 'telegraph',
     phase: 'resolve',
@@ -1705,9 +1721,10 @@ function resolveOneTelegraph(state: CombatState, defs: GameDefs, actor: CombatAc
     tag: telegraph.tag,
     resolvesAtMs: timeMs,
     cooldownReadyMs,
+    ...(skill.reprisal !== undefined ? { hpTaken, reprisalCoefficient: bonus } : {}),
   })
   if (state.outcome !== 'ongoing' || !state.hero.alive) return
-  applyEnemySkill(state, defs, actor, skill, timeMs, true)
+  applyEnemySkill(state, defs, actor, skill, timeMs, true, bonus)
   if (actor.alive && state.outcome === 'ongoing') applyForcedRecovery(state, actor, skill, timeMs)
 }
 

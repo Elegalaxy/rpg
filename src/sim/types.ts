@@ -949,8 +949,10 @@ export type TelegraphEvent = {
   cooldownReadyMs?: number | null
   /** Set when hero HP damage cancels the telegraph before it resolves. */
   reason?: 'interrupt'
-  /** Hero HP damage counted toward an interrupt. */
+  /** Hero HP damage counted toward an interrupt, or stored by a Reprisal. */
   hpTaken?: number
+  /** Set when a Reprisal resolves: the coefficient its stored damage adds. */
+  reprisalCoefficient?: number
   /** HP damage required to interrupt. `maxHp × fraction`. */
   hpNeeded?: number
 }
@@ -1747,6 +1749,11 @@ export type EnemySkillDef = {
    * Barrier damage that never reaches HP is not counted.
    */
   interruptMaxHpFraction?: number
+  /**
+   * A wind-up that hits harder the more hero HP damage lands during it. It cannot be interrupted. `perMaxHpPercent` is the
+   * coefficient added per 1% of the caster's maximum HP taken, up to `maxCoefficient`.
+   */
+  reprisal?: { perMaxHpPercent: number; maxCoefficient: number }
   /** Share of each damage effect that still lands when the hero's readied dodge takes this skill; statuses and supply theft are still avoided. Omitted: a full dodge. */
   dodgedDamageFraction?: number
   /** When the skill resolves against the hero (not dodged, sidestepped or warded off), the hero's barrier is removed before its effects. Omitted: barrier stays. */
