@@ -76,7 +76,7 @@ export function applyTemplate(hero: SavedHero, template: RuleTemplate, stacks: r
   const stack: StackDraft = {
     id: nextStackId(stacks),
     name: (template.stackName ?? template.name).slice(0, MAX_STACK_NAME_LENGTH),
-    when: template.trigger === undefined ? [] : [conditionDraft(template.trigger)],
+    when: [template.trigger, template.triggerAnd].flatMap((condition) => (condition === undefined ? [] : [conditionDraft(condition)])),
     keptWhen: [],
     rows,
   }

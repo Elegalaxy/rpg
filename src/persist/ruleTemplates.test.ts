@@ -65,6 +65,15 @@ describe('rule template data', () => {
 })
 
 describe('applying a template', () => {
+  it('builds Hold your blows with both trigger conditions, and saves once the slot is filled', () => {
+    const { hero } = heroOf('warrior')
+    const template = ruleTemplates.find((entry) => entry.id === 'any-hold-your-blows')!
+    const stack = applyTemplate(hero, template, []).stack!
+    expect(stack.when.map((condition) => [condition.type, condition.operator])).toEqual([['telegraph', 'present'], ['interruptible', 'absent']])
+    const filled = { ...stack, rows: stack.rows.map((row) => ({ ...row, skillId: ruleSkillIds(hero)[0]! })) }
+    expect(validateStacks(hero, [filled]).ok).toBe(true)
+  })
+
   it('builds a draft that validation refuses to save until it is filled, for every template and class', () => {
     for (const classId of HERO_CLASSES) {
       const { save, hero } = heroOf(classId)

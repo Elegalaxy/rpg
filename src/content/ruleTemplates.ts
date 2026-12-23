@@ -7,7 +7,7 @@ import type { HeroClass } from '../sim/constants.ts'
  * Hints are generic and never name a skill.
  */
 
-export type TemplateConditionType = 'heroHp' | 'resource' | 'imbue' | 'enemyCount' | 'telegraph' | 'telegraphWithin' | 'mark' | 'bossPhase'
+export type TemplateConditionType = 'heroHp' | 'resource' | 'imbue' | 'enemyCount' | 'telegraph' | 'telegraphWithin' | 'interruptible' | 'mark' | 'bossPhase'
 
 export type TemplateCondition = {
   type: TemplateConditionType
@@ -44,6 +44,8 @@ export type RuleTemplate = {
   /** For a stack template: its name and trigger. */
   stackName?: string
   trigger?: TemplateCondition
+  /** A second trigger condition, for a stack template that needs both. */
+  triggerAnd?: TemplateCondition
   /** At most 4 rows with at most one condition each. */
   rows: readonly TemplateRow[]
   unlock: TemplateUnlock
@@ -287,6 +289,21 @@ export const ruleTemplates: readonly RuleTemplate[] = [
     ],
     unlock: 'open',
     unlockHint: UNLOCK_HINTS.open,
+  },
+  {
+    id: 'any-hold-your-blows',
+    name: 'Hold your blows',
+    classId: 'any',
+    kind: 'stack',
+    situation: 'defense',
+    stackName: 'Hold your blows',
+    trigger: { type: 'telegraph', operator: 'present', value: '' },
+    triggerAnd: { type: 'interruptible', operator: 'absent', value: '' },
+    summary: 'While a warned attack that cannot be interrupted winds up, use only what does not strike. It answers Reprisal.',
+    tradeOff: 'You deal less damage, and basic attacks still land when no rule here can be used.',
+    rows: [{ skillId: null, hint: 'Choose something to use while you wait that deals no damage: something that protects or restores you.' }],
+    unlock: 'telegraph',
+    unlockHint: UNLOCK_HINTS.telegraph,
   },
   {
     id: 'any-boss-turn',
