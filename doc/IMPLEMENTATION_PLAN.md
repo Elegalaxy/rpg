@@ -1982,3 +1982,16 @@ Region 3, "The Gloamdeep" (levels 50-60), in the Reach's shape: Step 16.1 region
   - 2026-12-22: P4 done (Guide paragraph, browser check).
   - 2026-12-23: P5 done. Round 2 passes G1-G4 (GAME_DESIGN "Step 16.5 results"). `queen-all8` Warrior is +37.0 (six seeds +28.5), over the +30 report line, so P6 (full guards and release) waits for the user.
   - 2026-12-23: P6 done. The user chose to release as is; guards pass (GAME_DESIGN "Step 16.5 results"). Released as 0.43.0 "Gloam Relics".
+
+### Stage 17: Fourth region
+
+Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one new combat rule (Reprisal): Step 17.1 region shell, Reprisal, tollbrass, Tollgate Steps and Brazen Bailiff (0.44.0); 17.2 Whispering Gallery and Quiet Advocate (0.45.0); 17.3 Oathless Foundry and Foundry Headsman (0.46.0); 17.4 High Bench and the Last Arbiter (0.47.0); 17.5 uniques (0.48.0). Design in GAME_DESIGN "Fourth region: The Brass Assize".
+
+### Step 17.1: Brass Assize shell and the Tollgate Steps
+- Status: `in progress`
+- Depends on: 16.5
+- Goal: open the Brass Assize with the Tollgate Steps, Reprisal, tollbrass, the Brazen Bailiff and a "Hold your blows" rule template; release 0.44.0 "The Brass Assize". Numbers, ranges, bands, stop rule and guards in GAME_DESIGN "Fourth region: The Brass Assize".
+- Parts: P1 docs; P2 sim Reprisal (plus full x100 guard); P3 tollbrass; P4 Steps content; P5 harness `--matrix assize`; P6 world and persist; P7 map and UI; P8 "Hold your blows" template; P9 hold audit, then tune; P10 guide, x5 guard, browser check, portfolio brief, handoff, release.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the P2 guard byte-identical to dc0cd87.
+- Progress:
+  - 2026-12-23: P1 done (docs). Guard base: dc0cd87.

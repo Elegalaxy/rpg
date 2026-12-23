@@ -3362,6 +3362,151 @@ No point inside the ranges passes every band, so **no Matriarch number changed**
 - `barrens-deep` regular fight: still 100% for every class; the Antidote's HP rule now fires there (Assassin prepared loses 36% of max HP instead of 44%).
 - Options for the user: (1) apply the best point and accept the over-levelled Mage at 80.3; (2) drop the Warrior rules-over-blind check for this fight and tune at interrupt 4% (not measured at seeds 1-3); (3) widen a range or add a lever that is not in the record; (4) keep the shipped numbers and record the three ceiling misses.
 
+### Fourth region: The Brass Assize (Steps 17.1-17.5)
+
+Decided 2026-12-23, recorded before any code (user approved the planner's Region 4 plan with all recommended defaults). Theme A, the full region in stages, levels 60-70. All combat numbers are start values; the measurement gates decide them. Stop rule: never loosen a band.
+
+#### Theme
+
+A sunlit plateau of ruined courts, brass bells and foundries. The old law still passes sentence on whoever strikes. The one new rule is **Reprisal**: an uninterruptible wind-up that hits harder the more HP damage the hero deals during it. Rule sets answer it with a hold stack: "telegraph present, not interruptible: do not strike", while interruptible wind-ups are still struck. Reprisal scales with the hero's damage rate, so it falls hardest on the fastest killer (the prepared Assassin kills the Gloamdeep bosses in 36-55 s against 55-144 s for the other classes, measured at seed 1 x 50).
+
+Rejected alternatives: The Galebound Shelf (a Drag status on cooldowns; touches every class loop) and The Drowned Choir (linked enemies that revive; medium to large sim change).
+
+#### Map
+
+| Node | Levels | Fixed fights; draws | Resource | Gate | Step |
+|---|---|---|---|---|---|
+| The Tollgate Steps `tollgate-steps` (zone) | 60-64 | `hound-toll-pair`, `juror`, `steps-mixed`, `brazen-bailiff`; draws `steps-mixed`, `steps-deep`, `hound-toll-pair` | Toll Vein, 3 tollbrass | Lightless Queen, any life | 17.1 |
+| The Whispering Gallery `whispering-gallery` (zone, magical) | 63-67 | `moth-swarm`, `gallery-mixed`, `quiet-advocate`; draws `gallery-mixed`, `gallery-deep` | none | Bailiff, any life | 17.2 |
+| The Oathless Foundry `oathless-foundry` (zone, physical) | 64-68 | `convict`, `foundry-mixed`, `foundry-headsman`; draws `foundry-mixed`, `foundry-deep` | none | Bailiff, any life | 17.3 |
+| The High Bench `high-bench` (fracture) | 69-70 | `last-arbiter`, revealed on arrival | none | Advocate and Headsman, this life | 17.4 |
+
+- **Legs:** all 20 s. `travelOnly`: Road to Steps, Gallery and Foundry. Drawn and discovering: Wound to Steps, Steps to Gallery, Steps to Foundry, Gallery to Bench, Foundry to Bench.
+- **Routes:** `tollgate-steps`, `whispering-gallery`, `oathless-foundry`, `bench-via-gallery`, `bench-via-foundry`.
+- **Region id:** `brass-assize`.
+- **Old saves:** `discoverBeyondCleared` (`persist/world.ts`) already opens the new node for anyone who cleared the First Wound.
+
+#### Regular enemies
+
+XP multiplier 3.4, shared (range 2.8-4.2); about 39 `steps-mixed` fights per level at 63.
+
+| Enemy | Zone | Built from | Role |
+|---|---|---|---|
+| Toll Hound | Steps | Gloom Crawler, without Bleed | Pair, pack hunter |
+| Stone Juror | Steps | Deepstone Sentry, heavy replaced by a small Reprisal | Teaches the rule |
+| Writ Keeper | Steps, Gallery | Spore Tender, Expose instead of Poison and Wither | Support |
+| Murmur Moth | Gallery | Glowcap Wisp, no Poison | Swarm, death burst |
+| Hushed Clerk | Gallery | Lantern Shade | Magical burst |
+| Chained Convict | Foundry | Ossuary Ghoul, no Bleed | Regenerates |
+| Nailcaster | Foundry | Marrow Slinger | Physical burst |
+
+- No Bleed, Poison or Wither anywhere in the region, which keeps the Antidote out of its balance.
+- At most one enemy per group may have a Reprisal, and no partner of it may have an interruptible telegraph (the stack trigger watches one telegraph at a time).
+- Regulars need a much smaller Reprisal rate than elites (start 5% Power per 1% of the enemy's HP, cap 150%), since a regular loses far more of its HP in one wind-up.
+
+#### Elites and boss
+
+Ranges are multiples of the standard enemy at that level.
+
+| | Brazen Bailiff L63 | Quiet Advocate L66 | Foundry Headsman L67 | Last Arbiter L70 (boss) |
+|---|---|---|---|---|
+| School | Physical | Magical | Physical, stances | Physical, 3 phases |
+| Standard HP / Power | 1,340 / 71 | 1,400 / 74 | 1,420 / 75 | 1,480 / 78 |
+| HP start (range) | 9.5x (6-13x) | 9.5x (6-13x) | 7x (5.5-12x) | 11x (7-15x) |
+| Power start (range) | 1.9x (1.2-3.0x) | 1.8x (1.2-3.0x) | 2.0x (1.2-3.0x) | 1.5x (1.1-2.4x) |
+| Interruptible heavy | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% |
+| Reprisal | yes | yes, magical | yes, assault stance | every phase; rate rises by phase |
+| Reused extras | Summons 2 Hounds at 40% HP | Summons 3 Moths at 60% | Summons 2 Convicts at 40% | Defense mantle, one Blade Echo, phase pressure |
+| Drop (tollbrass) | 10 | 12 | 12 | 15 |
+
+**Elite and boss Reprisal start values:** 3.0 s wind-up, 10 s cooldown, 100% Power, plus 45% Power per 1% of maximum HP taken (range 20-80%), capped at +270% (range 150-350%), dodge share 0.5 (0.3-0.5).
+
+#### Material, gear, rewards
+
+| Item | Value |
+|---|---|
+| Tollbrass (grade 9) | Sells for 18, not buyable. Craft 126-136%, upgrade +9 points up to 136%, cost 3, temper stays 5. |
+| Salvage contract | 5-10 tollbrass, level 62, pays gloamsilver |
+| First clear | 1,920 g + tollbrass / 2,010 g / 2,040 g / 2,100 g, each with 1 free upgrade |
+| Legacy | Elites +3 each, zones +2 each, Arbiter +60 (range 50-70) |
+| Uniques (17.5) | Four, one per elite and boss: feet, chest, main hand, off hand. Existing stats only. |
+
+No new modifier. The gear answer is Ironbound (+7% maximum HP) on hands and feet.
+
+#### New versus reused sim code
+
+One optional field, `reprisal?: { perMaxHpPercent: number; maxCoefficient: number }` on `EnemySkillDef`. No new RNG draws; unflagged skills keep the same path and state shape, so old output stays byte-identical. No save version bump (new ids are additive strings). `EXPEDITION_IDS` and `MATERIAL_RARITY` grow at the end only. `REMEMBERED_BOSS_IDS` gains `lightless-queen` (the existing backfill covers old saves). The rule editor already has both conditions the hold stack needs: "Enemy telegraph" present and "Telegraph can be interrupted" absent.
+
+#### Stages and releases
+
+| Step | Release | Content | Measures |
+|---|---|---|---|
+| 17.1 | 0.44.0 "The Brass Assize" | Shell, Reprisal, tollbrass, Steps, Bailiff, map, hold template | Hold audit, regular bands, Bailiff bands, one full guard |
+| 17.2 | 0.45.0 "Whispering Gallery" | Magical branch, Advocate | Regular and elite bands, Mage check |
+| 17.3 | 0.46.0 "Oathless Foundry" | Physical branch, Headsman | Regular and elite bands |
+| 17.4 | 0.47.0 "The Last Arbiter" | Boss, Legacy +60 | Boss bands, one full guard |
+| 17.5 | 0.48.0 "Assize Relics" | Four uniques | G1-G4 as in 16.5 |
+
+#### Harness (`--matrix assize`)
+
+| Tier | Level | Quality | Hands and feet | Supplies |
+|---|---|---|---|---|
+| Arrived | 60 | 1.32 | Staunch | 3 Draughts |
+| Prepared | 62 | 1.34 | Ironbound | 3 Draughts, Ward Charm |
+| Over-levelled | 66 | 1.36 | Ironbound | as Prepared |
+
+- **Hold stack:** `holdStack(rows)` keeps the tier's own rows, in order, whose skill has no `damage`, `chain`, `applyStatus`, `armTrap`, `field` or `loseHp` effect. Trigger: telegraph present and interruptible absent. All three tiers carry it.
+- Variants: `prepared-nohold` (gated) and `prepared-noironbound` (record only).
+- Blind mode in this matrix also drops the stack (`blindSetup` is not edited).
+
+#### Bands for 17.1
+
+Mean of seeds 1-3 x 100, rules mode, six classes.
+
+| Band | Rule |
+|---|---|
+| (a) | Prepared median 50-75, every class at least 30, at most 2 classes above 85 (Cleric excluded) |
+| (b) | Over-levelled at least 85 (Ranger and Mage 80). Arrived is record only. |
+| (c) Hold check | Prepared minus `prepared-nohold` at least +8 for 3 classes, none below -3 |
+| (d) | Rules minus blind at least +10 for the Warrior and Ranger (Ranger miss pre-accepted) |
+| (e) | Regular fights at least 95% won; the mixed and deep groups cost 15-40% HP in at least 5 of 12 cells |
+| (f) | 35-45 `steps-mixed` fights per level at 63 |
+| Record | Assassin win rate, target 85 or less; an `all8` cell (Reach and Gloamdeep uniques) at the Bailiff |
+
+Pre-accepted misses (as in Region 3): the Cleric at 85 or more; the Spellblade at 25-29.9 when (a) passes; one 15-point budget extension per fight.
+
+#### Measurement rules
+
+- **Answer audit at start values (before any tuning):** hold on and off, plus 4 supply mixes. If holding does not help 3 classes, change the Reprisal rate or cap, not boss Power. Then freeze the harness rules.
+- Ranges are wide multiples of the standard enemy; a value at an edge in screening is reported at once.
+- Aim 3 points inside each band. Within 2 points of an edge, seeds 1-6 decide (the 16.5 rule).
+- Scout at seed 1 x 50, then confirm candidates at seeds 1-3 x 100.
+- **Elite ladder and budget:** as in "Third region: The Gloamdeep" (60 screen points at seed 1 x 50, six classes, plus 3 acceptance runs; one 15-point extension). **Stop rule:** a value outside its range, or no pass within the budget, means record it, do not release, do not loosen a band, and report the options.
+
+#### Guard policy
+
+| Change | Guard |
+|---|---|
+| Anything in combat code under `src/sim` | Full x100, once, before content |
+| Content only | Every old cell at x5 |
+| Region close (17.4) | Full x100 |
+
+#### Known weak spots
+
+| Weak spot | Affects Region 4? | Action |
+|---|---|---|
+| Harness Mana Ward wasted against Lantern Ray | Only if a skill breaks barriers | No `breaksBarrier` by default. If the Mage tops 85 at the Advocate, allow it there and limit that matrix's ward row to interruptible telegraphs. |
+| Existing Mage has no Antidote HP rule | No (no damage over time here) | Leave |
+| Three Antidotes at the Briar Matriarch | No | Leave (user decision) |
+| Eight uniques at once (`queen-all8` Warrior +37) | Yes | Record an `all8` cell at the Bailiff (17.1) and at the Arbiter |
+| Legacy running out of purchases | Not urgent | No new purchase now |
+
+#### Risks
+
+- Holding may not pay: basic attacks still land while holding, and skipped damage lengthens the fight. The audit checks this before tuning.
+- Slow classes gain little from holding; the Cleric is likeliest to fall short of +8, so band (c) asks for three classes.
+- Old heroes have no hold stack. The Guide and the template introduce it at the Stone Juror, before the Bailiff.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
