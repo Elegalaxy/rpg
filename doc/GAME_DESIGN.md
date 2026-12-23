@@ -5092,6 +5092,8 @@ Guards (seed 1 x 100 against the last commit before the table rows, runs/sec lin
 
 #### Step 16.5 results
 
+**Release decision (2026-12-23, user chose "Release as is").** The values stay. `queen-all8` for the Warrior (+37.0 on seeds 1-3, over the +30 report line; +28.5 on six seeds) is accepted; the cell is record only. Released as 0.43.0 "Gloam Relics". Guards at seed 1 x 100 against 2d9e433 are all byte-identical: reference, warden, causeway, hollows, cinder, barrens, elites, late, capstone, races, reach, deep, uniques (pre-step cells; only the new cells are added), duel-basic and `frontier-breach` seed 5; combos 30 pairs, 0 errors.
+
 **Round 0, values as proposed** (2026-12-22; `--matrix uniques`, seeds 1-3 x 100, rules, mean; win points over the matching prepared baseline, W/A/R/M/C/S; `*` fails its bound). Baselines: Warden 40.7 / 24.0 / 48.3 / 37.3 / 46.3 / 75.3, Sovereign 32.0 / 53.3 / 57.0 / 42.3 / 99.3 / 65.3, Broodmother 98.3 / 92.3 / 66.7 / 38.0 / 66.0 / 63.0, Oracle 65.7 / 100.0 / 75.7 / 73.0 / 83.7 / 60.7, Warlord 74.7 / 99.3 / 76.3 / 36.7 / 74.7 / 36.3, Queen 40.7 / 93.0 / 69.3 / 57.3 / 98.7 / 43.3.
 
 | Cell | Gate | Seeds 1-3 |

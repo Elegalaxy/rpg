@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 16.5 is released; the handoff, plan and design record it. [16.5]
+
+## 0.43.0 · 2026-12-23 · Gloam Relics
+
 - Balance: Blightmaw Grips and Wickless Crown have smaller signature bonuses than first planned, so the Gloamdeep set does not make its own fights much easier. [16.5]
 - Improved: The Guide names the four Gloamdeep uniques, where they come from and which older uniques they compete with. [16.5]
 - Tech: The harness measures the Gloamdeep uniques at their own fights and at the Sovereign. [16.5]
