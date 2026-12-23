@@ -2584,6 +2584,176 @@ export const lightlessQueen: EnemyDef = {
 }
 
 
+/** Levels 60-64, the Tollgate Steps (Step 17.1). The Gloom Crawler without its Bleed: Snapping Bite, in pairs, pack hunter. Drops 2 tollbrass. */
+const snappingBite: EnemySkillDef = {
+  id: 'snapping-bite',
+  name: 'Snapping Bite',
+  coefficient: 0.9,
+  school: 'physical',
+  cooldownSeconds: 4,
+  tag: 'snapping-bite',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 0.9 }],
+}
+
+export const tollHound: EnemyDef = {
+  id: 'toll-hound',
+  name: 'Toll Hound',
+  level: 60,
+  levelMin: 60,
+  levelMax: 64,
+  archetype: 'skirmisher',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.4 },
+  traitIds: [PACK_HUNTER_TRAIT],
+  skills: [snappingBite],
+  drop: { materialId: 'tollbrass', baseQuantity: 2 },
+}
+
+const lesserSentence: EnemySkillDef = {
+  id: 'lesser-sentence',
+  name: 'Lesser Sentence',
+  coefficient: 1,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'lesser-sentence',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  reprisal: { perMaxHpPercent: 0.05, maxCoefficient: 1.5 },
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1 }],
+}
+
+/** Levels 61-64. Standard with guard and assault stances. Lesser Sentence is a small Reprisal: it cannot be interrupted and grows with the damage dealt while it winds up. Drops 4 tollbrass. */
+export const stoneJuror: EnemyDef = {
+  id: 'stone-juror',
+  name: 'Stone Juror',
+  level: 61,
+  levelMin: 61,
+  levelMax: 64,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.4 },
+  traitIds: [STANCE_TRAIT],
+  skills: [lesserSentence],
+  drop: { materialId: 'tollbrass', baseQuantity: 4 },
+}
+
+const brassWard: EnemySkillDef = {
+  id: 'brass-ward',
+  name: 'Brass Ward',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 8,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1, durationSeconds: 8 }],
+}
+
+const writBolt: EnemySkillDef = {
+  id: 'writ-bolt',
+  name: 'Writ Bolt',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 0,
+  tag: 'writ-bolt',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 0.5, armorMagnitude: 0.2 },
+  ],
+}
+
+/** Levels 60-67 (the Gallery reuses it, Step 17.2). The Spore Tender with Expose in place of Poison and Wither. Support, 0.5x Armor, 1.5x Resistance. Drops 3 tollbrass. */
+export const writKeeper: EnemyDef = {
+  id: 'writ-keeper',
+  name: 'Writ Keeper',
+  level: 60,
+  levelMin: 60,
+  levelMax: 67,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.5, resistanceMultiplier: 1.5, xpMultiplier: 3.4 },
+  skills: [brassWard, writBolt],
+  drop: { materialId: 'tollbrass', baseQuantity: 3 },
+}
+
+const bailiffsMace: EnemySkillDef = {
+  id: 'bailiffs-mace',
+  name: "Bailiff's Mace",
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'mace',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
+}
+
+const distraint: EnemySkillDef = {
+  id: 'distraint',
+  name: 'Distraint',
+  coefficient: 1,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'distraint',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  reprisal: { perMaxHpPercent: 0.45, maxCoefficient: 2.7 },
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1 }],
+}
+
+const summonTollHounds: EnemySkillDef = {
+  id: 'summon-toll-hounds',
+  name: 'Summon Toll Hounds',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-hounds',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'toll-hound', level: 63 },
+    { kind: 'summon', enemyId: 'toll-hound', level: 63 },
+  ],
+}
+
+/**
+ * Level 63 standard elite, the Tollgate Steps (Step 17.1). Bailiff's Mace is a telegraphed heavy that can be interrupted; Distraint is a
+ * Reprisal that cannot. At 40% HP it summons 2 level-63 Toll Hounds. Late enrage. Drops 10 tollbrass.
+ * Numbers in GAME_DESIGN "Fourth region: The Brass Assize".
+ */
+export const brazenBailiff: EnemyDef = {
+  id: 'brazen-bailiff',
+  name: 'Brazen Bailiff',
+  level: 63,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 12730, power: 135, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [bailiffsMace, distraint, summonTollHounds],
+  drop: { materialId: 'tollbrass', baseQuantity: 10 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2639,4 +2809,8 @@ export const enemies: { [id: string]: EnemyDef } = {
   [marrowSlinger.id]: marrowSlinger,
   [ossuaryWarlord.id]: ossuaryWarlord,
   [lightlessQueen.id]: lightlessQueen,
+  [tollHound.id]: tollHound,
+  [stoneJuror.id]: stoneJuror,
+  [writKeeper.id]: writKeeper,
+  [brazenBailiff.id]: brazenBailiff,
 }

@@ -16,6 +16,7 @@ export const MATERIAL_SELL_PRICE: { readonly [materialId: string]: number } = {
   bloodstone: 12,
   rimesteel: 14,
   gloamsilver: 16,
+  tollbrass: 18,
 }
 
 /** Buying a material costs this many times what selling it pays (Step 13.28), so buying never undercuts selling. */

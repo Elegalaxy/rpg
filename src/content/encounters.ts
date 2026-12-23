@@ -581,6 +581,55 @@ export const queenEncounter: EncounterDef = {
   members: [{ enemyId: 'lightless-queen', slot: 0, level: 60 }],
 }
 
+/** Two level-60 Toll Hounds. */
+export const houndTollPair: EncounterDef = {
+  id: 'hound-toll-pair',
+  name: 'Toll Hound Pair',
+  members: [
+    { enemyId: 'toll-hound', slot: 0, level: 60 },
+    { enemyId: 'toll-hound', slot: 1, level: 60 },
+  ],
+}
+
+/** One level-61 Stone Juror. */
+export const jurorEncounter: EncounterDef = {
+  id: 'juror',
+  name: 'Stone Juror',
+  members: [
+    { enemyId: 'stone-juror', slot: 0, level: 61 },
+  ],
+}
+
+/** Level-62 Stone Juror and Writ Keeper. */
+export const stepsMixed: EncounterDef = {
+  id: 'steps-mixed',
+  name: 'Tollgate Steps Mixed',
+  members: [
+    { enemyId: 'stone-juror', slot: 0, level: 62 },
+    { enemyId: 'writ-keeper', slot: 1, level: 62 },
+  ],
+}
+
+/** Level-63 Toll Hound, Stone Juror and Writ Keeper. */
+export const stepsDeep: EncounterDef = {
+  id: 'steps-deep',
+  name: 'Tollgate Steps Deep',
+  members: [
+    { enemyId: 'toll-hound', slot: 0, level: 63 },
+    { enemyId: 'stone-juror', slot: 1, level: 63 },
+    { enemyId: 'writ-keeper', slot: 2, level: 63 },
+  ],
+}
+
+/** The Tollgate Steps elite, level 63. */
+export const bailiffEncounter: EncounterDef = {
+  id: 'brazen-bailiff',
+  name: 'Brazen Bailiff',
+  members: [
+    { enemyId: 'brazen-bailiff', slot: 0, level: 63 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -642,6 +691,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [warrensDeep.id]: warrensDeep,
   [warlordEncounter.id]: warlordEncounter,
   [queenEncounter.id]: queenEncounter,
+  [houndTollPair.id]: houndTollPair,
+  [jurorEncounter.id]: jurorEncounter,
+  [stepsMixed.id]: stepsMixed,
+  [stepsDeep.id]: stepsDeep,
+  [bailiffEncounter.id]: bailiffEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */
