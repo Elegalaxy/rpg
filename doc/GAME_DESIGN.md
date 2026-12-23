@@ -3507,6 +3507,67 @@ Pre-accepted misses (as in Region 3): the Cleric at 85 or more; the Spellblade a
 - Slow classes gain little from holding; the Cleric is likeliest to fall short of +8, so band (c) asks for three classes.
 - Old heroes have no hold stack. The Guide and the template introduce it at the Stone Juror, before the Bailiff.
 
+#### Step 17.1 hold audit (measured 2026-12-23): FAILED, step blocked, 0.44.0 not released
+
+Guards: the Reprisal commit passed the full x100 guard (36 outputs byte-identical to dc0cd87), and the content commits passed it at x5.
+
+Harness: `--matrix assize`, Brazen Bailiff, rules mode, seed 1 x 50, prepared tier. Cells are win % with the hold stack / without it. Bailiff at start values unless stated. No value was tuned and no band was loosened.
+
+Start values (rate 45%, cap 270%, Power 135):
+
+| Class | Hold | No hold | Change |
+|---|---|---|---|
+| Warrior | 100 | 100 | 0 |
+| Assassin | 82 | 98 | -16 |
+| Ranger | 94 | 90 | +4 |
+| Mage | 60 | 88 | -28 |
+| Cleric | 100 | 100 | 0 |
+| Spellblade | 94 | 100 | -6 |
+
+Change from holding (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade), rate and cap inside their ranges:
+
+| Rate, cap | Power | Change |
+|---|---|---|
+| 20%, 150% | 135 | 0 / 0 / -2 / -6 / 0 / -2 |
+| 20%, 270% and 350% | 135 | 0 / 0 / -2 / -4 / 0 / -2 |
+| 30%, 350% | 135 | 0 / -6 / +4 / -2 / 0 / -6 |
+| 45%, 150% | 135 | 0 / -2 / -4 / -12 / 0 / -4 |
+| 45%, 350% | 135 | 0 / -28 / +4 / -28 / 0 / -6 |
+| 80%, 150% | 135 | 0 / -2 / -2 / -12 / 0 / -16 |
+| 80%, 270% | 135 | 0 / -20 / +4 / -50 / 0 / +2 |
+| 80%, 350% | 135 | 0 / -66 / +14 / -58 / 0 / +28 |
+| 45%, 270% | 170 (outside the audit rule, exploratory) | 0 / -38 / +20 / -16 / 0 / -4 |
+| 80%, 150% | 170 (exploratory) | 0 / -12 / -6 / +2 / 0 / -22 |
+| 45%, 270% | 200 (exploratory) | +2 / -22 / +10 / 0 / +4 / -2 |
+| 80%, 150% | 200 (exploratory) | -6 / -34 / -2 / 0 / -8 / 0 |
+| 80%, 350% | 190 (exploratory) | -6 / -30 / +8 / 0 / +16 / 0 |
+| 30%, 350% | 190 (exploratory) | 0 / -24 / +8 / -6 / 0 / -8 |
+
+No point reaches +8 for three classes with none below -3.
+
+**Cause.** A hold stack stops skills but not the basic attack. The hero keeps hitting through the wind-up: the Assassin stores as much in a window holding (6.2% of the boss's HP) as not holding (6.3%), and the Mage stores more (4.0% against 3.4%), because Arcane Bolt at 1.2 s out-damages its rotation. Holding then only costs damage (the 2 s stack dwell lengthens the cost).
+
+Supply mixes at start values (win %, W / A / R / M / C / S):
+
+| Supplies (hold stack on) | Win % |
+|---|---|
+| 3 Healing Draughts, Ward Charm (prepared) | 100 / 82 / 94 / 60 / 100 / 94 |
+| 4 Healing Draughts | 100 / 100 / 100 / 64 / 100 / 100 |
+| 2 Draughts, 2 Ward Charms | 100 / 50 / 88 / 24 / 100 / 72 |
+| 3 Greater Draughts, Ward Charm | 100 / 100 / 100 / 94 / 100 / 100 |
+| 2 Draughts, Riftglass Ward, Ward Charm | 100 / 52 / 88 / 26 / 100 / 76 |
+
+**Exploratory, not committed (a sim change the plan does not have):** if the hero also makes no basic attack while a Reprisal wind-up runs, holding pays. Change from holding at 45%/270%: 0 / +2 / +8 / +12 / 0 / 0 (Power 135) and 0 / +40 / +24 / +50 / 0 / +42 (Power 170). At 80%/350%: 0 / +12 / +24 / +40 / 0 / +54 (135) and 0 / +60 / +46 / +66 / 0 / +56 (170). No class loses.
+
+**Options for the user:**
+
+1. Let a hold stack also withhold the basic attack (a flag on the stack, sim and editor change, full guard again). Recommended: it is the only measured fix, and it makes the theme's "do not strike" literally true.
+2. Count only skill damage toward Reprisal, so basic attacks and damage over time are free (sim change, not measured).
+3. Drop or restate band (c) and keep Reprisal as a damage check that no rule answers. This loosens a band, so it needs an explicit decision.
+4. Change theme.
+
+Bands (a), (b), (d)-(f) and the elite ladder were not run: the plan freezes the harness rules only after the audit passes. Regular fights and `all8` are unmeasured.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
