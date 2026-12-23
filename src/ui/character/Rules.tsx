@@ -292,6 +292,18 @@ export function RulesForm({
             {(stack.keptWhen ?? []).length > 0 ? (
               <p className="muted-inline">This trigger also keeps conditions that this editor cannot change.</p>
             ) : null}
+            <label className="stack-nobasic">
+              <input
+                type="checkbox"
+                checked={stack.noBasicAttack === true}
+                aria-describedby="stack-nobasic-help"
+                onChange={(event) => updateStacks(patchStack(stacks, stack.id, { noBasicAttack: event.target.checked }))}
+              />{' '}
+              Stop basic attacks too
+            </label>
+            <p className="muted-inline" id="stack-nobasic-help">
+              While the conditions above pass, or while you pick this stack by hand in a fight, your hero makes no basic attack (a Mage casts no Arcane Bolt). If no rule here can be used, the hero waits.
+            </p>
           </div>
         ) : null}
         <p>

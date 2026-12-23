@@ -14,6 +14,7 @@ export function copyStack(stack: StackDraft, id: string): StackDraft {
     name: `${stack.name} copy`.slice(0, MAX_STACK_NAME_LENGTH),
     when: stack.when.map((condition) => ({ ...condition })),
     keptWhen: [...(stack.keptWhen ?? [])],
+    ...(stack.noBasicAttack === true ? { noBasicAttack: true } : {}),
     rows: stack.rows.map((row) => ({ ...row, conditions: row.conditions.map((condition) => ({ ...condition })), kept: [...(row.kept ?? [])] })),
   }
 }

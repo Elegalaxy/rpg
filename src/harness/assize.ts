@@ -113,6 +113,7 @@ export function holdRuleStack(rows: readonly PriorityRow[], defs: GameDefs): Rul
   return {
     id: 'hold',
     name: 'Hold your blows',
+    noBasicAttack: true,
     when: [
       { kind: 'telegraph', operator: 'present' },
       { kind: 'interruptible', operator: 'absent' },

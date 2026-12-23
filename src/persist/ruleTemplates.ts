@@ -78,6 +78,7 @@ export function applyTemplate(hero: SavedHero, template: RuleTemplate, stacks: r
     name: (template.stackName ?? template.name).slice(0, MAX_STACK_NAME_LENGTH),
     when: [template.trigger, template.triggerAnd].flatMap((condition) => (condition === undefined ? [] : [conditionDraft(condition)])),
     keptWhen: [],
+    ...(template.noBasicAttack === true ? { noBasicAttack: true } : {}),
     rows,
   }
   return { rows, stack, notes }

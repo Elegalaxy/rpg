@@ -70,8 +70,12 @@ describe('applying a template', () => {
     const template = ruleTemplates.find((entry) => entry.id === 'any-hold-your-blows')!
     const stack = applyTemplate(hero, template, []).stack!
     expect(stack.when.map((condition) => [condition.type, condition.operator])).toEqual([['telegraph', 'present'], ['interruptible', 'absent']])
+    expect(stack.noBasicAttack).toBe(true)
     const filled = { ...stack, rows: stack.rows.map((row) => ({ ...row, skillId: ruleSkillIds(hero)[0]! })) }
-    expect(validateStacks(hero, [filled]).ok).toBe(true)
+    const saved = validateStacks(hero, [filled])
+    expect(saved.ok && saved.stacks[0]?.noBasicAttack).toBe(true)
+    const waits = validateStacks(hero, [{ ...stack, rows: [] }])
+    expect(waits.ok && waits.stacks[0]?.rows).toEqual([])
   })
 
   it('builds a draft that validation refuses to save until it is filled, for every template and class', () => {

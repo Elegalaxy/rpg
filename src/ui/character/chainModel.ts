@@ -21,6 +21,8 @@ export type RouterEntry = {
   /** The trigger sentence, or "Picked by hand only". */
   trigger: string
   auto: boolean
+  /** True when the stack makes no basic attack. */
+  noBasicAttack?: boolean
   /** The waiting skill that leaves this stack out of every fight, or null when it is in use (Step 13.37). */
   waitingFor: string | null
 }
@@ -93,6 +95,7 @@ export function buildRouter(hero: SavedHero, stacks: readonly StackDraft[], wait
       name: stack.name,
       trigger: hasTrigger(stack) ? summarizeTrigger(stack, hero.classId) : 'Picked by hand only',
       auto: hasTrigger(stack),
+      noBasicAttack: stack.noBasicAttack === true,
       waitingFor: reason === null ? null : skillName(reason),
     }
   })

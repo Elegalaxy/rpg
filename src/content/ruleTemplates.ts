@@ -46,6 +46,8 @@ export type RuleTemplate = {
   trigger?: TemplateCondition
   /** A second trigger condition, for a stack template that needs both. */
   triggerAnd?: TemplateCondition
+  /** For a stack template: the stack makes no basic attack. */
+  noBasicAttack?: boolean
   /** At most 4 rows with at most one condition each. */
   rows: readonly TemplateRow[]
   unlock: TemplateUnlock
@@ -299,9 +301,10 @@ export const ruleTemplates: readonly RuleTemplate[] = [
     stackName: 'Hold your blows',
     trigger: { type: 'telegraph', operator: 'present', value: '' },
     triggerAnd: { type: 'interruptible', operator: 'absent', value: '' },
-    summary: 'While a warned attack that cannot be interrupted winds up, use only what does not strike. It answers Reprisal.',
-    tradeOff: 'You deal less damage, and basic attacks still land when no rule here can be used.',
-    rows: [{ skillId: null, hint: 'Choose something to use while you wait that deals no damage: something that protects or restores you.' }],
+    noBasicAttack: true,
+    summary: 'While a warned attack that cannot be interrupted winds up, stop striking: no basic attacks, only the rules here. It answers Reprisal.',
+    tradeOff: 'You do not hit back until the wind-up ends. Damage over time already on the enemy still counts.',
+    rows: [{ skillId: null, hint: 'Choose something that protects or restores you, or delete this rule to only wait.' }],
     unlock: 'telegraph',
     unlockHint: UNLOCK_HINTS.telegraph,
   },

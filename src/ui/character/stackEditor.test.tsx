@@ -54,6 +54,16 @@ describe('rule stack editor', () => {
     expect(moveStack(stacks, 'stack-1', -1).map((entry) => entry.id)).toEqual(['stack-1', 'stack-2'])
   })
 
+  it('shows the stop basic attacks box on a stack, saves it, and keeps it on a copy', () => {
+    const hero = withStacks([{ id: 'stack-1', name: 'Hold', when: [groupTrigger], rows: [cut], noBasicAttack: true }])
+    expect(hero.ruleStacks[0]?.noBasicAttack).toBe(true)
+    const html = renderToStaticMarkup(<RulesForm hero={hero} />)
+    expect(html).toContain('No basic attacks')
+    expect(duplicateStack([{ id: 'stack-1', name: 'Hold', when: [], rows: [], noBasicAttack: true }], 'stack-1')[1]?.noBasicAttack).toBe(true)
+    const off = withStacks([{ id: 'stack-1', name: 'Hold', when: [groupTrigger], rows: [cut], noBasicAttack: false }])
+    expect('noBasicAttack' in off.ruleStacks[0]!).toBe(false)
+  })
+
   it('duplicates with a fresh id and a short name, deletes, and stops at the limit', () => {
     let stacks = patchStack(addStack([]), 'stack-1', { name: 'A very long stack name', when: [groupTrigger] })
     stacks = duplicateStack(stacks, 'stack-1')

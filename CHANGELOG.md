@@ -11,10 +11,9 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
-- Tech: A rule stack can be set to make no basic attack; no screen sets it yet. [17.1]
 - New: Tollbrass, a grade-9 crafting material: it crafts at 126 to 136% quality and upgrades add 9 points up to 136%. Greyhaven buys it for 18 gold but does not sell it. [17.1]
 - New: The Brass Assize region opens after the Lightless Queen, starting with the Tollgate Steps and the Brazen Bailiff. [17.1]
-- New: A 'Hold your blows' rule template switches to non-striking rules during a wind-up that cannot be interrupted. [17.1]
+- New: A rule stack can now stop basic attacks too, and the 'Hold your blows' template uses it to stop striking during a wind-up that cannot be interrupted. [17.1]
 - New: The Brass Assize has a painted map, and a Reprisal wind-up shows 'Do not strike' with the Power it has stored. [17.1]
 - Tech: A harness matrix measures heroes against the Tollgate Steps fights, with a rule stack that holds back during a Reprisal. [17.1]
 - Tech: The Toll Hound, Stone Juror, Writ Keeper and the elite Brazen Bailiff are ready for the Tollgate Steps, which is not on the map yet. [17.1]

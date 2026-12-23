@@ -511,6 +511,8 @@ export type StackDraft = {
   when: ConditionDraft[]
   /** Saved trigger conditions the editor has no control for. They are kept as they are. */
   keptWhen?: AutomationCondition[]
+  /** No basic attack while the switch conditions pass or the stack is picked by hand. Absent means off. */
+  noBasicAttack?: boolean
   rows: RowDraft[]
 }
 
@@ -523,6 +525,7 @@ export function draftsFromStacks(stacks: readonly RuleStack[]): StackDraft[] {
       name: stack.name,
       when: trigger.conditions,
       keptWhen: trigger.kept ?? [],
+      ...(stack.noBasicAttack === true ? { noBasicAttack: true } : {}),
       rows: draftsFromRows(stack.rows),
     }
   })
@@ -576,7 +579,7 @@ export function validateStacks(hero: SavedHero, drafts: readonly StackDraft[]): 
     for (const extra of draft.keptWhen ?? []) when.push(extra)
     const rules = validateRules(hero, draft.rows)
     if (!rules.ok) for (const message of rules.errors) errors.push(`${label}: ${message}`)
-    else stacks.push({ id: draft.id, name: draft.name.trim(), when, rows: rules.rows })
+    else stacks.push({ id: draft.id, name: draft.name.trim(), when, rows: rules.rows, ...(draft.noBasicAttack === true ? { noBasicAttack: true } : {}) })
   })
   if (errors.length > 0) return { ok: false, errors }
   const parsed = parseRuleStacks(stacks, rulesDefs())

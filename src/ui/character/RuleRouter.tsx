@@ -50,6 +50,11 @@ export function RuleRouter({
               Waiting
             </Tag>
           ) : null}
+          {entry.noBasicAttack ? (
+            <Tag kind="info" title="While this stack applies, the hero makes no basic attack.">
+              No basic attacks
+            </Tag>
+          ) : null}
           <Tag kind={entry.auto ? 'info' : 'plain'}>{entry.auto ? 'Auto' : 'Manual only'}</Tag>
           <span className="rc-used">{use(entry.id)}</span>
         </button>

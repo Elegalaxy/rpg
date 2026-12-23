@@ -43,6 +43,7 @@ describe('assize matrix', () => {
           expect(rules.enemies).toEqual(fight.enemies)
           expect(rules.hero.priorityRows?.length ?? 0, `${classId} ${tier.id}`).toBeLessThanOrEqual(12)
           expect(rules.hero.ruleStacks?.length ?? 0).toBe(tier.id === 'prepared-nohold' ? 0 : 1)
+          expect(rules.hero.ruleStacks?.[0]?.noBasicAttack ?? false).toBe(tier.id !== 'prepared-nohold')
           if (!fight.blind) continue
           const blind = assizeSetup(classId, tier, fight, 'blind')
           expect(blind.hero.ruleStacks).toBeUndefined()
