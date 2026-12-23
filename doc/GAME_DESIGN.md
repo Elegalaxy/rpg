@@ -3568,6 +3568,19 @@ Supply mixes at start values (win %, W / A / R / M / C / S):
 
 Bands (a), (b), (d)-(f) and the elite ladder were not run: the plan freezes the harness rules only after the audit passes. Regular fights and `all8` are unmeasured.
 
+#### Step 17.1 decision (2026-12-23): a hold stack also withholds the basic attack
+
+The user chose option 1 ("Yes, stop basic attacks"). Recorded before code.
+
+- **Model:** one optional field on an extra rule stack, `noBasicAttack: true`. Absent means off, so old saves and existing stacks behave as before. The Default rules cannot have it.
+- **When it applies:** only to the stack in force, and only while that stack's switch conditions pass at this moment, or while the player holds the stack by hand. It does not apply during the 2 s wait before switching back down, so the hero strikes again as soon as the wind-up resolves.
+- **What it does:** when no rule can be used, the hero waits instead of using the basic attack. This covers the class's own filler too (the Mage's Arcane Bolt). A wait spends no action time; damage over time already on an enemy still ticks.
+- **Save:** an additive field, no save version bump. The stack parser accepts only true or false and keeps the field only when true. A build from before this change would refuse a save that uses it.
+- **Editor and template:** a checkbox on each extra stack, in plain words; the "Hold your blows" template sets it.
+- **Harness:** the matrix hold stack sets it.
+- **Guard:** full x100 after the combat commit, before any tuning.
+- **Order:** rerun the hold audit; if band (c) fails, move the Reprisal rate or cap inside their ranges (not boss Power first); then the other bands on the elite ladder.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
