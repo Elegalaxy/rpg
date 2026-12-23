@@ -84,6 +84,7 @@ export const SUNLESS_STAIR_NODE = 'sunless-stair'
 export const MIRELIGHT_GROTTO_NODE = 'mirelight-grotto'
 export const MARROW_WARRENS_NODE = 'marrow-warrens'
 export const FIRST_WOUND_NODE = 'first-wound'
+export const TOLLGATE_STEPS_NODE = 'tollgate-steps'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -251,6 +252,18 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     bossRevealedOn: 'arrival',
     discoveryId: 'node:first-wound',
   },
+  [TOLLGATE_STEPS_NODE]: {
+    id: TOLLGATE_STEPS_NODE,
+    name: 'The Tollgate Steps',
+    kind: 'zone',
+    levels: { min: 60, max: 64 },
+    encounterIds: ['hound-toll-pair', 'juror', 'steps-mixed', 'brazen-bailiff'],
+    drawEncounterIds: ['steps-mixed', 'steps-deep', 'hound-toll-pair'],
+    resource: { id: 'toll-vein', name: 'Toll Vein', materialId: 'tollbrass', quantity: 3 },
+    eliteEnemyId: 'brazen-bailiff',
+    gate: { defeatedEnemyIds: ['lightless-queen'] },
+    discoveryId: 'node:tollgate-steps',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -318,6 +331,9 @@ export const legs: readonly Leg[] = [
   // Step 16.4: the Wound is found by clearing the Grotto or the Warrens (both legs are drawn and discover).
   { from: MIRELIGHT_GROTTO_NODE, to: FIRST_WOUND_NODE, travelMs: LEG_TRAVEL_MS },
   { from: MARROW_WARRENS_NODE, to: FIRST_WOUND_NODE, travelMs: LEG_TRAVEL_MS },
+  // The Brass Assize (Step 17.1). Walked from the Road, found by clearing the First Wound.
+  { from: SPLINTERED_ROAD_NODE, to: TOLLGATE_STEPS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: FIRST_WOUND_NODE, to: TOLLGATE_STEPS_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -422,11 +438,17 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'First Wound through the Warrens',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE],
   },
+  'tollgate-steps': {
+    id: 'tollgate-steps',
+    name: 'Road to the Tollgate Steps',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, TOLLGATE_STEPS_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
 export const PALE_REACH_REGION_ID = 'pale-reach'
 export const GLOAMDEEP_REGION_ID = 'gloamdeep'
+export const BRASS_ASSIZE_REGION_ID = 'brass-assize'
 
 /** The map regions in display order. Every node except Greyhaven and the Road (the Reach's portal) belongs to one. */
 export const regions: readonly Region[] = [
@@ -448,6 +470,7 @@ export const regions: readonly Region[] = [
   },
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
   { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
+  { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

@@ -67,7 +67,7 @@ describe('Frostfall Pass gate', () => {
   })
 
   it('remembers the Sovereign and the Alpha in the lists', () => {
-    expect(REMEMBERED_BOSS_IDS).toEqual(['sundered-sovereign', 'pale-regent'])
+    expect(REMEMBERED_BOSS_IDS).toEqual(['sundered-sovereign', 'pale-regent', 'lightless-queen'])
     expect(ELITE_ENEMY_IDS).toContain('rimefang-alpha')
     expect(unionElites(undefined, ['sundered-sovereign', 'fractured-warden', 'rimefang-alpha'])).toEqual(['sundered-sovereign', 'rimefang-alpha'])
   })

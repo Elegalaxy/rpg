@@ -14,13 +14,14 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'blightmaw-broodmother',
   'lantern-oracle',
   'ossuary-warlord',
+  'brazen-bailiff',
 ]
 
 /**
- * Bosses a zone gate also remembers: the Sundered Sovereign, the gate of the Frostfall Pass (Step 15.3), and the Pale Regent, the
- * gate of the Sunless Stair (Step 16.1). Fracture gates (the Breach, the Throne) still read this life only. Their claim ids start with `boss:`.
+ * Bosses a zone gate also remembers: the Sundered Sovereign, the gate of the Frostfall Pass (Step 15.3), the Pale Regent, the
+ * gate of the Sunless Stair (Step 16.1), and the Lightless Queen, the gate of the Tollgate Steps (Step 17.1). Fracture gates (the Breach, the Throne) still read this life only. Their claim ids start with `boss:`.
  */
-export const REMEMBERED_BOSS_IDS: readonly string[] = ['sundered-sovereign', 'pale-regent']
+export const REMEMBERED_BOSS_IDS: readonly string[] = ['sundered-sovereign', 'pale-regent', 'lightless-queen']
 
 const ELITE_BONUS_PREFIX = 'elite:'
 const BOSS_BONUS_PREFIX = 'boss:'

@@ -69,6 +69,19 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
       'rime-throne': { x: 400, y: 60, label: 'From the Rime Throne' },
     },
   },
+  'brass-assize': {
+    // Painted by tools/paint-assize-map.mjs; its features sit at the positions below.
+    art: 'map/assize.png',
+    positions: {
+      'tollgate-steps': { x: 270, y: 110 },
+    },
+    labelAbove: new Set<string>(),
+    portals: {
+      greyhaven: DEEP_FROM_GREYHAVEN,
+      'splintered-road': DEEP_FROM_GREYHAVEN,
+      'first-wound': { x: 400, y: 60, label: 'From the First Wound' },
+    },
+  },
 }
 
 /** The layout for a region id, falling back to the Frontier's. */

@@ -244,13 +244,13 @@ describe('The First Wound', () => {
     }
   })
 
-  it('pays +50 Legacy once for the first Queen defeat, with no zone credit, and does not remember her', () => {
+  it('pays +50 Legacy once for the first Queen defeat, with no zone credit, and remembers her for the Brass Assize', () => {
     expect(QUEEN_BONUS).toBe(50)
     const beaten = withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], firstClearIds: ['first-wound'] })
     const due = bonusesDue(hero(beaten))
     expect(due.find((bonus) => bonus.id === 'boss:lightless-queen')).toMatchObject({ amount: 50, text: 'First defeat of the Lightless Queen' })
     expect(due.some((bonus) => bonus.id === 'zone:first-wound')).toBe(false)
-    expect(REMEMBERED_BOSS_IDS).not.toContain('lightless-queen')
+    expect(REMEMBERED_BOSS_IDS).toContain('lightless-queen')
     const claimed = withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], claimedBonuses: ['boss:lightless-queen'] })
     expect(bonusesDue(hero(claimed))).toEqual([])
   })
@@ -263,6 +263,6 @@ describe('The First Wound', () => {
     if (!result.ok) throw new Error(result.reason)
     expect(hero(result.save).defeatedEnemyIds).toEqual([])
     expect(hero(result.save).claimedBonuses).toContain('boss:lightless-queen')
-    expect(hero(result.save).rememberedEnemyIds).not.toContain('lightless-queen')
+    expect(hero(result.save).rememberedEnemyIds).toContain('lightless-queen')
   })
 })

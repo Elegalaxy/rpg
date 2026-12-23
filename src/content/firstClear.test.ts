@@ -3,7 +3,7 @@ import { FIRST_CLEAR_NODE_IDS, firstClearReward } from './firstClear.ts'
 
 describe('first-clear rewards', () => {
   it('matches the design table, in node order', () => {
-    expect(FIRST_CLEAR_NODE_IDS).toEqual(['splintered-road', 'withered-grove', 'fallen-bastion', 'drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto', 'marrow-warrens', 'first-wound', 'fracture-gate', 'frontier-breach', 'rime-throne'])
+    expect(FIRST_CLEAR_NODE_IDS).toEqual(['splintered-road', 'withered-grove', 'fallen-bastion', 'drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto', 'marrow-warrens', 'first-wound', 'tollgate-steps', 'fracture-gate', 'frontier-breach', 'rime-throne'])
     const table = FIRST_CLEAR_NODE_IDS.map((id) => {
       const reward = firstClearReward(id)
       return [id, reward?.gold, reward?.materialId, reward?.quantity, reward?.tokens]
@@ -25,7 +25,8 @@ describe('first-clear rewards', () => {
     expect(table).toContainEqual(['mirelight-grotto', 1710, null, 0, 1])
     expect(table).toContainEqual(['marrow-warrens', 1740, null, 0, 1])
     expect(table).toContainEqual(['first-wound', 1800, null, 0, 1])
-    expect(FIRST_CLEAR_NODE_IDS).toHaveLength(17)
+    expect(table).toContainEqual(['tollgate-steps', 1920, 'tollbrass', 15, 1])
+    expect(FIRST_CLEAR_NODE_IDS).toHaveLength(18)
   })
 
   it('has no reward for the town or an unknown node', () => {

@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+
+import { nodes, regionOf, routes } from '../content/world.ts'
+
+import { selectedHero } from './character.ts'
+import { startExpedition } from './expeditionSetup.ts'
+import { bonusesDue, reincarnate } from './reincarnation.ts'
+import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS } from './remembered.ts'
+import { createHero } from './roster.ts'
+import { newSave, type SaveData } from './save.ts'
+import { canStartRoute, nodeStatus, routeInfo, visibleRegions } from './world.ts'
+
+function heroSave(): SaveData {
+  const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+  if (!made.ok) throw new Error(made.reason)
+  return made.save
+}
+
+function hero(save: SaveData) {
+  const found = selectedHero(save)
+  if (found === null) throw new Error('no hero')
+  return found
+}
+
+function withHero(save: SaveData, patch: Partial<ReturnType<typeof hero>>): SaveData {
+  return { ...save, heroes: save.heroes.map((entry, index) => (index === 0 ? { ...entry, ...patch } : entry)) }
+}
+
+function withDiscovery(save: SaveData): SaveData {
+  return { ...save, account: { ...save.account, discoveries: [...save.account.discoveries, 'node:tollgate-steps'] } }
+}
+
+const steps = nodes['tollgate-steps']!
+
+describe('Tollgate Steps', () => {
+  it('belongs to the Brass Assize, whose tab shows only once it is discovered', () => {
+    expect(regionOf('tollgate-steps')?.name).toBe('The Brass Assize')
+    expect(visibleRegions(heroSave()).map((region) => region.id)).not.toContain('brass-assize')
+    expect(visibleRegions(withDiscovery(heroSave())).map((region) => region.id)).toContain('brass-assize')
+  })
+
+  it('is locked until the Lightless Queen falls, in this life or an earlier one', () => {
+    const found = withDiscovery(heroSave())
+    expect(nodeStatus(steps, found, hero(found))).toEqual({ state: 'locked', reason: 'Defeat Lightless Queen first.' })
+    expect(REMEMBERED_BOSS_IDS).toContain('lightless-queen')
+    const beaten = withDiscovery(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'], bossLossThisLife: true }))
+    expect(nodeStatus(steps, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(steps, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(canStartRoute(result.save, 'tollgate-steps').ok).toBe(true)
+  })
+
+  it('runs Greyhaven, the Road and the Steps with the Bailiff last', () => {
+    expect(routes['tollgate-steps']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'tollgate-steps'])
+    const base = withDiscovery(heroSave())
+    const info = routeInfo('tollgate-steps', base)
+    expect(info.levels).toEqual({ min: 1, max: 64 })
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Toll Hound', 'Stone Juror', 'Writ Keeper', 'Brazen Bailiff']))
+    expect(info.resources).toContainEqual({ name: 'Toll Vein', materialId: 'tollbrass', quantity: 3 })
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['lightless-queen'] })), 'tollgate-steps', 1)
+    expect(started.opening.at(-1)?.id).toBe('brazen-bailiff')
+  })
+
+  it('pays +3 for the first Bailiff defeat and +2 for the first clear', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['brazen-bailiff'], firstClearIds: ['tollgate-steps'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:brazen-bailiff')).toMatchObject({ amount: 3, text: 'First defeat of the Brazen Bailiff' })
+    expect(due.find((bonus) => bonus.id === 'zone:tollgate-steps')).toMatchObject({ amount: 2, text: 'First clear of the Tollgate Steps' })
+    expect(ELITE_ENEMY_IDS).toContain('brazen-bailiff')
+  })
+})
