@@ -3223,6 +3223,20 @@ Boss Power is the first lever for the Oracle and the Queen.
 
 **Guards** (seed 1 x 100 against fdfc6ba). Byte-identical: `reference`, `warden`, `causeway`, `hollows`, `cinder`, `capstone`, `reach`, every arrived tier, every `uniques` and `elites` cell that carries no Antidote, `late`, `built`, `telegraph`, `duel-basic`, `frontier-breach` seed 5 and `combos` (30 pairs, 0 errors). Cells that carry an Antidote are recorded before and after. If a cell that should not move does, stop.
 
+#### Antidote against the Healing Draught (measured 2026-12-23, after 0.43.0)
+
+Prepared tier, rules mode, default supply rules, seeds 1-3 x 100, mean win % over the six classes. All mixes cost the same and each also carries a Ward Charm. Measured with a script outside the repository.
+
+| Boss | 3 Draughts | 2 + 1 Antidote | 1 + 2 Antidotes | 3 Antidotes |
+|---|---|---|---|---|
+| Briar Matriarch | 48 | 52 | 59 | 65 |
+| Blightmaw Broodmother | 70 | 71 | 73 | 71 |
+| Lantern Oracle | 75 | 77 | 72 | 68 |
+| Ossuary Warlord | 64 | 66 | 65 | 65 |
+| Lightless Queen | 66 | 67 | 69 | 69 |
+
+**Decision (user, "Leave it"):** no change. The better mix depends on the fight. Known outlier: three Antidotes at the Matriarch beat the usual mix by 13 points (Warrior 73 against a ceiling of 57, a bound that is judged with one Antidote). Outside damage-over-time fights the Draught heals more for the same price.
+
 #### Step 16.7 results: Lantern Oracle (measured 2026-12-22)
 
 One value changed: Power 115 to 121. All other values stay at the 16.6 finals. Screens (seed 1 x 100, prepared and no-Staunch, rules) used 4 of the 40 points (Power 115, 121, 126, 132); acceptance used 1 of 3 runs. Wins %, W/A/R/M/C/S, seeds 1-3 x 100:

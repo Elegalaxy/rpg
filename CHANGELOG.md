@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The design record holds a measurement of the Antidote against the Healing Draught; nothing changes. [16.7]
 - Tech: Step 16.5 is released; the handoff, plan and design record it. [16.5]
 
 ## 0.43.0 · 2026-12-23 · Gloam Relics
