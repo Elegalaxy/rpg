@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { HERO_CLASSES } from '../sim/constants.ts'
 import { gameDefs } from '../content/scenarios.ts'
 
-import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
+import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, GALLERY_LEVELS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
 import { tierFor } from './reach.ts'
 
 const STRIKING = ['damage', 'chain', 'applyStatus', 'armTrap', 'field', 'loseHp']
@@ -20,6 +20,12 @@ describe('assize matrix', () => {
     expect(ASSIZE_TIERS[2]?.modifiers).toEqual(ASSIZE_TIERS[1]?.modifiers)
     expect(ASSIZE_TIERS[1]?.supplies).toEqual(['healing-draught', 'healing-draught', 'healing-draught', 'ward-charm'])
     expect(ASSIZE_TIER_IDS).toEqual(['arrived', 'prepared', 'over', 'prepared-nohold', 'prepared-noironbound', 'prepared-mixdraughts', 'prepared-mixcharms', 'prepared-mixgreater', 'prepared-mixriftglass', 'prepared-all8'])
+  })
+
+  it('measures the Gallery fights at the Gallery levels', () => {
+    const gallery = ASSIZE_FIGHTS.filter((fight) => fight.levels === GALLERY_LEVELS)
+    expect(gallery.map((fight) => fight.id)).toEqual(['moth-swarm', 'gallery-mixed', 'gallery-deep', 'quiet-advocate'])
+    expect(ASSIZE_TIERS.map((tier) => tierFor(tier, gallery[0]!).level)).toEqual([63, 65, 69])
   })
 
   it('keeps only rows that do not strike in the hold stack, in order', () => {

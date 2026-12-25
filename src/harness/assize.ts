@@ -54,6 +54,10 @@ export const ASSIZE_VARIANTS: readonly WardenTier[] = [NOHOLD_VARIANT, NOIRONBOU
 
 export const ASSIZE_TIER_IDS: readonly string[] = [...ASSIZE_TIERS, ...ASSIZE_VARIANTS].map((tier) => tier.id)
 
+/** Gallery hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
+export const GALLERY_LEVELS: { readonly [tierId: string]: number } = { arrived: 63, prepared: 65, over: 69 }
+
+/** The Tollgate Steps uses the base tier levels; later nodes give their own `levels`. */
 export const ASSIZE_FIGHTS: readonly ReachFight[] = [
   {
     id: 'hound-toll-pair',
@@ -82,6 +86,33 @@ export const ASSIZE_FIGHTS: readonly ReachFight[] = [
     blind: false,
   },
   { id: 'brazen-bailiff', enemies: [{ defId: 'brazen-bailiff', slot: 0, level: 63 }], blind: true },
+  {
+    id: 'moth-swarm',
+    enemies: [0, 1, 2, 3].map((slot) => ({ defId: 'murmur-moth', slot, level: 63 })),
+    blind: false,
+    levels: GALLERY_LEVELS,
+  },
+  {
+    id: 'gallery-mixed',
+    enemies: [
+      { defId: 'hushed-clerk', slot: 0, level: 65 },
+      { defId: 'writ-keeper', slot: 1, level: 65 },
+    ],
+    blind: false,
+    levels: GALLERY_LEVELS,
+  },
+  {
+    id: 'gallery-deep',
+    enemies: [
+      { defId: 'murmur-moth', slot: 0, level: 66 },
+      { defId: 'murmur-moth', slot: 1, level: 66 },
+      { defId: 'hushed-clerk', slot: 2, level: 66 },
+      { defId: 'writ-keeper', slot: 3, level: 66 },
+    ],
+    blind: false,
+    levels: GALLERY_LEVELS,
+  },
+  { id: 'quiet-advocate', enemies: [{ defId: 'quiet-advocate', slot: 0, level: 66 }], blind: true, levels: GALLERY_LEVELS },
 ]
 
 export const ASSIZE_FIGHT_IDS: readonly string[] = ASSIZE_FIGHTS.map((fight) => fight.id)

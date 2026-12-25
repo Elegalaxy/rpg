@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The harness measures heroes against the Whispering Gallery fights. [17.2]
 - Tech: The Murmur Moth, Hushed Clerk and the elite Quiet Advocate are built for the Whispering Gallery, which is not on the map yet. [17.2]
 - Tech: Step 17.1 is released; the handoff, plan and design record it. [17.1]
 
