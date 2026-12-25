@@ -16,6 +16,7 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'ossuary-warlord',
   'brazen-bailiff',
   'quiet-advocate',
+  'foundry-headsman',
 ]
 
 /**

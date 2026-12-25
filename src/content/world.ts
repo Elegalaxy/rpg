@@ -86,6 +86,7 @@ export const MARROW_WARRENS_NODE = 'marrow-warrens'
 export const FIRST_WOUND_NODE = 'first-wound'
 export const TOLLGATE_STEPS_NODE = 'tollgate-steps'
 export const WHISPERING_GALLERY_NODE = 'whispering-gallery'
+export const OATHLESS_FOUNDRY_NODE = 'oathless-foundry'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -276,6 +277,17 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['brazen-bailiff'] },
     discoveryId: 'node:whispering-gallery',
   },
+  [OATHLESS_FOUNDRY_NODE]: {
+    id: OATHLESS_FOUNDRY_NODE,
+    name: 'The Oathless Foundry',
+    kind: 'zone',
+    levels: { min: 64, max: 68 },
+    encounterIds: ['convict', 'foundry-mixed', 'foundry-headsman'],
+    drawEncounterIds: ['foundry-mixed', 'foundry-deep'],
+    eliteEnemyId: 'foundry-headsman',
+    gate: { defeatedEnemyIds: ['brazen-bailiff'] },
+    discoveryId: 'node:oathless-foundry',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -349,6 +361,9 @@ export const legs: readonly Leg[] = [
   // Step 17.2: the Gallery is walked from the Road and found by clearing the Steps.
   { from: SPLINTERED_ROAD_NODE, to: WHISPERING_GALLERY_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: TOLLGATE_STEPS_NODE, to: WHISPERING_GALLERY_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 17.3: the Foundry is walked from the Road and found by clearing the Steps.
+  { from: SPLINTERED_ROAD_NODE, to: OATHLESS_FOUNDRY_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: TOLLGATE_STEPS_NODE, to: OATHLESS_FOUNDRY_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -463,6 +478,11 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Whispering Gallery',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, WHISPERING_GALLERY_NODE],
   },
+  'oathless-foundry': {
+    id: 'oathless-foundry',
+    name: 'Road to the Oathless Foundry',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, OATHLESS_FOUNDRY_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -490,7 +510,7 @@ export const regions: readonly Region[] = [
   },
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
   { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
-  { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE, WHISPERING_GALLERY_NODE] },
+  { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE, WHISPERING_GALLERY_NODE, OATHLESS_FOUNDRY_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

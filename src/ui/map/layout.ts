@@ -75,6 +75,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     positions: {
       'tollgate-steps': { x: 270, y: 110 },
       'whispering-gallery': { x: 140, y: 210 },
+      'oathless-foundry': { x: 400, y: 210 },
     },
     labelAbove: new Set<string>(),
     portals: {

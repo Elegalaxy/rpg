@@ -142,6 +142,7 @@ export const EXPEDITION_IDS = [
   'wound-via-warrens',
   'tollgate-steps',
   'whispering-gallery',
+  'oathless-foundry',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 

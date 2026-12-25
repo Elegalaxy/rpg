@@ -113,3 +113,46 @@ describe('Whispering Gallery', () => {
     expect(ELITE_ENEMY_IDS).toContain('quiet-advocate')
   })
 })
+
+describe('Oathless Foundry', () => {
+  const foundry = nodes['oathless-foundry']!
+  const found = (save: SaveData): SaveData => ({ ...save, account: { ...save.account, discoveries: [...save.account.discoveries, 'node:oathless-foundry'] } })
+
+  it('belongs to the Brass Assize and is locked until the Bailiff falls, in this life or an earlier one', () => {
+    expect(regionOf('oathless-foundry')?.name).toBe('The Brass Assize')
+    const save = found(heroSave())
+    expect(nodeStatus(foundry, save, hero(save))).toEqual({ state: 'locked', reason: 'Defeat Brazen Bailiff first.' })
+    const beaten = found(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen', 'brazen-bailiff'], bossLossThisLife: true }))
+    expect(nodeStatus(foundry, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(foundry, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(canStartRoute(result.save, 'oathless-foundry').ok).toBe(true)
+  })
+
+  it('is found by clearing the Steps, also in an old save that cleared them', () => {
+    const base = found(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'] }))
+    const run = startExpedition(hero(base), 'tollgate-steps', 1)
+    run.history = run.opening.map((encounter, index) => ({ index, encounterId: encounter.id, seed: index, outcome: 'victory' as const, durationMs: 1000 }))
+    expect(recordProgress({ ...heroSave(), heroes: base.heroes, expedition: run }).account.discoveries).toContain('node:oathless-foundry')
+    const old = withHero(heroSave(), { clearedNodeIds: ['tollgate-steps'] })
+    expect(discoverBeyondCleared(old).account.discoveries).toContain('node:oathless-foundry')
+  })
+
+  it('runs Greyhaven, the Road and the Foundry with the Headsman last', () => {
+    expect(routes['oathless-foundry']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'oathless-foundry'])
+    const base = found(heroSave())
+    const info = routeInfo('oathless-foundry', base)
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Chained Convict', 'Nailcaster', 'Foundry Headsman']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['brazen-bailiff'] })), 'oathless-foundry', 1)
+    expect(started.opening.at(-1)?.id).toBe('foundry-headsman')
+  })
+
+  it('pays +3 for the first Headsman defeat and +2 for the first clear', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['foundry-headsman'], firstClearIds: ['oathless-foundry'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:foundry-headsman')).toMatchObject({ amount: 3, text: 'First defeat of the Foundry Headsman' })
+    expect(due.find((bonus) => bonus.id === 'zone:oathless-foundry')).toMatchObject({ amount: 2, text: 'First clear of the Oathless Foundry' })
+    expect(ELITE_ENEMY_IDS).toContain('foundry-headsman')
+  })
+})
