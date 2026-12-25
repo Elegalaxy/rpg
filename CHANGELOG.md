@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 17.2 is released; the handoff, plan and design record it. [17.2]
+
+## 0.45.0 · 2026-12-25 · Whispering Gallery
+
 - New: The Whispering Gallery opens in the Brass Assize after the Brazen Bailiff, with Murmur Moths, Hushed Clerks and the elite Quiet Advocate, whose Gag Order is a magical Reprisal. [17.2]
 - Improved: The Guide describes the Whispering Gallery. [17.2]
 - Tech: The elite Quiet Advocate is tuned with the harness. [17.2]

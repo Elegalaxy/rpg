@@ -2001,7 +2001,7 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - 2026-12-24: released as 0.44.0 "The Brass Assize". x5 guard of every old cell and browser check done.
 
 ### Step 17.2: Whispering Gallery and Quiet Advocate
-- Status: `in-progress`
+- Status: `done`
 - Depends on: 17.1
 - Goal: open the magical branch of the Brass Assize with the Whispering Gallery, the Murmur Moth, the Hushed Clerk, the Writ Keeper and the elite Quiet Advocate; release 0.45.0 "Whispering Gallery". Numbers, ranges, bands, stop rule and guards in GAME_DESIGN "Step 17.2 design record".
 - Parts: P1 docs; P2 content and encounters; P3 harness cells; P4 world, persist and map; P5 hold audit, then tune; P6 Guide, x5 guard, browser check, portfolio brief, handoff, release.
@@ -2009,3 +2009,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - Progress:
   - 2026-12-25: P1 done (docs). Guard base: b0e8430.
   - 2026-12-25: P2 and P3 done. P5: regular fights pass at the start values; the Advocate is tuned and every band passes (58 of 60 screen points, 1 of 3 acceptance runs; GAME_DESIGN "Step 17.2 results").
+  - 2026-12-25: released as 0.45.0 "Whispering Gallery". x5 guard of every old cell byte-identical to b0e8430; live browser check done.
