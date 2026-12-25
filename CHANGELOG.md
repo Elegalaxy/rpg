@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 17.3 is released; the handoff, plan and design record it. [17.3]
+
+## 0.46.0 · 2026-12-26 · Oathless Foundry
+
 - Tech: The elite Foundry Headsman is tuned with the harness. [17.3]
 - New: The Oathless Foundry opens in the Brass Assize after the Brazen Bailiff, with Chained Convicts, Nailcasters and the elite Foundry Headsman, who fights in two stances and passes a Final Sentence Reprisal. [17.3]
 - Improved: The Guide describes the Oathless Foundry. [17.3]

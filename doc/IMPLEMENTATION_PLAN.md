@@ -2012,7 +2012,7 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-25: released as 0.45.0 "Whispering Gallery". x5 guard of every old cell byte-identical to b0e8430; live browser check done.
 
 ### Step 17.3: Oathless Foundry and Foundry Headsman
-- Status: `in progress`
+- Status: `done`
 - Depends on: 17.1
 - Goal: open the physical branch of the Brass Assize with the Oathless Foundry, the Chained Convict, the Nailcaster and the elite Foundry Headsman; release 0.46.0 "Oathless Foundry". Numbers, ranges, bands, stop rule and guards in GAME_DESIGN "Step 17.3 design record".
 - Parts: P1 docs; P2 regular content and encounters; P3 harness cells and regular bands; P4 Headsman content; P5 world, persist and map; P6 hold audit, then tune; P7 Guide, x5 guard, browser check, portfolio brief, handoff, release.
@@ -2022,3 +2022,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-25: P2 and P3 done: regular bands pass; nothing is on the map. P4 not started; waiting for the user's choice.
   - 2026-12-26: the user chose a Reprisal that fires in either stance (content only, GAME_DESIGN "Step 17.3 decision"). P4 onwards resumed.
   - 2026-12-26: P4 to P6 done: the Headsman is built and tuned and every band passes (GAME_DESIGN "Step 17.3 results").
+  - 2026-12-26: released as 0.46.0 "Oathless Foundry". x5 guard of every old cell (22 matrices, 105 scenarios, 22 expeditions) byte-identical to 5919866; live browser check done.
