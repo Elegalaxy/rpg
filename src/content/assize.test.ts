@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup, GameDefs } from '../sim/types.ts'
 
-import { advocateEncounter, bailiffEncounter, convictEncounter, encounters, foundryDeep, foundryMixed, galleryDeep, galleryMixed, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
-import { brazenBailiff, chainedConvict, enemies, hushedClerk, murmurMoth, nailcaster, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
+import { advocateEncounter, bailiffEncounter, convictEncounter, encounters, foundryDeep, foundryMixed, galleryDeep, galleryMixed, headsmanEncounter, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
+import { brazenBailiff, chainedConvict, enemies, foundryHeadsman, hushedClerk, murmurMoth, nailcaster, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -218,6 +218,28 @@ describe('Oathless Foundry enemies', () => {
         expect(skill.effects.some((effect) => effect.kind === 'applyStatus'), skill.id).toBe(false)
       }
     }
+  })
+
+  it('keeps the Headsman inside its ranges, with a Reprisal usable in either stance', () => {
+    const [axe, sentence, summon] = foundryHeadsman.skills ?? []
+    expect(foundryHeadsman.traitIds).toContain('stance-cycle')
+    expect(axe?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(axe?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(axe?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(axe?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(sentence?.interruptMaxHpFraction).toBeUndefined()
+    expect(sentence?.reprisal?.perMaxHpPercent).toBeGreaterThanOrEqual(0.2)
+    expect(sentence?.reprisal?.perMaxHpPercent).toBeLessThanOrEqual(0.8)
+    expect(sentence?.reprisal?.maxCoefficient).toBeGreaterThanOrEqual(1.5)
+    expect(sentence?.reprisal?.maxCoefficient).toBeLessThanOrEqual(3.5)
+    expect(sentence?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+    expect(sentence?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    expect(summon?.effects).toEqual([1, 2].map(() => ({ kind: 'summon', enemyId: 'chained-convict', level: 67 })))
+    expect(foundryHeadsman.overrides?.maxHp).toBeGreaterThanOrEqual(7810)
+    expect(foundryHeadsman.overrides?.maxHp).toBeLessThanOrEqual(17040)
+    expect(foundryHeadsman.overrides?.power).toBeGreaterThanOrEqual(90)
+    expect(foundryHeadsman.overrides?.power).toBeLessThanOrEqual(225)
+    expect(toExpeditionEncounter(headsmanEncounter).enemies[0]).toMatchObject({ materialId: 'tollbrass', baseQuantity: 12 })
   })
 
   it('builds the three regular encounters', () => {

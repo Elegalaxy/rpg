@@ -30,7 +30,7 @@ describe('assize matrix', () => {
 
   it('measures the Foundry fights at the Foundry levels', () => {
     const foundry = ASSIZE_FIGHTS.filter((fight) => fight.levels === FOUNDRY_LEVELS)
-    expect(foundry.map((fight) => fight.id)).toEqual(['convict', 'foundry-mixed', 'foundry-deep'])
+    expect(foundry.map((fight) => fight.id)).toEqual(['convict', 'foundry-mixed', 'foundry-deep', 'foundry-headsman'])
     expect(ASSIZE_TIERS.map((tier) => tierFor(tier, foundry[0]!).level)).toEqual([64, 66, 70])
   })
 

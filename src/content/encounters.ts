@@ -703,6 +703,15 @@ export const foundryDeep: EncounterDef = {
   ],
 }
 
+/** The Oathless Foundry elite, level 67. */
+export const headsmanEncounter: EncounterDef = {
+  id: 'foundry-headsman',
+  name: 'Foundry Headsman',
+  members: [
+    { enemyId: 'foundry-headsman', slot: 0, level: 67 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -776,6 +785,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [convictEncounter.id]: convictEncounter,
   [foundryMixed.id]: foundryMixed,
   [foundryDeep.id]: foundryDeep,
+  [headsmanEncounter.id]: headsmanEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

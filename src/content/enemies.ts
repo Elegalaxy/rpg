@@ -2941,6 +2941,74 @@ export const nailcaster: EnemyDef = {
   drop: { materialId: 'tollbrass', baseQuantity: 3 },
 }
 
+const headsmansAxe: EnemySkillDef = {
+  id: 'headsmans-axe',
+  name: "Headsman's Axe",
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'axe',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
+}
+
+const finalSentence: EnemySkillDef = {
+  id: 'final-sentence',
+  name: 'Final Sentence',
+  coefficient: 1,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'final-sentence',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  reprisal: { perMaxHpPercent: 0.45, maxCoefficient: 2.7 },
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1 }],
+}
+
+const summonChainedConvicts: EnemySkillDef = {
+  id: 'summon-chained-convicts',
+  name: 'Summon Chained Convicts',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-convicts',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.4,
+  effects: [
+    { kind: 'summon', enemyId: 'chained-convict', level: 67 },
+    { kind: 'summon', enemyId: 'chained-convict', level: 67 },
+  ],
+}
+
+/**
+ * Level 67 standard elite, the Oathless Foundry (Step 17.3). It cycles guard and assault stances. Headsman's Axe is a telegraphed heavy
+ * that can be interrupted; Final Sentence is a Reprisal that cannot, usable in either stance. At 40% HP it summons 2 level-67 Chained
+ * Convicts. Late enrage. Drops 12 tollbrass. Numbers in GAME_DESIGN "Step 17.3 design record".
+ */
+export const foundryHeadsman: EnemyDef = {
+  id: 'foundry-headsman',
+  name: 'Foundry Headsman',
+  level: 67,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 9940, power: 150, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [STANCE_TRAIT, HP_SUMMON_TRAIT],
+  skills: [headsmansAxe, finalSentence, summonChainedConvicts],
+  drop: { materialId: 'tollbrass', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3005,4 +3073,5 @@ export const enemies: { [id: string]: EnemyDef } = {
   [quietAdvocate.id]: quietAdvocate,
   [chainedConvict.id]: chainedConvict,
   [nailcaster.id]: nailcaster,
+  [foundryHeadsman.id]: foundryHeadsman,
 }

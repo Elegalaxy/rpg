@@ -136,6 +136,7 @@ export const ASSIZE_FIGHTS: readonly ReachFight[] = [
     blind: false,
     levels: FOUNDRY_LEVELS,
   },
+  { id: 'foundry-headsman', enemies: [{ defId: 'foundry-headsman', slot: 0, level: 67 }], blind: true, levels: FOUNDRY_LEVELS },
 ]
 
 export const ASSIZE_FIGHT_IDS: readonly string[] = ASSIZE_FIGHTS.map((fight) => fight.id)
