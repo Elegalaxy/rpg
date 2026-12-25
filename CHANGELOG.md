@@ -11,6 +11,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: The Whispering Gallery opens in the Brass Assize after the Brazen Bailiff, with Murmur Moths, Hushed Clerks and the elite Quiet Advocate, whose Gag Order is a magical Reprisal. [17.2]
+- Improved: The Guide describes the Whispering Gallery. [17.2]
 - Tech: The elite Quiet Advocate is tuned with the harness. [17.2]
 - Tech: The harness measures heroes against the Whispering Gallery fights. [17.2]
 - Tech: The Murmur Moth, Hushed Clerk and the elite Quiet Advocate are built for the Whispering Gallery, which is not on the map yet. [17.2]

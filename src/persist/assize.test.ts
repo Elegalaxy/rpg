@@ -8,7 +8,7 @@ import { bonusesDue, reincarnate } from './reincarnation.ts'
 import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS } from './remembered.ts'
 import { createHero } from './roster.ts'
 import { newSave, type SaveData } from './save.ts'
-import { canStartRoute, nodeStatus, routeInfo, visibleRegions } from './world.ts'
+import { canStartRoute, discoverBeyondCleared, nodeStatus, recordProgress, routeInfo, visibleRegions } from './world.ts'
 
 function heroSave(): SaveData {
   const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
@@ -68,5 +68,48 @@ describe('Tollgate Steps', () => {
     expect(due.find((bonus) => bonus.id === 'elite:brazen-bailiff')).toMatchObject({ amount: 3, text: 'First defeat of the Brazen Bailiff' })
     expect(due.find((bonus) => bonus.id === 'zone:tollgate-steps')).toMatchObject({ amount: 2, text: 'First clear of the Tollgate Steps' })
     expect(ELITE_ENEMY_IDS).toContain('brazen-bailiff')
+  })
+})
+
+describe('Whispering Gallery', () => {
+  const gallery = nodes['whispering-gallery']!
+  const found = (save: SaveData): SaveData => ({ ...save, account: { ...save.account, discoveries: [...save.account.discoveries, 'node:whispering-gallery'] } })
+
+  it('belongs to the Brass Assize and is locked until the Bailiff falls, in this life or an earlier one', () => {
+    expect(regionOf('whispering-gallery')?.name).toBe('The Brass Assize')
+    const save = found(heroSave())
+    expect(nodeStatus(gallery, save, hero(save))).toEqual({ state: 'locked', reason: 'Defeat Brazen Bailiff first.' })
+    const beaten = found(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen', 'brazen-bailiff'], bossLossThisLife: true }))
+    expect(nodeStatus(gallery, beaten, hero(beaten))).toEqual({ state: 'discovered', reason: null })
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(gallery, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+    expect(canStartRoute(result.save, 'whispering-gallery').ok).toBe(true)
+  })
+
+  it('is found by clearing the Steps, also in an old save that cleared them', () => {
+    const base = found(withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen'] }))
+    const run = startExpedition(hero(base), 'tollgate-steps', 1)
+    run.history = run.opening.map((encounter, index) => ({ index, encounterId: encounter.id, seed: index, outcome: 'victory' as const, durationMs: 1000 }))
+    expect(recordProgress({ ...heroSave(), heroes: base.heroes, expedition: run }).account.discoveries).toContain('node:whispering-gallery')
+    const old = withHero(heroSave(), { clearedNodeIds: ['tollgate-steps'] })
+    expect(discoverBeyondCleared(old).account.discoveries).toContain('node:whispering-gallery')
+  })
+
+  it('runs Greyhaven, the Road and the Gallery with the Advocate last', () => {
+    expect(routes['whispering-gallery']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'whispering-gallery'])
+    const base = found(heroSave())
+    const info = routeInfo('whispering-gallery', base)
+    expect(info.enemyNames).toEqual(expect.arrayContaining(['Murmur Moth', 'Hushed Clerk', 'Writ Keeper', 'Quiet Advocate']))
+    const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: ['brazen-bailiff'] })), 'whispering-gallery', 1)
+    expect(started.opening.at(-1)?.id).toBe('quiet-advocate')
+  })
+
+  it('pays +3 for the first Advocate defeat and +2 for the first clear', () => {
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['quiet-advocate'], firstClearIds: ['whispering-gallery'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'elite:quiet-advocate')).toMatchObject({ amount: 3, text: 'First defeat of the Quiet Advocate' })
+    expect(due.find((bonus) => bonus.id === 'zone:whispering-gallery')).toMatchObject({ amount: 2, text: 'First clear of the Whispering Gallery' })
+    expect(ELITE_ENEMY_IDS).toContain('quiet-advocate')
   })
 })
