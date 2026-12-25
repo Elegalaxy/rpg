@@ -2008,3 +2008,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the x5 guard byte-identical to b0e8430.
 - Progress:
   - 2026-12-25: P1 done (docs). Guard base: b0e8430.
+  - 2026-12-25: P2 and P3 done. P5: regular fights pass at the start values; the Advocate is tuned and every band passes (58 of 60 screen points, 1 of 3 acceptance runs; GAME_DESIGN "Step 17.2 results").

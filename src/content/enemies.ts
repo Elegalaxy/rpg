@@ -2824,9 +2824,9 @@ const finalObjection: EnemySkillDef = {
   tag: 'objection',
   tags: ['magical', 'attack'],
   canCrit: false,
-  telegraphMs: 3000,
+  telegraphMs: 2800,
   interruptMaxHpFraction: 0.06,
-  dodgedDamageFraction: 0.5,
+  dodgedDamageFraction: 0.3,
   effects: [{ kind: 'damage', school: 'magical', coefficient: 2.8 }],
 }
 
@@ -2840,7 +2840,7 @@ const gagOrder: EnemySkillDef = {
   tags: ['magical', 'attack'],
   canCrit: false,
   telegraphMs: 3000,
-  reprisal: { perMaxHpPercent: 0.45, maxCoefficient: 2.7 },
+  reprisal: { perMaxHpPercent: 0.6, maxCoefficient: 3.0 },
   dodgedDamageFraction: 0.5,
   effects: [{ kind: 'damage', school: 'magical', coefficient: 1 }],
 }
@@ -2877,8 +2877,8 @@ export const quietAdvocate: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 13300, power: 133, consistency: 25, actionTime: 2.2 },
-  timePressure: eliteEnrage(200_000),
+  overrides: { maxHp: 17000, power: 167, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(180_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [finalObjection, gagOrder, summonMurmurMoths],
   drop: { materialId: 'tollbrass', baseQuantity: 12 },

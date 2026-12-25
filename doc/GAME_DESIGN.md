@@ -3671,6 +3671,47 @@ No `breaksBarrier`. If the Mage tops 85 at the Advocate (prepared), it may be al
 
 **Order.** Regular fights, then the hold audit at start values (hold on and off, 4 supply mixes), Mage and Spellblade first. If holding does not help 3 classes, move the Reprisal rate or cap inside their ranges, not boss Power. Then the elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; one 15-point extension) and stop rule as in the Gloamdeep.
 
+#### Step 17.2 results (measured 2026-12-25)
+
+**Regular fights (bands (e) and (f)): pass at the start values, nothing changed.** `--matrix assize`, prepared, rules, seeds 1-3 x 100: every class wins every regular Gallery fight. Share of max HP lost (W/A/R/M/C/S, seed 1): `gallery-mixed` 16/15/3/0/17/6, `gallery-deep` 43/38/24/10/39/43, so 6 of the 12 cells sit inside 15-40. (f): 39.4 `gallery-mixed` fights per level at 66.
+
+**Hold audit at start values** (seed 1 x 50, prepared, Advocate): every class won 92-100% with or without the stack, so the change from holding was 0 / +2 / 0 / 0 / 0 / 0 and showed nothing. Rate 80% with cap 350% gave 0 / +8 / +12 / 0 / 0 / +22, and rate 20% with cap 150% gave no change. The elite was far too weak at its start values, so rate 60% and cap 300% (the Bailiff's tuned values) were taken and the hold check repeated at the tuned elite.
+
+| Quiet Advocate | Start | Tuned | Range |
+|---|---|---|---|
+| Max HP | 13,300 (9.5x) | 17,000 (12.1x) | 6-13x |
+| Power | 133 (1.8x) | 167 (2.3x) | 1.2-3.0x |
+| Reprisal rate / cap | 45% / 270% | 60% / 300% | 20-80% / 150-350% |
+| Final Objection wind-up | 3.0 s | 2.8 s | 2.0-3.5 s |
+| Final Objection dodge share | 0.5 | 0.3 (bottom) | 0.3-0.5 |
+| Enrage | 200 s | 180 s | 100-200 s (Cleric median 165 s plus 10%) |
+
+The interrupt share (6%) and the summon trigger (60%) stay. About 58 of the 60 screen points were used (some on the barrier trial below); the extension was not needed. Power, the heavy's wind-up and the HP are coupled: a short wind-up mostly hurts the Warrior and, with less HP, the Spellblade.
+
+**The Mage and `breaksBarrier`.** The Mage won every run at every screen up to Power 220, so the plan's condition for `breaksBarrier` was met and it was tried. On Final Objection it brought the Mage from 100 to 30, but the Spellblade from 58 to 2; on Gag Order the Mage stayed at 100. A passing point was then found without it, so **the flag is not used and the harness ward row is unchanged**. The Mage stays at 100 (one of the two classes allowed above 85).
+
+**Acceptance (PASSES).** `--matrix assize`, seeds 1-3 x 100, mean; one of the 3 acceptance runs was used. Win % (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade) at the Advocate:
+
+| Tier or variant | Rules | Median | Blind |
+|---|---|---|---|
+| Prepared | 100 / 41.7 / 39.7 / 100 / 100 / 35.3 | 70.8 | 0 / 6.3 / 0.3 / 91 / 100 / 0 |
+| Prepared, no hold stack | 17.7 / 18.7 / 11.3 / 100 / 100 / 0.7 | 18.2 | same as above |
+| Over-levelled | 100 / 92 / 92.7 / 100 / 100 / 96.7 | 98.3 | 0 / 63 / 33 / 99.7 / 100 / 5.3 |
+| Arrived (record) | 42 / 1 / 2.3 / 100 / 91 / 0 | 22.2 | 0 / 0 / 0.3 / 25 / 99.7 / 0 |
+| `all8` (record) | 99.7 / 65.7 / 62 / 100 / 99.7 / 54 | 82.7 | |
+| No Ironbound (record) | 94.3 / 17.7 / 14 / 100 / 99 / 9.3 | 56.0 | |
+
+| Band | Result |
+|---|---|
+| (a) | Pass: median 70.8, lowest class 35.3, only the Warrior and Mage above 85 (Cleric excluded) |
+| (b) | Pass: every class at 92 or more |
+| (c) | Pass: +82, +23, +28 and +35 (Warrior, Assassin, Ranger, Spellblade), Mage and Cleric 0 |
+| (d) | Pass: Warrior +100, Ranger +39 |
+| (e), (f) | Pass (above) |
+| Record | Assassin 42 (target 85 or less); supply mixes move the median from 57 (two Ward Charms) to 95 (Greater Draughts) |
+
+Notes: the Mage and Cleric win with or without the hold stack, and the Mage also wins 91% blind, so the Advocate does not test the Mage's rules. The Warrior's blind win rate is 0: it must interrupt and hold.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
