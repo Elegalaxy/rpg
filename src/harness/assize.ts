@@ -57,6 +57,9 @@ export const ASSIZE_TIER_IDS: readonly string[] = [...ASSIZE_TIERS, ...ASSIZE_VA
 /** Gallery hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
 export const GALLERY_LEVELS: { readonly [tierId: string]: number } = { arrived: 63, prepared: 65, over: 69 }
 
+/** Foundry hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
+export const FOUNDRY_LEVELS: { readonly [tierId: string]: number } = { arrived: 64, prepared: 66, over: 70 }
+
 /** The Tollgate Steps uses the base tier levels; later nodes give their own `levels`. */
 export const ASSIZE_FIGHTS: readonly ReachFight[] = [
   {
@@ -113,6 +116,26 @@ export const ASSIZE_FIGHTS: readonly ReachFight[] = [
     levels: GALLERY_LEVELS,
   },
   { id: 'quiet-advocate', enemies: [{ defId: 'quiet-advocate', slot: 0, level: 66 }], blind: true, levels: GALLERY_LEVELS },
+  { id: 'convict', enemies: [{ defId: 'chained-convict', slot: 0, level: 64 }], blind: false, levels: FOUNDRY_LEVELS },
+  {
+    id: 'foundry-mixed',
+    enemies: [
+      { defId: 'chained-convict', slot: 0, level: 66 },
+      { defId: 'nailcaster', slot: 1, level: 66 },
+    ],
+    blind: false,
+    levels: FOUNDRY_LEVELS,
+  },
+  {
+    id: 'foundry-deep',
+    enemies: [
+      { defId: 'chained-convict', slot: 0, level: 67 },
+      { defId: 'chained-convict', slot: 1, level: 67 },
+      { defId: 'nailcaster', slot: 2, level: 67 },
+    ],
+    blind: false,
+    levels: FOUNDRY_LEVELS,
+  },
 ]
 
 export const ASSIZE_FIGHT_IDS: readonly string[] = ASSIZE_FIGHTS.map((fight) => fight.id)

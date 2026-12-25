@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { HERO_CLASSES } from '../sim/constants.ts'
 import { gameDefs } from '../content/scenarios.ts'
 
-import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, GALLERY_LEVELS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
+import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, FOUNDRY_LEVELS, GALLERY_LEVELS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
 import { tierFor } from './reach.ts'
 
 const STRIKING = ['damage', 'chain', 'applyStatus', 'armTrap', 'field', 'loseHp']
@@ -26,6 +26,12 @@ describe('assize matrix', () => {
     const gallery = ASSIZE_FIGHTS.filter((fight) => fight.levels === GALLERY_LEVELS)
     expect(gallery.map((fight) => fight.id)).toEqual(['moth-swarm', 'gallery-mixed', 'gallery-deep', 'quiet-advocate'])
     expect(ASSIZE_TIERS.map((tier) => tierFor(tier, gallery[0]!).level)).toEqual([63, 65, 69])
+  })
+
+  it('measures the Foundry fights at the Foundry levels', () => {
+    const foundry = ASSIZE_FIGHTS.filter((fight) => fight.levels === FOUNDRY_LEVELS)
+    expect(foundry.map((fight) => fight.id)).toEqual(['convict', 'foundry-mixed', 'foundry-deep'])
+    expect(ASSIZE_TIERS.map((tier) => tierFor(tier, foundry[0]!).level)).toEqual([64, 66, 70])
   })
 
   it('keeps only rows that do not strike in the hold stack, in order', () => {
