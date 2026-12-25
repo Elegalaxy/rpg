@@ -3761,6 +3761,21 @@ No regular carries a Reprisal. The Nail Volley cannot be interrupted, so the hol
 
 **Order.** Regular fights, then the hold audit at start values and at rate 60% with cap 300% at an elite strength where the fight is contested, then the elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; one 15-point extension) and stop rule as in the Gloamdeep.
 
+#### Step 17.3 regular fights and stance probe (measured 2026-12-25)
+
+**Regular fights (bands (e) and (f)): pass at the start values.** `--matrix assize`, prepared, rules, seeds 1-3 x 100: every class wins every regular Foundry fight. Share of max HP lost (W/A/R/M/C/S, seed 1): `foundry-mixed` 11/27/5/7/32/10, `foundry-deep` 32/45/24/32/39/34, so 7 of the 12 cells sit inside 15-40. (f): 39.7.
+
+**Probe of a Headsman whose Reprisal is not limited to a stance** (temporary script, nothing committed, no tuning; prepared, seed 1 x 50, win % W/A/R/M/C/S with the hold stack / without it):
+
+| Max HP, Power | Rate, cap | Hold | No hold |
+|---|---|---|---|
+| 9,940, 150 (start) | 45%, 270% | 100/100/98/100/100/82 | 100/98/84/56/98/34 |
+| 9,940, 150 | 60%, 300% | 100/100/98/100/100/82 | 100/98/78/32/98/30 |
+| 13,000, 170 | 60%, 300% | 98/88/44/24/76/8 | 84/90/28/0/86/0 |
+| 15,600, 170 | 60%, 300% | 54/60/20/0/70/0 | 32/30/4/0/74/0 |
+
+The stance cycle makes the Headsman much harder than the Bailiff at equal numbers, so the tuned point is likely near the start values. Holding already pays for three classes there.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

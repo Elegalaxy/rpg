@@ -2019,3 +2019,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the x5 guard byte-identical to 5919866.
 - Progress:
   - 2026-12-25: P1 done (docs). Guard base: 5919866. P4 onwards waits on the assault-stance question (GAME_DESIGN "Step 17.3 design record").
+  - 2026-12-25: P2 and P3 done: regular bands pass; nothing is on the map. P4 not started; waiting for the user's choice.
