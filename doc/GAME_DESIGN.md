@@ -3621,6 +3621,56 @@ Power 170 was the first point to pass, but over seeds 1-6 x 100 its median was 5
 
 Notes: the Warrior and Cleric win every fight with or without the hold stack. The Mage and Spellblade cannot win without it. Supplies move the Bailiff widely (mixes from 37 to 96 median).
 
+#### Step 17.2 design record (Whispering Gallery, recorded 2026-12-25 before any code)
+
+The rules of "Fourth region: The Brass Assize" apply unchanged. No new mechanic. Where the summary above did not give a number, the closest existing analogue is copied and named: the Mirelight Grotto (Step 16.2) for the zone, the Brazen Bailiff (Step 17.1) for the elite.
+
+**World.** Node `whispering-gallery` (zone, levels 63-67, magical), no resource. Fixed fights `moth-swarm`, `gallery-mixed`, `quiet-advocate`; draws `gallery-mixed`, `gallery-deep`. Gate: Brazen Bailiff defeated (remembered as an elite). Legs, 20 s: Road to Gallery (`travelOnly`), Steps to Gallery (drawn, discovers). Route `whispering-gallery` "Road to the Whispering Gallery": Greyhaven, Splintered Road, Gallery. First clear 2,010 g and 1 free upgrade (from the table). The Gallery joins `LEGACY_ZONES` (+2) and the Advocate `ELITE_ENEMY_IDS` (+3). Map position under the painted colonnade (as the Grotto's).
+
+**Regular enemies.** XP multiplier 3.4 (the region's shared factor).
+
+| Enemy | Levels | Archetype and traits | Skills | Drop |
+|---|---|---|---|---|
+| Murmur Moth `murmur-moth` | 63-67 | Swarm, magical filler, `FRACTURE_BURST_TRAIT` (analogue: Glowcap Wisp) | Moth Flare on death: 1.0 s telegraph, 60% Magical, no status (Spore Flare without Poison) | 1 |
+| Hushed Clerk `hushed-clerk` | 63-67 | Skirmisher, magical filler (analogue: Lantern Shade) | Hushing Ray: 180% Magical, 2.0 s telegraph, Expose 20% Resistance at 100%, 9 s cooldown, cannot crit (Glimmer Ray) | 3 |
+| Writ Keeper `writ-keeper` | 60-67 | Unchanged | Unchanged | 3 |
+
+**Encounters** (analogue: the Grotto, swarm at the node minimum, mixed at elite level less 1, deep at elite level):
+
+| Encounter | Members |
+|---|---|
+| `moth-swarm` | 4 Murmur Moths, L63 |
+| `gallery-mixed` | Hushed Clerk and Writ Keeper, L65 |
+| `gallery-deep` | 2 Murmur Moths, Hushed Clerk, Writ Keeper, L66 |
+| `quiet-advocate` | Quiet Advocate, L66 |
+
+No regular carries a Reprisal. A Moth Flare is a wind-up that cannot be interrupted, so the hold stack applies during it (as during the Bailiff's summon).
+
+**Elite: Quiet Advocate** (L66, standard, magical, consistency 25, action time 2.2 s, filler 70% Magical, no stance, XP multiplier 1, elite gold rate):
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 13,300 (9.5x) | 8,400-18,200 (6-13x) |
+| Power | 133 (1.8x) | 89-222 (1.2-3.0x) |
+| Heavy "Final Objection": 280% Magical, no status, cannot crit, 7 s cooldown (as Bailiff's Mace) | as stated | fixed |
+| Heavy telegraph | 3.0 s | 2.0-3.5 s |
+| Heavy interrupt (share of max HP) | 6% | 4-8% |
+| Heavy `dodgedDamageFraction` | 0.5 | 0.3-0.5 |
+| Reprisal "Gag Order": 100% Magical, 3.0 s telegraph, 10 s cooldown | as stated | fixed |
+| Reprisal rate / cap | 45% / 270% | 20-80% / 150-350% |
+| Reprisal `dodgedDamageFraction` | 0.5 | 0.3-0.5 |
+| Summon 3 Murmur Moths (L66, 2 s telegraph) | at 60% HP | fallback 50% |
+| `eliteEnrage` | 200 s | 100-200 s (Cleric median plus 10%) |
+| Drop | 12 tollbrass | fixed |
+
+No `breaksBarrier`. If the Mage tops 85 at the Advocate (prepared), it may be allowed there, and that matrix's ward row is then limited to interruptible telegraphs (see "Known weak spots").
+
+**Harness.** `--matrix assize` gains `moth-swarm`, `gallery-mixed`, `gallery-deep` and `quiet-advocate` (blind variant), all at hero levels 63 (arrived), 65 (prepared) and 69 (over). Qualities, modifiers, supplies, variants and the hold stack are unchanged.
+
+**Bands.** The Advocate reuses the 17.1 bands (a)-(d) with the same pre-accepted misses; (d) names the Warrior and the Ranger. Regular fights: (e) at least 95% prepared for every class, and `gallery-mixed` and `gallery-deep` lose 15-40% of max HP in at least 5 of the 12 cells; (f) 35-45 `gallery-mixed` fights per level at hero level 66 (computed before code: 39.4 at XP multiplier 3.4). (g) `--expedition whispering-gallery` seeds 1-5 run cleanly. (h) Guard: content only, so every old cell at x5 is byte-identical to b0e8430. Record: Assassin win rate (target 85 or less), `all8`, no Ironbound.
+
+**Order.** Regular fights, then the hold audit at start values (hold on and off, 4 supply mixes), Mage and Spellblade first. If holding does not help 3 classes, move the Reprisal rate or cap inside their ranges, not boss Power. Then the elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; one 15-point extension) and stop rule as in the Gloamdeep.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

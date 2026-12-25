@@ -1999,3 +1999,12 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - 2026-12-23: user chose "a hold stack also withholds the basic attack" (GAME_DESIGN "Step 17.1 decision"). Resumed: P2b sim flag and full x100 guard, then P9 and P10.
 - 2026-12-24: the flag passed the full x100 guard. Bailiff tuned (46 of 60 screen points, 2 of 3 acceptance runs): every band passes (GAME_DESIGN "Step 17.1 tuned values").
 - 2026-12-24: released as 0.44.0 "The Brass Assize". x5 guard of every old cell and browser check done.
+
+### Step 17.2: Whispering Gallery and Quiet Advocate
+- Status: `in-progress`
+- Depends on: 17.1
+- Goal: open the magical branch of the Brass Assize with the Whispering Gallery, the Murmur Moth, the Hushed Clerk, the Writ Keeper and the elite Quiet Advocate; release 0.45.0 "Whispering Gallery". Numbers, ranges, bands, stop rule and guards in GAME_DESIGN "Step 17.2 design record".
+- Parts: P1 docs; P2 content and encounters; P3 harness cells; P4 world, persist and map; P5 hold audit, then tune; P6 Guide, x5 guard, browser check, portfolio brief, handoff, release.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the x5 guard byte-identical to b0e8430.
+- Progress:
+  - 2026-12-25: P1 done (docs). Guard base: b0e8430.
