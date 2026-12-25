@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup, GameDefs } from '../sim/types.ts'
 
-import { advocateEncounter, bailiffEncounter, encounters, galleryDeep, galleryMixed, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
-import { brazenBailiff, enemies, hushedClerk, murmurMoth, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
+import { advocateEncounter, bailiffEncounter, convictEncounter, encounters, foundryDeep, foundryMixed, galleryDeep, galleryMixed, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
+import { brazenBailiff, chainedConvict, enemies, hushedClerk, murmurMoth, nailcaster, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -194,6 +194,52 @@ describe('Whispering Gallery enemies', () => {
     )
     const fights = perLevel / xp
     console.log('gallery-mixed fights per level', fights)
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Oathless Foundry enemies', () => {
+  const FOUNDRY_REGULARS = [chainedConvict, nailcaster]
+
+  it('registers the two regulars with their level ranges and tollbrass drops', () => {
+    for (const def of FOUNDRY_REGULARS) {
+      expect(enemies[def.id]).toBe(def)
+      expect([def.levelMin, def.levelMax]).toEqual([64, 68])
+      expect(def.drop?.materialId).toBe('tollbrass')
+    }
+  })
+
+  it('has no status, barrier breaker or regular Reprisal', () => {
+    for (const def of FOUNDRY_REGULARS) {
+      for (const skill of def.skills ?? []) {
+        expect(skill.breaksBarrier, skill.id).toBeUndefined()
+        expect(skill.reprisal, skill.id).toBeUndefined()
+        expect(skill.effects.some((effect) => effect.kind === 'applyStatus'), skill.id).toBe(false)
+      }
+    }
+  })
+
+  it('builds the three regular encounters', () => {
+    expect(convictEncounter.members.map((member) => [member.enemyId, member.level])).toEqual([['chained-convict', 64]])
+    expect(foundryMixed.members.map((member) => [member.enemyId, member.level])).toEqual([['chained-convict', 66], ['nailcaster', 66]])
+    expect(foundryDeep.members.map((member) => [member.enemyId, member.level])).toEqual([['chained-convict', 67], ['chained-convict', 67], ['nailcaster', 67]])
+  })
+
+  it('pays about 35-45 foundry-mixed fights per level at level 67', () => {
+    const level = 67
+    const hero = referenceHeroAtLevel('warrior', level)
+    const perLevel = Math.round(50 * level ** 1.5)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      foundryMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = perLevel / xp
+    console.log('foundry-mixed fights per level', fights)
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
   })

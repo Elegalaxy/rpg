@@ -2884,6 +2884,63 @@ export const quietAdvocate: EnemyDef = {
   drop: { materialId: 'tollbrass', baseQuantity: 12 },
 }
 
+const chainLash: EnemySkillDef = {
+  id: 'chain-lash',
+  name: 'Chain Lash',
+  coefficient: 1,
+  school: 'physical',
+  cooldownSeconds: 5,
+  tag: 'chain-lash',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1 }],
+}
+
+/** Levels 64-68, the Oathless Foundry (Step 17.3). The Ossuary Ghoul without its Bleed: a regenerating standard. Drops 4 tollbrass. */
+export const chainedConvict: EnemyDef = {
+  id: 'chained-convict',
+  name: 'Chained Convict',
+  level: 64,
+  levelMin: 64,
+  levelMax: 68,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.4 },
+  traitIds: [REGENERATION_TRAIT],
+  skills: [chainLash],
+  drop: { materialId: 'tollbrass', baseQuantity: 4 },
+}
+
+const nailVolley: EnemySkillDef = {
+  id: 'nail-volley',
+  name: 'Nail Volley',
+  coefficient: 2.2,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2500,
+  tag: 'nail-volley',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'reload', name: 'Reload', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+}
+
+/** Levels 64-68, the Oathless Foundry (Step 17.3). Burst, the Marrow Slinger's shape: Nail Volley is followed by Reload. Drops 3 tollbrass. */
+export const nailcaster: EnemyDef = {
+  id: 'nailcaster',
+  name: 'Nailcaster',
+  level: 64,
+  levelMin: 64,
+  levelMax: 68,
+  archetype: 'burst',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 3.4 },
+  skills: [nailVolley],
+  drop: { materialId: 'tollbrass', baseQuantity: 3 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2946,4 +3003,6 @@ export const enemies: { [id: string]: EnemyDef } = {
   [murmurMoth.id]: murmurMoth,
   [hushedClerk.id]: hushedClerk,
   [quietAdvocate.id]: quietAdvocate,
+  [chainedConvict.id]: chainedConvict,
+  [nailcaster.id]: nailcaster,
 }

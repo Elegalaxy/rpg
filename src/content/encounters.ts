@@ -673,6 +673,36 @@ export const advocateEncounter: EncounterDef = {
   ],
 }
 
+/** A level-64 Chained Convict. */
+export const convictEncounter: EncounterDef = {
+  id: 'convict',
+  name: 'Chained Convict',
+  members: [
+    { enemyId: 'chained-convict', slot: 0, level: 64 },
+  ],
+}
+
+/** Level-66 Chained Convict and Nailcaster. */
+export const foundryMixed: EncounterDef = {
+  id: 'foundry-mixed',
+  name: 'Oathless Foundry Mixed',
+  members: [
+    { enemyId: 'chained-convict', slot: 0, level: 66 },
+    { enemyId: 'nailcaster', slot: 1, level: 66 },
+  ],
+}
+
+/** Two level-67 Chained Convicts and a Nailcaster. */
+export const foundryDeep: EncounterDef = {
+  id: 'foundry-deep',
+  name: 'Oathless Foundry Deep',
+  members: [
+    { enemyId: 'chained-convict', slot: 0, level: 67 },
+    { enemyId: 'chained-convict', slot: 1, level: 67 },
+    { enemyId: 'nailcaster', slot: 2, level: 67 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -743,6 +773,9 @@ export const encounters: { [id: string]: EncounterDef } = {
   [galleryMixed.id]: galleryMixed,
   [galleryDeep.id]: galleryDeep,
   [advocateEncounter.id]: advocateEncounter,
+  [convictEncounter.id]: convictEncounter,
+  [foundryMixed.id]: foundryMixed,
+  [foundryDeep.id]: foundryDeep,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */
