@@ -630,6 +630,49 @@ export const bailiffEncounter: EncounterDef = {
   ],
 }
 
+/** Four level-63 Murmur Moths. */
+export const mothSwarm: EncounterDef = {
+  id: 'moth-swarm',
+  name: 'Murmur Moth Swarm',
+  members: [
+    { enemyId: 'murmur-moth', slot: 0, level: 63 },
+    { enemyId: 'murmur-moth', slot: 1, level: 63 },
+    { enemyId: 'murmur-moth', slot: 2, level: 63 },
+    { enemyId: 'murmur-moth', slot: 3, level: 63 },
+  ],
+}
+
+/** Level-65 Hushed Clerk and Writ Keeper. */
+export const galleryMixed: EncounterDef = {
+  id: 'gallery-mixed',
+  name: 'Whispering Gallery Mixed',
+  members: [
+    { enemyId: 'hushed-clerk', slot: 0, level: 65 },
+    { enemyId: 'writ-keeper', slot: 1, level: 65 },
+  ],
+}
+
+/** Two level-66 Murmur Moths, a Hushed Clerk and a Writ Keeper. */
+export const galleryDeep: EncounterDef = {
+  id: 'gallery-deep',
+  name: 'Whispering Gallery Deep',
+  members: [
+    { enemyId: 'murmur-moth', slot: 0, level: 66 },
+    { enemyId: 'murmur-moth', slot: 1, level: 66 },
+    { enemyId: 'hushed-clerk', slot: 2, level: 66 },
+    { enemyId: 'writ-keeper', slot: 3, level: 66 },
+  ],
+}
+
+/** The Whispering Gallery elite, level 66. */
+export const advocateEncounter: EncounterDef = {
+  id: 'quiet-advocate',
+  name: 'Quiet Advocate',
+  members: [
+    { enemyId: 'quiet-advocate', slot: 0, level: 66 },
+  ],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -696,6 +739,10 @@ export const encounters: { [id: string]: EncounterDef } = {
   [stepsMixed.id]: stepsMixed,
   [stepsDeep.id]: stepsDeep,
   [bailiffEncounter.id]: bailiffEncounter,
+  [mothSwarm.id]: mothSwarm,
+  [galleryMixed.id]: galleryMixed,
+  [galleryDeep.id]: galleryDeep,
+  [advocateEncounter.id]: advocateEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup, GameDefs } from '../sim/types.ts'
 
-import { bailiffEncounter, encounters, houndTollPair, jurorEncounter, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
-import { brazenBailiff, enemies, stoneJuror, tollHound, writKeeper } from './enemies.ts'
+import { advocateEncounter, bailiffEncounter, encounters, galleryDeep, galleryMixed, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
+import { brazenBailiff, enemies, hushedClerk, murmurMoth, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -120,6 +120,80 @@ describe('Tollgate Steps enemies', () => {
     )
     const fights = perLevel / xp
     console.log('steps-mixed fights per level', fights)
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Whispering Gallery enemies', () => {
+  const GALLERY_REGULARS = [murmurMoth, hushedClerk, writKeeper]
+
+  it('registers the three new enemies with their level ranges and tollbrass drops', () => {
+    for (const def of [murmurMoth, hushedClerk, quietAdvocate]) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('tollbrass')
+    }
+    expect([murmurMoth.levelMin, murmurMoth.levelMax]).toEqual([63, 67])
+    expect([hushedClerk.levelMin, hushedClerk.levelMax]).toEqual([63, 67])
+    expect(quietAdvocate.level).toBe(66)
+    expect(quietAdvocate.elite).toBe(true)
+  })
+
+  it('has no Bleed, Poison or Wither, no barrier breaker and no regular Reprisal', () => {
+    for (const def of [...GALLERY_REGULARS, quietAdvocate]) {
+      for (const skill of def.skills ?? []) {
+        expect(skill.breaksBarrier, skill.id).toBeUndefined()
+        for (const effect of skill.effects) {
+          if (effect.kind === 'applyStatus') expect(['bleed', 'poison', 'wither'], `${def.id} ${skill.id}`).not.toContain(effect.statusId)
+        }
+      }
+    }
+    for (const def of GALLERY_REGULARS) expect((def.skills ?? []).some((skill) => skill.reprisal !== undefined), def.id).toBe(false)
+  })
+
+  it('keeps the Advocate inside its ranges', () => {
+    const [objection, gag, summon] = quietAdvocate.skills ?? []
+    expect(objection?.school).toBe('magical')
+    expect(objection?.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(objection?.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(objection?.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(objection?.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    expect(gag?.school).toBe('magical')
+    expect(gag?.interruptMaxHpFraction).toBeUndefined()
+    expect(gag?.reprisal?.perMaxHpPercent).toBeGreaterThanOrEqual(0.2)
+    expect(gag?.reprisal?.perMaxHpPercent).toBeLessThanOrEqual(0.8)
+    expect(gag?.reprisal?.maxCoefficient).toBeGreaterThanOrEqual(1.5)
+    expect(gag?.reprisal?.maxCoefficient).toBeLessThanOrEqual(3.5)
+    expect(gag?.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+    expect(gag?.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    expect(summon?.effects).toEqual([1, 2, 3].map(() => ({ kind: 'summon', enemyId: 'murmur-moth', level: 66 })))
+    expect(quietAdvocate.overrides?.maxHp).toBeGreaterThanOrEqual(6 * 1400)
+    expect(quietAdvocate.overrides?.maxHp).toBeLessThanOrEqual(13 * 1400)
+    expect(quietAdvocate.overrides?.power).toBeGreaterThanOrEqual(Math.round(1.2 * 74))
+    expect(quietAdvocate.overrides?.power).toBeLessThanOrEqual(3 * 74)
+  })
+
+  it('builds the four encounters', () => {
+    expect(mothSwarm.members.map((member) => member.level)).toEqual([63, 63, 63, 63])
+    expect(galleryMixed.members.map((member) => [member.enemyId, member.level])).toEqual([['hushed-clerk', 65], ['writ-keeper', 65]])
+    expect(galleryDeep.members.map((member) => [member.enemyId, member.level])).toEqual([['murmur-moth', 66], ['murmur-moth', 66], ['hushed-clerk', 66], ['writ-keeper', 66]])
+    expect(toExpeditionEncounter(advocateEncounter).enemies[0]).toMatchObject({ materialId: 'tollbrass', baseQuantity: 12 })
+  })
+
+  it('pays about 35-45 gallery-mixed fights per level at level 66', () => {
+    const level = 66
+    const hero = referenceHeroAtLevel('warrior', level)
+    const perLevel = Math.round(50 * level ** 1.5)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      galleryMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = perLevel / xp
+    console.log('gallery-mixed fights per level', fights)
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
   })

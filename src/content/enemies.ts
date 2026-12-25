@@ -2754,6 +2754,136 @@ export const brazenBailiff: EnemyDef = {
   drop: { materialId: 'tollbrass', baseQuantity: 10 },
 }
 
+const mothFlare: EnemySkillDef = {
+  id: 'moth-flare',
+  name: 'Moth Flare',
+  coefficient: 0.6,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 1000,
+  tag: 'moth-flare',
+  tags: ['fracture-burst', 'magical'],
+  canCrit: false,
+  trigger: 'death',
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 0.6 }],
+}
+
+/** Levels 63-67, the Whispering Gallery (Step 17.2). The Glowcap Wisp without its Poison: Moth Flare fires on death. Drops 1 tollbrass. */
+export const murmurMoth: EnemyDef = {
+  id: 'murmur-moth',
+  name: 'Murmur Moth',
+  level: 63,
+  levelMin: 63,
+  levelMax: 67,
+  archetype: 'swarm',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 3.4 },
+  traitIds: [FRACTURE_BURST_TRAIT],
+  skills: [mothFlare],
+  drop: { materialId: 'tollbrass', baseQuantity: 1 },
+}
+
+const hushingRay: EnemySkillDef = {
+  id: 'hushing-ray',
+  name: 'Hushing Ray',
+  coefficient: 1.8,
+  school: 'magical',
+  cooldownSeconds: 9,
+  telegraphMs: 2000,
+  tag: 'hushing-ray',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [
+    { kind: 'damage', school: 'magical', coefficient: 1.8 },
+    { kind: 'applyStatus', statusId: 'expose', baseChance: 1, resistanceMagnitude: 0.2 },
+  ],
+}
+
+/** Levels 63-67, the Whispering Gallery (Step 17.2). The Lantern Shade's shape: Hushing Ray is a 2.0 s wind-up that exposes Resistance. Drops 3 tollbrass. */
+export const hushedClerk: EnemyDef = {
+  id: 'hushed-clerk',
+  name: 'Hushed Clerk',
+  level: 63,
+  levelMin: 63,
+  levelMax: 67,
+  archetype: 'skirmisher',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 3.4 },
+  skills: [hushingRay],
+  drop: { materialId: 'tollbrass', baseQuantity: 3 },
+}
+
+const finalObjection: EnemySkillDef = {
+  id: 'final-objection',
+  name: 'Final Objection',
+  coefficient: 2.8,
+  school: 'magical',
+  cooldownSeconds: 7,
+  tag: 'objection',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.8 }],
+}
+
+const gagOrder: EnemySkillDef = {
+  id: 'gag-order',
+  name: 'Gag Order',
+  coefficient: 1,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'gag-order',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  reprisal: { perMaxHpPercent: 0.45, maxCoefficient: 2.7 },
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 1 }],
+}
+
+const summonMurmurMoths: EnemySkillDef = {
+  id: 'summon-murmur-moths',
+  name: 'Summon Murmur Moths',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-moths',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.6,
+  effects: [
+    { kind: 'summon', enemyId: 'murmur-moth', level: 66 },
+    { kind: 'summon', enemyId: 'murmur-moth', level: 66 },
+    { kind: 'summon', enemyId: 'murmur-moth', level: 66 },
+  ],
+}
+
+/**
+ * Level 66 standard elite, the Whispering Gallery (Step 17.2). Final Objection is a telegraphed heavy that can be interrupted; Gag Order is a
+ * magical Reprisal that cannot. At 60% HP it summons 3 level-66 Murmur Moths. Late enrage. Drops 12 tollbrass.
+ * Numbers in GAME_DESIGN "Step 17.2 design record".
+ */
+export const quietAdvocate: EnemyDef = {
+  id: 'quiet-advocate',
+  name: 'Quiet Advocate',
+  level: 66,
+  archetype: 'standard',
+  elite: true,
+  school: 'magical',
+  filler: { school: 'magical', coefficient: 0.7 },
+  overrides: { maxHp: 13300, power: 133, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(200_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [finalObjection, gagOrder, summonMurmurMoths],
+  drop: { materialId: 'tollbrass', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -2813,4 +2943,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [stoneJuror.id]: stoneJuror,
   [writKeeper.id]: writKeeper,
   [brazenBailiff.id]: brazenBailiff,
+  [murmurMoth.id]: murmurMoth,
+  [hushedClerk.id]: hushedClerk,
+  [quietAdvocate.id]: quietAdvocate,
 }
