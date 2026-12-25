@@ -3712,6 +3712,55 @@ The interrupt share (6%) and the summon trigger (60%) stay. About 58 of the 60 s
 
 Notes: the Mage and Cleric win with or without the hold stack, and the Mage also wins 91% blind, so the Advocate does not test the Mage's rules. The Warrior's blind win rate is 0: it must interrupt and hold.
 
+#### Step 17.3 design record (Oathless Foundry, recorded 2026-12-25 before any code)
+
+The rules of "Fourth region: The Brass Assize" apply unchanged. Where the summary above did not give a number, the closest existing analogue is copied and named: the Marrow Warrens (Step 16.3) for the zone, the Brazen Bailiff and Quiet Advocate (Steps 17.1, 17.2) for the elite.
+
+**World.** Node `oathless-foundry` (zone, levels 64-68, physical), no resource. Fixed fights `convict`, `foundry-mixed`, `foundry-headsman`; draws `foundry-mixed`, `foundry-deep`. Gate: Brazen Bailiff defeated (remembered as an elite). Legs, 20 s: Road to Foundry (`travelOnly`), Steps to Foundry (drawn, discovers). Route `oathless-foundry` "Road to the Oathless Foundry": Greyhaven, Splintered Road, Foundry. First clear 2,040 g and 1 free upgrade (from the table). The Foundry joins `LEGACY_ZONES` (+2) and the Headsman `ELITE_ENEMY_IDS` (+3).
+
+**Regular enemies.** XP multiplier 3.4 (the region's shared factor).
+
+| Enemy | Levels | Archetype and traits | Skills | Drop |
+|---|---|---|---|---|
+| Chained Convict `chained-convict` | 64-68 | Standard, physical filler, `REGENERATION_TRAIT` (analogue: Ossuary Ghoul) | Chain Lash: 100% Physical, 5 s cooldown, cannot crit (Gnaw without Bleed) | 4 |
+| Nailcaster `nailcaster` | 64-68 | Burst, physical filler (analogue: Marrow Slinger) | Nail Volley: 2.5 s telegraph, 220% Physical, can crit, 10 s cooldown, then a 2 s Reload (Evasion -20) | 3 |
+
+**Encounters** (analogue: the Warrens, one at the node minimum, mixed at elite level less 1, deep and elite at elite level):
+
+| Encounter | Members |
+|---|---|
+| `convict` | Chained Convict, L64 |
+| `foundry-mixed` | Chained Convict and Nailcaster, L66 |
+| `foundry-deep` | 2 Chained Convicts and a Nailcaster, L67 |
+| `foundry-headsman` | Foundry Headsman, L67 |
+
+No regular carries a Reprisal. The Nail Volley cannot be interrupted, so the hold stack applies during it.
+
+**Elite: Foundry Headsman** (L67, standard, physical, consistency 25, action time 2.2 s, filler 70% Physical, guard and assault stance cycle, XP multiplier 1, elite gold rate):
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 9,940 (7x) | 7,810-17,040 (5.5-12x) |
+| Power (before the stance multipliers) | 150 (2.0x) | 90-225 (1.2-3.0x) |
+| Heavy "Headsman's Axe": 280% Physical, no status, cannot crit, 7 s cooldown (as Bailiff's Mace) | as stated | fixed |
+| Heavy telegraph | 3.0 s | 2.0-3.5 s |
+| Heavy interrupt (share of max HP) | 6% | 4-8% |
+| Heavy `dodgedDamageFraction` | 0.5 | 0.3-0.5 |
+| Reprisal "Final Sentence": 100% Physical, 3.0 s telegraph, 10 s cooldown | as stated | fixed |
+| Reprisal rate / cap | 45% / 270% | 20-80% / 150-350% |
+| Reprisal `dodgedDamageFraction` | 0.5 | 0.3-0.5 |
+| Summon 2 Chained Convicts (L67, 2 s telegraph) | at 40% HP | fallback 50% |
+| `eliteEnrage` | 200 s | 100-200 s (Cleric median plus 10%) |
+| Drop | 12 tollbrass | fixed |
+
+**Open question (before the Headsman is built).** The summary above gives the Headsman an assault-stance Reprisal. No enemy skill can be limited to a stance today (only boss phases limit skills), so that needs a `src/sim` change the plan did not list. It waits for the user's decision.
+
+**Harness.** `--matrix assize` gains `convict`, `foundry-mixed`, `foundry-deep` and `foundry-headsman` (blind variant), all at hero levels 64 (arrived), 66 (prepared) and 70 (over). Qualities, modifiers, supplies, variants and the hold stack are unchanged.
+
+**Bands.** The Headsman reuses the 17.1 bands (a)-(d) with the same pre-accepted misses; (d) names the Warrior and the Ranger. Regular fights: (e) at least 95% prepared for every class, and `foundry-mixed` and `foundry-deep` lose 15-40% of max HP in at least 5 of the 12 cells; (f) 35-45 `foundry-mixed` fights per level at hero level 67 (computed before code: 39.7 at XP multiplier 3.4). (g) `--expedition oathless-foundry` seeds 1-5 run cleanly. (h) Guard: content only, so every old cell at x5 is byte-identical to 5919866. Record: Assassin win rate (target 85 or less), `all8`, no Ironbound.
+
+**Order.** Regular fights, then the hold audit at start values and at rate 60% with cap 300% at an elite strength where the fight is contested, then the elite ladder, budget (60 screen points at seed 1 x 50 plus 3 acceptance runs; one 15-point extension) and stop rule as in the Gloamdeep.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

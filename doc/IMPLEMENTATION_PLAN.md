@@ -2010,3 +2010,12 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-25: P1 done (docs). Guard base: b0e8430.
   - 2026-12-25: P2 and P3 done. P5: regular fights pass at the start values; the Advocate is tuned and every band passes (58 of 60 screen points, 1 of 3 acceptance runs; GAME_DESIGN "Step 17.2 results").
   - 2026-12-25: released as 0.45.0 "Whispering Gallery". x5 guard of every old cell byte-identical to b0e8430; live browser check done.
+
+### Step 17.3: Oathless Foundry and Foundry Headsman
+- Status: `in progress`
+- Depends on: 17.1
+- Goal: open the physical branch of the Brass Assize with the Oathless Foundry, the Chained Convict, the Nailcaster and the elite Foundry Headsman; release 0.46.0 "Oathless Foundry". Numbers, ranges, bands, stop rule and guards in GAME_DESIGN "Step 17.3 design record".
+- Parts: P1 docs; P2 regular content and encounters; P3 harness cells and regular bands; P4 Headsman content; P5 world, persist and map; P6 hold audit, then tune; P7 Guide, x5 guard, browser check, portfolio brief, handoff, release.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the x5 guard byte-identical to 5919866.
+- Progress:
+  - 2026-12-25: P1 done (docs). Guard base: 5919866. P4 onwards waits on the assault-stance question (GAME_DESIGN "Step 17.3 design record").
