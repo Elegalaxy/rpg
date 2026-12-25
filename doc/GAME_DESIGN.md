@@ -3783,6 +3783,46 @@ The user chose the content-only option ("Yes, either stance"). Recorded before t
 - "Final Sentence" is usable in both the guard and the assault stance. The assault stance (+25% Power) makes it hit harder, so that is still the dangerous window.
 - "Assault stance" in the elite table of "Fourth region: The Brass Assize" is replaced by this. No `src/sim` change; the guard stays x5 of every old cell.
 
+#### Step 17.3 results (measured 2026-12-26)
+
+**Regular fights:** pass at the start values (above), nothing changed.
+
+**Hold audit at start values** (seed 1 x 50, prepared, Headsman; W/A/R/M/C/S with the stack / without it): 100/100/98/100/100/82 against 100/98/84/56/98/34, the same shape at rate 60% and cap 300%. Holding helped three classes, but the elite was far too weak to tell more. All four supply mixes then won 70-100%.
+
+| Foundry Headsman | Start | Tuned | Range |
+|---|---|---|---|
+| Max HP | 9,940 (7x) | 14,700 (10.4x) | 7,810-17,040 (5.5-12x) |
+| Power (before the stance multipliers) | 150 (2.0x) | 140 (1.9x) | 90-225 (1.2-3.0x) |
+| Reprisal rate / cap | 45% / 270% | 80% / 350% (both at the top) | 20-80% / 150-350% |
+| Headsman's Axe wind-up | 3.0 s | 2.65 s | 2.0-3.5 s |
+| Headsman's Axe interrupt share | 6% | 5.5% | 4-8% |
+| Enrage | 200 s | 175 s | 100-200 s (Cleric median 159 s plus 10%) |
+
+The dodge shares (0.5) and the summon trigger (40%) stay. The stance cycle makes the Headsman much harder than the Bailiff at equal numbers. The Spellblade and Mage fall fastest with Power and with a short wind-up, and the Warrior with a short wind-up. The high Reprisal rate is what holds the Assassin down without hurting the others. About 74 of the 75 screen points were used (60 plus the one 15-point extension, the probe of 2026-12-25 included).
+
+**Acceptance (PASSES).** `--matrix assize`, seeds 1-3 x 100, mean; 2 of the 3 acceptance runs were used. Win % (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade) at the Headsman:
+
+| Tier or variant | Rules | Median | Blind |
+|---|---|---|---|
+| Prepared | 99.3 / 63.3 / 45.3 / 81.7 / 98 / 37.7 | 72.5 | 6.3 / 41 / 1.3 / 0 / 91 / 1.7 |
+| Prepared, no hold stack | 72.7 / 34.7 / 13.3 / 0 / 93.7 / 1.3 | 24.0 | same as above |
+| Over-levelled | 100 / 95.3 / 93.7 / 100 / 100 / 87 | 97.7 | |
+| Arrived (record) | 41.3 / 23.7 / 8 / 10 / 71 / 3.7 | 16.8 | |
+| `all8` (record) | 100 / 81.7 / 65.7 / 89 / 100 / 54.3 | 85.3 | |
+| No Ironbound (record) | 93 / 39.7 / 28.3 / 48.7 / 98.7 / 16.3 | 44.2 | |
+
+| Band | Result |
+|---|---|
+| (a) | Pass: median 72.5, lowest class 37.7, only the Warrior above 85 (Cleric excluded) |
+| (b) | Pass: every class at 87 or more. The Spellblade sits near the edge, so seeds 1-6 were run: 87.0 |
+| (c) | Pass: +26.6, +28.6, +32, +81.7 and +36.4 (Warrior, Assassin, Ranger, Mage, Spellblade), Cleric +4.3 |
+| (d) | Pass: Warrior +93, Ranger +44 |
+| (e), (f) | Pass (above) |
+| (g) | `--expedition oathless-foundry` seeds 1-5 run cleanly |
+| Record | Assassin 63 (target 85 or less); supply mixes move the median from 45 (two Ward Charms) to 93 (Greater Draughts) |
+
+A first tuned point (15,000 HP, Power 141) passed on seeds 1-3, but its over-levelled Spellblade fell to 84.5 over seeds 1-6, so it was eased to the values above.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

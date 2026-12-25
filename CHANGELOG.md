@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The elite Foundry Headsman is tuned with the harness. [17.3]
 - Tech: The elite Foundry Headsman is built and measured for the Oathless Foundry, which is not on the map yet. [17.3]
 - Tech: The harness measures heroes against the Oathless Foundry regular fights. [17.3]
 - Tech: The Chained Convict and Nailcaster are built for the Oathless Foundry, which is not on the map yet. [17.3]

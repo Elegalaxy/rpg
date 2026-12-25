@@ -2021,3 +2021,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-25: P1 done (docs). Guard base: 5919866. P4 onwards waits on the assault-stance question (GAME_DESIGN "Step 17.3 design record").
   - 2026-12-25: P2 and P3 done: regular bands pass; nothing is on the map. P4 not started; waiting for the user's choice.
   - 2026-12-26: the user chose a Reprisal that fires in either stance (content only, GAME_DESIGN "Step 17.3 decision"). P4 onwards resumed.
+  - 2026-12-26: P4 to P6 done: the Headsman is built and tuned and every band passes (GAME_DESIGN "Step 17.3 results").
