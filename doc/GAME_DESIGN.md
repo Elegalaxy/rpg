@@ -3415,7 +3415,7 @@ Ranges are multiples of the standard enemy at that level.
 | HP start (range) | 9.5x (6-13x) | 9.5x (6-13x) | 7x (5.5-12x) | 11x (7-15x) |
 | Power start (range) | 1.9x (1.2-3.0x) | 1.8x (1.2-3.0x) | 2.0x (1.2-3.0x) | 1.5x (1.1-2.4x) |
 | Interruptible heavy | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% | 280%, 3.0 s, 6% |
-| Reprisal | yes | yes, magical | yes, assault stance | every phase; rate rises by phase |
+| Reprisal | yes | yes, magical | yes, either stance (Step 17.3 decision) | every phase; rate rises by phase |
 | Reused extras | Summons 2 Hounds at 40% HP | Summons 3 Moths at 60% | Summons 2 Convicts at 40% | Defense mantle, one Blade Echo, phase pressure |
 | Drop (tollbrass) | 10 | 12 | 12 | 15 |
 
@@ -3775,6 +3775,13 @@ No regular carries a Reprisal. The Nail Volley cannot be interrupted, so the hol
 | 15,600, 170 | 60%, 300% | 54/60/20/0/70/0 | 32/30/4/0/74/0 |
 
 The stance cycle makes the Headsman much harder than the Bailiff at equal numbers, so the tuned point is likely near the start values. Holding already pays for three classes there.
+
+#### Step 17.3 decision (2026-12-26): the Headsman's Reprisal fires in either stance
+
+The user chose the content-only option ("Yes, either stance"). Recorded before the Headsman was built.
+
+- "Final Sentence" is usable in both the guard and the assault stance. The assault stance (+25% Power) makes it hit harder, so that is still the dangerous window.
+- "Assault stance" in the elite table of "Fourth region: The Brass Assize" is replaced by this. No `src/sim` change; the guard stays x5 of every old cell.
 
 ### Events
 
