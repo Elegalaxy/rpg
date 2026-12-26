@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Step 17.4 is released; the handoff, plan and design record it. [17.4]
+
+## 0.47.0 · 2026-12-27 · The Last Arbiter
+
 - New: The High Bench opens at the top of the Brass Assize after the Quiet Advocate and the Foundry Headsman, where the Last Arbiter sits: three phases, a Reprisal in each, and 60 Legacy for the first defeat. [17.4]
 - Improved: The Guide describes the High Bench and the Last Arbiter. [17.4]
 - Balance: The Last Arbiter is tuned with the harness: a faster Gavel Blow, stronger Judgments, more armor and less resistance. [17.4]

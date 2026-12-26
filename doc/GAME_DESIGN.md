@@ -3916,6 +3916,8 @@ Pre-accepted misses: the Cleric at 85% or more, and one 15-point budget extensio
 | (H) | Pass: Assassin +45, Mage +47, Spellblade +34.7; Warrior +7.7, Ranger +6.3, Cleric +2.3; none below -3 |
 | Record | Cleric 100% (median fight 114 s); median prepared fight 106 s (60-150); Assassin 58.7; supply mixes move the median from 36.5 (two Ward Charms) to 89 (Greater Draughts) |
 
+**Release guard (2026-12-27).** Every old cell at x100 against ea1c7dd is byte-identical (timing lines dropped): the 22 matrices at seed 1 (`assize` filtered to its 13 earlier fights), 105 scenarios at seed 1, and the 23 earlier expeditions at seeds 1-5. Both new expeditions (`bench-via-gallery`, `bench-via-foundry`) run cleanly at seeds 1-5.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
