@@ -3823,6 +3823,56 @@ The dodge shares (0.5) and the summon trigger (40%) stay. The stance cycle makes
 
 A first tuned point (15,000 HP, Power 141) passed on seeds 1-3, but its over-levelled Spellblade fell to 84.5 over seeds 1-6, so it was eased to the values above.
 
+#### Step 17.4 design record (High Bench and the Last Arbiter, recorded 2026-12-26 before any boss code or measurement)
+
+The rules of "Fourth region: The Brass Assize" apply unchanged. No new mechanic and no `src/sim` combat change (the new route ids are the only `src/sim` edit). Where the summary above did not give a number, the closest existing analogue is copied and named: the Lightless Queen (Step 16.4) for the boss, the Region 4 elites for the Reprisal.
+
+**World.** Node `high-bench` (kind `fracture`, levels 69-70, name "The High Bench"), no resource. Fixed fight `last-arbiter`, no draws, no elite, `bossRevealedOn: 'arrival'`. Gate: `defeatedEnemyIds: ['quiet-advocate', 'foundry-headsman']`; a fracture gate reads this life only. Legs, 20 s, drawn and discovering: Gallery to Bench, Foundry to Bench. Discovery id `node:high-bench`. Routes `bench-via-gallery` "High Bench through the Gallery" (Greyhaven, Splintered Road, Gallery, Bench) and `bench-via-foundry` "High Bench through the Foundry", appended at the end of `EXPEDITION_IDS`. The node joins `brass-assize`; no zone credit. First clear 2,100 g and 1 free upgrade, no material. Map position (270, 278), where the roads already end.
+
+**Rewards and Legacy.** `ARBITER_BONUS = 60` (range 50-70), `boss:last-arbiter`, paid once. The Arbiter is not remembered (no gate reads it) and joins `bossFaced` and the `reincarnationBlock` text. Drop 15 tollbrass. No unique (Step 17.5). No save version bump.
+
+**Boss: Last Arbiter** (`last-arbiter`, level 70, standard archetype, boss, school physical, filler 70% Physical, `BOSS_PHASES_TRAIT`). Phase pressure is its only enrage. Standard L70 values: 1,480 HP, 78 Power.
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 11x (16,280) | 7x-15x |
+| Power | 1.5x (117) | 1.1x-2.4x |
+| Armor multiplier | 1.5x | 1.0x-2.0x |
+| Resistance multiplier | 0.75x | 0.4x-1.5x |
+| Accuracy / Evasion / Consistency / Action time | 60 / 35 / 50 / 2.2 s | fixed |
+| Heavy "Gavel Blow" (every phase): 280% Physical, no status, cannot crit, 8 s cooldown (as Hollowing Grasp) | as stated | fixed |
+| Gavel telegraph / interrupt (share of max HP) | 3.0 s / 6% | 2.0-3.5 s / 4-8% |
+| Reprisal, one per phase ("Summary", "Grave" and "Final Judgment"): 100% Physical, 3.0 s telegraph, 10 s cooldown | as stated | fixed |
+| Reprisal rate, phase 1 / 2 / 3 | 45% / 55% / 65% | each 20-80%, always rising by phase |
+| Reprisal cap (all three) | 270% | 150-350% |
+| `dodgedDamageFraction` (Gavel and the Judgments, one shared value) | 0.5 | 0.3-0.5 |
+| Phase 1 The Hearing (100-65%): mantle, defense x1.5 for 4 s, 10 s cooldown (a copy of Veiled Court) | as stated | fixed |
+| Phase 2 The Finding (65-30%): on entry, one Blade Echo at level 70, `fromSummoner` HP 0.15, Armor and Resistance 0.75, Power 0.7, action time 1.65 (the Queen's Court) | as stated | fixed |
+| Phase 3 The Sentence (below 30%): pressure interval / max stacks | 3 s / 10 | 2-4 s / 6-10 |
+| Pressure Power / defense / action speed per stack | 1.1 / 0.95 / 1.05 | fixed |
+| Drop | 15 tollbrass | fixed |
+
+Blade Echo `levelMax` goes 60 to 70 (deliberate, as 50 to 60 was in 16.4); no existing fight may move. No `breaksBarrier`.
+
+**Harness.** `--matrix assize` gains `last-arbiter` (blind variant), hero levels 69 (arrived), 70 (prepared) and 73 (over). Tiers, qualities, modifiers, supplies, variants (including `all8`) and the hold stack are unchanged, so every earlier cell stays byte-identical.
+
+**Bands.** Mean of seeds 1-3 x 100, rules mode, six classes. These are the Lightless Queen's boss bands plus the Region 4 hold check, with the Assassin counted in (c) as at the Region 4 elites.
+
+- **(a)** Prepared median 35-65%.
+- **(b)** Every class at least 20% prepared.
+- **(c)** At most 2 classes at 85% or more prepared (only the Cleric is excluded).
+- **(d)** Spread (best minus worst) of Warrior, Ranger and Mage prepared at most 50 points.
+- **(e)** Arrived is record only. Over-levelled at least 75% for at least 4 classes. **(e2)** Over-levelled at least 85% for every class, the Ranger and Mage at least 80.
+- **(f)** Rules minus blind (prepared) at least +5 for at least 2 classes. **(f2)** At least +10 for the Warrior and the Ranger (no Ranger miss pre-accepted).
+- **R1** Warrior, Mage and Spellblade each at least 40% prepared. **R3** Spread of Warrior, Ranger, Mage and Spellblade prepared at most 35 points.
+- **(H) Hold check** prepared minus `prepared-nohold` at least +8 for at least 3 classes, none below -3.
+- **Record only:** (w) the Cleric's prepared win rate and median kill time; (g) median prepared fight 60-150 s; Assassin prepared win rate (target 85 or less); `all8`; no Ironbound; (h) `--expedition bench-via-gallery` and `bench-via-foundry` seeds 1-5 run cleanly.
+- **(i) Guard:** region close, full x100 of every old cell (matrices, scenarios, expeditions) byte-identical to ea1c7dd.
+
+Pre-accepted misses: the Cleric at 85% or more, and one 15-point budget extension. The Spellblade 25-29.9 allowance has no band to apply to here (no boss floor is at 30%); R1 is not pre-accepted. Any other miss, or a number outside its range, triggers the stop rule.
+
+**Order and budget.** Screen the Spellblade first at every new setting. (1) Answer audit at the start values: hold on and off, then the 4 supply mixes. If holding does not help 3 classes by +8, move the Reprisal rates or cap, not boss Power. (2) Ladder: Power, then HP x Power, then Reprisal rates and cap, Armor and Resistance, then the Gavel's telegraph, interrupt and dodge share, then pressure. Budget 60 screen points (one setting at seed 1 x 50, prepared, rules, six classes; the supply mixes and the checks on a point that already passes (a)-(d), R1 and R3 are not counted) plus 3 acceptance runs, with one 15-point extension when the best point misses a single band by 3 or less. Aim 3 points inside each band; within 2 points of an edge, seeds 1-6 decide. **Stop rule:** a value outside its range, or no pass within the budget, means record it, do not release, do not loosen a band, and report the options.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
