@@ -3916,6 +3916,8 @@ Pre-accepted misses: the Cleric at 85% or more, and one 15-point budget extensio
 | (H) | Pass: Assassin +45, Mage +47, Spellblade +34.7; Warrior +7.7, Ranger +6.3, Cleric +2.3; none below -3 |
 | Record | Cleric 100% (median fight 114 s); median prepared fight 106 s (60-150); Assassin 58.7; supply mixes move the median from 36.5 (two Ward Charms) to 89 (Greater Draughts) |
 
+**Edge check (2026-12-27).** (e2) passed seeds 1-3 by 2.0 points (over-levelled Mage 87.0), so by the edge rule seeds 4-6 were run after the release. Seeds 1-6 pass every band: prepared 57.7 / 56.5 / 58.3 / 48.7 / 99.7 / 51.8 (median 57.1), over-levelled 98 / 91 / 94.8 / 86 / 100 / 92.3, hold check Warrior +7, Assassin +42.2, Ranger +8.6, Mage +45, Cleric +1.9, Spellblade +37.1. The over-levelled Mage keeps only 1 point of margin on (e2) (85.0 on seeds 4-6 alone).
+
 **Release guard (2026-12-27).** Every old cell at x100 against ea1c7dd is byte-identical (timing lines dropped): the 22 matrices at seed 1 (`assize` filtered to its 13 earlier fights), 105 scenarios at seed 1, and the 23 earlier expeditions at seeds 1-5. Both new expeditions (`bench-via-gallery`, `bench-via-foundry`) run cleanly at seeds 1-5.
 
 ### Events
