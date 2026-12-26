@@ -220,5 +220,5 @@ function bossFacedText(faced: ReturnType<typeof bossFaced>): string {
   if (faced === 'lost') return 'Boss faced this life: lost to a boss.'
   if (faced === 'won') return 'Boss faced this life: defeated a boss.'
   if (faced === 'both') return 'Boss faced this life: lost to a boss and defeated one.'
-  return 'Not yet: face the Fractured Warden, the Sundered Sovereign, the Pale Regent or the Lightless Queen. A loss or a victory both count.'
+  return 'Not yet: face the Fractured Warden, the Sundered Sovereign, the Pale Regent, the Lightless Queen or the Last Arbiter. A loss or a victory both count.'
 }

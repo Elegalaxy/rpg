@@ -143,6 +143,8 @@ export const EXPEDITION_IDS = [
   'tollgate-steps',
   'whispering-gallery',
   'oathless-foundry',
+  'bench-via-gallery',
+  'bench-via-foundry',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 

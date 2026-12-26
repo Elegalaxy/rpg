@@ -2023,3 +2023,14 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-26: the user chose a Reprisal that fires in either stance (content only, GAME_DESIGN "Step 17.3 decision"). P4 onwards resumed.
   - 2026-12-26: P4 to P6 done: the Headsman is built and tuned and every band passes (GAME_DESIGN "Step 17.3 results").
   - 2026-12-26: released as 0.46.0 "Oathless Foundry". x5 guard of every old cell (22 matrices, 105 scenarios, 22 expeditions) byte-identical to 5919866; live browser check done.
+
+### Step 17.4: High Bench and the Last Arbiter
+- Status: `in progress`
+- Depends on: 17.2, 17.3
+- Goal: close the Brass Assize with the High Bench and the Last Arbiter; release 0.47.0 "The Last Arbiter". Numbers, ranges, bands, stop rule and guard in GAME_DESIGN "Step 17.4 design record".
+- Parts: P1 docs; P2 boss, encounter and harness cell; P3 hold audit, then tune; P4 world, persist, map and Guide; P5 full x100 guard, browser check, portfolio brief, handoff, release.
+- Acceptance: the bands in GAME_DESIGN; typecheck, lint, npm test and architecture test pass; the full x100 guard byte-identical to ea1c7dd.
+- Progress:
+  - 2026-12-26: P1 done (docs). Guard base: ea1c7dd.
+  - 2026-12-26: P2 done (boss and harness cell, not on the map yet).
+  - 2026-12-26: P3 and P4 done: every boss band passes (29 of 60 screen points, 1 of 3 acceptance runs; GAME_DESIGN "Step 17.4 results") and the High Bench is on the map.

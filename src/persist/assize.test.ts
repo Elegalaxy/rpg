@@ -4,7 +4,7 @@ import { nodes, regionOf, routes } from '../content/world.ts'
 
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
-import { bonusesDue, reincarnate } from './reincarnation.ts'
+import { ARBITER_BONUS, bonusesDue, bossFaced, reincarnate } from './reincarnation.ts'
 import { ELITE_ENEMY_IDS, REMEMBERED_BOSS_IDS } from './remembered.ts'
 import { createHero } from './roster.ts'
 import { newSave, type SaveData } from './save.ts'
@@ -154,5 +154,72 @@ describe('Oathless Foundry', () => {
     expect(due.find((bonus) => bonus.id === 'elite:foundry-headsman')).toMatchObject({ amount: 3, text: 'First defeat of the Foundry Headsman' })
     expect(due.find((bonus) => bonus.id === 'zone:oathless-foundry')).toMatchObject({ amount: 2, text: 'First clear of the Oathless Foundry' })
     expect(ELITE_ENEMY_IDS).toContain('foundry-headsman')
+  })
+})
+
+describe('High Bench', () => {
+  const bench = nodes['high-bench']!
+  const found = (save: SaveData): SaveData => ({ ...save, account: { ...save.account, discoveries: [...save.account.discoveries, 'node:high-bench'] } })
+  const elites = ['lightless-queen', 'brazen-bailiff', 'quiet-advocate', 'foundry-headsman']
+
+  it('is a Brass Assize fracture node that reveals its boss on arrival', () => {
+    expect(regionOf('high-bench')?.name).toBe('The Brass Assize')
+    expect(bench).toMatchObject({ kind: 'fracture', levels: { min: 69, max: 70 }, encounterIds: ['last-arbiter'], bossRevealedOn: 'arrival' })
+    expect(bench.resource).toBeUndefined()
+    expect(bench.eliteEnemyId).toBeUndefined()
+  })
+
+  it('opens only for a hero who has beaten the Advocate and the Headsman this life, and memory does not open it', () => {
+    const save = found(heroSave())
+    expect(nodeStatus(bench, save, hero(save))).toEqual({ state: 'locked', reason: 'Defeat Quiet Advocate and Foundry Headsman first.' })
+    const half = found(withHero(heroSave(), { defeatedEnemyIds: ['quiet-advocate'] }))
+    expect(nodeStatus(bench, half, hero(half)).state).toBe('locked')
+    const both = found(withHero(heroSave(), { defeatedEnemyIds: elites, bossLossThisLife: true }))
+    expect(nodeStatus(bench, both, hero(both))).toEqual({ state: 'discovered', reason: null })
+    const result = reincarnate(both, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(bench, result.save, hero(result.save)).state).toBe('locked')
+    expect(canStartRoute(result.save, 'bench-via-gallery').ok).toBe(false)
+  })
+
+  it('is found by clearing the Gallery or the Foundry, also in an old save that cleared them', () => {
+    for (const route of ['whispering-gallery', 'oathless-foundry']) {
+      const base = withHero(heroSave(), { defeatedEnemyIds: ['lightless-queen', 'brazen-bailiff'] })
+      const run = startExpedition(hero(base), route, 1)
+      run.history = run.opening.map((encounter, index) => ({ index, encounterId: encounter.id, seed: index, outcome: 'victory' as const, durationMs: 1000 }))
+      expect(recordProgress({ ...base, expedition: run }).account.discoveries, route).toContain('node:high-bench')
+      const old = withHero(heroSave(), { clearedNodeIds: [route] })
+      expect(discoverBeyondCleared(old).account.discoveries, route).toContain('node:high-bench')
+    }
+  })
+
+  it('runs each Bench route through its elite with the Arbiter last and his tollbrass drop', () => {
+    for (const [id, via, elite] of [
+      ['bench-via-gallery', 'whispering-gallery', 'quiet-advocate'],
+      ['bench-via-foundry', 'oathless-foundry', 'foundry-headsman'],
+    ] as const) {
+      expect(routes[id]!.nodeIds, id).toEqual(['greyhaven', 'splintered-road', via, 'high-bench'])
+      const base = found(heroSave())
+      expect(routeInfo(id, base).enemyNames).toEqual(expect.arrayContaining(['Last Arbiter']))
+      const started = startExpedition(hero(withHero(base, { defeatedEnemyIds: elites })), id, 1)
+      expect(started.opening.at(-1)?.id).toBe('last-arbiter')
+      expect(started.opening.at(-2)?.id).toBe(elite)
+      expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('tollbrass')
+    }
+  })
+
+  it('pays +60 Legacy once for the first Arbiter defeat, with no zone credit, and does not remember him', () => {
+    expect(ARBITER_BONUS).toBe(60)
+    const beaten = withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], firstClearIds: ['high-bench'] })
+    const due = bonusesDue(hero(beaten))
+    expect(due.find((bonus) => bonus.id === 'boss:last-arbiter')).toMatchObject({ amount: 60, text: 'First defeat of the Last Arbiter' })
+    expect(due.some((bonus) => bonus.id === 'zone:high-bench')).toBe(false)
+    expect(REMEMBERED_BOSS_IDS).not.toContain('last-arbiter')
+    expect(bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], claimedBonuses: ['boss:last-arbiter'] })))).toEqual([])
+  })
+
+  it('counts an Arbiter win or loss as a boss faced this life', () => {
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'] })))).toBe('won')
+    expect(bossFaced(hero(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], bossLossThisLife: true })))).toBe('both')
   })
 })

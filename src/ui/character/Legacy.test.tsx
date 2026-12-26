@@ -71,7 +71,7 @@ function show(patch: Patch, planning = false): string {
 describe('Legacy screen', () => {
   it('shows which boss condition was met, and that a victory or a loss both unlock reincarnation', () => {
     const none = show({})
-    expect(none).toContain('Not yet: face the Fractured Warden, the Sundered Sovereign, the Pale Regent or the Lightless Queen.')
+    expect(none).toContain('Not yet: face the Fractured Warden, the Sundered Sovereign, the Pale Regent, the Lightless Queen or the Last Arbiter.')
     expect(none).toContain('data-testid="reincarnation-block"')
     const lost = show({ bossLoss: true })
     expect(lost).toContain('lost to a boss.')
