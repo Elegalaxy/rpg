@@ -6,8 +6,8 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 import type { CombatSetup, GameDefs } from '../sim/types.ts'
 
-import { advocateEncounter, bailiffEncounter, convictEncounter, encounters, foundryDeep, foundryMixed, galleryDeep, galleryMixed, headsmanEncounter, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
-import { brazenBailiff, chainedConvict, enemies, foundryHeadsman, hushedClerk, murmurMoth, nailcaster, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
+import { advocateEncounter, arbiterEncounter, bailiffEncounter, convictEncounter, encounters, foundryDeep, foundryMixed, galleryDeep, galleryMixed, headsmanEncounter, houndTollPair, jurorEncounter, mothSwarm, stepsDeep, stepsMixed, toExpeditionEncounter } from './encounters.ts'
+import { bladeEcho, brazenBailiff, chainedConvict, enemies, foundryHeadsman, hushedClerk, lastArbiter, murmurMoth, nailcaster, quietAdvocate, stoneJuror, tollHound, writKeeper } from './enemies.ts'
 import { referenceHeroAtLevel, referenceHeroes } from './heroes.ts'
 import { gameDefs } from './scenarios.ts'
 
@@ -264,5 +264,109 @@ describe('Oathless Foundry enemies', () => {
     console.log('foundry-mixed fights per level', fights)
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Last Arbiter', () => {
+  function openArbiter(): { state: ReturnType<typeof createCombat>; defs: GameDefs } {
+    const defs = gameDefs()
+    const hero = referenceHeroes.warrior
+    const state = createCombat(
+      { hero: { id: hero.id, name: 'Warrior', level: hero.level, classId: hero.classId, attributes: hero.attributes, gear: hero.gear }, enemies: [{ defId: 'last-arbiter', slot: 0, level: 70 }] },
+      defs,
+      1,
+    )
+    state.hero.maxHp = 1_000_000
+    state.hero.hp = 1_000_000
+    return { state, defs }
+  }
+
+  function dropTo(state: ReturnType<typeof createCombat>, defs: GameDefs, fraction: number): void {
+    const boss = state.enemies[0]!
+    boss.hp = Math.floor(boss.maxHp * fraction)
+    onEnemyHpChanged(state, boss, state.timeMs)
+    const until = state.timeMs + 100
+    while (state.outcome === 'ongoing' && state.timeMs < until) stepCombat(state, defs)
+  }
+
+  it('registers the boss, its level-70 encounter and the Blade Echo level range', () => {
+    expect(enemies['last-arbiter']).toBe(lastArbiter)
+    expect(encounters['last-arbiter']).toBe(arbiterEncounter)
+    expect(arbiterEncounter.members).toEqual([{ enemyId: 'last-arbiter', slot: 0, level: 70 }])
+    expect(lastArbiter.boss).toBe(true)
+    expect(lastArbiter.echoRank).toBeUndefined()
+    expect(lastArbiter.timePressure).toBeUndefined()
+    expect(lastArbiter.drop).toEqual({ materialId: 'tollbrass', baseQuantity: 15 })
+    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 70])
+    expect(toExpeditionEncounter(arbiterEncounter).enemies[0]).toMatchObject({ gold: 210, materialId: 'tollbrass', baseQuantity: 15 })
+  })
+
+  it('stays inside the recorded ranges', () => {
+    const stats = deriveEnemyStats({ level: 70, archetype: 'standard', overrides: lastArbiter.overrides })
+    expect([stats.accuracy, stats.evasion, stats.consistency, stats.actionTime]).toEqual([60, 35, 50, 2.2])
+    expect(stats.maxHp).toBeGreaterThanOrEqual(7 * 1480)
+    expect(stats.maxHp).toBeLessThanOrEqual(15 * 1480)
+    expect(stats.power).toBeGreaterThanOrEqual(Math.floor(1.1 * 78))
+    expect(stats.power).toBeLessThanOrEqual(Math.ceil(2.4 * 78))
+    expect(stats.armor).toBeGreaterThanOrEqual(145)
+    expect(stats.armor).toBeLessThanOrEqual(290)
+    expect(stats.resistance).toBeGreaterThanOrEqual(58)
+    expect(stats.resistance).toBeLessThanOrEqual(218)
+  })
+
+  it('has one uninterruptible Reprisal per phase with a rising rate, and no status or barrier breaker', () => {
+    const skills = lastArbiter.skills ?? []
+    expect(skills.map((skill) => [skill.id, skill.phases ?? null])).toEqual([
+      ['gavel-blow', null],
+      ['arbiter-mantle', [1]],
+      ['summary-judgment', [1]],
+      ['grave-judgment', [2]],
+      ['final-judgment', [3]],
+      ['summon-arbiter-echo', null],
+    ])
+    const gavel = skills[0]!
+    expect(gavel.telegraphMs).toBeGreaterThanOrEqual(2000)
+    expect(gavel.telegraphMs).toBeLessThanOrEqual(3500)
+    expect(gavel.interruptMaxHpFraction).toBeGreaterThanOrEqual(0.04)
+    expect(gavel.interruptMaxHpFraction).toBeLessThanOrEqual(0.08)
+    const judgments = skills.slice(2, 5)
+    for (const skill of judgments) {
+      expect(skill.interruptMaxHpFraction).toBeUndefined()
+      expect(skill.reprisal?.perMaxHpPercent).toBeGreaterThanOrEqual(0.2)
+      expect(skill.reprisal?.perMaxHpPercent).toBeLessThanOrEqual(0.8)
+      expect(skill.reprisal?.maxCoefficient).toBeGreaterThanOrEqual(1.5)
+      expect(skill.reprisal?.maxCoefficient).toBeLessThanOrEqual(3.5)
+    }
+    const rates = judgments.map((skill) => skill.reprisal!.perMaxHpPercent)
+    expect(rates[1]).toBeGreaterThan(rates[0]!)
+    expect(rates[2]).toBeGreaterThan(rates[1]!)
+    for (const skill of [gavel, ...judgments]) {
+      expect(skill.dodgedDamageFraction).toBe(gavel.dodgedDamageFraction)
+      expect(skill.dodgedDamageFraction).toBeGreaterThanOrEqual(0.3)
+      expect(skill.dodgedDamageFraction).toBeLessThanOrEqual(0.5)
+    }
+    for (const skill of skills) {
+      expect(skill.breaksBarrier, skill.id).toBeUndefined()
+      expect(skill.effects.some((effect) => effect.kind === 'applyStatus'), skill.id).toBe(false)
+    }
+    expect(lastArbiter.phases?.map((phase) => [phase.phase, phase.atOrBelowHpFraction ?? 1])).toEqual([[1, 1], [2, 0.65], [3, 0.3]])
+  })
+
+  it('summons one level-70 Blade Echo at phase 2, and phase 3 starts the pressure', () => {
+    const { state, defs } = openArbiter()
+    dropTo(state, defs, 0.64)
+    const boss = state.enemies[0]!
+    expect(boss.bossPhase).toBe(2)
+    const court = state.enemies.slice(1)
+    expect(court.map((actor) => [actor.defId, actor.level, actor.summon])).toEqual([['blade-echo', 70, true]])
+    expect(court[0]!.maxHp).toBe(Math.round(boss.maxHp * 0.15))
+    expect(court[0]!.actionTimeMs).toBe(1650)
+    dropTo(state, defs, 0.29)
+    expect(boss.bossPhase).toBe(3)
+    expect(boss.pressureMaxStacks).toBeGreaterThanOrEqual(6)
+    expect(boss.pressureMaxStacks).toBeLessThanOrEqual(10)
+    expect(boss.pressureIntervalMs).toBeGreaterThanOrEqual(2000)
+    expect(boss.pressureIntervalMs).toBeLessThanOrEqual(4000)
+    expect(state.enemies).toHaveLength(2)
   })
 })

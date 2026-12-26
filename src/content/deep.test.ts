@@ -241,7 +241,7 @@ describe('Lightless Queen', () => {
     expect(lightlessQueen.echoRank).toBeUndefined()
     expect(lightlessQueen.timePressure).toBeUndefined()
     expect(lightlessQueen.drop).toEqual({ materialId: 'gloamsilver', baseQuantity: 15 })
-    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 60])
+    expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 70])
     expect(toExpeditionEncounter(queenEncounter).enemies[0]).toMatchObject({ gold: 180, materialId: 'gloamsilver', baseQuantity: 15 })
   })
 

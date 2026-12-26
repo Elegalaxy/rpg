@@ -611,9 +611,9 @@ export const bladeEcho: EnemyDef = {
   id: 'blade-echo',
   name: 'Blade Echo',
   level: 20,
-  // The Sundered Sovereign summons it at level 40 (Step 14.7), the Pale Regent at level 50 (Step 15.6), the Lightless Queen at level 60 (Step 16.4).
+  // The Sundered Sovereign summons it at level 40 (Step 14.7), the Pale Regent at level 50 (Step 15.6), the Lightless Queen at level 60 (Step 16.4), the Last Arbiter at level 70 (Step 17.4).
   levelMin: 20,
-  levelMax: 60,
+  levelMax: 70,
   archetype: 'standard',
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
@@ -3009,6 +3009,127 @@ export const foundryHeadsman: EnemyDef = {
   drop: { materialId: 'tollbrass', baseQuantity: 12 },
 }
 
+const gavelBlow: EnemySkillDef = {
+  id: 'gavel-blow',
+  name: 'Gavel Blow',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 8,
+  telegraphMs: 3000,
+  tag: 'gavel',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
+}
+
+const arbiterMantle: EnemySkillDef = {
+  id: 'arbiter-mantle',
+  name: 'Brass Mantle',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 10,
+  tag: 'brass-mantle',
+  tags: ['defense'],
+  canCrit: false,
+  phases: [1],
+  effects: [{ kind: 'defenseBonus', multiplier: 1.5, durationSeconds: 4 }],
+}
+
+/** The Arbiter's Reprisal: one skill per phase, the same blow with a rising rate. */
+function judgment(id: string, name: string, tag: string, phase: number, perMaxHpPercent: number): EnemySkillDef {
+  return {
+    id,
+    name,
+    coefficient: 1,
+    school: 'physical',
+    cooldownSeconds: 10,
+    tag,
+    tags: ['physical', 'attack'],
+    canCrit: false,
+    telegraphMs: 3000,
+    phases: [phase],
+    reprisal: { perMaxHpPercent, maxCoefficient: 2.7 },
+    dodgedDamageFraction: 0.5,
+    effects: [{ kind: 'damage', school: 'physical', coefficient: 1 }],
+  }
+}
+
+const summaryJudgment = judgment('summary-judgment', 'Summary Judgment', 'summary-judgment', 1, 0.45)
+const graveJudgment = judgment('grave-judgment', 'Grave Judgment', 'grave-judgment', 2, 0.55)
+const finalJudgment = judgment('final-judgment', 'Final Judgment', 'final-judgment', 3, 0.65)
+
+/** The Arbiter's Bailiff: one Blade Echo at level 70, built from the Arbiter's stats with the Warden's fractions (the Queen's Court at level 70). */
+const summonArbiterEcho: EnemySkillDef = {
+  id: 'summon-arbiter-echo',
+  name: 'Call the Witness',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  tag: 'summon-witness',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'phase',
+  phase: 2,
+  effects: [
+    {
+      kind: 'summon',
+      enemyId: 'blade-echo',
+      level: 70,
+      fromSummoner: {
+        hpFraction: 0.15,
+        armorFraction: 0.75,
+        resistanceFraction: 0.75,
+        powerFraction: 0.7,
+        actionTime: 1.65,
+      },
+    },
+  ],
+}
+
+/**
+ * Level 70 Brass Assize boss (Step 17.4), without Echo ranks. Gavel Blow is a telegraphed heavy that can be interrupted; each phase has its
+ * own Reprisal (a rising rate) that cannot. Phase 1 has a defense mantle, phase 2 calls a Blade Echo, phase 3's pressure is its only enrage.
+ * Drops 15 tollbrass. Numbers in GAME_DESIGN "Step 17.4 design record".
+ */
+export const lastArbiter: EnemyDef = {
+  id: 'last-arbiter',
+  name: 'Last Arbiter',
+  level: 70,
+  archetype: 'standard',
+  boss: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: {
+    maxHp: 16280,
+    power: 117,
+    armorMultiplier: 1.5,
+    resistanceMultiplier: 0.75,
+    accuracy: 60,
+    evasion: 35,
+    consistency: 50,
+    actionTime: 2.2,
+  },
+  traitIds: [BOSS_PHASES_TRAIT],
+  phases: [
+    { phase: 1, name: 'The Hearing' },
+    { phase: 2, name: 'The Finding', atOrBelowHpFraction: 0.65 },
+    {
+      phase: 3,
+      name: 'The Sentence',
+      atOrBelowHpFraction: 0.3,
+      pressureIntervalMs: 3000,
+      pressureMaxStacks: 10,
+      pressurePower: 1.1,
+      pressureDefense: 0.95,
+      pressureActionSpeed: 1.05,
+    },
+  ],
+  skills: [gavelBlow, arbiterMantle, summaryJudgment, graveJudgment, finalJudgment, summonArbiterEcho],
+  drop: { materialId: 'tollbrass', baseQuantity: 15 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3074,4 +3195,5 @@ export const enemies: { [id: string]: EnemyDef } = {
   [chainedConvict.id]: chainedConvict,
   [nailcaster.id]: nailcaster,
   [foundryHeadsman.id]: foundryHeadsman,
+  [lastArbiter.id]: lastArbiter,
 }

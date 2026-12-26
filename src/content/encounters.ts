@@ -712,6 +712,13 @@ export const headsmanEncounter: EncounterDef = {
   ],
 }
 
+/** The Brass Assize boss, level 70. */
+export const arbiterEncounter: EncounterDef = {
+  id: 'last-arbiter',
+  name: 'Last Arbiter',
+  members: [{ enemyId: 'last-arbiter', slot: 0, level: 70 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -786,6 +793,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [foundryMixed.id]: foundryMixed,
   [foundryDeep.id]: foundryDeep,
   [headsmanEncounter.id]: headsmanEncounter,
+  [arbiterEncounter.id]: arbiterEncounter,
 }
 
 /** An encounter as an expedition fight list entry, with each enemy's drops copied from its definition. Gold is level × 2, or × 3 for an elite or the boss (G1). */

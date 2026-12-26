@@ -60,6 +60,9 @@ export const GALLERY_LEVELS: { readonly [tierId: string]: number } = { arrived: 
 /** Foundry hero levels: Arrived is the zone minimum, Prepared the elite level less 1, Over-levelled the elite level plus 3. */
 export const FOUNDRY_LEVELS: { readonly [tierId: string]: number } = { arrived: 64, prepared: 66, over: 70 }
 
+/** High Bench hero levels: Arrived is the zone minimum, Prepared the boss level, Over-levelled the boss level plus 3. */
+export const BENCH_LEVELS: { readonly [tierId: string]: number } = { arrived: 69, prepared: 70, over: 73 }
+
 /** The Tollgate Steps uses the base tier levels; later nodes give their own `levels`. */
 export const ASSIZE_FIGHTS: readonly ReachFight[] = [
   {
@@ -137,6 +140,7 @@ export const ASSIZE_FIGHTS: readonly ReachFight[] = [
     levels: FOUNDRY_LEVELS,
   },
   { id: 'foundry-headsman', enemies: [{ defId: 'foundry-headsman', slot: 0, level: 67 }], blind: true, levels: FOUNDRY_LEVELS },
+  { id: 'last-arbiter', enemies: [{ defId: 'last-arbiter', slot: 0, level: 70 }], blind: true, levels: BENCH_LEVELS },
 ]
 
 export const ASSIZE_FIGHT_IDS: readonly string[] = ASSIZE_FIGHTS.map((fight) => fight.id)

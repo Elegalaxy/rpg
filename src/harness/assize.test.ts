@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { HERO_CLASSES } from '../sim/constants.ts'
 import { gameDefs } from '../content/scenarios.ts'
 
-import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, FOUNDRY_LEVELS, GALLERY_LEVELS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
+import { ASSIZE_FIGHTS, ASSIZE_TIERS, ASSIZE_TIER_IDS, ASSIZE_VARIANTS, BENCH_LEVELS, FOUNDRY_LEVELS, GALLERY_LEVELS, assizeSetup, formatAssizeTable, holdStack, runAssizeMatrix } from './assize.ts'
 import { tierFor } from './reach.ts'
 
 const STRIKING = ['damage', 'chain', 'applyStatus', 'armTrap', 'field', 'loseHp']
@@ -32,6 +32,12 @@ describe('assize matrix', () => {
     const foundry = ASSIZE_FIGHTS.filter((fight) => fight.levels === FOUNDRY_LEVELS)
     expect(foundry.map((fight) => fight.id)).toEqual(['convict', 'foundry-mixed', 'foundry-deep', 'foundry-headsman'])
     expect(ASSIZE_TIERS.map((tier) => tierFor(tier, foundry[0]!).level)).toEqual([64, 66, 70])
+  })
+
+  it('measures the Arbiter at the High Bench levels', () => {
+    const bench = ASSIZE_FIGHTS.filter((fight) => fight.levels === BENCH_LEVELS)
+    expect(bench.map((fight) => fight.id)).toEqual(['last-arbiter'])
+    expect(ASSIZE_TIERS.map((tier) => tierFor(tier, bench[0]!).level)).toEqual([69, 70, 73])
   })
 
   it('keeps only rows that do not strike in the hold stack, in order', () => {

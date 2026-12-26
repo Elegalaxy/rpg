@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: The Last Arbiter is built and the harness measures heroes against it; the High Bench is not on the map yet. [17.4]
 - Tech: Step 17.3 is released; the handoff, plan and design record it. [17.3]
 
 ## 0.46.0 · 2026-12-26 · Oathless Foundry
