@@ -3873,6 +3873,49 @@ Pre-accepted misses: the Cleric at 85% or more, and one 15-point budget extensio
 
 **Order and budget.** Screen the Spellblade first at every new setting. (1) Answer audit at the start values: hold on and off, then the 4 supply mixes. If holding does not help 3 classes by +8, move the Reprisal rates or cap, not boss Power. (2) Ladder: Power, then HP x Power, then Reprisal rates and cap, Armor and Resistance, then the Gavel's telegraph, interrupt and dodge share, then pressure. Budget 60 screen points (one setting at seed 1 x 50, prepared, rules, six classes; the supply mixes and the checks on a point that already passes (a)-(d), R1 and R3 are not counted) plus 3 acceptance runs, with one 15-point extension when the best point misses a single band by 3 or less. Aim 3 points inside each band; within 2 points of an edge, seeds 1-6 decide. **Stop rule:** a value outside its range, or no pass within the budget, means record it, do not release, do not loosen a band, and report the options.
 
+#### Step 17.4 results (measured 2026-12-26)
+
+**Last Arbiter: passes every band.** `--matrix assize`, Arbiter, seed 1 x 50 screens, then seeds 1-3 x 100 acceptance.
+
+| Number | Start | Tuned | Range |
+|---|---|---|---|
+| Max HP | 16,280 (11x) | 17,000 (11.5x) | 7x-15x |
+| Power | 117 (1.5x) | 140 (1.8x) | 1.1x-2.4x |
+| Armor multiplier | 1.5x | 2.0x (top) | 1.0x-2.0x |
+| Resistance multiplier | 0.75x | 0.4x (bottom) | 0.4x-1.5x |
+| Gavel telegraph | 3.0 s | 2.2 s | 2.0-3.5 s |
+| Gavel interrupt share | 6% | 4.5% | 4-8% |
+| Reprisal rate, phase 1 / 2 / 3 | 45% / 55% / 65% | 60% / 70% / 80% (phase 3 top) | 20-80% |
+| Reprisal cap, dodge share | 270%, 0.5 | unchanged | 150-350%, 0.3-0.5 |
+| Pressure interval / stacks | 3 s / 10 | unchanged | 2-4 s / 6-10 |
+
+**Answer audit (start values).** Only the Mage gained from holding (+28; the other five won every run either way, so the fight showed nothing), and the rates alone did not change that. At a contested strength (Power 150) holding gained Assassin +26, Ranger +10, Mage +20 and Spellblade +30 (Warrior -4). Supply mixes at the start values all won 92-100%.
+
+**Tuning.** Power and HP hit the Mage and Spellblade far harder than the Warrior and Ranger; the shorter Gavel wind-up and the lower interrupt share were the levers that brought the classes together. At rates 45/55/65% the Ranger lost more from holding than it gained (hold check -6 to -16), so the rates rose to 60/70/80%. A rules-and-hold win rate does not move with the rate, since a holding hero feeds no bonus. 29 of the 60 screen points were used; the extension was not needed.
+
+**Acceptance (PASSES, 1 of 3 runs).** Mean of seeds 1-3 x 100. Win % (Warrior / Assassin / Ranger / Mage / Cleric / Spellblade):
+
+| Tier or variant | Rules | Median | Blind |
+|---|---|---|---|
+| Prepared | 58.0 / 58.7 / 54.3 / 51.0 / 100 / 49.7 | 56.2 | 14 / 12 / 32.7 / 1 / 98 / 5 |
+| Prepared, no hold stack | 50.3 / 13.7 / 48.0 / 4.0 / 97.7 / 15.0 | 31.5 | same as above |
+| Over-levelled | 98.3 / 90.3 / 94.7 / 87.0 / 100 / 92.7 | 93.7 | 54.3 / 51.7 / 71.7 / 5 / 100 / 25.3 |
+| Arrived (record) | 10.3 / 10.3 / 15 / 18 / 92 / 9.3 | 12.7 | 2 / 0 / 3 / 0 / 83.7 / 0 |
+| `all8` (record) | 83 / 80.3 / 83.3 / 56 / 100 / 67.3 | 81.7 | |
+| No Ironbound (record) | 22.7 / 30 / 36.3 / 33.7 / 98.3 / 24.3 | 31.8 | |
+
+| Band | Result |
+|---|---|
+| (a) | Pass: median 56.2 |
+| (b) | Pass: lowest class 49.7 |
+| (c) | Pass: only the Cleric at 85 or more |
+| (d) | Pass: spread 7.0 |
+| (e), (e2) | Pass: every class at 87 or more |
+| (f), (f2) | Pass: Warrior +44, Assassin +46.7, Ranger +21.6, Mage +50, Spellblade +44.7 |
+| R1, R3 | Pass: Warrior 58, Mage 51, Spellblade 49.7; spread 8.3 |
+| (H) | Pass: Assassin +45, Mage +47, Spellblade +34.7; Warrior +7.7, Ranger +6.3, Cleric +2.3; none below -3 |
+| Record | Cleric 100% (median fight 114 s); median prepared fight 106 s (60-150); Assassin 58.7; supply mixes move the median from 36.5 (two Ward Charms) to 89 (Greater Draughts) |
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

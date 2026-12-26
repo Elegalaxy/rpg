@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Last Arbiter is tuned with the harness: a faster Gavel Blow, stronger Judgments, more armor and less resistance. [17.4]
 - Tech: The Last Arbiter is built and the harness measures heroes against it; the High Bench is not on the map yet. [17.4]
 - Tech: Step 17.3 is released; the handoff, plan and design record it. [17.3]
 

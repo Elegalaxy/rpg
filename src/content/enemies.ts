@@ -3015,11 +3015,11 @@ const gavelBlow: EnemySkillDef = {
   coefficient: 2.8,
   school: 'physical',
   cooldownSeconds: 8,
-  telegraphMs: 3000,
+  telegraphMs: 2200,
   tag: 'gavel',
   tags: ['physical', 'attack'],
   canCrit: false,
-  interruptMaxHpFraction: 0.06,
+  interruptMaxHpFraction: 0.045,
   dodgedDamageFraction: 0.5,
   effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
 }
@@ -3056,9 +3056,9 @@ function judgment(id: string, name: string, tag: string, phase: number, perMaxHp
   }
 }
 
-const summaryJudgment = judgment('summary-judgment', 'Summary Judgment', 'summary-judgment', 1, 0.45)
-const graveJudgment = judgment('grave-judgment', 'Grave Judgment', 'grave-judgment', 2, 0.55)
-const finalJudgment = judgment('final-judgment', 'Final Judgment', 'final-judgment', 3, 0.65)
+const summaryJudgment = judgment('summary-judgment', 'Summary Judgment', 'summary-judgment', 1, 0.6)
+const graveJudgment = judgment('grave-judgment', 'Grave Judgment', 'grave-judgment', 2, 0.7)
+const finalJudgment = judgment('final-judgment', 'Final Judgment', 'final-judgment', 3, 0.8)
 
 /** The Arbiter's Bailiff: one Blade Echo at level 70, built from the Arbiter's stats with the Warden's fractions (the Queen's Court at level 70). */
 const summonArbiterEcho: EnemySkillDef = {
@@ -3102,10 +3102,10 @@ export const lastArbiter: EnemyDef = {
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
-    maxHp: 16280,
-    power: 117,
-    armorMultiplier: 1.5,
-    resistanceMultiplier: 0.75,
+    maxHp: 17000,
+    power: 140,
+    armorMultiplier: 2.0,
+    resistanceMultiplier: 0.4,
     accuracy: 60,
     evasion: 35,
     consistency: 50,
