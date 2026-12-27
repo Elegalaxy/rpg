@@ -4022,6 +4022,8 @@ Options for the user:
 2. Take the cooldown reduction off the Seal and keep penetration only, which leaves the recorded range. It should fix G4; G1 at the Arbiter must then be measured again. The penetration could return to +2 points. G3 does not wear the Seal, so it still needs option 1 or 3.
 3. Lower a G3 item below its range. Only the Vestment's maximum HP still has in-range room (0.75% to 0.5%), and the budget for another round is spent.
 
+**Decision (2026-12-28, user chose "Accept and release", option 1).** Both cells are accepted as recorded exceptions: `arbiter-assize3` Ranger +10.3 (G3 bound +10) and `sovereign-seal-sig` Spellblade +14.3 (G4 bound +12). The round 2 values ship unchanged as 0.48.0. The gates themselves are not loosened.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
