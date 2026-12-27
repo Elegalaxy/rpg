@@ -3949,6 +3949,79 @@ Budget: 12 screen points (seed 1 x 50, one configuration each), at most 3 full t
 
 Guard (content only; `src/sim/uniques.ts` gains table rows, no combat code changes): every old cell at x5 against cddf364, timing lines dropped: the 22 matrices at seed 1 (`uniques` with the pre-step ids on both sides), every scenario at seed 1, and every expedition at seeds 1-5.
 
+**Round 0, values as proposed** (2026-12-27; `--matrix uniques`, seeds 1-3 x 100, rules, mean; win points over the matching prepared baseline, W/A/R/M/C/S; `*` fails its bound). Baselines: Bailiff 100.0 / 71.7 / 43.3 / 55.7 / 99.7 / 40.3, Advocate 100.0 / 41.7 / 39.7 / 100.0 / 100.0 / 35.3, Headsman 99.3 / 63.3 / 45.3 / 81.7 / 98.0 / 37.7, Arbiter 58.0 / 58.7 / 54.3 / 51.0 / 100.0 / 49.7, Sovereign 32.0 / 53.3 / 57.0 / 42.3 / 99.3 / 65.3.
+
+| Cell | Gate | Seeds 1-3 |
+|---|---|---|
+| `bailiff-stride` | G1 +8 | +0.0 / +2.0 / +2.3 / +0.0 / +0.3 / +4.7 |
+| `advocate-vestment` | G1 +8 | -0.3 / +2.3 / +2.0 / +0.0 / -0.7 / +7.3 |
+| `headsman-verdict` | G1 +8 | +0.3 / +9.7\* / +7.3 / +2.3 / +1.7 / +3.3 |
+| `arbiter-seal` | G1 +8 | +1.0 / +7.7 / +8.0 / +0.0 / +0.0 / +3.3 |
+| `advocate-stride` | G2 +8 | -0.3 / +5.7 / +1.0 / +0.0 / -1.0 / +5.0 |
+| `headsman-stride` | G2 +8 | +0.3 / +3.3 / +2.7 / +3.0 / +1.0 / +1.7 |
+| `arbiter-assize3` | G3 +10 | +12.3\* / +11.3\* / +17.0\* / +2.7 / +0.0 / +8.3 |
+| `sovereign-stride-sig` | G4 +8 | +0.7 / +2.0 / +2.0 / +1.0 / +0.0 / +3.0 |
+| `sovereign-vestment-sig` | G4 +8 | +4.0 / +0.3 / +3.3 / +4.3 / +0.0 / +2.0 |
+| `sovereign-verdict-sig` | G4 +8 | +7.3 / +2.0 / +5.3 / +1.3 / +0.0 / +0.0 |
+| `sovereign-seal-sig` | G4 +8 (Spellblade +12) | +6.3 / +1.7 / +2.7 / +0.3 / +0.0 / +14.3\* |
+
+Record only: `arbiter-assize4` +10.0 / +16.0 / +21.0 / +5.7 / +0.0 / +11.0; `arbiter-eight` +20.3 / +18.3 / +28.0 / +7.0 / +0.0 / +19.3; `warden-assize-sig` +10.3 / +3.3 / +3.3 / +7.3 / -2.3 / +5.7.
+
+Close calls, seeds 1-6 (these decide):
+
+| Cell | Gate | Seeds 1-6 |
+|---|---|---|
+| `advocate-vestment` | G1 +8 | -0.3 / +2.0 / +1.8 / +0.0 / -0.5 / +5.2 |
+| `headsman-verdict` | G1 +8 | +0.0 / +8.3\* / +6.0 / +2.2 / +0.7 / +4.3 |
+| `arbiter-seal` | G1 +8 | +1.8 / +6.3 / +6.0 / +1.5 / +0.0 / +2.8 |
+| `arbiter-assize3` | G3 +10 | +13.3\* / +12.2\* / +15.0\* / +4.8 / -0.2 / +6.5 |
+| `sovereign-verdict-sig` | G4 +8 | +5.3 / +3.2 / +3.5 / +1.2 / +0.2 / +1.7 |
+| `sovereign-seal-sig` | G4 +8 (Spellblade +12) | +3.8 / +1.5 / +2.3 / -0.5 / +0.0 / +18.3\* |
+
+Failing: `headsman-verdict` (Assassin +8.3), `arbiter-assize3` (Warrior, Assassin, Ranger) and `sovereign-seal-sig` (Spellblade +18.3).
+
+**Round 1 ladder step (recorded before running).** Halve the two failing signatures once, clamped to their ranges. Verdict: +2 to +1 Accuracy, +5 to +2.5 points critical damage (both now at the bottom). Seal: +1 to +0.5 points cooldown reduction, +2 to +1 points penetration (both now at the bottom). The Stride and the Vestment stay; if only G3 still fails, round 2 halves them in that order.
+
+**Round 1** (Verdict +1 Accuracy and +2.5 points critical damage, Seal +0.5 points cooldown reduction and +1 point penetration), seeds 1-3 x 100, same baselines. Only the cells that wear the Verdict or the Seal were rerun; the others are as in round 0.
+
+| Cell | Gate | Seeds 1-3 |
+|---|---|---|
+| `headsman-verdict` | G1 +8 | +0.3 / +5.3 / +2.0 / +2.0 / +0.7 / +0.7 |
+| `arbiter-seal` | G1 +8 | +0.0 / +5.0 / +4.0 / +1.0 / +0.0 / +2.7 |
+| `arbiter-assize3` | G3 +10 | +7.7 / +7.0 / +16.7\* / +3.0 / +0.0 / +8.0 |
+| `sovereign-verdict-sig` | G4 +8 | +4.7 / +1.3 / +4.0 / +1.7 / +0.0 / -1.3 |
+| `sovereign-seal-sig` | G4 +8 (Spellblade +12) | +1.0 / +1.7 / +1.3 / +0.3 / +0.0 / +14.3\* |
+
+Record only: `arbiter-assize4` +8.3 / +13.3 / +15.3 / +2.7 / +0.0 / +9.3; `arbiter-eight` +17.0 / +16.3 / +23.7 / +4.7 / +0.0 / +16.3; `warden-assize-sig` +9.7 / +1.0 / +4.7 / +7.7 / +4.0 / +5.0.
+
+Failing: `arbiter-assize3` (Ranger) and `sovereign-seal-sig` (Spellblade). Neither is within 2 points of its bound.
+
+**Round 2 ladder step (recorded before running).** The Seal's figures are both at the bottom of their ranges, so `sovereign-seal-sig` has no further in-range move and the stop rule already applies to it: 0.48.0 is not released on these numbers. Round 2, the last one allowed, is still run for the other failing gate, G3, so that the report says whether it can be met: halve the Stride (+2 to +1 Evasion, +1% to +0.5% maximum HP), then the Vestment (+1.5% to +0.75% maximum HP, +5 to +2.5 magical status resistance), all inside their ranges.
+
+**Round 2** (2026-12-27; Stride +1 Evasion and +0.5% maximum HP, Vestment +0.75% maximum HP and +2.5 magical status resistance, Verdict and Seal as in round 1), seeds 1-3 x 100 unless marked, same baselines. Only the cells that wear the Stride or the Vestment were rerun.
+
+| Cell | Gate | Result |
+|---|---|---|
+| `bailiff-stride` | G1 +8 | +0.0 / +0.7 / +0.7 / +1.3 / +0.3 / +2.3 |
+| `advocate-vestment` | G1 +8 | -0.3 / +0.3 / +0.0 / +0.0 / -1.0 / +4.0 |
+| `advocate-stride` | G2 +8 | -0.7 / +3.0 / +1.3 / +0.0 / -1.0 / +1.3 |
+| `headsman-stride` | G2 +8 | +0.3 / +0.3 / +1.0 / +2.0 / +0.0 / +0.3 |
+| `arbiter-assize3` (seeds 1-6) | G3 +10 | +7.8 / +4.2 / +10.3\* / +2.5 / -0.2 / +0.0 |
+| `sovereign-stride-sig` | G4 +8 | +0.7 / +1.0 / +0.0 / +0.0 / +0.0 / +0.0 |
+| `sovereign-vestment-sig` | G4 +8 | +0.7 / +0.3 / -0.3 / +0.3 / +0.3 / +0.7 |
+
+`arbiter-assize3` reads +4.3 / +2.7 / +11.0 / +2.3 / +0.0 / +2.0 on seeds 1-3; the close-call rule makes the six-seed mean decide. Record only: `arbiter-assize4` +4.3 / +9.0 / +11.7 / +5.3 / +0.0 / +5.7; `arbiter-eight` +10.3 / +15.7 / +23.7 / +3.0 / +0.0 / +11.7 (under the +30 report line); `warden-assize-sig` +3.3 / +0.7 / +1.7 / +4.7 / +0.7 / +3.0.
+
+**Result 2026-12-27: BLOCKED on two cells, 0.48.0 not released.** G1 and G2 pass for every class. G3 fails for the Ranger (`arbiter-assize3` +10.3 against +10 on seeds 1-6). G4 fails for the Spellblade (`sovereign-seal-sig` +14.3 against the pre-accepted +12; +18.3 on seeds 1-6 at the round 0 values); the other three G4 cells pass. All three rounds are used and no bound was loosened. The signatures in the code are those of round 2.
+
+Diagnostic after the last round (Spellblade at the Sovereign, seeds 1-3 x 100, wins per seed; no value was changed): no Seal 67 / 64 / 65; the scaled cooldown reduction alone 79 / 80 / 80; the scaled penetration alone 65 / 64 / 66; both 77 / 80 / 82. The cooldown reduction alone causes the failing cell, however small it is.
+
+Options for the user:
+
+1. Accept the two cells as recorded exceptions (as the Rimebrand cell in Step 15.7) and release with the round 2 values.
+2. Take the cooldown reduction off the Seal and keep penetration only, which leaves the recorded range. It should fix G4; G1 at the Arbiter must then be measured again. The penetration could return to +2 points. G3 does not wear the Seal, so it still needs option 1 or 3.
+3. Lower a G3 item below its range. Only the Vestment's maximum HP still has in-range room (0.75% to 0.5%), and the budget for another round is spent.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

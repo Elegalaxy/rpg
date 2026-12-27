@@ -213,15 +213,15 @@ describe('Assize uniques (Step 17.5)', () => {
   })
 
   it('has the signatures at full strength at the table level', () => {
-    expect(uniqueSignature(unique('bailiffs-stride', 64))).toEqual({ evasionBonus: 2, maxHpBonus: 0.01 })
-    expect(uniqueSignature(unique('hushbound-vestment', 67, 'chest'))).toEqual({ maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 })
-    expect(uniqueSignature(unique('headsmans-verdict', 68, 'sword'))).toEqual({ accuracyBonus: 2, critDamageBonus: 0.05 })
-    expect(uniqueSignature(unique('arbiters-seal', 70, 'shield'))).toEqual({ cooldownReductionBonus: 0.01, armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 })
+    expect(uniqueSignature(unique('bailiffs-stride', 64))).toEqual({ evasionBonus: 1, maxHpBonus: 0.005 })
+    expect(uniqueSignature(unique('hushbound-vestment', 67, 'chest'))).toEqual({ maxHpBonus: 0.0075, magicalStatusResistanceBonus: 2.5 })
+    expect(uniqueSignature(unique('headsmans-verdict', 68, 'sword'))).toEqual({ accuracyBonus: 1, critDamageBonus: 0.025 })
+    expect(uniqueSignature(unique('arbiters-seal', 70, 'shield'))).toEqual({ cooldownReductionBonus: 0.005, armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
   })
 
   it('keeps half the signature at half the table level', () => {
     expect(uniqueScale(unique('bailiffs-stride', 32))).toBe(0.5)
-    expect(uniqueSignature(unique('bailiffs-stride', 32))).toEqual({ evasionBonus: 1, maxHpBonus: 0.005 })
-    expect(uniqueSignature(unique('arbiters-seal', 35, 'shield'))).toEqual({ cooldownReductionBonus: 0.005, armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
+    expect(uniqueSignature(unique('bailiffs-stride', 32))).toEqual({ evasionBonus: 0.5, maxHpBonus: 0.0025 })
+    expect(uniqueSignature(unique('arbiters-seal', 35, 'shield'))).toEqual({ cooldownReductionBonus: 0.0025, armorPenetrationBonus: 0.005, magicalPenetrationBonus: 0.005 })
   })
 })

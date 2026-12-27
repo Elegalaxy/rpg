@@ -2037,10 +2037,11 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
   - 2026-12-27: P5 done: expeditions through both branches run cleanly, the full x100 guard matches ea1c7dd, browser check passed; released as 0.47.0.
 
 ### Step 17.5: Assize Relics
-- Status: `in-progress`
+- Status: `blocked` (0.48.0 held: G3 and G4 each fail one cell)
 - Depends on: 17.4
 - Goal: one unique for each of the Brazen Bailiff, Quiet Advocate, Foundry Headsman and Last Arbiter; release 0.48.0 "Assize Relics". Names, stats, ranges, gates, ladder and guard in GAME_DESIGN "Step 17.5 design record".
 - Parts: P1 docs; P2 table rows and tests; P3 harness cells; P4 Guide; P5 measure and tune; P6 x5 guard, browser check, portfolio brief, handoff, release.
 - Acceptance: gates G1-G4; typecheck, lint, npm test and architecture test pass; the x5 guard byte-identical to cddf364.
 - Progress:
   - 2026-12-27: P1 done (design record written before code or measurement). Guard base: cddf364.
+  - 2026-12-27: P2-P4 done. P5: three rounds used; G1 and G2 pass, `arbiter-assize3` Ranger +10.3 (bound +10) and `sovereign-seal-sig` Spellblade +14.3 (bound +12) fail (GAME_DESIGN "Step 17.5 design record"). Waiting for the user to choose an option.

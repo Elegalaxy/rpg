@@ -208,8 +208,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'feet',
     modifier: 'ironbound',
     signatureName: 'Measured Pace',
-    signature: { evasionBonus: 2, maxHpBonus: 0.01 },
-    signatureText: '+2 Evasion, +1% maximum HP',
+    signature: { evasionBonus: 1, maxHpBonus: 0.005 },
+    signatureText: '+1 Evasion, +0.5% maximum HP',
   },
   {
     id: 'hushbound-vestment',
@@ -219,8 +219,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'chest',
     modifier: 'stalwart',
     signatureName: 'Held Tongue',
-    signature: { maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 },
-    signatureText: '+1.5% maximum HP, +5 magical status resistance',
+    signature: { maxHpBonus: 0.0075, magicalStatusResistanceBonus: 2.5 },
+    signatureText: '+0.75% maximum HP, +2.5 magical status resistance',
   },
   {
     id: 'headsmans-verdict',
@@ -230,8 +230,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'mainHand',
     modifier: 'bloodbound',
     signatureName: 'Clean Stroke',
-    signature: { accuracyBonus: 2, critDamageBonus: 0.05 },
-    signatureText: '+2 Accuracy, +5 points critical damage',
+    signature: { accuracyBonus: 1, critDamageBonus: 0.025 },
+    signatureText: '+1 Accuracy, +2.5 points critical damage',
   },
   {
     id: 'arbiters-seal',
@@ -241,8 +241,8 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     slot: 'offHand',
     modifier: 'precise',
     signatureName: 'Last Word',
-    signature: { cooldownReductionBonus: 0.01, armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 },
-    signatureText: '+1 point cooldown reduction, +2 points armor and magical penetration',
+    signature: { cooldownReductionBonus: 0.005, armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 },
+    signatureText: '+0.5 points cooldown reduction, +1 point armor and magical penetration',
   },
 ]
 

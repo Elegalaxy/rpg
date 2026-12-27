@@ -11,6 +11,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Balance: The Brass Assize unique signatures are smaller than first planned, after measurement. [17.5]
+- Tech: The Assize uniques are measured in three rounds; 0.48.0 is held, two gate cells fail. [17.5]
 - New: The Brazen Bailiff, Quiet Advocate, Foundry Headsman and Last Arbiter each pay a unique item on their first defeat: Bailiff's Stride, Hushbound Vestment, Headsman's Verdict and Arbiter's Seal. [17.5]
 - Improved: The Guide names the four Brass Assize uniques. [17.5]
 - Tech: The harness measures the four Brass Assize uniques. [17.5]
