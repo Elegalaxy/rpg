@@ -3920,6 +3920,35 @@ Pre-accepted misses: the Cleric at 85% or more, and one 15-point budget extensio
 
 **Release guard (2026-12-27).** Every old cell at x100 against ea1c7dd is byte-identical (timing lines dropped): the 22 matrices at seed 1 (`assize` filtered to its 13 earlier fights), 105 scenarios at seed 1, and the 23 earlier expeditions at seeds 1-5. Both new expeditions (`bench-via-gallery`, `bench-via-foundry`) run cleanly at seeds 1-5.
 
+#### Step 17.5 design record (Assize Relics, recorded 2026-12-27 before any code or measurement)
+
+The rules of "Gloamdeep uniques (Step 16.5)" apply unchanged. The Brazen Bailiff, the Quiet Advocate, the Foundry Headsman and the Last Arbiter each pay one unique on a first defeat, on a safe return, once per hero. Four table rows using existing stats only: no sim mechanic, no new modifier, no RNG change, no save field and no save version bump. Release 0.48.0 "Assize Relics". The four go into feet, chest, main hand and off hand, which then hold three uniques each.
+
+| Source (zone) | Unique | Slot | Item level / sale | Fixed modifier | Signature (tuning range) |
+|---|---|---|---|---|---|
+| Brazen Bailiff (Tollgate Steps) | Bailiff's Stride (`bailiffs-stride`) | feet | 64 / 1,280 | Ironbound | Measured Pace: +2 Evasion (1-3), +1% maximum HP (0.5-2) |
+| Quiet Advocate (Whispering Gallery) | Hushbound Vestment (`hushbound-vestment`) | chest | 67 / 1,340 | Stalwart | Held Tongue: +1.5% maximum HP (0.5-2), +5 magical status resistance (2.5-10) |
+| Foundry Headsman (Oathless Foundry) | Headsman's Verdict (`headsmans-verdict`) | main hand | 68 / 1,360 | Bloodbound | Clean Stroke: +2 Accuracy (1-3), +5 points critical damage (2.5-10) |
+| Last Arbiter (High Bench) | Arbiter's Seal (`arbiters-seal`) | off hand | 70 / 1,400 | Precise | Last Word: +1 point cooldown reduction (0.5-1.5), +2 points armor and magical penetration (1-3) |
+
+Quality 1.10. Each fixed modifier is one the Assize prepared tier already wears in that slot (the Cleric's off hand is Kindled), so only the signature adds power.
+
+Measurement (`--matrix uniques`). New zones `bailiff`, `advocate`, `headsman` and `arbiter`: the Assize prepared tier at the level of its fight (62, 65, 66, 70) against that fight in rules mode, hold stack included. Every new cell is signature only. Below the item level the signature is scaled down, as in Step 16.5.
+
+| Gate | Cells | Bound (each class) |
+|---|---|---|
+| G1 own fight | `bailiff-stride`, `advocate-vestment`, `headsman-verdict`, `arbiter-seal` | at most +8 |
+| G2 carried | `advocate-stride`, `headsman-stride` | at most +8 |
+| G3 three together | `arbiter-assize3` (Stride, Vestment, Verdict) | at most +10 |
+| G4 alone at the Sovereign (level 40, scaled down) | `sovereign-stride-sig`, `sovereign-vestment-sig`, `sovereign-verdict-sig`, `sovereign-seal-sig` | at most +8 |
+| Record only | `arbiter-assize4`, `arbiter-eight` (these four and the Gloamdeep four, the largest set a hero can wear from the two newest regions), `warden-assize-sig` | none; if any class gains more than +30 in `arbiter-eight`, the release waits for a report to the user |
+
+Gates are the mean of seeds 1-3 x 100 runs, rules, win points over the matching prepared baseline (W/A/R/M/C/S). Pre-accepted (decided before measuring): the Spellblade by up to +12 on G1, G2 and G4. Close calls (fixed before measuring): a gated class within 2 points of its bound, on either side, also runs seeds 4-6, baseline included, and the six-seed mean decides, before any release. The bound does not move.
+
+Budget: 12 screen points (seed 1 x 50, one configuration each), at most 3 full three-seed rounds, and one close-call run per round. Ladder (recorded before running): round 0 as proposed; round 1 halves each failing signature once, clamped to its range; round 2 is one in-range nudge of the larger figure (if only G3 fails, halve the Stride, then the Vestment). Stop rule: still failing, out of range or out of budget means record it, do not release and report the options. A bound is never loosened, and no fight or older unique is retuned.
+
+Guard (content only; `src/sim/uniques.ts` gains table rows, no combat code changes): every old cell at x5 against cddf364, timing lines dropped: the 22 matrices at seed 1 (`uniques` with the pre-step ids on both sides), every scenario at seed 1, and every expedition at seeds 1-5.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
