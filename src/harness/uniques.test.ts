@@ -42,6 +42,17 @@ describe('the uniques matrix', () => {
       'sovereign-crown-sig',
       'sovereign-charm-sig',
       'sovereign-eye-sig',
+      'bailiff-stride',
+      'advocate-vestment',
+      'headsman-verdict',
+      'arbiter-seal',
+      'advocate-stride',
+      'headsman-stride',
+      'arbiter-assize3',
+      'sovereign-stride-sig',
+      'sovereign-vestment-sig',
+      'sovereign-verdict-sig',
+      'sovereign-seal-sig',
     ])
     expect(UNIQUE_VARIANTS.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toContain('matriarch-u-all')
     for (const entry of UNIQUE_VARIANTS) expect(UNIQUE_BASELINE_IDS[entry.zone]).toBe(entry.baseline)
@@ -201,8 +212,9 @@ describe('the Gloamdeep unique cells (Step 16.5)', () => {
   const zones = ['broodmother', 'oracle', 'warlord', 'queen'] as const
   const gear = ['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye']
 
-  it('appends fourteen signature-only cells at the end, three of them record only', () => {
-    const added = UNIQUE_VARIANTS.slice(-14)
+  it('appends fourteen signature-only cells after the Reach ones, three of them record only', () => {
+    const at = UNIQUE_VARIANTS.findIndex((entry) => entry.id === 'broodmother-grips')
+    const added = UNIQUE_VARIANTS.slice(at, at + 14)
     expect(added.map((entry) => entry.id)).toEqual([
       'broodmother-grips',
       'oracle-crown',
@@ -249,5 +261,59 @@ describe('the Gloamdeep unique cells (Step 16.5)', () => {
   it('runs a limited deep cell', () => {
     const rows = runUniquesMatrix(1, 1, ['warrior'], ['queen-gloam3'])
     expect(rows.map((row) => row.id)).toEqual(['queen-prepared', 'queen-gloam3'])
+  }, 60_000)
+})
+
+describe('the Assize unique cells (Step 17.5)', () => {
+  const zones = ['bailiff', 'advocate', 'headsman', 'arbiter'] as const
+
+  it('appends fourteen signature-only cells at the end, three of them record only', () => {
+    const added = UNIQUE_VARIANTS.slice(-14)
+    expect(added.map((entry) => entry.id)).toEqual([
+      'bailiff-stride',
+      'advocate-vestment',
+      'headsman-verdict',
+      'arbiter-seal',
+      'advocate-stride',
+      'headsman-stride',
+      'arbiter-assize3',
+      'sovereign-stride-sig',
+      'sovereign-vestment-sig',
+      'sovereign-verdict-sig',
+      'sovereign-seal-sig',
+      'arbiter-assize4',
+      'arbiter-eight',
+      'warden-assize-sig',
+    ])
+    expect(added.every((entry) => entry.part === 'signature')).toBe(true)
+    expect(added.filter((entry) => entry.recordOnly).map((entry) => entry.id)).toEqual(['arbiter-assize4', 'arbiter-eight', 'warden-assize-sig'])
+    expect(UNIQUE_VARIANTS.find((entry) => entry.id === 'arbiter-eight')?.uniques).toHaveLength(8)
+  })
+
+  it('measures each Assize zone at its fight level, against its foe, with the hold stack', () => {
+    const levels = { bailiff: 62, advocate: 65, headsman: 66, arbiter: 70 } as const
+    const fights = { bailiff: 'brazen-bailiff', advocate: 'quiet-advocate', headsman: 'foundry-headsman', arbiter: 'last-arbiter' } as const
+    for (const zone of zones) {
+      expect(UNIQUE_BASELINE_TIERS[zone]().level).toBe(levels[zone])
+      for (const classId of HERO_CLASSES) {
+        const plain = uniqueSetup(classId, zone, [], 'p')
+        expect(plain.enemies[0]?.defId).toBe(fights[zone])
+        expect(plain.hero.level).toBe(levels[zone])
+        expect(plain.hero.ruleStacks?.[0]?.id).toBe('hold')
+      }
+    }
+  })
+
+  it('gives each unique a fixed modifier the Assize prepared tier already wears in that slot', () => {
+    const tier = UNIQUE_BASELINE_TIERS.arbiter()
+    for (const id of ['bailiffs-stride', 'hushbound-vestment', 'headsmans-verdict', 'arbiters-seal']) {
+      const def = uniqueDef(id)!
+      expect(tier.modifiers[def.slot as 'feet'], id).toBe(def.modifier)
+    }
+  })
+
+  it('runs a limited Assize cell', () => {
+    const rows = runUniquesMatrix(1, 1, ['warrior'], ['arbiter-assize3'])
+    expect(rows.map((row) => row.id)).toEqual(['arbiter-prepared', 'arbiter-assize3'])
   }, 60_000)
 })

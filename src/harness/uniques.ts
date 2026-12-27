@@ -7,6 +7,7 @@ import { deriveSeed } from '../sim/rng.ts'
 import { UNIQUE_ITEMS, uniqueDef, uniqueSignature } from '../sim/uniques.ts'
 import type { CombatSetup } from '../sim/types.ts'
 
+import { ASSIZE_FIGHTS, ASSIZE_TIERS, assizeSetup } from './assize.ts'
 import { BARRENS_FIGHTS, BARRENS_TIERS, barrensSetup } from './barrens.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
 import { CAPSTONE_TIERS, capstoneSetup } from './capstone.ts'
@@ -35,10 +36,14 @@ import { matrixCell } from './shard.ts'
  * its fight (52, 55, 56, 60) against that fight in rules mode. Every one of their cells, and their cells at the Sovereign and the
  * Warden, is signature only. Their cells come after the Reach ones.
  *
+ * Assize uniques (Step 17.5): the zones `bailiff`, `advocate`, `headsman` and `arbiter` are the Assize prepared tier at the level of its
+ * fight (62, 65, 66, 70) against that fight in rules mode, hold stack included. Every one of their cells is signature only, and they come
+ * after the Gloamdeep ones.
+ *
  * Gates (decision 2026-11-25) apply at a unique's own zone tier and later. At the level 20 Warden tier a later-zone unique is
  * gated on its signature-only cell, and every Warden cell that carries a later-zone fixed modifier is record only.
  */
-export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign' | 'alpha' | 'hierophant' | 'thane' | 'regent' | 'broodmother' | 'oracle' | 'warlord' | 'queen'
+export type UniqueZone = 'warden' | 'reaver' | 'tyrant' | 'matriarch' | 'sovereign' | 'alpha' | 'hierophant' | 'thane' | 'regent' | 'broodmother' | 'oracle' | 'warlord' | 'queen' | 'bailiff' | 'advocate' | 'headsman' | 'arbiter'
 
 export type UniqueVariant = {
   id: string
@@ -91,6 +96,20 @@ const deepPrepared =
 
 const isDeepZone = (zone: UniqueZone): zone is DeepZone => zone in DEEP_ZONE_FIGHTS
 
+/** The Brass Assize fight of an Assize zone (Step 17.5). */
+const ASSIZE_ZONE_FIGHTS = { bailiff: 'brazen-bailiff', advocate: 'quiet-advocate', headsman: 'foundry-headsman', arbiter: 'last-arbiter' } as const
+type AssizeZone = keyof typeof ASSIZE_ZONE_FIGHTS
+
+const assizeFight = (zone: AssizeZone): ReachFight => ASSIZE_FIGHTS.find((fight) => fight.id === ASSIZE_ZONE_FIGHTS[zone])!
+
+/** The Assize prepared tier at the level of the zone's fight. */
+const assizePrepared =
+  (zone: AssizeZone) =>
+  (): WardenTier =>
+    tierFor(ASSIZE_TIERS.find((tier) => tier.id === 'prepared')!, assizeFight(zone))
+
+const isAssizeZone = (zone: UniqueZone): zone is AssizeZone => zone in ASSIZE_ZONE_FIGHTS
+
 /** The prepared tier of each zone, which is the baseline of its cells. */
 export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => WardenTier } = {
   warden: wardenPrepared,
@@ -106,6 +125,10 @@ export const UNIQUE_BASELINE_TIERS: { readonly [zone in UniqueZone]: () => Warde
   oracle: deepPrepared('oracle'),
   warlord: deepPrepared('warlord'),
   queen: deepPrepared('queen'),
+  bailiff: assizePrepared('bailiff'),
+  advocate: assizePrepared('advocate'),
+  headsman: assizePrepared('headsman'),
+  arbiter: assizePrepared('arbiter'),
 }
 
 export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
@@ -122,6 +145,10 @@ export const UNIQUE_BASELINE_IDS: { readonly [zone in UniqueZone]: string } = {
   oracle: 'oracle-prepared',
   warlord: 'warlord-prepared',
   queen: 'queen-prepared',
+  bailiff: 'bailiff-prepared',
+  advocate: 'advocate-prepared',
+  headsman: 'headsman-prepared',
+  arbiter: 'arbiter-prepared',
 }
 
 /** The six elite uniques. The `*-u-all` rows stay at these (the capstone unique has its own cells). Frozen so later table rows (Step 15.7) do not move them. */
@@ -153,6 +180,10 @@ const GRIPS = ID_BY_ENEMY('blightmaw-broodmother')
 const CROWN = ID_BY_ENEMY('lantern-oracle')
 const CHARM = ID_BY_ENEMY('ossuary-warlord')
 const EYE = ID_BY_ENEMY('lightless-queen')
+const STRIDE = ID_BY_ENEMY('brazen-bailiff')
+const VESTMENT = ID_BY_ENEMY('quiet-advocate')
+const VERDICT = ID_BY_ENEMY('foundry-headsman')
+const SEAL = ID_BY_ENEMY('last-arbiter')
 
 /** The cells that also get a signature-only and a modifier-only split. */
 const SPLIT_CELLS: readonly { id: string; zone: UniqueZone; uniques: readonly string[] }[] = [
@@ -227,6 +258,22 @@ export const UNIQUE_VARIANTS: readonly UniqueVariant[] = [
   variant('queen-gloam4', 'queen', [GRIPS, CROWN, CHARM, EYE], true, 'signature'),
   variant('queen-all8', 'queen', [STRIDERS, PRISM, HAUBERK, RIMEBRAND, GRIPS, CROWN, CHARM, EYE], true, 'signature'),
   variant('warden-gloam-sig', 'warden', [GRIPS, CROWN, CHARM, EYE], true, 'signature'),
+  // The Assize uniques (Step 17.5), all signature only. G1: each at its own tier. G2: the Stride carried to the next two tiers. G3: three together at the Arbiter.
+  variant('bailiff-stride', 'bailiff', [STRIDE], false, 'signature'),
+  variant('advocate-vestment', 'advocate', [VESTMENT], false, 'signature'),
+  variant('headsman-verdict', 'headsman', [VERDICT], false, 'signature'),
+  variant('arbiter-seal', 'arbiter', [SEAL], false, 'signature'),
+  variant('advocate-stride', 'advocate', [STRIDE], false, 'signature'),
+  variant('headsman-stride', 'headsman', [STRIDE], false, 'signature'),
+  variant('arbiter-assize3', 'arbiter', [STRIDE, VESTMENT, VERDICT], false, 'signature'),
+  // G4: each signature alone at the capstone prepared tier (level 40, scaled down).
+  variant('sovereign-stride-sig', 'sovereign', [STRIDE], false, 'signature'),
+  variant('sovereign-vestment-sig', 'sovereign', [VESTMENT], false, 'signature'),
+  variant('sovereign-verdict-sig', 'sovereign', [VERDICT], false, 'signature'),
+  variant('sovereign-seal-sig', 'sovereign', [SEAL], false, 'signature'),
+  variant('arbiter-assize4', 'arbiter', [STRIDE, VESTMENT, VERDICT, SEAL], true, 'signature'),
+  variant('arbiter-eight', 'arbiter', [GRIPS, CROWN, CHARM, EYE, STRIDE, VESTMENT, VERDICT, SEAL], true, 'signature'),
+  variant('warden-assize-sig', 'warden', [STRIDE, VESTMENT, VERDICT, SEAL], true, 'signature'),
 ]
 
 export type UniqueRow = {
@@ -299,7 +346,9 @@ export function uniqueBonuses(uniqueIds: readonly string[], level: number, facto
 /** The fight of a zone for a class, with the uniques worn. An empty list is the plain prepared tier. */
 export function uniqueSetup(classId: HeroClass, zone: UniqueZone, uniqueIds: readonly string[], id: string, factor = 1, part?: UniquePart): CombatSetup {
   const tier = uniqueIds.length === 0 || part === 'signature' ? { ...UNIQUE_BASELINE_TIERS[zone](), id } : uniqueTier(zone, uniqueIds, id)
-  const setup = isDeepZone(zone)
+  const setup = isAssizeZone(zone)
+    ? assizeSetup(classId, tier, assizeFight(zone), 'rules')
+    : isDeepZone(zone)
     ? deepSetup(classId, tier, deepFight(zone), 'rules')
     : isReachZone(zone)
     ? reachSetup(classId, tier, reachFight(zone), 'rules')

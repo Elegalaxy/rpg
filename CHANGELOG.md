@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - New: The Brazen Bailiff, Quiet Advocate, Foundry Headsman and Last Arbiter each pay a unique item on their first defeat: Bailiff's Stride, Hushbound Vestment, Headsman's Verdict and Arbiter's Seal. [17.5]
+- Tech: The harness measures the four Brass Assize uniques. [17.5]
 - Tech: Step 17.4 is released; the handoff, plan and design record it. [17.4]
 
 ## 0.47.0 · 2026-12-27 · The Last Arbiter
