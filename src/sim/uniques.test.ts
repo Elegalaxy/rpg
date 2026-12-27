@@ -19,16 +19,17 @@ function unique(id: string, itemLevel: number, baseId = 'boots', extra: Partial<
 }
 
 describe('unique table', () => {
-  it('has fifteen rows with distinct ids and enemies, seven slots shared by the later uniques, and a fixed modifier that unlocks at the item level', () => {
-    expect(UNIQUE_ITEMS).toHaveLength(15)
+  it('has nineteen rows with distinct ids and enemies, seven slots shared by the later uniques, and a fixed modifier that unlocks at the item level', () => {
+    expect(UNIQUE_ITEMS).toHaveLength(19)
     // Step 15.7: the four Reach uniques share a slot with an older unique (all seven slots were taken), so the slots are not distinct any more.
     expect(new Set(UNIQUE_ITEMS.map((def) => def.slot)).size).toBe(7)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(15)
-    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(15)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.id)).size).toBe(19)
+    expect(new Set(UNIQUE_ITEMS.map((def) => def.enemyId)).size).toBe(19)
     expect(UNIQUE_ITEMS[6]?.id).toBe('sovereigns-grasp')
     expect(UNIQUE_ITEMS[6]?.enemyId).toBe('sundered-sovereign')
     expect(UNIQUE_ITEMS.slice(7, 11).map((def) => def.id)).toEqual(['rimefang-striders', 'shiverglass-prism', 'cairnstone-hauberk', 'regents-rimebrand'])
-    expect(UNIQUE_ITEMS.slice(11).map((def) => def.id)).toEqual(['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye'])
+    expect(UNIQUE_ITEMS.slice(11, 15).map((def) => def.id)).toEqual(['blightmaw-grips', 'wickless-crown', 'marrowbone-charm', 'hollow-eye'])
+    expect(UNIQUE_ITEMS.slice(15).map((def) => def.id)).toEqual(['bailiffs-stride', 'hushbound-vestment', 'headsmans-verdict', 'arbiters-seal'])
     for (const def of UNIQUE_ITEMS) {
       const modifier = ITEM_MODIFIERS[def.modifier]!
       expect(modifier.minLevel).toBeLessThanOrEqual(def.itemLevel)
@@ -192,5 +193,35 @@ describe('Gloamdeep uniques (Step 16.5)', () => {
     expect(uniqueScale(unique('wickless-crown', 28))).toBe(0.5)
     expect(uniqueSignature(unique('wickless-crown', 28))).toEqual({ maxHpBonus: 0.005, magicalStatusResistanceBonus: 1.3 })
     expect(uniqueSignature(unique('hollow-eye', 30, 'talisman'))).toEqual({ armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
+  })
+})
+
+describe('Assize uniques (Step 17.5)', () => {
+  const rows = [
+    ['bailiffs-stride', 'brazen-bailiff', 'feet', 64, 'ironbound'],
+    ['hushbound-vestment', 'quiet-advocate', 'chest', 67, 'stalwart'],
+    ['headsmans-verdict', 'foundry-headsman', 'mainHand', 68, 'bloodbound'],
+    ['arbiters-seal', 'last-arbiter', 'offHand', 70, 'precise'],
+  ] as const
+
+  it('has the four rows with their source, slot, item level and fixed modifier, which is unlocked', () => {
+    for (const [id, enemyId, slot, itemLevel, modifier] of rows) {
+      const def = uniqueDef(id)!
+      expect([def.enemyId, def.slot, def.baseId, def.itemLevel, def.modifier]).toEqual([enemyId, slot, undefined, itemLevel, modifier])
+      expect(ITEM_MODIFIERS[modifier]!.minLevel).toBeLessThanOrEqual(itemLevel)
+    }
+  })
+
+  it('has the signatures at full strength at the table level', () => {
+    expect(uniqueSignature(unique('bailiffs-stride', 64))).toEqual({ evasionBonus: 2, maxHpBonus: 0.01 })
+    expect(uniqueSignature(unique('hushbound-vestment', 67, 'chest'))).toEqual({ maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 })
+    expect(uniqueSignature(unique('headsmans-verdict', 68, 'sword'))).toEqual({ accuracyBonus: 2, critDamageBonus: 0.05 })
+    expect(uniqueSignature(unique('arbiters-seal', 70, 'shield'))).toEqual({ cooldownReductionBonus: 0.01, armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 })
+  })
+
+  it('keeps half the signature at half the table level', () => {
+    expect(uniqueScale(unique('bailiffs-stride', 32))).toBe(0.5)
+    expect(uniqueSignature(unique('bailiffs-stride', 32))).toEqual({ evasionBonus: 1, maxHpBonus: 0.005 })
+    expect(uniqueSignature(unique('arbiters-seal', 35, 'shield'))).toEqual({ cooldownReductionBonus: 0.005, armorPenetrationBonus: 0.01, magicalPenetrationBonus: 0.01 })
   })
 })

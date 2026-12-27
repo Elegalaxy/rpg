@@ -169,6 +169,24 @@ describe('route Unique KPI', () => {
     }
   })
 
+  it('shows each Assize unique on its route (Step 17.5)', () => {
+    const cases = [
+      ['tollgate-steps', "Bailiff's Stride", 'bailiffs-stride'],
+      ['whispering-gallery', 'Hushbound Vestment', 'hushbound-vestment'],
+      ['oathless-foundry', "Headsman's Verdict", 'headsmans-verdict'],
+      ['bench-via-gallery', "Arbiter's Seal", 'arbiters-seal'],
+    ] as const
+    for (const [route, name, id] of cases) {
+      pinned.route = route
+      commitSave(heroSave(), 'test', false)
+      const open = renderToStaticMarkup(<MapView />)
+      expect(uniqueKpi(open), route).toContain(name.replace("'", '&#x27;'))
+      expect(uniqueKpi(open), route).toContain('Not claimed yet')
+      commitSave(heroSave({ firstClearIds: [`unique:${id}`] }), 'test', false)
+      expect(uniqueKpi(renderToStaticMarkup(<MapView />)), route).toContain('Claimed')
+    }
+  })
+
   it('shows nothing on a route whose last node holds no unique source', () => {
     pinned.route = 'splintered-road'
     commitSave(heroSave(), 'test', false)

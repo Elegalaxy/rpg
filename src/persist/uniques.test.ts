@@ -264,6 +264,30 @@ describe('Gloamdeep uniques (Step 16.5)', () => {
   })
 })
 
+describe('Assize uniques (Step 17.5)', () => {
+  const ASSIZE = ['brazen-bailiff', 'quiet-advocate', 'foundry-headsman', 'last-arbiter']
+  const GEAR = ['bailiffs-stride', 'hushbound-vestment', 'headsmans-verdict', 'arbiters-seal']
+  const ids = (h: SavedHero) => h.purse.archive.map((item) => item.uniqueId)
+
+  it('pays each on a safe return after its source was beaten, once, with a ledger id', () => {
+    for (const [index, id] of GEAR.entries()) {
+      const home = settleExpedition(finished(withHero({ defeatedEnemyIds: [ASSIZE[index]!] }), 'returned'), 1)
+      expect(ids(hero(home))).toEqual([id])
+      expect(hero(home).firstClearIds).toContain(`unique:${id}`)
+      expect(() => assertSaveData(home)).not.toThrow()
+      expect(ids(hero(settleExpedition(finished(home, 'returned'), 1)))).toEqual([id])
+    }
+  })
+
+  it('keeps one due after a defeat, and pays an old save retroactively in table order', () => {
+    const lost = settleExpedition(finished(withHero({ defeatedEnemyIds: ['last-arbiter'] }), 'defeat'), 1)
+    expect(ids(hero(lost))).toEqual([])
+    expect(uniquesDue(hero(lost)).map((def) => def.id)).toEqual(['arbiters-seal'])
+    const old = withHero({ defeatedEnemyIds: ['last-arbiter', 'brazen-bailiff', 'lightless-queen'] })
+    expect(ids(hero(settleExpedition(finished(old, 'returned'), 1)))).toEqual(['hollow-eye', 'bailiffs-stride', 'arbiters-seal'])
+  })
+})
+
 describe('away runs pay uniques like live runs', () => {
   it('banks the item and reports it apart from the first clears', () => {
     const save = withHero()

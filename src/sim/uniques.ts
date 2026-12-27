@@ -30,7 +30,7 @@ export type UniqueItemDef = {
   signatureText: string
 }
 
-/** The fifteen uniques: the six elites in order, the capstone boss's (Step 15.0), the four of the Pale Reach (Step 15.7), then the four of the Gloamdeep (Step 16.5). Slots are shared: a hero wears one item per slot. */
+/** The nineteen uniques: the six elites in order, the capstone boss's (Step 15.0), the four of the Pale Reach (Step 15.7), the four of the Gloamdeep (Step 16.5), then the four of the Brass Assize (Step 17.5). Slots are shared: a hero wears one item per slot. */
 export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
   {
     id: 'rootmaw-treads',
@@ -199,6 +199,50 @@ export const UNIQUE_ITEMS: readonly UniqueItemDef[] = [
     signatureName: 'Unveil',
     signature: { armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 },
     signatureText: '+2 points armor and magical penetration',
+  },
+  {
+    id: 'bailiffs-stride',
+    name: "Bailiff's Stride",
+    enemyId: 'brazen-bailiff',
+    itemLevel: 64,
+    slot: 'feet',
+    modifier: 'ironbound',
+    signatureName: 'Measured Pace',
+    signature: { evasionBonus: 2, maxHpBonus: 0.01 },
+    signatureText: '+2 Evasion, +1% maximum HP',
+  },
+  {
+    id: 'hushbound-vestment',
+    name: 'Hushbound Vestment',
+    enemyId: 'quiet-advocate',
+    itemLevel: 67,
+    slot: 'chest',
+    modifier: 'stalwart',
+    signatureName: 'Held Tongue',
+    signature: { maxHpBonus: 0.015, magicalStatusResistanceBonus: 5 },
+    signatureText: '+1.5% maximum HP, +5 magical status resistance',
+  },
+  {
+    id: 'headsmans-verdict',
+    name: "Headsman's Verdict",
+    enemyId: 'foundry-headsman',
+    itemLevel: 68,
+    slot: 'mainHand',
+    modifier: 'bloodbound',
+    signatureName: 'Clean Stroke',
+    signature: { accuracyBonus: 2, critDamageBonus: 0.05 },
+    signatureText: '+2 Accuracy, +5 points critical damage',
+  },
+  {
+    id: 'arbiters-seal',
+    name: "Arbiter's Seal",
+    enemyId: 'last-arbiter',
+    itemLevel: 70,
+    slot: 'offHand',
+    modifier: 'precise',
+    signatureName: 'Last Word',
+    signature: { cooldownReductionBonus: 0.01, armorPenetrationBonus: 0.02, magicalPenetrationBonus: 0.02 },
+    signatureText: '+1 point cooldown reduction, +2 points armor and magical penetration',
   },
 ]
 
