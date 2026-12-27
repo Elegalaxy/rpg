@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Improved: Every enemy now has its own pixel portrait in fights, in place of initials. [art]
 - Tech: Step 17.5 is released and Region 4 is complete; the handoff, plan and design record it. [17.5]
 
 ## 0.48.0 · 2026-12-28 · Assize Relics
