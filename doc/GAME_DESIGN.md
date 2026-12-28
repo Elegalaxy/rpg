@@ -6452,6 +6452,22 @@ Last Arbiter (L70)
 - At the Arbiter the full build leaves almost no headroom at rank 0 (91-100%), so the 18.2 gates (+10 for Deep Roots, +15 for a keystone pair) could not fail there. Which cell 18.2 measures needs a decision.
 - Echo ranks at 1.12 per rank are uneven across bosses: the Sovereign stays near 100% to rank 5, while the Arbiter and Queen fall to nearly 0 by ranks 2-4 at level 70.
 
+#### Step 18.2 decision and measurement method (recorded 2026-12-28, before any 18.2 measurement)
+
+**Decision (user, answering the tripped 18.1 gate).** The current power stays: the racial branches are not trimmed. The 18.2 gates are measured against the Last Arbiter at **Echo rank 1**, not rank 0, because rank 0 has no headroom. Gates unchanged and not loosened: Deep Roots at most +10 points per class; no keystone pair more than +15 over the best single keystone.
+
+**Method (`--matrix roots`, `src/harness/roots.ts`; 100 runs per seed, rules mode).**
+
+- **Cell:** the Assize prepared hero at level 70 (as 18.1) against the Last Arbiter at rank 1, with `echoRank` set in harness memory only, carrying the hold stack.
+- **Full build:** 12 nodes, the keystone or keystones, and the Human branch (17 points; 18 with Second Keystone). Pairs without the branch are recorded only.
+- **Rules:** a keystone is measured with the tier rules and, where 18.1 fixed an adapted set, with that set too. A pair is measured with every combination of its two keystones' rule sets (two adapted sets are applied one after the other, in web order). Trailblazer is at 5 momentum.
+- **Seeds:** seeds 1-3 choose, per class, the best single keystone (with its rules), the best rules of each of the three pairs, and the best Deep Roots attribute spend. Highest mean win rate wins; a tie goes to the lower mean HP lost. The gates are read from seeds 4-6 for the chosen cells only.
+- **Pair gate:** for each of the 18 pairs, the chosen pair minus the chosen best single, both with the Human branch.
+- **Deep Roots gate:** the chosen best single full build with 10 Deep Roots (+20 attribute points, the cap) minus the same build without. The candidate spends are all 20 into one attribute (5) and 10 into each of two attributes (10).
+- **Headroom:** from the 18.1 ladder the full build wins rank 1 at about Warrior 43, Assassin 68, Ranger 80, Mage 25, Cleric 99, Spellblade 28. The Cleric has no headroom: neither gate can fail for it, so its cells say nothing about power.
+- **Record only:** the pairs without the branch, and the best pair together with 10 Deep Roots.
+- **If a gate trips:** Deep Roots is lowered within its range of 1-3 attribute points and measured again. If a pair trips, the options are reported, nothing is released and old bosses are not retuned.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.
