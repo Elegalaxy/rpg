@@ -171,17 +171,29 @@ export function echoDefs(defs: GameDefs = gameDefs()): GameDefs {
 
 /** A class's build against a boss at an Echo rank, at level 70. The hold stack is carried only at the Arbiter. */
 export function ascentSetup(classId: HeroClass, build: AscentBuild, boss: AscentBoss = ASCENT_ARBITER, rank = 0): CombatSetup {
+  const keystones = build.keystone === null ? [] : [{ id: build.keystone, adapted: build.adapted }]
+  return ascentBuildSetup(classId, keystones, build.race, boss, rank)
+}
+
+/** The same setup with any number of keystones (the Second Keystone, Step 18.2). Adapted rule sets apply in the order given. */
+export function ascentBuildSetup(
+  classId: HeroClass,
+  keystones: readonly { id: string; adapted: boolean }[],
+  race: HeroRace | null,
+  boss: AscentBoss = ASCENT_ARBITER,
+  rank = 0,
+): CombatSetup {
   const tier = ASSIZE_TIERS.find((entry) => entry.id === 'prepared')!
   const fight: ReachFight = { id: boss, enemies: bossEnemies(boss), blind: false, levels: BENCH_LEVELS }
   const base = assizeSetup(classId, tier, fight)
   const { ruleStacks: _stacks, ...unheld } = base.hero
   let hero: CombatSetup['hero'] = unheld
-  if (build.keystone !== null) {
-    hero = { ...hero, allocatedNodeIds: [...(hero.allocatedNodeIds ?? []), build.keystone] }
-    if (build.adapted) hero = ASCENT_ADAPTED[build.keystone]!(hero)
-    if (build.keystone === 'ranger-trailblazer') hero = { ...hero, expeditionMomentum: TRAILBLAZER_MOMENTUM }
+  for (const keystone of keystones) {
+    hero = { ...hero, allocatedNodeIds: [...(hero.allocatedNodeIds ?? []), keystone.id] }
+    if (keystone.adapted) hero = ASCENT_ADAPTED[keystone.id]!(hero)
+    if (keystone.id === 'ranger-trailblazer') hero = { ...hero, expeditionMomentum: TRAILBLAZER_MOMENTUM }
   }
-  if (build.race !== null) hero = overlayRace({ ...base, hero }, build.race, classId, 'branch').hero
+  if (race !== null) hero = overlayRace({ ...base, hero }, race, classId, 'branch').hero
   if (boss === ASCENT_ARBITER) hero = { ...hero, ruleStacks: [holdRuleStack(hero.priorityRows ?? [], gameDefs())] }
   const enemies = base.enemies.map((enemy) => ({ ...enemy, rank }))
   return { ...base, hero, enemies }

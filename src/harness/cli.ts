@@ -25,6 +25,7 @@ import { REACH_FIGHT_IDS, REACH_MODES, REACH_TIER_IDS, formatReachTable, runReac
 import { DEEP_FIGHT_IDS, DEEP_MODES, DEEP_TIER_IDS, formatDeepTable, runDeepMatrix } from './deep.ts'
 import { ASSIZE_FIGHT_IDS, ASSIZE_MODES, ASSIZE_TIER_IDS, formatAssizeTable, runAssizeMatrix } from './assize.ts'
 import { ASCENT_BOSS_IDS, ASCENT_BUILD_IDS, ASCENT_PARTS, formatAscentTable, runAscentMatrix } from './ascent.ts'
+import { ROOTS_PARTS, formatRootsTable, runRootsMatrix } from './roots.ts'
 import { CAPSTONE_MODES, CAPSTONE_TIER_IDS, formatCapstoneTable, runCapstoneMatrix } from './capstone.ts'
 import { LATE_IDS, formatLateTable, runLateMatrix } from './late.ts'
 import { UNIQUE_MATRIX_IDS, formatUniquesTable, runUniquesMatrix } from './uniques.ts'
@@ -311,8 +312,8 @@ function printExpedition(args: ParsedArgs): void {
 }
 
 async function printMatrix(args: ParsedArgs): Promise<void> {
-  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent') {
-    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent`)
+  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent' && args.matrix !== 'roots') {
+    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent, roots`)
   }
   if (args.seed === undefined) throw new CliError('missing --seed')
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
@@ -483,6 +484,20 @@ async function printMatrix(args: ParsedArgs): Promise<void> {
     const rows = await compute(() => runAscentMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatAscentTable(rows))
+    printTiming(rows.length * runs, elapsedMs)
+    return
+  }
+  if (args.matrix === 'roots') {
+    console.log(`[sim] matrix roots seed ${seed} runs ${runs}`)
+    const filter = {
+      ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
+      ...(args.modes === undefined ? {} : { parts: parseList('--modes', args.modes, ROOTS_PARTS) }),
+      ...(args.variants === undefined ? {} : { builds: args.variants.split(',') }),
+    }
+    const started = performance.now()
+    const rows = await compute(() => runRootsMatrix(seed, runs, filter))
+    const elapsedMs = performance.now() - started
+    process.stdout.write(formatRootsTable(rows))
     printTiming(rows.length * runs, elapsedMs)
     return
   }
