@@ -11,6 +11,11 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: 0.49.0 is released; the handoff and plan record it.
+
+## 0.49.0 · 2026-12-28 · Portraits
+
+- Tech: Slow tests have longer time limits, so a busy machine no longer fails them.
 - Improved: Every enemy now has its own pixel portrait in fights, in place of initials. [art]
 - Tech: Step 17.5 is released and Region 4 is complete; the handoff, plan and design record it. [17.5]
 

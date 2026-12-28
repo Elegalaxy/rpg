@@ -1996,7 +1996,6 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - Progress:
   - 2026-12-23: P1 done (docs). Guard base: dc0cd87.
 - 2026-12-23: P2 (full x100 guard byte-identical), P4 and P5 done and pushed. P3 (tollbrass) and P6-P8 (map, world wiring, hold template) are done on the local branch `brass-assize-held`, not pushed, so nothing in the region is reachable. P9 hold audit FAILED (GAME_DESIGN "Step 17.1 hold audit"); no tuning and no release. Waiting for the user to choose an option.
-  - 2026-12-28: the user accepted both cells as recorded exceptions; released as 0.48.0 "Assize Relics". Stage 17 is complete.
 - 2026-12-23: user chose "a hold stack also withholds the basic attack" (GAME_DESIGN "Step 17.1 decision"). Resumed: P2b sim flag and full x100 guard, then P9 and P10.
 - 2026-12-24: the flag passed the full x100 guard. Bailiff tuned (46 of 60 screen points, 2 of 3 acceptance runs): every band passes (GAME_DESIGN "Step 17.1 tuned values").
 - 2026-12-24: released as 0.44.0 "The Brass Assize". x5 guard of every old cell and browser check done.
@@ -2046,3 +2045,4 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 - Progress:
   - 2026-12-27: P1 done (design record written before code or measurement). Guard base: cddf364.
   - 2026-12-27: P2-P4 done. P5: three rounds used; G1 and G2 pass, `arbiter-assize3` Ranger +10.3 (bound +10) and `sovereign-seal-sig` Spellblade +14.3 (bound +12) fail (GAME_DESIGN "Step 17.5 design record"). Waiting for the user to choose an option.
+  - 2026-12-28: the user accepted both cells as recorded exceptions; released as 0.48.0 "Assize Relics". Stage 17 is complete.
