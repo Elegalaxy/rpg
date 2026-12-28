@@ -43,7 +43,11 @@ function bossSetup(classId: HeroClass, boss: RaceBoss): CombatSetup {
 
 /** The boss setup for a class with the race overlaid. */
 export function raceSetup(race: HeroRace, classId: HeroClass, boss: RaceBoss, variant: RaceVariant): CombatSetup {
-  const base = bossSetup(classId, boss)
+  return overlayRace(bossSetup(classId, boss), race, classId, variant)
+}
+
+/** A boss setup with a race laid over it (its four-node branch and carry-ins for `branch`). */
+export function overlayRace(base: CombatSetup, race: HeroRace, classId: HeroClass, variant: RaceVariant): CombatSetup {
   if (variant === 'core') return { ...base, hero: { ...base.hero, race } }
   const nodes = [...(base.hero.allocatedNodeIds ?? []), ...racialWebs[race].nodes.map((node) => node.id)]
   return {

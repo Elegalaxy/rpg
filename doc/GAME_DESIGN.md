@@ -6320,10 +6320,12 @@ No power is added and no content number changes. `--matrix ascent` (`src/harness
 | Ghost | Smoke Step moved ahead of Shadow Cut |
 | Deadeye | Aimed Shot only at 100 Readiness; the Piercing Arrow row removed |
 | Elemental Convergence | Mana Ward swapped for Chain Lightning; the six invoked spells above Fireball, Frost Lance and Chain Lightning |
-| Grand Grimoire | Arcane Recovery swapped for Arcane Bolt as the fallback; Fireball, Frost Lance and Mana Ward prepared |
+| Grand Grimoire | Arcane Recovery cast whenever ready (it restores a spent charge); Fireball cast on a single enemy too; Fireball, Frost Lance and Mana Ward prepared |
 | Living Sanctuary | Ward swapped for Consecration; Sanctuary Release heals at 50% HP or less, else strikes |
 | Sacred Balance | Judgment at 50 Grace or more, in place of 75 Faith |
-| Spellsurge | Arcane Edge only at 100 Resonance with no Imbue |
+| Spellsurge | Arcane Edge and Frost Brand only at 100 Resonance with no Imbue |
+
+  Amended before any measurement: a one-fight smoke run showed that the first Grand Grimoire set (Arcane Bolt in place of Arcane Recovery) and the first Spellsurge set (Arcane Edge only) did nothing, because Arcane Bolt is already the automatic fallback and Frost Brand takes the Resonance first. The table shows the sets measured.
 
   Berserker, Unbroken, Toxic Sovereign, Death Sentence, Trapper, Trailblazer, Overcast, Exalted Vow, Twin Edge and Arcane Bulwark act without a rule. Trailblazer is measured at 5 momentum (the cap), because a hero reaches the High Bench at the end of a route with more than five fights. Trapper is measured ready.
 - **Racial branch:** the four Human nodes, with Renaissance on (at least two nodes in each cluster).
