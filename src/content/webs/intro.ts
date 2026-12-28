@@ -2,7 +2,7 @@ import type { HeroClass } from '../../sim/constants.ts'
 import type { HeroRace } from '../../sim/progression.ts'
 
 const SAME_RULES =
-  'Fifteen nodes in three clusters of five. Each cluster runs in order, and its fifth node is a major keystone. You can hold only one keystone per life, and there is no respec until you reincarnate.'
+  'Fifteen nodes in three clusters of five. Each cluster runs in order, and its fifth node is a major keystone. You can hold one keystone per life (two with the Second Keystone from Legacy), and there is no respec until you reincarnate.'
 
 /** A short plain-language intro for each class web, so a player can read what it is about before spending points. */
 export const classWebIntro: { readonly [classId in HeroClass]: string } = {

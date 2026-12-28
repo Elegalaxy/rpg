@@ -1,5 +1,8 @@
 import { defineWeb } from './define.ts'
 
+/** Keystones that can never be one of two (Second Keystone): each partner was far above the Step 18.2 pair gate. */
+export const SOLO_KEYSTONE_IDS: readonly string[] = ['spellblade-arcane-bulwark']
+
 export const spellbladeWeb = defineWeb(
   'spellblade',
   [

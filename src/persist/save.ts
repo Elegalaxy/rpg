@@ -227,6 +227,8 @@ export type HeroPurchases = {
   thirdHeirloom?: boolean
   /** Whether the Fifth Skill Slot was bought: five equipped skills instead of four (Step 13.34). Absent means false. */
   fifthSlot?: boolean
+  /** Whether the Second Keystone was bought: two keystones in one life (Step 18.2). Absent means false. */
+  secondKeystone?: boolean
 }
 
 export const EMPTY_PURCHASES: HeroPurchases = {
@@ -648,6 +650,7 @@ function assertHero(value: unknown, index: number): asserts value is SavedHero {
   }
   check(value.purchases.thirdHeirloom === undefined || typeof value.purchases.thirdHeirloom === 'boolean', `${label} third heirloom must be true or false`)
   check(value.purchases.fifthSlot === undefined || typeof value.purchases.fifthSlot === 'boolean', `${label} fifth slot must be true or false`)
+  check(value.purchases.secondKeystone === undefined || typeof value.purchases.secondKeystone === 'boolean', `${label} second keystone must be true or false`)
   const slots = loadoutSlots({ purchases: value.purchases as HeroPurchases })
   check(value.progress.loadout.length <= slots, `${label} equips more than ${slots} skills`)
   if (value.pastLoadout !== undefined) {

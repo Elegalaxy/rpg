@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: Second Keystone (150 Legacy) lets a hero hold two keystones in one life. Arcane Bulwark can only be held alone, because it is far too strong in a pair. [18.2]
 - Tech: Measured what keystones and racial branches add at level 70: far more than recorded, so later steps of The Long Echo wait for a decision. [18.1]
 - Tech: The harness can now measure what keystones, racial branches and boss Echo ranks do at level 70 (`--matrix ascent`). [18.1]
 - Tech: The next stage, The Long Echo, is planned: deeper endgame builds and boss Echo ranks. Its measurement method is recorded. [18.1]

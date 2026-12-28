@@ -10,7 +10,7 @@ import type { SavedHero } from './save.ts'
 
 export type SavedPlan = { purchases: PlannedPurchase[]; picks: string[] }
 
-export const PURCHASE_KINDS: readonly PurchaseKind[] = ['attribute', 'skill', 'heirloom', 'pockets', 'headStart', 'stockpile', 'artisan', 'memory', 'fifthSlot']
+export const PURCHASE_KINDS: readonly PurchaseKind[] = ['attribute', 'skill', 'heirloom', 'pockets', 'headStart', 'stockpile', 'artisan', 'memory', 'fifthSlot', 'keystone']
 
 /** Items the hero could make an heirloom: the worn ones and the archive pieces that are not another hero's heirloom. */
 export function heirloomCandidates(hero: SavedHero): ItemInstance[] {

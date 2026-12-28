@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { skills } from '../../content/skills.ts'
 import { classWebIntro, clusterIntro, racialIntro } from '../../content/webs/intro.ts'
 import { nodeText } from '../../content/webs/nodeText.ts'
-import { confirmationText, nodeViews, selectedHero, type NodeView } from '../../persist/character.ts'
+import { SOLO_KEYSTONE_REASON, confirmationText, keystoneRules, nodeViews, selectedHero, type NodeView } from '../../persist/character.ts'
 import { Kpi, KpiRow, Tag } from '../Kit.tsx'
 import { takeNodeFromUi, useSaveStatus } from '../store.ts'
 
@@ -40,7 +40,7 @@ function nodeDescription(id: string): string {
 function stateOf(view: NodeView): 'allocated' | 'available' | 'blocked' | 'locked' {
   if (view.allocated) return 'allocated'
   if (view.preview.canTake) return 'available'
-  if (view.preview.reasons.includes('another keystone is allocated')) return 'blocked'
+  if (view.preview.reasons.some((reason) => reason.includes('keystone'))) return 'blocked'
   return 'locked'
 }
 
@@ -65,6 +65,9 @@ export function SkillWeb() {
   const placed = place(views)
   const chosen = views.find((view) => view.node.id === chosenId) ?? null
   const points = hero.progress.unspentSkillPoints + hero.progress.legacySkillPoints
+  const rules = keystoneRules(hero)
+  const keystonesTaken = views.filter((view) => view.node.keystone && view.allocated).length
+  const soloRuleBites = chosen !== null && rules.limit > 1 && chosen.node.keystone && views.some((view) => view.node.keystone && rules.soloIds.includes(view.node.id))
 
   function choose(id: string): void {
     setChosenId(id)
@@ -92,6 +95,7 @@ export function SkillWeb() {
           value={<span data-testid="skill-points">{points}</span>}
           note={<Help label="About the colours">Class clusters are blue; the racial branch is teal.</Help>}
         />
+        <Kpi compact label="Keystones" value={<span data-testid="keystone-count">{`${keystonesTaken} / ${rules.limit}`}</span>} />
       </KpiRow>
       <p data-testid="web-intro">
         {classWebIntro[hero.classId]}
@@ -197,13 +201,18 @@ export function SkillWeb() {
                 <>
                   <dt>Closes</dt>
                   <dd>
-                    <Tag kind="bad">
-                      {chosen.preview.blockedKeystoneIds.map((id) => views.find((view) => view.node.id === id)?.node.name ?? id).join(', ')}
-                    </Tag>
+                    {chosen.preview.blockedKeystoneIds.length === 0 ? (
+                      'nothing'
+                    ) : (
+                      <Tag kind="bad">
+                        {chosen.preview.blockedKeystoneIds.map((id) => views.find((view) => view.node.id === id)?.node.name ?? id).join(', ')}
+                      </Tag>
+                    )}
                   </dd>
                 </>
               ) : null}
             </dl>
+            {soloRuleBites ? <p data-testid="keystone-solo-note">{SOLO_KEYSTONE_REASON}</p> : null}
             {chosen.allocated ? (
               <p>Already taken.</p>
             ) : chosen.preview.canTake ? (

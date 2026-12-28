@@ -90,6 +90,13 @@ const ALREADY_ALLOCATED = 'already allocated'
 const MISSING_REQUIREMENT = 'missing requirement'
 const NOT_ENOUGH_POINTS = 'not enough skill points'
 const ANOTHER_KEYSTONE = 'another keystone is allocated'
+const KEYSTONES_FULL = 'two keystones are already allocated'
+const UNPAIRABLE_KEYSTONE = 'these keystones cannot be paired'
+
+/** How many keystones a life may hold, and which keystones may only ever be held alone. */
+export type KeystoneRules = { limit: 1 | 2; soloIds: readonly string[] }
+
+export const ONE_KEYSTONE: KeystoneRules = { limit: 1, soloIds: [] }
 
 export type XpMember = {
   xp: number
@@ -457,7 +464,7 @@ type AllocationReview = {
   reasons: string[]
 }
 
-function reviewAllocation(progress: HeroProgress, nodes: readonly SkillNode[], node: SkillNode): AllocationReview {
+function reviewAllocation(progress: HeroProgress, nodes: readonly SkillNode[], node: SkillNode, keystones: KeystoneRules): AllocationReview {
   const reasons: string[] = []
   if (hasId(progress.allocatedNodeIds, node.id)) reasons.push(ALREADY_ALLOCATED)
   let missingRequirementId: string | null = null
@@ -468,13 +475,17 @@ function reviewAllocation(progress: HeroProgress, nodes: readonly SkillNode[], n
   if (progress.unspentSkillPoints + progress.legacySkillPoints < 1) reasons.push(NOT_ENOUGH_POINTS)
   const blockedKeystoneIds: string[] = []
   if (node.keystone) {
-    let otherTaken = false
-    for (const other of nodes) {
-      if (!other.keystone || other.id === node.id) continue
-      blockedKeystoneIds.push(other.id)
-      if (hasId(progress.allocatedNodeIds, other.id)) otherTaken = true
+    const others = nodes.filter((other) => other.keystone && other.id !== node.id)
+    const taken = others.filter((other) => hasId(progress.allocatedNodeIds, other.id))
+    const solo = hasId(keystones.soloIds, node.id)
+    if (taken.length >= keystones.limit) reasons.push(keystones.limit === 1 ? ANOTHER_KEYSTONE : KEYSTONES_FULL)
+    else if (taken.length > 0 && (solo || taken.some((other) => hasId(keystones.soloIds, other.id)))) reasons.push(UNPAIRABLE_KEYSTONE)
+    // What taking this node closes: every other keystone when it fills the last place, else only those that cannot be paired.
+    const closesAll = keystones.limit === 1 || solo || taken.length + 1 >= keystones.limit
+    for (const other of others) {
+      if (keystones.limit > 1 && hasId(progress.allocatedNodeIds, other.id)) continue
+      if (closesAll || hasId(keystones.soloIds, other.id)) blockedKeystoneIds.push(other.id)
     }
-    if (otherTaken) reasons.push(ANOTHER_KEYSTONE)
   }
   const unlocksSkillId =
     node.unlocksSkillId !== null && !hasId(progress.learnedSkillIds, node.unlocksSkillId)
@@ -490,14 +501,16 @@ function allocationError(node: SkillNode, reason: string, missingRequirementId: 
   if (reason === ANOTHER_KEYSTONE) {
     return `node ${node.id} is a keystone and another keystone is already allocated`
   }
+  if (reason === KEYSTONES_FULL) return `node ${node.id} is a keystone and two keystones are already allocated`
+  if (reason === UNPAIRABLE_KEYSTONE) return `node ${node.id} cannot be paired with the keystone already allocated`
   return `cannot allocate ${node.id}: ${reason}`
 }
 
 /** Spend one point on a node. Ordinary skill points are spent before legacy points. */
-export function allocateNode(progress: HeroProgress, web: SkillWeb, nodeId: string): HeroProgress {
+export function allocateNode(progress: HeroProgress, web: SkillWeb, nodeId: string, keystones: KeystoneRules = ONE_KEYSTONE): HeroProgress {
   assertProgress(progress)
   const node = findNode(web, nodeId)
-  const review = reviewAllocation(progress, web.nodes, node)
+  const review = reviewAllocation(progress, web.nodes, node, keystones)
   const reason = review.reasons[0]
   if (reason !== undefined) throw new Error(allocationError(node, reason, review.missingRequirementId))
   const next = copyProgress(progress)
@@ -516,7 +529,7 @@ export function allocateRacialNode(progress: HeroProgress, web: RacialWeb, nodeI
   }
   const node = web.nodes.find((entry) => entry.id === nodeId)
   if (node === undefined) throw new Error(`unknown node ${describeValue(nodeId)}`)
-  const review = reviewAllocation(progress, web.nodes, node)
+  const review = reviewAllocation(progress, web.nodes, node, ONE_KEYSTONE)
   const reason = review.reasons[0]
   if (reason !== undefined) throw new Error(allocationError(node, reason, review.missingRequirementId))
   const next = copyProgress(progress)
@@ -531,7 +544,7 @@ export function previewRacialAllocation(progress: HeroProgress, web: RacialWeb, 
   assertProgress(progress)
   const node = web.nodes.find((entry) => entry.id === nodeId)
   if (node === undefined) throw new Error(`unknown node ${describeValue(nodeId)}`)
-  const review = reviewAllocation(progress, web.nodes, node)
+  const review = reviewAllocation(progress, web.nodes, node, ONE_KEYSTONE)
   const reasons = [...review.reasons]
   if (web.race !== progress.race) reasons.unshift(`a ${progress.race} cannot take ${web.race} racial nodes`)
   return {
@@ -614,10 +627,10 @@ export function setAttachment(progress: HeroProgress, slot: number, nodeId: stri
  * Report whether a node can be taken. Unknown node ids throw.
  * A legal preview has an empty reason list. An illegal preview lists reasons and does not throw.
  */
-export function previewAllocation(progress: HeroProgress, web: SkillWeb, nodeId: string): AllocationPreview {
+export function previewAllocation(progress: HeroProgress, web: SkillWeb, nodeId: string, keystones: KeystoneRules = ONE_KEYSTONE): AllocationPreview {
   assertProgress(progress)
   const node = findNode(web, nodeId)
-  const review = reviewAllocation(progress, web.nodes, node)
+  const review = reviewAllocation(progress, web.nodes, node, keystones)
   return {
     cost: 1,
     canTake: review.reasons.length === 0,

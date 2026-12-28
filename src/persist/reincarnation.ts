@@ -48,6 +48,8 @@ export const HEAD_START_COSTS: readonly number[] = [20, 35, 55]
 export const THIRD_HEIRLOOM_COST = 50
 /** Fifth Skill Slot (Step 13.34): equip five skills instead of four. */
 export const FIFTH_SLOT_COST = 90
+/** Second Keystone (Step 18.2): two keystones in one life. */
+export const SECOND_KEYSTONE_COST = 150
 /** Artisan's Favor tiers: free upgrade tokens each new life starts with, and the Legacy each tier costs. */
 export const ARTISAN_TOKENS: readonly number[] = [1, 2]
 export const ARTISAN_COSTS: readonly number[] = [30, 45]
@@ -493,7 +495,7 @@ function equipOwnedHeirlooms(save: SaveData, heroId: string, preferred: Readonly
   }
 }
 
-export type PurchaseKind = 'attribute' | 'skill' | 'heirloom' | 'pockets' | 'headStart' | 'stockpile' | 'artisan' | 'memory' | 'fifthSlot'
+export type PurchaseKind = 'attribute' | 'skill' | 'heirloom' | 'pockets' | 'headStart' | 'stockpile' | 'artisan' | 'memory' | 'fifthSlot' | 'keystone'
 
 /** The level each new life starts at: 1, or the level of the Head Start tier bought. */
 export function headStartLevel(purchases: HeroPurchases): number {
@@ -558,6 +560,10 @@ function pricePurchase(hero: SavedHero, kind: PurchaseKind, attribute?: keyof He
     if (hero.purchases.fifthSlot === true) return { ok: false, reason: 'You already have the fifth skill slot.' }
     cost = FIFTH_SLOT_COST
     purchases = { ...purchases, fifthSlot: true }
+  } else if (kind === 'keystone') {
+    if (hero.purchases.secondKeystone === true) return { ok: false, reason: 'You already have the Second Keystone.' }
+    cost = SECOND_KEYSTONE_COST
+    purchases = { ...purchases, secondKeystone: true }
   } else if (!hero.purchases.secondHeirloom) {
     cost = SECOND_HEIRLOOM_COST
     purchases = { ...purchases, secondHeirloom: true }
@@ -628,7 +634,7 @@ export function buyPurchase(
 /**
  * Step 13.30: a purchase also applies to the current life. Each later life still rebuilds from the racial base
  * plus every seed (`startingProgress`), so nothing is counted twice. Second Heirloom and Deep Pockets change nothing here,
- * and neither does the Fifth Skill Slot: the slot count is read from `purchases` (`loadoutSlots`).
+ * and neither do the Fifth Skill Slot and the Second Keystone: the slot count and the keystone limit are read from `purchases`.
  */
 function applyToCurrentLife(
   progress: HeroProgress,

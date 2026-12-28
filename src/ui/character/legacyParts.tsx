@@ -13,6 +13,7 @@ import {
   LONG_MEMORY_COSTS,
   LONG_MEMORY_LEVELS,
   FIFTH_SLOT_COST,
+  SECOND_KEYSTONE_COST,
   THIRD_HEIRLOOM_COST,
   SECOND_HEIRLOOM_COST,
   SKILL_SEED_COSTS,
@@ -70,7 +71,7 @@ export type PurchaseRow = {
   done: string
 }
 
-/** The nine purchase rows for a hero. `carryPercent` is the share a reincarnation would keep right now. */
+/** The ten purchase rows for a hero. `carryPercent` is the share a reincarnation would keep right now. */
 export function purchaseRows(hero: SavedHero, carryPercent: number): PurchaseRow[] {
   const stockpileBought = hero.purchases.stockpile ?? 0
   const artisanBought = hero.purchases.artisan ?? 0
@@ -113,6 +114,18 @@ export function purchaseRows(hero: SavedHero, carryPercent: number): PurchaseRow
       bought: `${hero.purchases.fifthSlot === true ? 1 : 0} of 1`,
       controls: 'single',
       done: 'Bought the fifth skill slot. Pick a fifth skill in the Loadout.',
+    },
+    {
+      id: 'keystone',
+      kind: 'keystone',
+      group: 'life',
+      name: 'Second Keystone',
+      effect: `Hold two keystones in one life${hero.classId === 'spellblade' ? '. Arcane Bulwark cannot be one of the two (too strong in a pair)' : ''}`,
+      nowNote: 'Applies now and every later life',
+      cost: hero.purchases.secondKeystone === true ? null : SECOND_KEYSTONE_COST,
+      bought: `${hero.purchases.secondKeystone === true ? 1 : 0} of 1`,
+      controls: 'single',
+      done: 'Bought the Second Keystone. Take it in the skill web.',
     },
     {
       id: 'headStart',
