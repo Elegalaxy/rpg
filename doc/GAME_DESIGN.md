@@ -6286,6 +6286,53 @@ Decided 2026-11-17 (user approved, design A, "Echoes of past lives"). Persist an
 - Defeating the final boss advances only that hero into a harder world tier.
 - Higher tiers add stronger enemies, new modifiers, upgraded materials, and selected new encounters.
 
+### Stage 18: The Long Echo (Steps 18.1-18.4)
+
+Decided 2026-12-28 (user approved with all recommended defaults), recorded before any code or measurement. Goal: deepen the endgame instead of adding a region. Releases start at 0.50.0 because 0.49.0 is "Portraits".
+
+Findings behind it: a hero can spend at most 17 skill points (12 nodes, 1 keystone, 4 racial), so the web is full at level 51 (42 with all three Skill Point Seeds); all Legacy purchases cost 601 and are used up after about two level-70 lives; only the level-20 Warden has Echo ranks; late harness tiers use 12 nodes and no keystone, so real late win rates are probably higher than recorded; the Cleric wins almost always; holding barely matters for the Warrior, Ranger and Cleric.
+
+| Step | Release | Content |
+|---|---|---|
+| 18.1 | none (baseline) | `--matrix ascent`: what keystones and racial nodes add, and the late bosses at Echo ranks 0-6 |
+| 18.2 | 0.50.0 "Deep Roots" | Spare skill points and new Legacy purchases |
+| 18.3 | 0.51.0 "Crowned Echoes" | Echo ranks for the four late bosses |
+| 18.4 | 0.52.0 "Named Echoes" | One visible twist per boss at rank 3 and a second at rank 5 |
+
+**18.2 Deep Roots.** Once every takeable node is taken, a spare skill point buys +2 attribute points (range 1-3), up to 10 times per life (`src/sim/progression.ts`, optional `deepRoots` count; `copyProgress` lists fields by hand and must copy it). New Legacy purchases, 350 in total: Head Start IV (80) and V (120), lives start at level 25 and 40 from the next life; Second Keystone 150 (range 120-200), two keystones in one life. Exploit guard: levels granted by Head Start IV and V pay no Legacy (optional `lifeStartLevel` stored at reincarnation). Files: `persist/reincarnation.ts`, `save.ts`, `character.ts`; `ui/character/Legacy.tsx`, `NextLifePlanner.tsx`, `SkillWeb.tsx`; the Guide. Measure all 18 keystone pairs and Deep Roots at the Arbiter. Gates: Deep Roots at most +10 per class; no pair more than +15 over the best single keystone. If Deep Roots fails, lower it within range; if a pair fails, report the options and do not retune old bosses.
+
+**18.3 Crowned Echoes.** Echo ranks for the Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter with the Warden's 1.12-per-rank growth (`echoRank: true` in `content/enemies.ts`; rank 0 unchanged); an optional per-boss rank map in the save, Warden fields untouched; `bossVictoryRanks`, `stampFutureBossRank` and `echoRanksAfter` in `persist/world.ts` split by boss (the first-warden-defeat milestone stays Warden-only); `withBossRank` in `expeditionSetup.ts`; reward ids `echo:<boss>:<rank>` in `firstClear.ts`; rewards as the Warden, Legacy up to rank 10 per boss; a rank picker with the next reward in `ExpeditionPanel.tsx`; Echo climb on these routes. Ranks reset at reincarnation like the Warden's; rewards are once per hero. Measure ranks 1-6 per boss and class at levels 70, 73 and 76. Gate: the Arbiter at level 73 wins rank 1 at a median of 35-75%, and each rank is harder than the last.
+
+**18.4 Named Echoes.** A twist per boss at rank 3 and a second at rank 5, from existing mechanics: Sundering (heavy attacks break barriers), Hastened (final-phase pressure builds faster), Vengeful (adds or strengthens a Reprisal), Withering (attacks apply Wither). Variant enemy definitions are swapped in by rank at expedition setup, with no combat change; portraits, contract kills and the Guide need a variant-to-base lookup, and victory credit is proven with a test first. Measure each twist alone, then each rank-5 pair, seeds 1-3 x 100. Gates: no class loses more than 25 points to one twist; the Cleric at rank 5 at most 85 or a recorded exception. Close with the x100 guard, browser check, portfolio brief and handoff.
+
+**Guard.** 18.1 none; 18.2 and 18.3 every old cell at x5; 18.4 x100 once at close. Anything that needs `src/sim` combat code stops and asks first. Steps run in order. Every step: typecheck, lint, npm test, old-save load tests where saves change, a phone-width UI check and a CHANGELOG line. No nerf to the Cleric; no holding rework.
+
+#### Step 18.1 design record: measurement method (recorded 2026-12-28 before any measurement)
+
+No power is added and no content number changes. `--matrix ascent` (`src/harness/ascent.ts`), 100 runs per seed, rules mode.
+
+- **Base:** the Assize prepared tier (quality 1.34, Ironbound, 3 Healing Draughts and a Ward Charm, the 12 reference nodes, the hold stack) at level 70 against the Last Arbiter. This is the `assize` cell `prepared` / `last-arbiter`. The hero is the Human reference hero, as in every tier.
+- **Keystones:** each of the class's three keystones on top of the base (13 points; every keystone's four earlier nodes are among the 12). Each is measured with the tier's rules unchanged, and, where the keystone needs a rule to do anything, also with one adapted rule set fixed here. Adapted sets keep the loadout size (skills are swapped, not added) and drop rows for supplies the hero does not carry (they never fire).
+
+| Keystone | Adapted rules |
+|---|---|
+| Weapon Master | Shield Brace swapped for Cleave, after Sundering Blow and before Driving Blow (the third weapon skill) |
+| Ghost | Smoke Step moved ahead of Shadow Cut |
+| Deadeye | Aimed Shot only at 100 Readiness; the Piercing Arrow row removed |
+| Elemental Convergence | Mana Ward swapped for Chain Lightning; the six invoked spells above Fireball, Frost Lance and Chain Lightning |
+| Grand Grimoire | Arcane Recovery swapped for Arcane Bolt as the fallback; Fireball, Frost Lance and Mana Ward prepared |
+| Living Sanctuary | Ward swapped for Consecration; Sanctuary Release heals at 50% HP or less, else strikes |
+| Sacred Balance | Judgment at 50 Grace or more, in place of 75 Faith |
+| Spellsurge | Arcane Edge only at 100 Resonance with no Imbue |
+
+  Berserker, Unbroken, Toxic Sovereign, Death Sentence, Trapper, Trailblazer, Overcast, Exalted Vow, Twin Edge and Arcane Bulwark act without a rule. Trailblazer is measured at 5 momentum (the cap), because a hero reaches the High Bench at the end of a route with more than five fights. Trapper is measured ready.
+- **Racial branch:** the four Human nodes, with Renaissance on (at least two nodes in each cluster).
+- **Full real build:** base plus one keystone (with its better rules) plus the Human branch: 17 points.
+- **Choice and gate seeds:** seeds 1-3 choose each class's best full build (highest mean win rate; a tie goes to the lower mean HP lost). The gate is read from seeds 4-6 for that build and for the base, so picking the best of several noisy cells cannot inflate it.
+- **Gate:** if the full real build adds more than 15 points of win rate for 3 or more classes, report to the user before any power is added. The gate is not loosened.
+- **Record only:** every keystone and racial cell, and the other races' branches over the base and with each keystone (carry-ins as `--matrix races`: Elf Focus 50, Beastfolk Ferocity 4, Undead Hollow Hunger with 5 Souls; reference attributes unchanged).
+- **Echo ladder:** the Sundered Sovereign (L40), Pale Regent (L50), Lightless Queen (L60) and Last Arbiter (L70) at ranks 0-6, with `echoRank` set on the four only in harness memory (rank multiplies the boss's HP, Power, Armor and Resistance by 1.12; summoned adds have no flag of their own). Hero level 70, base and full build, seeds 1-3. The hold stack is carried only at the Arbiter: the other three have no Reprisal, and holding would only cost damage.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.
