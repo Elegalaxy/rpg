@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Stage 18 "The Long Echo": Step 18.2 (the user kept current power; gates at Arbiter rank 1).  
+Next step: Stage 18 "The Long Echo": Step 18.2 tripped both gates; the user decides before it is built.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2060,12 +2060,13 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-28: P1 and P2 done (6f30e33, db7256c). P3 measured: the full real build adds +38 to +46 points for five classes, so the gate is tripped (GAME_DESIGN "Step 18.1 results"). No power added. P4: guard baseline x5 next.
 
 ### Step 18.2: Deep Roots (0.50.0)
-- Status: `in progress`
+- Status: `blocked` (both gates tripped: waiting for the user; nothing released)
 - Depends on: 18.1
 - Goal: spare skill points become attributes; Head Start IV and V and Second Keystone.
 - Acceptance: Deep Roots at most +10 per class; no keystone pair more than +15 over the best single; x5 guard of every old cell. Both gates are read at the Arbiter, Echo rank 1.
 - Progress:
   - 2026-12-28: user decision recorded (current power stays; gates at Arbiter rank 1) with the method, before measuring.
+  - 2026-12-29: measured (`--matrix roots`). Deep Roots fails for five classes at 2 and at 1 point per purchase; the Spellblade pairs with Arcane Bulwark are +34.3 and +15.3. No game change (GAME_DESIGN "Step 18.2 results").
 
 ### Step 18.3: Crowned Echoes (0.51.0)
 - Status: `todo`

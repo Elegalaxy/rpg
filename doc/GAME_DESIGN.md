@@ -6468,6 +6468,50 @@ Last Arbiter (L70)
 - **Record only:** the pairs without the branch, and the best pair together with 10 Deep Roots.
 - **If a gate trips:** Deep Roots is lowered within its range of 1-3 attribute points and measured again. If a pair trips, the options are reported, nothing is released and old bosses are not retuned.
 
+#### Step 18.2 results (measured 2026-12-28 and 29): BOTH gates TRIPPED
+
+Last Arbiter at Echo rank 1, level 70, win %, 100 runs per seed, full build (keystone + Human branch). Cells are chosen on seeds 1-3 and the gates are read from seeds 4-6. **Nothing of 18.2 is built or released**; the game is unchanged.
+
+**Deep Roots gate (at most +10): fails for five classes, at 2 points and at 1 point per purchase.** The method lowers it to 1 point (the low end of the range) and measures again; that still fails. The Cleric has no headroom.
+
+| Class | Full build | Spend (2 points each) | +20 points | Change | Spend (1 point each) | +10 points | Change |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Warrior (Unbroken) | 35.0 | agility | 100.0 | +65.0 | agility | 97.7 | +62.7 |
+| Assassin (Ghost, adapted) | 65.7 | agility | 98.3 | +32.7 | vitality and agility | 90.7 | +25.0 |
+| Ranger (Trailblazer) | 85.7 | agility | 100.0 | +14.3 | agility | 99.0 | +13.3 |
+| Mage (Elemental Convergence) | 22.3 | agility | 75.3 | +53.0 | agility | 59.3 | +37.0 |
+| Cleric (Living Sanctuary) | 98.3 | agility and spirit | 100.0 | +1.7 | agility | 100.0 | +1.7 |
+| Spellblade (Arcane Bulwark) | 40.0 | agility | 99.7 | +59.7 | agility and intellect | 93.7 | +53.7 |
+
+Agility is the strongest spend for every class but the Cleric. The fight at rank 1 is very steep: 10 attribute points move the Warrior from about 1 win in 3 to almost every fight.
+
+**Pair gate (no pair more than +15 over the best single): fails for the Spellblade.**
+
+| Class | Best single | Pair | Pair win | Change |
+| --- | --- | --- | --- | --- |
+| Warrior | Unbroken 35.0 | Berserker + Weapon Master | 19.3 | -15.7 |
+| | | Berserker + Unbroken | 8.3 | -26.7 |
+| | | Weapon Master + Unbroken | 35.0 | 0.0 |
+| Assassin | Ghost (adapted) 65.7 | Ghost (adapted) + Toxic Sovereign | 74.3 | +8.7 |
+| | | Ghost (adapted) + Death Sentence | 78.3 | +12.7 |
+| | | Toxic Sovereign + Death Sentence | 47.3 | -18.3 |
+| Ranger | Trailblazer 85.7 | Deadeye (adapted) + Trapper | 27.3 | -58.3 |
+| | | Deadeye + Trailblazer | 83.3 | -2.3 |
+| | | Trapper + Trailblazer | 80.3 | -5.3 |
+| Mage | Elemental Convergence 22.3 | Convergence + Overcast | 23.0 | +0.7 |
+| | | Convergence + Grand Grimoire | 0.0 | -22.3 |
+| | | Overcast + Grand Grimoire | 0.0 | -22.3 |
+| Cleric | Living Sanctuary 98.3 | Exalted Vow + Living Sanctuary | 72.3 | -26.0 |
+| | | Exalted Vow + Sacred Balance (adapted) | 98.7 | +0.3 |
+| | | Living Sanctuary + Sacred Balance (adapted) | 98.7 | +0.3 |
+| Spellblade | Arcane Bulwark 40.0 | Twin Edge + Spellsurge | 42.7 | +2.7 |
+| | | **Twin Edge + Arcane Bulwark** | 74.3 | **+34.3** |
+| | | **Spellsurge + Arcane Bulwark** | 55.3 | **+15.3** |
+
+**Record only.** Without the Human branch (seeds 1-3) rank 1 is nearly lost by every class but the Cleric with one keystone or two (best: Ghost + Death Sentence 39.7, Deadeye + Trailblazer 38.3). The best pair with 20 Deep Roots points wins 98.7-100 for every class but the Mage (76.3).
+
+**Options for the user (none taken).** (1) Accept both as recorded exceptions and release 18.2 as designed. (2) Ship only the parts no gate covers (Head Start IV and V), and redesign Deep Roots and the Second Keystone. (3) Make Deep Roots smaller than its range allows, or give something other than attribute points; new numbers are recorded first. (4) For the pair gate, bar Arcane Bulwark from being one of two keystones, or accept the Spellblade cells. No old boss is retuned.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.
