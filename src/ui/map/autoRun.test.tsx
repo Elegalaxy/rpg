@@ -55,7 +55,7 @@ describe('Auto run in a live run', () => {
     const fights = run.history.length
     play(() => false)
     expect(run.history).toHaveLength(fights)
-  }, 120_000)
+  }, 360_000)
 
   it('pushes on by itself while HP is high, and shows the run bar state', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 1 })
@@ -63,7 +63,7 @@ describe('Auto run in a live run', () => {
     play(() => run.history.length >= 2 || run.outcome !== 'ongoing')
     expect(run.history.length).toBeGreaterThanOrEqual(2)
     expect(expeditionWaiting() && run.history.length < 2).toBe(false)
-  }, 120_000)
+  }, 360_000)
 
   it('walks home when HP is below the push-on floor', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 100 })
@@ -71,14 +71,14 @@ describe('Auto run in a live run', () => {
     expect(run.outcome).toBe('returned')
     expect(run.history).toHaveLength(1)
     expect(hero()?.autoRun).toBe(true)
-  }, 120_000)
+  }, 360_000)
 
   it('respects the per-run stop after fights', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 1, stopAfterFights: 2 })
     play(() => run.outcome !== 'ongoing')
     expect(run.history).toHaveLength(2)
     expect(run.outcome).toBe('returned')
-  }, 120_000)
+  }, 360_000)
 
   it('stops at the session limit, switches itself off and starts no repeat', () => {
     const run = startRun({ autoRun: true, repeatRoute: true, pushOnHpPercent: 1, autoRunMaxFights: 2 })
@@ -87,7 +87,7 @@ describe('Auto run in a live run', () => {
     expect(run.history).toHaveLength(2)
     expect(hero()?.autoRun).toBe(false)
     expect(getSaveStatus().save.expedition).toBe(run)
-  }, 120_000)
+  }, 360_000)
 
   it('reruns the route on its own, even uncleared and with repeat off, and counts fights across reruns', () => {
     const first = startRun({ autoRun: true, repeatRoute: false, clearedNodeIds: [], pushOnHpPercent: 1, stopAfterFights: 1, autoRunMaxFights: 3 })
@@ -107,7 +107,7 @@ describe('Auto run in a live run', () => {
     expect(hero()?.autoRun).toBe(false)
     expect(runs.size).toBe(3)
     expect(getSaveStatus().save.expedition?.history).toHaveLength(1)
-  }, 240_000)
+  }, 720_000)
 
   it('stops and switches off on a defeat, starting nothing', () => {
     const weak = { strength: 1, vitality: 1, agility: 1, intellect: 1, spirit: 1 }
@@ -125,7 +125,7 @@ describe('Auto run in a live run', () => {
     expect(hero()?.autoRun).toBe(false)
     expect(getSaveStatus().save.expedition).toBe(doomed)
     expect(getAutoNotice()).toContain('defeated')
-  }, 120_000)
+  }, 360_000)
 
   it('stops and says why when the rerun cannot start', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 1, stopAfterFights: 1, packedSupplies: ['healing-draught'] })
@@ -134,7 +134,7 @@ describe('Auto run in a live run', () => {
     expect(hero()?.autoRun).toBe(false)
     expect(getAutoNotice()).toContain('packed supplies')
     expect(renderToStaticMarkup(<ExpeditionPanel />)).toContain('Auto run stopped')
-  }, 120_000)
+  }, 360_000)
 
   it('switches off and names the piece when a worn piece is at 0 durability at the rerun', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 1, stopAfterFights: 1 })
@@ -146,7 +146,7 @@ describe('Auto run in a live run', () => {
     expect(hero()?.autoRun).toBe(false)
     expect(getAutoNotice()).toMatch(/Auto run stopped: .+ is at 0 durability\. Repair it\./)
     expect(renderToStaticMarkup(<ExpeditionPanel />)).toContain('at 0 durability')
-  }, 120_000)
+  }, 360_000)
 
   it('can be switched off mid-run to take manual control, and Push on still works', () => {
     const run = startRun({ autoRun: true, repeatRoute: false, pushOnHpPercent: 1 })
@@ -156,7 +156,7 @@ describe('Auto run in a live run', () => {
     expect(expeditionWaiting()).toBe(true)
     pushOnFromUi()
     expect(expeditionWaiting()).toBe(false)
-  }, 120_000)
+  }, 360_000)
 })
 
 describe('Auto run in the endless mode (Step 13.26)', () => {
@@ -179,7 +179,7 @@ describe('Auto run in the endless mode (Step 13.26)', () => {
     play(() => run.history.length >= fights + 2 || run.outcome !== 'ongoing')
     expect(run.history.length).toBeGreaterThanOrEqual(fights + 2)
     expect(run.outcome).toBe('ongoing')
-  }, 240_000)
+  }, 720_000)
 
   it('repeats the route after a retreat ends the run', () => {
     const run = startRun({ autoRun: true, autoRunMode: 'endless', repeatRoute: false, pushOnHpPercent: 100 })
@@ -192,14 +192,14 @@ describe('Auto run in the endless mode (Step 13.26)', () => {
     expect(next).not.toBe(run)
     expect(run.outcome).toBe('returned')
     expect(hero()?.autoRun).toBe(true)
-  }, 240_000)
+  }, 720_000)
 
   it('stops at the total fight limit like the repeat mode', () => {
     const run = startRun({ autoRun: true, autoRunMode: 'endless', repeatRoute: true, pushOnHpPercent: 100, autoRunMaxFights: 3 })
     play(() => run.outcome !== 'ongoing')
     expect(run.history).toHaveLength(3)
     expect(hero()?.autoRun).toBe(false)
-  }, 240_000)
+  }, 720_000)
 
   it('stops and switches off on a defeat', () => {
     const run = startRun({ autoRun: true, autoRunMode: 'endless', repeatRoute: true, retreatAtMost: null })
@@ -211,7 +211,7 @@ describe('Auto run in the endless mode (Step 13.26)', () => {
     expect(run.outcome).toBe('defeat')
     expect(hero()?.autoRun).toBe(false)
     expect(getAutoNotice()).toContain('defeated')
-  }, 120_000)
+  }, 360_000)
 
   it('plays the same fights live and in the away replay', () => {
     const settings = { autoRun: true, autoRunMode: 'endless' as const, repeatRoute: false, pushOnHpPercent: 100, stopAfterFights: 1, autoRunMaxFights: 5 }
@@ -226,7 +226,7 @@ describe('Auto run in the endless mode (Step 13.26)', () => {
     expect(heroAway?.stopped).toBe('autoLimit')
     expect(replay.save.heroes[0]?.autoRun).toBe(false)
     expect(hero()?.autoRun).toBe(false)
-  }, 240_000)
+  }, 720_000)
 })
 
 describe('Auto run in the save', () => {
@@ -375,13 +375,13 @@ describe('Auto run contracts at home (Step 13.26)', () => {
     for (const entry of purse.contracts) expect(contractFitsRoute(contractFor(purse, entry.contractId)!, 'splintered-road')).toBe(true)
     const replay = runOffline(away, 30 * 60_000, true)
     expect(selectedHero(replay.save)!.purse.contracts.map((entry) => entry.contractId)).toEqual(live)
-  }, 240_000)
+  }, 720_000)
 
   it('takes nothing when off', () => {
     const first = withBoard(false)
     play(() => getSaveStatus().save.expedition !== first)
     expect(hero()!.purse.contracts).toHaveLength(0)
-  }, 240_000)
+  }, 720_000)
 })
 
 describe('Auto run repair at home (Step 13.49)', () => {
@@ -421,5 +421,5 @@ describe('Auto run repair at home (Step 13.49)', () => {
     expect(Object.values(healed.equipment).every((item) => item === null || item.durability === item.maxDurability)).toBe(true)
     expect(goldOf(off.after) - goldOf(on.after)).toBe(cost)
     expect(on.after.expedition).not.toBeNull()
-  }, 240_000)
+  }, 720_000)
 })

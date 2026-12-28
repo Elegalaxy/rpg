@@ -8,7 +8,7 @@ import { RANGER_FOUR_SKILLS, RANGER_VARIANTS, SIDE_ENEMIES, formatRangerReport, 
 import { MAX_PRIORITY_ROWS } from '../sim/automation.ts'
 
 // These run many full fights; give them room when other work keeps the CPU busy.
-vi.setConfig({ testTimeout: 120_000 })
+vi.setConfig({ testTimeout: 360_000 })
 
 describe('slotsRanger', () => {
   it('builds valid setups for every variant, elite, tier, placement and shape', () => {

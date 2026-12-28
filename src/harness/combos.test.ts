@@ -61,5 +61,5 @@ describe('combo matrix', () => {
       expect(state.hero.vitality).toBe(reference.attributes.vitality)
       expect(state.hero.intellect).toBe(reference.attributes.intellect)
     }
-  }, 180_000)
+  }, 540_000)
 })

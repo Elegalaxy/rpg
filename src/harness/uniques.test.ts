@@ -125,7 +125,7 @@ describe('the uniques matrix', () => {
     expect(rows.map((row) => row.id)).toEqual(['warden-prepared', 'warden-colossus'])
     expect(formatUniquesTable(rows)).toContain('warden-colossus minus warden-prepared')
     expect(UNIQUE_MATRIX_IDS).toContain('matriarch-u-all')
-  }, 60_000)
+  }, 180_000)
 
   it('splits the cells into signature-only and modifier-only halves, with the modifier half always record only', () => {
     const mods = UNIQUE_VARIANTS.filter((entry) => entry.part === 'modifier')
@@ -205,7 +205,7 @@ describe('the Reach unique cells (Step 15.7)', () => {
   it('runs a limited Reach cell', () => {
     const rows = runUniquesMatrix(1, 1, ['warrior'], ['regent-reach3'])
     expect(rows.map((row) => row.id)).toEqual(['regent-prepared', 'regent-reach3'])
-  }, 60_000)
+  }, 180_000)
 })
 
 describe('the Gloamdeep unique cells (Step 16.5)', () => {
@@ -261,7 +261,7 @@ describe('the Gloamdeep unique cells (Step 16.5)', () => {
   it('runs a limited deep cell', () => {
     const rows = runUniquesMatrix(1, 1, ['warrior'], ['queen-gloam3'])
     expect(rows.map((row) => row.id)).toEqual(['queen-prepared', 'queen-gloam3'])
-  }, 60_000)
+  }, 180_000)
 })
 
 describe('the Assize unique cells (Step 17.5)', () => {
@@ -315,5 +315,5 @@ describe('the Assize unique cells (Step 17.5)', () => {
   it('runs a limited Assize cell', () => {
     const rows = runUniquesMatrix(1, 1, ['warrior'], ['arbiter-assize3'])
     expect(rows.map((row) => row.id)).toEqual(['arbiter-prepared', 'arbiter-assize3'])
-  }, 60_000)
+  }, 180_000)
 })

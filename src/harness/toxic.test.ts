@@ -5,7 +5,7 @@ import { TOXIC_BUILDS, formatToxicTable, runToxicMatrix } from './toxic.ts'
 import { parseVariant, venomSetup } from './venom.ts'
 
 // This runs every elite with every build; give it room when other work keeps the CPU busy.
-vi.setConfig({ testTimeout: 120_000 })
+vi.setConfig({ testTimeout: 360_000 })
 
 describe('toxic matrix (Step 13.48)', () => {
   it('allocates the Toxic nodes only in their own builds', () => {
@@ -30,12 +30,12 @@ describe('toxic matrix (Step 13.48)', () => {
   it('is deterministic for a seed', () => {
     const filter = { elites: ['warden'], tiers: ['prepared'] }
     expect(runToxicMatrix(1, 2, filter)).toEqual(runToxicMatrix(1, 2, filter))
-  }, 120_000)
+  }, 360_000)
 
   it('lets a Toxic Opportunity Assassin stack Poison higher on the Warden than one without', () => {
     const rows = runToxicMatrix(1, 5, { elites: ['warden'], tiers: ['prepared'] })
     const peak = (build: string) => rows.find((row) => row.build === build)!.peakStacks
     expect(peak('toxic-opportunity')).toBeGreaterThan(peak('plain'))
     expect(peak('toxic-sovereign')).toBeGreaterThan(peak('plain'))
-  }, 120_000)
+  }, 360_000)
 })

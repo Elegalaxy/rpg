@@ -67,5 +67,5 @@ describe('causeway matrix', () => {
     expect(table).toContain('warrior arrived rules:')
     expect(table).toContain('warrior arrived blind:')
     expect(table).toContain('colossus')
-  }, 300_000)
+  }, 900_000)
 })

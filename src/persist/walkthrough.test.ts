@@ -63,5 +63,5 @@ describe('a new game can reach the Warden through ordinary play', () => {
     if (!started.ok) throw new Error(started.reason)
     const bossFights = started.save.expedition?.opening.filter((fight) => fight.enemies.some((enemy) => enemies[enemy.defId]?.boss === true))
     expect(bossFights?.length).toBeGreaterThan(0)
-  }, 120_000)
+  }, 360_000)
 })

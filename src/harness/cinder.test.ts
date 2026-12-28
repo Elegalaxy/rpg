@@ -93,5 +93,5 @@ describe('cinder matrix', () => {
     expect(table).toContain('warrior prepared-notonic rules:')
     expect(table).toContain('warrior prepared-noember rules:')
     expect(table).toContain('tyrant')
-  }, 300_000)
+  }, 900_000)
 })

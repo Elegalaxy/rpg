@@ -51,11 +51,11 @@ describe('first life against the Warden compared with a second life', () => {
     expect(second.wardenLeft).toBeLessThan(first.wardenLeft)
     expect(second.survivedMs).toBeGreaterThan(first.survivedMs)
     expect(second.wins).toBeGreaterThanOrEqual(first.wins)
-  }, 240_000)
+  }, 720_000)
 
   it('does better again with more seeds, so the purchase keeps paying', () => {
     const some = fightWarden(secondLife({ strength: 3, vitality: 2 }))
     const all = fightWarden(secondLife({ strength: 5, vitality: 5 }))
     expect(all.wardenLeft).toBeLessThanOrEqual(some.wardenLeft)
-  }, 240_000)
+  }, 720_000)
 })

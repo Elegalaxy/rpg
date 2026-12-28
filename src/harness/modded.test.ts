@@ -73,5 +73,5 @@ describe('modded matrix', () => {
     expect(summarizeModded(report.rows)).toHaveLength(HERO_CLASSES.length * MODDED_ROWS.length)
     expect(formatModdedTable(report)).toContain('warrior stack:')
     expect(formatModdedCsv(report).split('\n')[0]).toBe('class,row,fight,win_rate,hp_left,median_ms')
-  }, 300_000)
+  }, 900_000)
 })

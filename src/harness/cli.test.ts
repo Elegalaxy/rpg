@@ -19,7 +19,7 @@ function normalize(text: string): string {
 }
 
 // Each case starts CLI processes; in a full run they share the machine with every other test file.
-vi.setConfig({ testTimeout: 180_000 })
+vi.setConfig({ testTimeout: 540_000 })
 
 function runCli(args: readonly string[]) {
   console.log('[sim] cli input', args)
@@ -93,7 +93,7 @@ describe('harness CLI', () => {
     expect(first.stdout.trimEnd().endsWith('[sim] outcome victory durationMs 20688')).toBe(true)
     expect(first.stdout).toContain('[sim] outcome victory durationMs 20688')
     expect(state.outcome).toBe('victory')
-  }, 180_000)
+  }, 540_000)
 
   it('prints a 20-run summary and one runs/sec line, stable apart from timing', () => {
     const summary = runBatch('duel-basic', 42, 20)
@@ -109,7 +109,7 @@ describe('harness CLI', () => {
     expect(withoutTiming(second.stdout)).toBe(withoutTiming(first.stdout))
     expect(first.stdout).not.toContain('encounter started')
     expect(second.stdout).not.toContain('basic attacks')
-  }, 180_000)
+  }, 540_000)
 
   it('lists scenarios and rejects unknown scenario, a non-integer seed, and runs below 1', () => {
     const list = runCli(['--list'])
@@ -208,7 +208,7 @@ describe('harness CLI', () => {
     expect(ok.status).toBe(0)
     expect(ok.stdout).toContain('mage reaver prepared rules:')
     expect(ok.stdout).not.toContain('mage reaver over')
-  }, 180_000)
+  }, 540_000)
 
   it('filters the barrens matrix and rejects an unknown filter value', () => {
     const bad = runCli(['--matrix', 'barrens', '--seed', '1', '--runs', '1', '--fights', 'dragon'])
@@ -220,7 +220,7 @@ describe('harness CLI', () => {
     expect(ok.stdout).toContain('mage prepared rules: crawler')
     expect(ok.stdout).toContain('mage prepared blind: crawler')
     expect(ok.stdout).not.toContain('mage arrived')
-  }, 180_000)
+  }, 540_000)
 
   it('prints a one-run reference matrix twice, stable apart from the timing line', () => {
     const first = runCli(['--matrix', 'reference', '--runs', '1', '--seed', '1'])
@@ -240,7 +240,7 @@ describe('harness CLI', () => {
     expect(csv).toBe(table)
     expect(csv.split('\n').filter((line) => line.length > 0)).toHaveLength(91)
     expect(csv.startsWith('class,encounter,winPercent,')).toBe(true)
-  }, 300_000)
+  }, 900_000)
 
   it('rejects a bad expedition command before running a road', () => {
     const unknown = runCli(['--expedition', 'nope', '--seed', '5'])
@@ -304,5 +304,5 @@ describe('harness CLI', () => {
     console.log('[sim] expedition summary', lines.at(-1))
     expect(outcomes).toEqual({ victory: 4, defeat: 0, timeout: 0, retreat: 0 })
     expect(lines.at(-1)).toBe(summary)
-  }, 300_000)
+  }, 900_000)
 })

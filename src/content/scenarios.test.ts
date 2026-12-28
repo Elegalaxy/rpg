@@ -931,5 +931,5 @@ describe('reference matrix', () => {
     expect(example).toEqual({ id: 'ref-warrior-shardling', outcome: 'victory', durationMs: 3_636 })
     expect(results).toHaveLength(90)
     expect(new Set(results.map((result) => result.id)).size).toBe(90)
-  }, 300_000)
+  }, 900_000)
 })

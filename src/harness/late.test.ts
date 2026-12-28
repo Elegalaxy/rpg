@@ -40,7 +40,7 @@ describe('the late modifier matrix', () => {
   it('limits a run to the named variants and always keeps the baselines', () => {
     const rows = runLateMatrix(1, 1, ['warrior'], ['warden-trinkets'])
     expect(rows.map((row) => row.id)).toEqual(['cinder-prepared', 'warden-prepared', 'warden-trinkets'])
-  }, 60_000)
+  }, 180_000)
 
   it('builds a setup for every class and zone', () => {
     for (const classId of HERO_CLASSES) {
@@ -57,5 +57,5 @@ describe('the late modifier matrix', () => {
     const table = formatLateTable(rows)
     for (const variant of LATE_VARIANTS) expect(table).toContain(`${variant.id} minus ${variant.baseline}:`)
     expect(table).toContain('(record only)')
-  }, 60_000)
+  }, 180_000)
 })

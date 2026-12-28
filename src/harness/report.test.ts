@@ -170,5 +170,5 @@ describe('runReferenceMatrix', () => {
 
     expect(warden).toMatchObject({ wins: 0, winPercent: 0, xpPerSimulatedHour: 0, flag: 'fail', timeouts: 0 })
     expect(warden?.topDefeatCause).not.toBe('n/a')
-  }, 180_000)
+  }, 540_000)
 })

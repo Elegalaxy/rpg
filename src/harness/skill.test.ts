@@ -51,7 +51,7 @@ describe('rule quality changes the result against an elite', () => {
     console.log('[sim]', 'warrior vs rootmaw, reference rules', before, beforeMs, 'tuned rules', after, afterMs)
     expect(after).toBeGreaterThanOrEqual(before)
     expect(afterMs).toBeLessThanOrEqual(beforeMs * 0.8)
-  }, 240_000)
+  }, 720_000)
 
   it('careless rules can lose a fight a nine-node Mage wins with the reference rules', () => {
     const naive = builtSetup('ref-mage-echo-knight', 'mage', 9)
@@ -62,5 +62,5 @@ describe('rule quality changes the result against an elite', () => {
     ]
     const poor = { ...naive, hero: { ...naive.hero, priorityRows: careless } }
     expect(winRate(naive) - winRate(poor)).toBeGreaterThanOrEqual(0.5)
-  }, 240_000)
+  }, 720_000)
 })

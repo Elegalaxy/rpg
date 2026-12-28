@@ -46,7 +46,7 @@ describe('stop after N fights in a live run', () => {
     expect(expeditionWaiting()).toBe(false)
     play(() => run.outcome !== 'ongoing')
     expect(run.outcome).toBe('returned')
-  }, 120_000)
+  }, 360_000)
 
   it('still waits for the player at the hold when no limit is set', () => {
     const run = strongRun(null)
@@ -54,5 +54,5 @@ describe('stop after N fights in a live run', () => {
     play(() => expeditionWaiting() || run.outcome !== 'ongoing')
     expect(expeditionWaiting()).toBe(true)
     expect(run.returning).toBe(false)
-  }, 120_000)
+  }, 360_000)
 })

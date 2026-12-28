@@ -26,5 +26,5 @@ describe('telegraph matrix', () => {
     const table = formatTelegraphTable(rows)
     expect(table.split('\n').filter((line) => line.length > 0)).toHaveLength(HERO_CLASSES.length * TELEGRAPH_MODES.length)
     expect(table).toContain('warrior blind')
-  }, 120_000)
+  }, 360_000)
 })

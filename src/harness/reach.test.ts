@@ -83,5 +83,5 @@ describe('reach matrix', () => {
     const rows = runReachMatrix(1, 1, { classes: ['mage'], tiers: ['prepared'], fights: ['rimefang-alpha'], modes: ['blind'] })
     expect(rows.map((row) => [row.classId, row.tier, row.fight, row.mode])).toEqual([['mage', 'prepared', 'rimefang-alpha', 'blind']])
     expect(formatReachTable(rows)).toContain('mage prepared blind: rimefang-alpha')
-  }, 120_000)
+  }, 360_000)
 })

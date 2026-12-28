@@ -32,5 +32,5 @@ describe('reference builds', () => {
     const table = formatBuiltTable(rows)
     expect(table.split('\n').filter((line) => line.length > 0)).toHaveLength(HERO_CLASSES.length * 3)
     expect(table).toContain('warrior 6 nodes')
-  }, 120_000)
+  }, 360_000)
 })

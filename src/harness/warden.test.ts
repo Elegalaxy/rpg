@@ -55,5 +55,5 @@ describe('warden matrix', () => {
     const table = formatWardenTable(rows)
     expect(table.split('\n').filter((line) => line.length > 0)).toHaveLength(rows.length)
     expect(table).toContain('warrior arrived')
-  }, 120_000)
+  }, 360_000)
 })

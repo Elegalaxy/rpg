@@ -38,7 +38,7 @@ describe('capstone matrix', () => {
     expect(rows).toHaveLength(HERO_CLASSES.length * 4)
     expect(rows.filter((row) => row.mode === 'blind').every((row) => row.tier === 'prepared')).toBe(true)
     expect(formatCapstoneTable(rows)).toContain('warrior prepared blind:')
-  }, 300_000)
+  }, 900_000)
 
   it('filters by class, tier and mode', () => {
     const rows = runCapstoneMatrix(1, 1, { classes: ['mage'], tiers: ['prepared'], modes: ['blind'] })

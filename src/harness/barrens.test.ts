@@ -88,7 +88,7 @@ describe('barrens matrix', () => {
     expect(table).toContain('warrior arrived blind:')
     expect(table).toContain('warrior prepared-nostaunch rules:')
     expect(table).toContain('matriarch')
-  }, 300_000)
+  }, 900_000)
 
   it('filters by class, tier and fight', () => {
     const rows = runBarrensMatrix(1, 1, { classes: ['mage'], tiers: ['prepared'], fights: ['matriarch'] })

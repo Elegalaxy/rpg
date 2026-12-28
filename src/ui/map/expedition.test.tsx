@@ -120,7 +120,7 @@ describe('the expedition panel', () => {
     expect(renderToStaticMarkup(<ExpeditionPanel />)).toContain('Fights won')
     settleExpeditionFromUi()
     expect(getSaveStatus().save.expedition).toBeNull()
-  }, 240_000)
+  }, 720_000)
 
   it('refuses to start a second run and a return with no run', () => {
     expect(returnFromUi()).toBe('No expedition is running.')

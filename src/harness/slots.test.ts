@@ -8,7 +8,7 @@ import { ELITE_CELLS } from './elites.ts'
 import { FIFTH_SKILL_CANDIDATES, SLOT_VARIANTS, TUNED_ROWS, TUNED_VARIANTS, formatSlotsTable, runSlotsMatrix, slotSetup } from './slots.ts'
 
 // These run many full fights; give them room when other work keeps the CPU busy.
-vi.setConfig({ testTimeout: 120_000 })
+vi.setConfig({ testTimeout: 360_000 })
 
 const cell = (elite: string, tier: string) => ELITE_CELLS.find((entry) => entry.elite === elite && entry.tier === tier)!
 

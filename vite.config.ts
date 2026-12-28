@@ -7,7 +7,8 @@ export default defineConfig(({ command }) => ({
   plugins: [react()],
   test: {
     environment: 'node',
-    // Several sim-heavy tests exceed the 5 s default when the whole suite runs in parallel.
-    testTimeout: 30_000,
+    // Sim-heavy tests exceed the 5 s default in a parallel run, and a busy machine (a game running)
+    // can triple their time. These limits only catch hangs; they are not speed checks.
+    testTimeout: 120_000,
   },
 }))

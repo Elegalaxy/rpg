@@ -18,7 +18,7 @@ describe('expedition on every route', () => {
         expect(['ongoing', 'defeat', 'returned']).toContain(state.outcome)
       }
     }
-  }, 240_000)
+  }, 720_000)
 
   it('follows the route fight by fight when the hero never retreats', () => {
     for (const routeId of ['fracture-via-grove', 'fracture-via-bastion']) {
@@ -31,7 +31,7 @@ describe('expedition on every route', () => {
       if (state.outcome === 'defeat') expect(seen.length).toBeGreaterThan(0)
       else expect(seen).toEqual(expected)
     }
-  }, 240_000)
+  }, 720_000)
 
   it('keeps the road at level 5 and its four fights', () => {
     expect(routeFightCount('splintered-road', 4)).toBe(4)

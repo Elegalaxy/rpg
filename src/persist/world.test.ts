@@ -324,7 +324,7 @@ describe('settling an expedition', () => {
     const settled = settleExpedition(save)
     expect(settled.expedition).toBeNull()
     expect(() => assertSaveData(settled)).not.toThrow()
-  }, 120_000)
+  }, 360_000)
 })
 
 describe('discovery notices', () => {
