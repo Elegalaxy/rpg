@@ -215,7 +215,7 @@ export type HeroPurchases = {
   secondHeirloom: boolean
   /** Whether Deep Pockets (+4 bag room) was bought. */
   deepPockets: boolean
-  /** Head Start tiers bought: 0 none, 1 start at level 5, 2 start at level 10 (Step 13.18). */
+  /** Head Start tiers bought, 0 to 5: lives start at level 5, 10, 15, 25 or 40 (Steps 13.18 and 18.2). */
   headStart: number
   /** Stockpile tiers bought, 0 to 3: the carried share becomes 30, 40 or 50% (Step 13.31). Absent means 0. */
   stockpile?: number
@@ -330,6 +330,8 @@ export type SavedHero = {
   peakLevel?: number
   /** Reincarnation currency this hero has not spent. Bound to the hero and kept across lives. */
   legacy: number
+  /** Levels above 15 that a Head Start granted this life; they pay no Legacy (Step 18.2). Absent means 0. */
+  unpaidLevels?: number
   /** Lives this hero has completed by reincarnating. Mastery rank is this, up to 10. */
   lives: number
   /** Legacy purchases, kept across lives. */
@@ -626,6 +628,7 @@ function assertHero(value: unknown, index: number): asserts value is SavedHero {
   whole(value.craftXp, `${label} crafting experience`)
   whole(value.legacy, `${label} Legacy`)
   whole(value.lives, `${label} lives`)
+  check(value.unpaidLevels === undefined || (typeof value.unpaidLevels === 'number' && Number.isInteger(value.unpaidLevels) && value.unpaidLevels >= 0), `${label} unpaid levels must be a whole number, 0 or more`)
   check(value.peakLevel === undefined || (typeof value.peakLevel === 'number' && Number.isInteger(value.peakLevel) && value.peakLevel >= 1), `${label} peak level must be a whole number from 1`)
   stringList(value.claimedBonuses, `${label} claimed bonuses`)
   check(isRecord(value.purchases), `${label} purchases must be an object`)
@@ -641,8 +644,8 @@ function assertHero(value: unknown, index: number): asserts value is SavedHero {
   check(typeof value.purchases.secondHeirloom === 'boolean', `${label} second heirloom must be true or false`)
   check(typeof value.purchases.deepPockets === 'boolean', `${label} deep pockets must be true or false`)
   check(
-    typeof value.purchases.headStart === 'number' && Number.isInteger(value.purchases.headStart) && value.purchases.headStart >= 0 && value.purchases.headStart <= 3,
-    `${label} head start must be 0, 1, 2 or 3`,
+    typeof value.purchases.headStart === 'number' && Number.isInteger(value.purchases.headStart) && value.purchases.headStart >= 0 && value.purchases.headStart <= 5,
+    `${label} head start must be a whole number from 0 to 5`,
   )
   for (const [key, max, text] of [['stockpile', 3, 'stockpile'], ['artisan', 2, "artisan's favor"], ['longMemory', 2, 'long memory']] as const) {
     const tier = value.purchases[key]

@@ -148,7 +148,7 @@ describe('searchGuide', () => {
     const topic = entries.find((entry) => entry.id === 'topic-reincarnation')!
     const fact = (label: string) => topic.facts.find((item) => item.label === label)?.value
     expect(fact('Carried share')).toBe('20% of gold, materials and supplies; Stockpile I to III: 30% / 40% / 50%')
-    expect(fact('Head Start')).toBe('Start at level 5 / 10 / 15')
+    expect(fact('Head Start')).toBe('Start at level 5 / 10 / 15 / 25 / 40; granted levels above 15 pay no Legacy')
     expect(fact('Long Memory')).toBe('Recall reaches +3 / +6 levels above your peak')
     expect(fact('Artisan’s Favor')).toBe('+1 / +2 free upgrade tokens each new life')
     const prose = topic.prose.join(' ')

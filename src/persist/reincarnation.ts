@@ -42,8 +42,10 @@ export const ATTRIBUTE_SEED_MAX = 10
 export const SKILL_SEED_COSTS: readonly number[] = [8, 12, 16]
 export const SECOND_HEIRLOOM_COST = 25
 /** Head Start tiers (Step 13.18): the level each new life starts at, and the Legacy each tier costs. */
-export const HEAD_START_LEVELS: readonly number[] = [5, 10, 15]
-export const HEAD_START_COSTS: readonly number[] = [20, 35, 55]
+export const HEAD_START_LEVELS: readonly number[] = [5, 10, 15, 25, 40]
+export const HEAD_START_COSTS: readonly number[] = [20, 35, 55, 80, 120]
+/** Levels a Head Start grants above this one pay no Legacy (Step 18.2). It is the tier III level. */
+export const HEAD_START_PAID_LEVEL = 15
 /** Third Heirloom (Step 13.31): keep a third heirloom. Needs the Second Heirloom. */
 export const THIRD_HEIRLOOM_COST = 50
 /** Fifth Skill Slot (Step 13.34): equip five skills instead of four. */
@@ -134,14 +136,18 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
 
 export type LegacyPreview = {
   fromLevel: number
+  /** Levels of this life that a Head Start granted above `HEAD_START_PAID_LEVEL`, so they are not in `fromLevel`. */
+  unpaidLevels: number
   bonuses: Bonus[]
   total: number
 }
 
 export function legacyPreview(hero: SavedHero): LegacyPreview {
-  const fromLevel = legacyFromProgress(hero.progress)
+  const unpaidLevels = hero.unpaidLevels ?? 0
+  // `legacyFromProgress` pays 2 per level.
+  const fromLevel = Math.max(0, legacyFromProgress(hero.progress) - 2 * unpaidLevels)
   const bonuses = bonusesDue(hero)
-  return { fromLevel, bonuses, total: fromLevel + bonuses.reduce((sum, bonus) => sum + bonus.amount, 0) }
+  return { fromLevel, unpaidLevels, bonuses, total: fromLevel + bonuses.reduce((sum, bonus) => sum + bonus.amount, 0) }
 }
 
 export type BossFaced = 'lost' | 'won' | 'both' | null
@@ -298,6 +304,11 @@ export function artisanTokens(purchases: HeroPurchases): number {
   return ARTISAN_TOKENS[(purchases.artisan ?? 0) - 1] ?? 0
 }
 
+/** The levels above `HEAD_START_PAID_LEVEL` that are granted when a Head Start raises a hero from `from` to `to`. */
+export function unpaidLevelsGranted(from: number, to: number): number {
+  return Math.max(0, to - Math.max(from, HEAD_START_PAID_LEVEL))
+}
+
 /** What a new life starts with: the racial base, the seeds, the Head Start level and the Skill Point Seeds. */
 export function startingProgress(hero: SavedHero): HeroProgress {
   const web = classWebs[hero.classId]
@@ -448,6 +459,9 @@ export function reincarnate(
     freeUpgrades: (hero.freeUpgrades ?? 0) + artisanTokens(hero.purchases),
   }
   delete renewed.pastLoadout
+  const unpaid = unpaidLevelsGranted(1, progress.level)
+  if (unpaid > 0) renewed.unpaidLevels = unpaid
+  else delete renewed.unpaidLevels
   // Step 13.43: the planner's saved plan was spent by this reincarnation.
   delete renewed.nextLifePlan
   if (setup.waitingSkillIds.length > 0) renewed.waitingSkillIds = setup.waitingSkillIds
@@ -621,10 +635,13 @@ export function buyPurchase(
   const progress = applyToCurrentLife(hero.progress, kind, attribute, purchases)
   // Artisan's Favor also hands over one token now (Step 13.31); later lives add the tier total at reincarnation.
   const freeUpgrades = (hero.freeUpgrades ?? 0) + (kind === 'artisan' ? 1 : 0)
+  const unpaid = (hero.unpaidLevels ?? 0) + unpaidLevelsGranted(hero.progress.level, progress.level)
   const bought: SaveData = {
     ...save,
     heroes: save.heroes.map((entry) =>
-      entry.id === heroId ? { ...entry, legacy: entry.legacy - cost, purchases, progress, ...(kind === 'artisan' ? { freeUpgrades } : {}) } : entry,
+      entry.id === heroId
+        ? { ...entry, legacy: entry.legacy - cost, purchases, progress, ...(kind === 'artisan' ? { freeUpgrades } : {}), ...(unpaid > 0 ? { unpaidLevels: unpaid } : {}) }
+        : entry,
     ),
   }
   // A Head Start can raise the level, so heirlooms are brought to the new level.

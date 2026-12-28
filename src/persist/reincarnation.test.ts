@@ -653,9 +653,13 @@ describe('Head Start (Step 13.18)', () => {
     save = ok(buyPurchase(save, 'hero-1', 'headStart'))
     expect(hero(save).purchases.headStart).toBe(3)
     expect(hero(save).legacy).toBe(200 - 20 - 35 - 55)
-    expect(HEAD_START_LEVELS).toEqual([5, 10, 15])
-    const fourth = buyPurchase(save, 'hero-1', 'headStart')
-    expect(fourth.ok).toBe(false)
+    expect(HEAD_START_LEVELS).toEqual([5, 10, 15, 25, 40])
+    expect(HEAD_START_COSTS).toEqual([20, 35, 55, 80, 120])
+    save = { ...save, heroes: save.heroes.map((h) => ({ ...h, legacy: 200 })) }
+    save = ok(buyPurchase(ok(buyPurchase(save, 'hero-1', 'headStart')), 'hero-1', 'headStart'))
+    expect(hero(save).progress.level).toBe(40)
+    const sixth = buyPurchase(save, 'hero-1', 'headStart')
+    expect(sixth.ok).toBe(false)
     expect(headStartCost(hero(save).purchases)).toBeNull()
   })
 
@@ -671,7 +675,7 @@ describe('Head Start (Step 13.18)', () => {
     expect(hero(ok(reincarnate(rich(), 'hero-1', null))).progress.level).toBeGreaterThan(0)
     const none = hero(ok(reincarnate(rich(), 'hero-1', null)))
     expect(none.progress).toMatchObject({ level: 1, xp: 0, unspentAttributePoints: 0, unspentSkillPoints: 0 })
-    for (const [tier, level] of [[1, 5], [2, 10], [3, 15]] as const) {
+    for (const [tier, level] of [[1, 5], [2, 10], [3, 15], [4, 25], [5, 40]] as const) {
       const base = rich()
       const bought = { ...base, heroes: base.heroes.map((h) => ({ ...h, purchases: { ...h.purchases, headStart: tier, skillSeeds: 1 } })) }
       const started = hero(ok(reincarnate(bought, 'hero-1', null)))
@@ -696,7 +700,7 @@ describe('Head Start (Step 13.18)', () => {
     delete raw.heroes[0].purchases.headStart
     const parsed = parseSave(JSON.stringify(raw))
     expect(parsed.ok && hero(parsed.data).purchases.headStart).toBe(0)
-    raw.heroes[0].purchases.headStart = 4
+    raw.heroes[0].purchases.headStart = 6
     expect(parseSave(JSON.stringify(raw)).ok).toBe(false)
   })
 })
@@ -981,7 +985,7 @@ describe('planned next life (Step 13.36)', () => {
     const both = hero(ok(reincarnate(save, 'hero-1', null, [{ kind: 'headStart' }, { kind: 'headStart' }])))
     expect(both.purchases.headStart).toBe(2)
     expect(both.progress.level).toBe(HEAD_START_LEVELS[1])
-    const done = stageNextLife({ ...hero(save), purchases: { ...hero(save).purchases, headStart: 3 } }, [{ kind: 'headStart' }])
+    const done = stageNextLife({ ...hero(save), purchases: { ...hero(save).purchases, headStart: 5 } }, [{ kind: 'headStart' }])
     expect(done).toEqual({ ok: false, reason: 'You already have every Head Start.' })
   })
 
@@ -1075,5 +1079,63 @@ describe('planned next life (Step 13.36)', () => {
     const result = reincarnate(queued, 'hero-1', null, [stockpile])
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.reason).toContain('Wait for the crafters')
+  })
+})
+
+describe('Head Start IV and V pay no Legacy for granted levels above 15 (Step 18.2)', () => {
+  const tiered = (tier: number): SaveData => {
+    const base = heroSave()
+    return { ...base, heroes: base.heroes.map((h) => ({ ...h, purchases: { ...h.purchases, headStart: tier }, bossLossThisLife: true })) }
+  }
+  const reborn = (tier: number): SavedHero => {
+    const next = ok(reincarnate(tiered(tier), 'hero-1', null))
+    return hero(next)
+  }
+  const at = (entry: SavedHero, level: number) => legacyPreview({ ...entry, progress: { ...entry.progress, level, xp: 0 } }).fromLevel
+
+  it('leaves tiers I to III as before and pays V 88 against 138 for III at level 70', () => {
+    for (const tier of [1, 2, 3]) {
+      expect(reborn(tier).unpaidLevels).toBeUndefined()
+      expect(at(reborn(tier), 70)).toBe(138)
+    }
+    expect(reborn(4).unpaidLevels).toBe(10)
+    expect(reborn(5).unpaidLevels).toBe(25)
+    expect(at(reborn(4), 70)).toBe(118)
+    expect(at(reborn(5), 70)).toBe(88)
+  })
+
+  it('pays an immediate reincarnation the same at III, IV and V', () => {
+    for (const tier of [3, 4, 5]) expect(legacyPreview(reborn(tier)).fromLevel).toBe(28)
+  })
+
+  it('counts only the levels a mid-life purchase grants, and keeps them until reincarnation', () => {
+    const base = tiered(3)
+    const earned = { ...base, heroes: base.heroes.map((h) => ({ ...h, legacy: 500, progress: awardXp(h.progress, cumulativeXpToReachLevel(20)) })) }
+    const four = ok(buyPurchase(earned, 'hero-1', 'headStart'))
+    expect(hero(four).progress.level).toBe(25)
+    expect(hero(four).unpaidLevels).toBe(5)
+    const five = ok(buyPurchase(four, 'hero-1', 'headStart'))
+    expect(hero(five).unpaidLevels).toBe(20)
+    expect(legacyPreview(hero(five)).fromLevel).toBe(2 * 19)
+    const parsed = parseSave(serializeSave(five))
+    expect(parsed.ok && hero(parsed.data).unpaidLevels).toBe(20)
+    const next = ok(reincarnate(five, 'hero-1', null))
+    expect(hero(next).unpaidLevels).toBe(25)
+  })
+
+  it('grants nothing to a hero already above the tier, and clears the count when a life starts at 15 or lower', () => {
+    const base = tiered(3)
+    const high = { ...base, heroes: base.heroes.map((h) => ({ ...h, legacy: 500, progress: awardXp(h.progress, cumulativeXpToReachLevel(30)) })) }
+    expect(hero(ok(buyPurchase(high, 'hero-1', 'headStart'))).unpaidLevels).toBeUndefined()
+    const stale = { ...base, heroes: base.heroes.map((h) => ({ ...h, unpaidLevels: 10 })) }
+    expect(hero(ok(reincarnate(stale, 'hero-1', null))).unpaidLevels).toBeUndefined()
+  })
+
+  it('applies a planned tier to the next life only', () => {
+    const save = tiered(3)
+    const rich500 = { ...save, heroes: save.heroes.map((h) => ({ ...h, legacy: 500 })) }
+    const next = ok(reincarnate(rich500, 'hero-1', null, [{ kind: 'headStart' }]))
+    expect(hero(next).progress.level).toBe(25)
+    expect(hero(next).unpaidLevels).toBe(10)
   })
 })

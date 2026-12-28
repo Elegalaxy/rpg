@@ -10,6 +10,7 @@ import {
   ARTISAN_COSTS,
   ARTISAN_TOKENS,
   HEAD_START_LEVELS,
+  HEAD_START_PAID_LEVEL,
   LONG_MEMORY_COSTS,
   LONG_MEMORY_LEVELS,
   FIFTH_SLOT_COST,
@@ -43,7 +44,7 @@ export const PURCHASE_GROUPS: { id: PurchaseGroup; title: string }[] = [
   { id: 'carry', title: 'What carries over' },
 ]
 
-export const ROMAN = ['I', 'II', 'III'] as const
+export const ROMAN = ['I', 'II', 'III', 'IV', 'V'] as const
 
 /** The name of a tiered purchase: the next tier to buy, or the bare name once every tier is bought. */
 export function tierName(base: string, bought: number, tiers: number): string {
@@ -78,6 +79,7 @@ export function purchaseRows(hero: SavedHero, carryPercent: number): PurchaseRow
   const memoryBought = hero.purchases.longMemory ?? 0
   const heirloomBought = (hero.purchases.secondHeirloom ? 1 : 0) + (hero.purchases.thirdHeirloom === true ? 1 : 0)
   const artisanTokens = ARTISAN_TOKENS[Math.min(artisanBought, ARTISAN_TOKENS.length - 1)]
+  const headStartNext = HEAD_START_LEVELS[Math.min(hero.purchases.headStart, HEAD_START_LEVELS.length - 1)] ?? 1
   return [
     {
       id: 'attribute',
@@ -132,7 +134,7 @@ export function purchaseRows(hero: SavedHero, carryPercent: number): PurchaseRow
       kind: 'headStart',
       group: 'life',
       name: tierName('Head Start', hero.purchases.headStart, HEAD_START_LEVELS.length),
-      effect: `Start at level ${HEAD_START_LEVELS[Math.min(hero.purchases.headStart, HEAD_START_LEVELS.length - 1)]}`,
+      effect: `Start at level ${headStartNext}${headStartNext > HEAD_START_PAID_LEVEL ? `. Granted levels above ${HEAD_START_PAID_LEVEL} pay no Legacy` : ''}`,
       nowNote: 'Raises you to it now if you are lower, and every later life starts there',
       cost: headStartCost(hero.purchases),
       bought: `${hero.purchases.headStart} of ${HEAD_START_LEVELS.length}`,
@@ -355,6 +357,9 @@ export function NextLifeFacts({ next }: { next: NextLife }) {
         <dd data-testid="next-start">
           level {next.startLevel}
           {next.startLevel > 1 ? ` (${next.attributePoints} attribute points and ${next.skillPoints} skill ${next.skillPoints === 1 ? 'point' : 'points'} unspent)` : ''}
+          {next.startLevel > HEAD_START_PAID_LEVEL ? (
+            <small className="legacy-why" data-testid="next-unpaid">{`Granted levels ${HEAD_START_PAID_LEVEL + 1}–${next.startLevel} pay no Legacy.`}</small>
+          ) : null}
         </dd>
       </div>
       <div>
@@ -496,7 +501,9 @@ export function HeirloomPickers({
 
 /** One scannable line of the Legacy preview. Echo ranks collapse into a single range. */
 export function gainLines(preview: LegacyPreview): { amount: number; text: string }[] {
-  const lines: { amount: number; text: string }[] = [{ amount: preview.fromLevel, text: 'Level and XP' }]
+  const unpaid = preview.unpaidLevels
+  const note = unpaid > 0 ? ` (${unpaid} granted ${unpaid === 1 ? 'level' : 'levels'} above ${HEAD_START_PAID_LEVEL} pay nothing)` : ''
+  const lines: { amount: number; text: string }[] = [{ amount: preview.fromLevel, text: `Level and XP${note}` }]
   const ranks = preview.bonuses.filter((bonus) => bonus.id.startsWith('rank:'))
   for (const bonus of preview.bonuses) {
     if (!bonus.id.startsWith('rank:')) lines.push({ amount: bonus.amount, text: bonus.text })
