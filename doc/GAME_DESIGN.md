@@ -6295,7 +6295,7 @@ Findings behind it: a hero can spend at most 17 skill points (12 nodes, 1 keysto
 | Step | Release | Content |
 |---|---|---|
 | 18.1 | none (baseline) | `--matrix ascent`: what keystones and racial nodes add, and the late bosses at Echo ranks 0-6 |
-| 18.2 | 0.50.0 "Deep Roots" | Spare skill points and new Legacy purchases |
+| 18.2 | 0.50.0 "Second Nature" | Head Start IV and V and Second Keystone (Deep Roots deferred for redesign) |
 | 18.3 | 0.51.0 "Crowned Echoes" | Echo ranks for the four late bosses |
 | 18.4 | 0.52.0 "Named Echoes" | One visible twist per boss at rank 3 and a second at rank 5 |
 
@@ -6511,6 +6511,15 @@ Agility is the strongest spend for every class but the Cleric. The fight at rank
 **Record only.** Without the Human branch (seeds 1-3) rank 1 is nearly lost by every class but the Cleric with one keystone or two (best: Ghost + Death Sentence 39.7, Deadeye + Trailblazer 38.3). The best pair with 20 Deep Roots points wins 98.7-100 for every class but the Mage (76.3).
 
 **Options for the user (none taken).** (1) Accept both as recorded exceptions and release 18.2 as designed. (2) Ship only the parts no gate covers (Head Start IV and V), and redesign Deep Roots and the Second Keystone. (3) Make Deep Roots smaller than its range allows, or give something other than attribute points; new numbers are recorded first. (4) For the pair gate, bar Arcane Bulwark from being one of two keystones, or accept the Spellblade cells. No old boss is retuned.
+
+#### Step 18.2 decision: ship the safe parts (user, 2026-12-29)
+
+After both gates tripped, 0.50.0 "Second Nature" ships the parts that pass. No other number changes.
+
+- **Head Start IV (80 Legacy) and V (120 Legacy):** lives start at level 25 and 40, from the next life and, like the earlier tiers, at once for a lower hero.
+- **Granted levels above 15 pay no Legacy.** 15 is Head Start III's level, so tiers I-III behave as before. The user was asked and kept this (answered 2026-12-29): reincarnating at level 70, a hero who started at 15 earns 138 level Legacy and one who started at 40 earns 88. Removing the exclusion was rejected, because a level-40 start would pay 78 for reincarnating at once against 28. The same rule applies to levels raised by buying a tier during a life.
+- **Second Keystone (150 Legacy):** two keystones in one life. **Arcane Bulwark can never be one of two keystones** (taken alone it is allowed, with or without the purchase). Every allowed pair in the 18.2 table is within +15 of its class's best single keystone (largest: Assassin Ghost + Death Sentence, +12.7).
+- **Deep Roots is deferred for redesign** and is not built.
 
 ## 11. Offline and Session Design
 
