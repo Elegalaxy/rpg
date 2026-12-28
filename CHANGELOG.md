@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: Measured what keystones and racial branches add at level 70: far more than recorded, so later steps of The Long Echo wait for a decision. [18.1]
 - Tech: The harness can now measure what keystones, racial branches and boss Echo ranks do at level 70 (`--matrix ascent`). [18.1]
 - Tech: The next stage, The Long Echo, is planned: deeper endgame builds and boss Echo ranks. Its measurement method is recorded. [18.1]
 - Tech: 0.49.0 is released; the handoff and plan record it.

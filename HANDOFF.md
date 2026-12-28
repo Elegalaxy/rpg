@@ -1,11 +1,11 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code (2026-12-28, 0.49.0 "Portraits" released)
-- **Current Goal:** Region 4, The Brass Assize (plan Stage 17) is complete. No next stage is approved.
+- **Last Updated By:** Claude Code (2026-12-28, Step 18.1 measured; no release)
+- **Current Goal:** Stage 18 "The Long Echo" (approved): deepen the endgame. Step 18.1 done, its gate tripped; 18.2-18.4 not started.
 - **Recent Changes & Files Touched:**
-  - 0.49.0 "Portraits": every enemy has a portrait (`tools/paint-sprites.mjs`, `public/sprites/`, `tests/sprites.test.ts`); test time limits tripled.
-  - 0.48.0 "Assize Relics": Bailiff's Stride, Hushbound Vestment, Headsman's Verdict, Arbiter's Seal (`src/sim/uniques.ts`), Guide line, harness `--matrix uniques` cells, tests.
-  - Records: GAME_DESIGN "Step 17.5 design record" (gates, rounds, decision).
-- **Active Decisions / Constraints:** Accepted (user) exceptions: `arbiter-assize3` Ranger +10.3 (bound +10) and `sovereign-seal-sig` Spellblade +14.3 (bound +12, from the Seal's cooldown reduction). x5 guard for content-only steps, x100 for `src/sim` combat changes. Never remove `// admin code`. One commit per part, pushed to `origin/main`; every game change adds a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot (line endings only): restore it.
-- **Risks / follow-ups:** the painted portraits are simpler than the hand-made ones; `src/harness/assize.ts` and `uniques.ts` import each other (works, only used inside functions); some harness tests exceed their time limits when the machine is busy.
-- **Exact Next Step:** wait for the user to choose what comes after Region 4.
+  - `src/harness/ascent.ts` (+ test), `--matrix ascent` in `cli.ts`, `overlayRace` in `races.ts`. No game change.
+  - Records: GAME_DESIGN "Stage 18" (plan, method, results), plan Steps 18.1-18.4.
+- **18.1 gate:** the full build (keystone + Human branch) adds +38 to +46 points at the Arbiter for every class but the Cleric. No power is added until the user decides; the gate is not loosened.
+- **Active Decisions / Constraints:** Stage 18 releases are 0.50.0-0.52.0. Guard: 18.2/18.3 x5 of every old cell, 18.4 x100; anything needing `src/sim` combat code: stop and ask. No Cleric nerf, no holding rework. Never remove `// admin code`. One commit per part, pushed to `origin/main`, with a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot (line endings only): restore it. Guard baseline x5 in the main checkout's `guard-baselines/`.
+- **Risks / follow-ups:** Arbiter rank 0 has no headroom for the 18.2 gates; Echo ranks are very uneven across bosses; Grand Grimoire loses almost every boss fight in the harness; warrior fights are slow to simulate.
+- **Exact Next Step:** ask the user how to handle the tripped gate before starting 18.2.

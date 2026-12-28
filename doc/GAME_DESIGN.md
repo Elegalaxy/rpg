@@ -6335,6 +6335,123 @@ No power is added and no content number changes. `--matrix ascent` (`src/harness
 - **Record only:** every keystone and racial cell, and the other races' branches over the base and with each keystone (carry-ins as `--matrix races`: Elf Focus 50, Beastfolk Ferocity 4, Undead Hollow Hunger with 5 Souls; reference attributes unchanged).
 - **Echo ladder:** the Sundered Sovereign (L40), Pale Regent (L50), Lightless Queen (L60) and Last Arbiter (L70) at ranks 0-6, with `echoRank` set on the four only in harness memory (rank multiplies the boss's HP, Power, Armor and Resistance by 1.12; summoned adds have no flag of their own). Hero level 70, base and full build, seeds 1-3. The hold stack is carried only at the Arbiter: the other three have no Reprisal, and holding would only cost damage.
 
+#### Step 18.1 results (measured 2026-12-28): the gate TRIPPED
+
+Arbiter, level 70, win %, 100 runs per seed. The base is the recorded `assize` prepared cell (seeds 1-3 reproduce it: 58.0 / 58.7 / 54.3 / 51.0 / 100.0 / 49.7).
+
+**Gate (seeds 4-6; builds chosen on seeds 1-3).** The full real build adds more than 15 points for five classes (all but the Cleric, who has no room to gain). No power is added until the user decides.
+
+| Class | Base (12 nodes) | Full build (17 points) | Keystone chosen | Change |
+| --- | --- | --- | --- | --- |
+| Warrior | 57.3 | 99.7 | Unbroken + Human branch | +42.3 |
+| Assassin | 54.3 | 99.3 | Ghost (adapted) + Human branch | +45.0 |
+| Ranger | 62.3 | 100.0 | Trailblazer + Human branch | +37.7 |
+| Mage | 46.3 | 91.0 | Elemental Convergence + Human branch | +44.7 |
+| Cleric | 99.3 | 100.0 | Living Sanctuary + Human branch | +0.7 |
+| Spellblade | 54.0 | 99.7 | Spellsurge + Human branch | +45.7 |
+
+**Keystones (seeds 1-3).** Without and with the Human branch.
+
+| Class | Keystone | 12 nodes + keystone | + Human branch |
+| --- | --- | --- | --- |
+| Warrior | none | 58.0 | 100.0 |
+| Warrior | berserker | 57.7 | 95.3 |
+| Warrior | weapon master | 58.0 | 100.0 |
+| Warrior | weapon master (adapted) | 10.7 | 80.3 |
+| Warrior | unbroken | 85.0 | 100.0 |
+| Assassin | none | 58.7 | 95.7 |
+| Assassin | ghost | 81.0 | 97.7 |
+| Assassin | ghost (adapted) | 85.7 | 99.3 |
+| Assassin | toxic sovereign | 65.0 | 93.7 |
+| Assassin | death sentence | 74.7 | 96.7 |
+| Ranger | none | 54.3 | 95.7 |
+| Ranger | deadeye | 65.0 | 97.7 |
+| Ranger | deadeye (adapted) | 58.7 | 91.0 |
+| Ranger | trapper | 62.7 | 93.3 |
+| Ranger | trailblazer | 97.3 | 100.0 |
+| Mage | none | 51.0 | 91.0 |
+| Mage | elemental convergence | 51.0 | 91.0 |
+| Mage | elemental convergence (adapted) | 0.0 | 0.7 |
+| Mage | overcast | 51.0 | 91.0 |
+| Mage | grand grimoire | 0.0 | 0.0 |
+| Mage | grand grimoire (adapted) | 0.0 | 0.0 |
+| Cleric | none | 100.0 | 100.0 |
+| Cleric | exalted vow | 82.0 | 96.7 |
+| Cleric | living sanctuary | 100.0 | 100.0 |
+| Cleric | living sanctuary (adapted) | 60.7 | 98.0 |
+| Cleric | sacred balance | 60.0 | 97.0 |
+| Cleric | sacred balance (adapted) | 100.0 | 100.0 |
+| Spellblade | none | 49.7 | 99.7 |
+| Spellblade | twin edge | 73.3 | 99.7 |
+| Spellblade | spellsurge | 64.0 | 100.0 |
+| Spellblade | spellsurge (adapted) | 63.7 | 99.0 |
+| Spellblade | arcane bulwark | 85.0 | 99.7 |
+
+**Other races (record only, seeds 1-3).** Each cell is branch alone / branch with the best keystone for that race.
+
+| Class | Human | Elf | Beastfolk | Undead | Dwarf |
+| --- | --- | --- | --- | --- | --- |
+| Warrior | 100 / 100 | 78 / 92 | 100 / 100 | 100 / 100 | 99 / 100 |
+| Assassin | 96 / 99 | 79 / 97 | 99 / 100 | 99 / 100 | 89 / 99 |
+| Ranger | 96 / 100 | 88 / 100 | 100 / 100 | 99 / 100 | 96 / 100 |
+| Mage | 91 / 91 | 86 / 86 | 98 / 98 | 99 / 99 | 95 / 95 |
+| Cleric | 100 / 100 | 100 / 100 | 100 / 100 | 100 / 100 | 100 / 100 |
+| Spellblade | 100 / 100 | 76 / 93 | 100 / 100 | 100 / 100 | 97 / 100 |
+
+**Echo ladder (seeds 1-3, level 70).** Win % at ranks 0 / 1 / 2 / 3 / 4 / 5 / 6, `echoRank` patched in memory only.
+
+Sundered Sovereign (L40)
+
+| Class | 12 nodes | Full build |
+| --- | --- | --- |
+| Warrior | 100 / 100 / 100 / 100 / 100 / 100 / 89 | 100 / 100 / 100 / 100 / 100 / 100 / 100 |
+| Assassin | 100 / 100 / 100 / 100 / 100 / 100 / 98 | 100 / 100 / 100 / 100 / 100 / 100 / 100 |
+| Ranger | 100 / 100 / 100 / 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 / 100 / 100 / 100 |
+| Mage | 100 / 100 / 100 / 100 / 100 / 98 / 40 | 100 / 100 / 100 / 100 / 100 / 100 / 93 |
+| Cleric | 100 / 100 / 100 / 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 / 100 / 100 / 100 |
+| Spellblade | 100 / 100 / 100 / 100 / 100 / 100 / 70 | 100 / 100 / 100 / 100 / 100 / 100 / 100 |
+
+Pale Regent (L50)
+
+| Class | 12 nodes | Full build |
+| --- | --- | --- |
+| Warrior | 100 / 100 / 100 / 100 / 76 / 4 / 0 | 100 / 100 / 100 / 100 / 100 / 65 / 2 |
+| Assassin | 100 / 100 / 100 / 100 / 100 / 85 / 7 | 100 / 100 / 100 / 100 / 100 / 100 / 82 |
+| Ranger | 100 / 100 / 100 / 100 / 99 / 43 / 1 | 100 / 100 / 100 / 100 / 100 / 100 / 73 |
+| Mage | 100 / 100 / 100 / 97 / 22 / 1 / 0 | 100 / 100 / 100 / 100 / 84 / 12 / 0 |
+| Cleric | 100 / 100 / 100 / 100 / 100 / 91 / 18 | 100 / 100 / 100 / 100 / 100 / 100 / 79 |
+| Spellblade | 100 / 100 / 100 / 100 / 52 / 0 / 0 | 100 / 100 / 100 / 100 / 98 / 31 / 0 |
+
+Lightless Queen (L60)
+
+| Class | 12 nodes | Full build |
+| --- | --- | --- |
+| Warrior | 100 / 100 / 50 / 0 / 0 / 0 / 0 | 100 / 100 / 100 / 44 / 0 / 0 / 0 |
+| Assassin | 100 / 100 / 84 / 18 / 0 / 0 / 0 | 100 / 100 / 100 / 84 / 14 / 0 / 0 |
+| Ranger | 100 / 100 / 82 / 3 / 0 / 0 / 0 | 100 / 100 / 100 / 94 / 14 / 0 / 0 |
+| Mage | 100 / 97 / 14 / 0 / 0 / 0 / 0 | 100 / 100 / 83 / 5 / 0 / 0 / 0 |
+| Cleric | 100 / 100 / 99 / 74 / 6 / 0 / 0 | 100 / 100 / 100 / 98 / 49 / 3 / 0 |
+| Spellblade | 100 / 97 / 28 / 0 / 0 / 0 / 0 | 100 / 100 / 94 / 10 / 0 / 0 / 0 |
+
+Last Arbiter (L70)
+
+| Class | 12 nodes | Full build |
+| --- | --- | --- |
+| Warrior | 58 / 2 / 0 / 0 / 0 / 0 / 0 | 100 / 43 / 0 / 0 / 0 / 0 / 0 |
+| Assassin | 59 / 3 / 0 / 0 / 0 / 0 / 0 | 99 / 68 / 3 / 0 / 0 / 0 / 0 |
+| Ranger | 54 / 3 / 0 / 0 / 0 / 0 / 0 | 100 / 80 / 11 / 0 / 0 / 0 / 0 |
+| Mage | 51 / 2 / 0 / 0 / 0 / 0 / 0 | 91 / 25 / 0 / 0 / 0 / 0 / 0 |
+| Cleric | 100 / 68 / 6 / 0 / 0 / 0 / 0 | 100 / 99 / 39 / 0 / 0 / 0 / 0 |
+| Spellblade | 50 / 1 / 0 / 0 / 0 / 0 / 0 | 100 / 28 / 0 / 0 / 0 / 0 / 0 |
+
+**Readings.**
+
+- Real late win rates are far above the recorded ones. The Human branch alone (mostly Renaissance: +8% power, +8% maximum HP, +10 Consistency) lifts every class but the Cleric to 91% or more.
+- Keystones alone also pass +15 for the Warrior, Assassin, Ranger and Spellblade. The Mage gains nothing from any keystone here, and Grand Grimoire and the adapted Convergence set lose almost every fight.
+- The Trailblazer figure depends on arriving with 5 momentum.
+- At the Arbiter the full build leaves almost no headroom at rank 0 (91-100%), so the 18.2 gates (+10 for Deep Roots, +15 for a keystone pair) could not fail there. Which cell 18.2 measures needs a decision.
+- Echo ranks at 1.12 per rank are uneven across bosses: the Sovereign stays near 100% to rank 5, while the Arbiter and Queen fall to nearly 0 by ranks 2-4 at level 70.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

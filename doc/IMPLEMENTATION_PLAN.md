@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Stage 18 "The Long Echo" (approved 2026-12-28), Step 18.1.  
+Next step: Stage 18 "The Long Echo": Step 18.1 tripped its gate; the user decides before 18.2.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2051,12 +2051,13 @@ Region 4, "The Brass Assize" (levels 60-70), in the Gloamdeep's shape, with one 
 Deepen the endgame instead of adding a region. Numbers, gates, measurement method and guards in GAME_DESIGN "Stage 18: The Long Echo" (section 10). Steps run in order; every step needs typecheck, lint, npm test, old-save load tests where saves change, a phone-width UI check and a CHANGELOG line. Anything needing `src/sim` combat code stops and asks first.
 
 ### Step 18.1: Ascent baseline
-- Status: `todo`
+- Status: `done` (gate tripped: waiting for the user before 18.2)
 - Depends on: Stage 17
 - Goal: measure what keystones and racial nodes add over the late tiers, and the four late bosses at Echo ranks 0-6. No release, no power, no content number change.
 - Parts: P1 docs; P2 `src/harness/ascent.ts` and `--matrix ascent`; P3 measure, record the tables and the gate result; P4 guard baseline.
 - Acceptance: typecheck, lint, npm test and architecture test pass; tables and the gate result recorded honestly. Gate: a full real build adds more than 15 points for 3 or more classes means report to the user before adding any power.
 - Progress:
+  - 2026-12-28: P1 and P2 done (6f30e33, db7256c). P3 measured: the full real build adds +38 to +46 points for five classes, so the gate is tripped (GAME_DESIGN "Step 18.1 results"). No power added. P4: guard baseline x5 next.
 
 ### Step 18.2: Deep Roots (0.50.0)
 - Status: `todo`

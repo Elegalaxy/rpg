@@ -143,12 +143,12 @@ export function ascentBuilds(classId: HeroClass): AscentBuild[] {
  * Human branch. Used for the full-build rows of the Echo ladder.
  */
 export const ASCENT_FULL: { readonly [classId in HeroClass]: string } = {
-  warrior: 'berserker+human',
-  assassin: 'ghost+human',
-  ranger: 'deadeye+human',
-  mage: 'overcast+human',
-  cleric: 'exalted-vow+human',
-  spellblade: 'twin-edge+human',
+  warrior: 'unbroken+human',
+  assassin: 'ghost~adapted+human',
+  ranger: 'trailblazer+human',
+  mage: 'elemental-convergence+human',
+  cleric: 'living-sanctuary+human',
+  spellblade: 'spellsurge+human',
 }
 
 export const ASCENT_BOSS_IDS = ['sundered-sovereign', 'pale-regent', 'lightless-queen', 'last-arbiter'] as const
