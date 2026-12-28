@@ -6519,6 +6519,7 @@ After both gates tripped, 0.50.0 "Second Nature" ships the parts that pass. No o
 - **Head Start IV (80 Legacy) and V (120 Legacy):** lives start at level 25 and 40, from the next life and, like the earlier tiers, at once for a lower hero.
 - **Granted levels above 15 pay no Legacy.** 15 is Head Start III's level, so tiers I-III behave as before. The user was asked and kept this (answered 2026-12-29): reincarnating at level 70, a hero who started at 15 earns 138 level Legacy and one who started at 40 earns 88. Removing the exclusion was rejected, because a level-40 start would pay 78 for reincarnating at once against 28. The same rule applies to levels raised by buying a tier during a life.
 - **Second Keystone (150 Legacy):** two keystones in one life. **Arcane Bulwark can never be one of two keystones** (taken alone it is allowed, with or without the purchase). Every allowed pair in the 18.2 table is within +15 of its class's best single keystone (largest: Assassin Ghost + Death Sentence, +12.7).
+- **As built (released 2026-12-29 as 0.50.0).** The save keeps `unpaidLevels`, the count of granted levels above 15 in the current life, instead of the sketched `lifeStartLevel`: a start level cannot describe a tier bought by a hero who already earned levels above 15. x5 guard against 7599aae688be: 253 outputs compared, 0 different (matrix-roots is newer than the baseline and was not run).
 - **Deep Roots is deferred for redesign** and is not built.
 
 ## 11. Offline and Session Design

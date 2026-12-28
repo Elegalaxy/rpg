@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: 0.50.0 is released; the handoff and plan record it.
+
+## 0.50.0 · 2026-12-29 · Second Nature
+
 - New: Head Start IV (80 Legacy) and V (120 Legacy) start each life at level 25 or 40. Granted levels above 15 pay no Legacy. [18.2]
 - New: Second Keystone (150 Legacy) lets a hero hold two keystones in one life. Arcane Bulwark can only be held alone, because it is far too strong in a pair. [18.2]
 - Tech: Measured what keystones and racial branches add at level 70: far more than recorded, so later steps of The Long Echo wait for a decision. [18.1]

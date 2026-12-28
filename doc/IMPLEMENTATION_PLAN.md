@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Stage 18 "The Long Echo": Step 18.2 tripped both gates; the user decides before it is built.  
+Next step: Stage 18 "The Long Echo": Step 18.3 (Crowned Echoes, 0.51.0).  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2060,7 +2060,7 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-28: P1 and P2 done (6f30e33, db7256c). P3 measured: the full real build adds +38 to +46 points for five classes, so the gate is tripped (GAME_DESIGN "Step 18.1 results"). No power added. P4: guard baseline x5 next.
 
 ### Step 18.2: Second Nature (0.50.0)
-- Status: `todo` (reduced by the user on 2026-12-29: Head Start IV and V and Second Keystone; Deep Roots deferred for redesign)
+- Status: `done` (released as 0.50.0 "Second Nature"; reduced by the user on 2026-12-29, Deep Roots deferred for redesign)
 - Depends on: 18.1
 - Goal: Head Start IV and V and Second Keystone. Deep Roots (spare skill points become attributes) is deferred for redesign.
 - Acceptance: no allowed keystone pair more than +15 over the best single (Arcane Bulwark is never one of two); old saves load unchanged; x5 guard of every old cell.
@@ -2068,6 +2068,7 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-28: user decision recorded (current power stays; gates at Arbiter rank 1) with the method, before measuring.
   - 2026-12-29: measured (`--matrix roots`). Deep Roots fails for five classes at 2 and at 1 point per purchase; the Spellblade pairs with Arcane Bulwark are +34.3 and +15.3. No game change (GAME_DESIGN "Step 18.2 results").
   - 2026-12-29: user decision "ship the safe parts" recorded (GAME_DESIGN "Step 18.2 decision"); granted levels above 15 pay no Legacy.
+  - 2026-12-29: built and released as 0.50.0 "Second Nature". The count of unpaid levels is saved (`unpaidLevels`) rather than a start level, so a tier bought mid-life only counts the levels it grants. x5 guard against 7599aae688be: 253 outputs compared, 0 different (matrix-roots is newer than the baseline and was not run).
 
 ### Step 18.3: Crowned Echoes (0.51.0)
 - Status: `todo`
