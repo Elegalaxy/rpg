@@ -3491,6 +3491,13 @@ Pre-accepted misses (as in Region 3): the Cleric at 85 or more; the Spellblade a
 | Content only | Every old cell at x5 |
 | Region close (17.4) | Full x100 |
 
+**Saved baselines (`tools/guard.ts`).** Record the outputs of a tree once, then compare later trees against them instead of running the old tree again.
+
+- `npm run guard -- record --runs 5` on a clean tree saves every matrix (seed 1 x runs), every scenario (seed 1) and every expedition (seeds 1-5) under `guard-baselines/<commit>-x<runs>/` in the main checkout (ignored by git). Run it again to resume: saved outputs are skipped.
+- `npm run guard -- compare --runs 5` runs the current tree against the newest saved baseline with that run count (`--base <commit>` picks another). Timing lines are dropped. Any changed or missing output gives a non-zero exit code.
+- Options: `--jobs n` (matrix worker threads, and parallel scenario and expedition processes), `--filter warden,expedition-pale` (output names containing any of these), `--dir path`. Child processes run at below-normal priority and end with the tool; when other programs keep the machine busy this priority can make them several times slower.
+- New content is not a failure. New scenarios, expeditions and matrices are listed and not run. Matrices are compared cell by cell, so a new row or a new fight column in an old matrix is listed as new cells and the old cells must still match; no `--fights` or `--tiers` limit is needed. Two limits: a new fight in `modded` changes that row's own summary, which reads as a change; and `combos` prints totals only, so more pairs is accepted and only its error count is checked.
+
 #### Known weak spots
 
 | Weak spot | Affects Region 4? | Action |

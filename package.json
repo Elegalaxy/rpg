@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc -b",
-    "sim": "tsx src/harness/cli.ts"
+    "sim": "tsx src/harness/cli.ts",
+    "guard": "node --import tsx tools/guard.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

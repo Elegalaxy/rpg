@@ -22,6 +22,7 @@
     "src/sim/**/*.ts",
     "src/content/**/*.ts",
     "tests/**/*.ts",
+    "tools/**/*.ts",
     "vite.config.ts"
   ]
 }

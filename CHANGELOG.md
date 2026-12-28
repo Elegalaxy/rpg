@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - Tech: 0.49.0 is released; the handoff and plan record it.
+- Tech: Harness outputs of a tree can be saved once as a guard baseline and compared with later trees. [tools]
 
 ## 0.49.0 · 2026-12-28 · Portraits
 
