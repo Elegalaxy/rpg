@@ -6522,6 +6522,19 @@ After both gates tripped, 0.50.0 "Second Nature" ships the parts that pass. No o
 - **As built (released 2026-12-29 as 0.50.0).** The save keeps `unpaidLevels`, the count of granted levels above 15 in the current life, instead of the sketched `lifeStartLevel`: a start level cannot describe a tier bought by a hero who already earned levels above 15. x5 guard against 7599aae688be: 253 outputs compared, 0 different (matrix-roots is newer than the baseline and was not run).
 - **Deep Roots is deferred for redesign** and is not built.
 
+#### Step 18.3 measurement method (recorded 2026-12-29, before any 18.3 measurement)
+
+**Method (`--matrix crowned`, `src/harness/crowned.ts`; 100 runs per seed, rules mode).**
+
+- **Hero:** the Assize prepared hero (quality 1.34, Ironbound, 3 Healing Draughts and a Ward Charm, the 12 reference nodes) at levels 70, 73 and 76. Attributes and gear item level follow the hero level. `echoRank` is set on the four late bosses in harness memory only. The hold stack is carried only at the Arbiter.
+- **Full build (the current game, 0.50.0):** 12 nodes, the Human branch and one or two keystones (two need the Second Keystone purchase, 18 points). Arcane Bulwark is never one of two. Head Start IV and V change only where a life starts, so they add no power at these levels. Rules are the 18.2 rule sets, every combination.
+- **Also recorded, not gated:** `base` (12 nodes, no keystone, no racial branch) and the best single-keystone full build (a hero without the Second Keystone).
+- **Seeds:** seeds 1-3 choose, per class, the best full build and the best single-keystone full build at the Arbiter, level 73, rank 1 (highest mean win rate; a tie goes to the lower mean HP lost). Everything that is read (gate and ladder) is from seeds 4-6.
+- **Gate, rank 1:** the median over the six classes of the best full build's mean win rate against the Arbiter at level 73, rank 1, is within 35-75%.
+- **Gate, ranks:** for that build and level, the six-class median at ranks 1 to 6 falls with every rank (two ranks may tie only at 0%).
+- **Ladder:** ranks 1-6 per boss and class at levels 70, 73 and 76 for the three builds. Ranks multiply by 1.12, as the Warden's.
+- **If a gate trips:** nothing is released, no number is changed and the options are reported.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

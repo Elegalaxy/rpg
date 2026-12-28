@@ -182,9 +182,10 @@ export function ascentBuildSetup(
   race: HeroRace | null,
   boss: AscentBoss = ASCENT_ARBITER,
   rank = 0,
+  level = BENCH_LEVELS.prepared!,
 ): CombatSetup {
   const tier = ASSIZE_TIERS.find((entry) => entry.id === 'prepared')!
-  const fight: ReachFight = { id: boss, enemies: bossEnemies(boss), blind: false, levels: BENCH_LEVELS }
+  const fight: ReachFight = { id: boss, enemies: bossEnemies(boss), blind: false, levels: { ...BENCH_LEVELS, prepared: level } }
   const base = assizeSetup(classId, tier, fight)
   const { ruleStacks: _stacks, ...unheld } = base.hero
   let hero: CombatSetup['hero'] = unheld
