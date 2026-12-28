@@ -197,22 +197,18 @@ export function SkillWeb() {
                   <dd>{skills[chosen.node.unlocksSkillId]?.name ?? chosen.node.unlocksSkillId}</dd>
                 </>
               ) : null}
-              {chosen.node.keystone ? (
+              {chosen.node.keystone && chosen.preview.blockedKeystoneIds.length > 0 ? (
                 <>
                   <dt>Closes</dt>
                   <dd>
-                    {chosen.preview.blockedKeystoneIds.length === 0 ? (
-                      'nothing'
-                    ) : (
-                      <Tag kind="bad">
-                        {chosen.preview.blockedKeystoneIds.map((id) => views.find((view) => view.node.id === id)?.node.name ?? id).join(', ')}
-                      </Tag>
-                    )}
+                    <Tag kind="bad">
+                      {chosen.preview.blockedKeystoneIds.map((id) => views.find((view) => view.node.id === id)?.node.name ?? id).join(', ')}
+                    </Tag>
                   </dd>
                 </>
               ) : null}
             </dl>
-            {soloRuleBites ? <p data-testid="keystone-solo-note">{SOLO_KEYSTONE_REASON}</p> : null}
+            {soloRuleBites && !confirming ? <p data-testid="keystone-solo-note">{SOLO_KEYSTONE_REASON}</p> : null}
             {chosen.allocated ? (
               <p>Already taken.</p>
             ) : chosen.preview.canTake ? (
