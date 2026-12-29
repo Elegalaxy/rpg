@@ -46,7 +46,7 @@ export type CrownedRow = {
   hpLost: number
 }
 
-export type CrownedFilter = { classes?: readonly HeroClass[]; parts?: readonly CrownedPart[]; builds?: readonly string[]; bosses?: readonly AscentBoss[] }
+export type CrownedFilter = { classes?: readonly HeroClass[]; parts?: readonly CrownedPart[]; builds?: readonly string[]; bosses?: readonly AscentBoss[]; levels?: readonly number[] }
 
 export function runCrownedMatrix(seed: number, runs: number, filter: CrownedFilter = {}): CrownedRow[] {
   if (!Number.isInteger(runs) || runs < 1 || runs > MAX_BATCH_RUNS) throw new Error(`runs must be an integer from 1 to ${MAX_BATCH_RUNS}, received ${runs}`)
@@ -74,7 +74,7 @@ export function runCrownedMatrix(seed: number, runs: number, filter: CrownedFilt
       if (!parts.includes('ladder')) continue
       for (const boss of ASCENT_BOSS_IDS) {
         if (filter.bosses !== undefined && !filter.bosses.includes(boss)) continue
-        for (const level of CROWNED_LEVELS) for (const rank of CROWNED_RANKS) measure('ladder', classId, build, boss, level, rank)
+        for (const level of filter.levels ?? CROWNED_LEVELS) for (const rank of CROWNED_RANKS) measure('ladder', classId, build, boss, level, rank)
       }
     }
   }

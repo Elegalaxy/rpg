@@ -509,6 +509,7 @@ async function printMatrix(args: ParsedArgs): Promise<void> {
       ...(args.modes === undefined ? {} : { parts: parseList('--modes', args.modes, CROWNED_PARTS) }),
       ...(args.variants === undefined ? {} : { builds: args.variants.split(',') }),
       ...(args.bosses === undefined ? {} : { bosses: parseList('--bosses', args.bosses, ASCENT_BOSS_IDS) }),
+      ...(args.tiers === undefined ? {} : { levels: args.tiers.split(',').map(Number) }),
     }
     const started = performance.now()
     const rows = await compute(() => runCrownedMatrix(seed, runs, filter))

@@ -6535,6 +6535,66 @@ After both gates tripped, 0.50.0 "Second Nature" ships the parts that pass. No o
 - **Ladder:** ranks 1-6 per boss and class at levels 70, 73 and 76 for the three builds. Ranks multiply by 1.12, as the Warden's.
 - **If a gate trips:** nothing is released, no number is changed and the options are reported.
 
+#### Step 18.3 results (measured 2026-12-29): the rank 1 gate TRIPPED
+
+**Nothing of 18.3 is built or released**; the game is unchanged and no number was changed.
+
+**Gate, rank 1 (band 35-75%): fails at 89.5%.** Arbiter, level 73, rank 1, seeds 4-6, 100 runs per seed; builds chosen on seeds 1-3. A hero without the Second Keystone gets the same median.
+
+| Class | Best full build | Win % | Best single keystone | Win % | Base (12 nodes) |
+| --- | --- | --- | --- | --- | --- |
+| Warrior | Weapon Master + Unbroken | 89.7 | Unbroken | 89.7 | 12.0 |
+| Assassin | Ghost (adapted) + Death Sentence | 87.3 | Ghost | 84.3 | 18.3 |
+| Ranger | Trailblazer | 99.3 | Trailblazer | 99.3 | 33.3 |
+| Mage | Elemental Convergence | 61.3 | Elemental Convergence | 61.3 | 4.0 |
+| Cleric | Living Sanctuary | 100.0 | Living Sanctuary | 100.0 | 96.0 |
+| Spellblade | Arcane Bulwark (alone) | 89.3 | Arcane Bulwark | 89.3 | 4.3 |
+| **Median** | | **89.5** | | **89.5** | **15.2** |
+
+**Gate, ranks: passes.** Full-build median at ranks 1-6: 89.5 / 25.3 / 2.0 / 0 / 0 / 0.
+
+**Ladder (record only).** Full build, win % at ranks 1 / 2 / 3 / 4 / 5 / 6. **Seed 4 only**, a deviation from the method (which named seeds 4-6 and all three builds): the whole ladder is too slow to run that way. The gate cells above were measured as recorded.
+
+Sundered Sovereign: 100% for every class, level and rank, except the Mage at level 70, rank 6 (96).
+
+Pale Regent
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 100 / 100 / 100 / 100 / 70 / 0 | 100 / 100 / 100 / 100 / 100 / 11 | 100 / 100 / 100 / 100 / 100 / 63 |
+| Assassin | 100 / 100 / 100 / 100 / 100 / 95 | 100 / 100 / 100 / 100 / 100 / 98 | 100 / 100 / 100 / 100 / 100 / 100 |
+| Ranger | 100 / 100 / 100 / 100 / 100 / 75 | 100 / 100 / 100 / 100 / 100 / 97 | 100 / 100 / 100 / 100 / 100 / 100 |
+| Mage | 100 / 100 / 100 / 83 / 12 / 0 | 100 / 100 / 100 / 98 / 38 / 0 | 100 / 100 / 100 / 99 / 77 / 6 |
+| Cleric | 100 / 100 / 100 / 100 / 100 / 78 | 100 / 100 / 100 / 100 / 100 / 96 | 100 / 100 / 100 / 100 / 100 / 100 |
+| Spellblade | 100 / 100 / 100 / 100 / 53 / 1 | 100 / 100 / 100 / 100 / 89 / 5 | 100 / 100 / 100 / 100 / 99 / 28 |
+
+Lightless Queen
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 100 / 100 / 30 / 0 / 0 / 0 | 100 / 100 / 98 / 7 / 0 / 0 | 100 / 100 / 100 / 55 / 0 / 0 |
+| Assassin | 100 / 100 / 95 / 41 / 1 / 0 | 100 / 100 / 98 / 69 / 7 / 0 | 100 / 100 / 100 / 87 / 26 / 0 |
+| Ranger | 100 / 100 / 94 / 20 / 0 / 0 | 100 / 100 / 100 / 68 / 0 / 0 | 100 / 100 / 100 / 92 / 12 / 0 |
+| Mage | 100 / 75 / 1 / 0 / 0 / 0 | 100 / 99 / 36 / 0 / 0 / 0 | 100 / 100 / 68 / 7 / 0 / 0 |
+| Cleric | 100 / 100 / 97 / 45 / 0 / 0 | 100 / 100 / 100 / 88 / 9 / 1 | 100 / 100 / 100 / 98 / 48 / 0 |
+| Spellblade | 100 / 100 / 24 / 0 / 0 / 0 | 100 / 100 / 83 / 0 / 0 / 0 | 100 / 100 / 98 / 11 / 0 / 0 |
+
+Last Arbiter
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 37 / 0 / 0 / 0 / 0 / 0 | 90 / 3 / 0 / 0 / 0 / 0 | 100 / 50 / 0 / 0 / 0 / 0 |
+| Assassin | 79 / 21 / 0 / 0 / 0 / 0 | 85 / 41 / 9 / 0 / 0 / 0 | 97 / 80 / 27 / 0 / 0 / 0 |
+| Ranger | 80 / 10 / 0 / 0 / 0 / 0 | 99 / 57 / 5 / 0 / 0 / 0 | 100 / 85 / 21 / 0 / 0 / 0 |
+| Mage | 25 / 0 / 0 / 0 / 0 / 0 | 60 / 1 / 0 / 0 / 0 / 0 | 89 / 8 / 0 / 0 / 0 / 0 |
+| Cleric | 98 / 43 / 1 / 0 / 0 / 0 | 100 / 84 / 9 / 0 / 0 / 0 | 100 / 99 / 39 / 2 / 0 / 0 |
+| Spellblade | 42 / 0 / 0 / 0 / 0 / 0 | 86 / 0 / 0 / 0 / 0 / 0 | 99 / 14 / 0 / 0 / 0 / 0 |
+| Median | 60.5 / 5 / 0 / 0 / 0 / 0 | 88 / 22 / 2.5 / 0 / 0 / 0 | 99.5 / 65 / 10.5 / 0 / 0 / 0 |
+
+**Readings.** With one 1.12 growth for every boss, the Sovereign's ranks are free rewards, the Regent's are nearly free to rank 4, and the Arbiter's stop at about rank 2 (level 73) or rank 3 (level 76). Legacy to rank 10 per boss could not all be earned.
+
+**Options for the user (none taken).** (1) Accept the trip as a recorded exception and build 18.3 as planned. (2) Move the gate to level 70, the Arbiter's level: the seed-4 median there is 60.5 (seeds 4-6 still to confirm); this changes the gate. (3) Give each boss its own rank growth (stronger for the Sovereign and Regent; about 1.18-1.20 would put the Arbiter's rank 1 in band at 73, interpolated, not measured). This changes the planned numbers and needs `src/sim` code. (4) Keep 1.12 but cap the rewarded ranks per boss at what can be reached. (5) Defer 18.3.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

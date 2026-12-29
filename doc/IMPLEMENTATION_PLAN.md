@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Stage 18 "The Long Echo": Step 18.3 (Crowned Echoes, 0.51.0).  
+Next step: Stage 18 "The Long Echo": Step 18.3 (Crowned Echoes, 0.51.0) waits for a user decision on the tripped rank 1 gate.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2071,10 +2071,12 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-29: built and released as 0.50.0 "Second Nature". The count of unpaid levels is saved (`unpaidLevels`) rather than a start level, so a tier bought mid-life only counts the levels it grants. x5 guard against 7599aae688be: 253 outputs compared, 0 different (matrix-roots is newer than the baseline and was not run).
 
 ### Step 18.3: Crowned Echoes (0.51.0)
-- Status: `todo`
+- Status: `blocked` (rank 1 gate tripped: waiting for the user; nothing built or released)
 - Depends on: 18.2
 - Goal: Echo ranks for the Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter.
 - Acceptance: the Arbiter at level 73 wins rank 1 at a median of 35-75% and each rank is harder than the last; x5 guard of every old cell.
+- Progress:
+  - 2026-12-29: method recorded, then measured (`--matrix crowned`). The Arbiter at level 73 wins rank 1 at a median of 89.5% (band 35-75%); ranks do get harder. No game change (GAME_DESIGN "Step 18.3 results").
 
 ### Step 18.4: Named Echoes (0.52.0)
 - Status: `todo`
