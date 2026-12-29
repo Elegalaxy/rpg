@@ -11,6 +11,10 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: 0.51.0 is released; the handoff and plan record it.
+
+## 0.51.0 · 2026-12-29 · Crowned Echoes
+
 - New: the Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter now have Echo ranks. Each win unlocks the next, each boss grows at its own pace, and Echo climb works on their routes. First clears of a rank pay like the Warden's, and ranks up to 10 pay Legacy. [18.3]
 - Tech: 0.50.0 is released; the handoff and plan record it.
 

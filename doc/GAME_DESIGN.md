@@ -6712,6 +6712,14 @@ Each cell can be reproduced with `--matrix crowned --modes choose --bosses <boss
 
 Approved: Echo rank growth Last Arbiter 1.19, Lightless Queen 1.15, Pale Regent 1.26, Sundered Sovereign 1.36; the Fractured Warden stays 1.12. The proposed rank 3 targets (35-75%, rank 6 below 35%) are approved. Limits accepted by the user: the low ranks of the Sovereign, Regent and Queen stay nearly free, rank 6 is effectively unreachable, and the class gap is large. Rewards, Legacy and rank caps stay as planned (Legacy up to rank 10 per boss). The x100 guard is not run for 18.3; it is folded into 18.4's x100.
 
+#### Step 18.3 build (2026-12-29): released as 0.51.0 "Crowned Echoes"
+
+- **Reproduced with the real sim** (no patching; level 73, seeds 4-6, 100 runs per seed): the Arbiter's rank 1 median 52.3, and the rank 3 medians Queen 54.8, Regent 51.0, Sovereign 46.3, Arbiter 0; every class value equals the recorded table.
+- **Guard:** x5 compare against 7599aae688be: 253 outputs, 0 different (`matrix-roots` and `matrix-crowned` are newer than the baseline and were not run). x100 is not run for 18.3; it is folded into 18.4's x100.
+- **Harness:** `ascent`, `roots` and `crowned` keep measuring at the shared 1.12 (their Echo copies of the bosses drop `echoGrowth`), so the recorded 18.1-18.3 tables stay reproducible.
+- **Echo climb:** on a late boss's route picked on the map it climbs that boss; with any other route picked it takes the Bastion gate, as before.
+- **Saves:** `bossEchoRanks` (optional) holds each late boss's unlocked and chosen rank; reward ids `echo:<boss>:<rank>`, Legacy ids `rank:<boss>:<rank>` up to rank 10. The Warden's fields and ids are unchanged.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.
