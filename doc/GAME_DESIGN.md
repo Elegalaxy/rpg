@@ -6708,6 +6708,10 @@ Sundered Sovereign (1.36)
 
 Each cell can be reproduced with `--matrix crowned --modes choose --bosses <boss> --ranks <r> --growth <boss>=<value> --variants <class>:<build>`.
 
+#### Step 18.3 approval (user, 2026-12-29: "Approve and build")
+
+Approved: Echo rank growth Last Arbiter 1.19, Lightless Queen 1.15, Pale Regent 1.26, Sundered Sovereign 1.36; the Fractured Warden stays 1.12. The proposed rank 3 targets (35-75%, rank 6 below 35%) are approved. Limits accepted by the user: the low ranks of the Sovereign, Regent and Queen stay nearly free, rank 6 is effectively unreachable, and the class gap is large. Rewards, Legacy and rank caps stay as planned (Legacy up to rank 10 per boss). The x100 guard is not run for 18.3; it is folded into 18.4's x100.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

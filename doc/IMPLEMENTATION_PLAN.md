@@ -2071,13 +2071,14 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-29: built and released as 0.50.0 "Second Nature". The count of unpaid levels is saved (`unpaidLevels`) rather than a start level, so a tier bought mid-life only counts the levels it grants. x5 guard against 7599aae688be: 253 outputs compared, 0 different (matrix-roots is newer than the baseline and was not run).
 
 ### Step 18.3: Crowned Echoes (0.51.0)
-- Status: `blocked` (per-boss growth chosen and measured; waiting for the user to approve the values and the proposed targets)
+- Status: `in progress` (values and targets approved by the user on 2026-12-29)
 - Depends on: 18.2
 - Goal: Echo ranks for the Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter.
 - Acceptance: the Arbiter at level 73 wins rank 1 at a median of 35-75% and each rank is harder than the last; x5 guard of every old cell.
 - Progress:
   - 2026-12-29: method recorded, then measured (`--matrix crowned`). The Arbiter at level 73 wins rank 1 at a median of 89.5% (band 35-75%); ranks do get harder. No game change (GAME_DESIGN "Step 18.3 results").
   - 2026-12-29: user decision per-boss growth (the Warden keeps 1.12; `src/sim` changes allowed for the build). Measured: Arbiter 1.19 (rank 1 median 52.3), Queen 1.15, Regent 1.26, Sovereign 1.36 (rank 3 medians 54.8, 51.0, 46.3; rank 6 at 0). Ranks 1-2 of the three stay free (GAME_DESIGN "Step 18.3 per-boss growth results").
+  - 2026-12-29: user approved the growth values and the rank 3 targets ("Approve and build"); build started (GAME_DESIGN "Step 18.3 approval").
 
 ### Step 18.4: Named Echoes (0.52.0)
 - Status: `todo`
