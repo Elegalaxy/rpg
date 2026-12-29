@@ -6297,13 +6297,13 @@ Findings behind it: a hero can spend at most 17 skill points (12 nodes, 1 keysto
 | 18.1 | none (baseline) | `--matrix ascent`: what keystones and racial nodes add, and the late bosses at Echo ranks 0-6 |
 | 18.2 | 0.50.0 "Second Nature" | Head Start IV and V and Second Keystone (Deep Roots deferred for redesign) |
 | 18.3 | 0.51.0 "Crowned Echoes" | Echo ranks for the four late bosses |
-| 18.4 | 0.52.0 "Named Echoes" | One visible twist per boss at rank 3 and a second at rank 5 |
+| 18.4 | 0.52.0 "Named Echoes" | One visible twist per boss at rank 2 and a second at rank 3 (ranks changed from 3 and 5 on 2026-12-29) |
 
 **18.2 Deep Roots.** Once every takeable node is taken, a spare skill point buys +2 attribute points (range 1-3), up to 10 times per life (`src/sim/progression.ts`, optional `deepRoots` count; `copyProgress` lists fields by hand and must copy it). New Legacy purchases, 350 in total: Head Start IV (80) and V (120), lives start at level 25 and 40 from the next life; Second Keystone 150 (range 120-200), two keystones in one life. Exploit guard: levels granted by Head Start IV and V pay no Legacy (optional `lifeStartLevel` stored at reincarnation). Files: `persist/reincarnation.ts`, `save.ts`, `character.ts`; `ui/character/Legacy.tsx`, `NextLifePlanner.tsx`, `SkillWeb.tsx`; the Guide. Measure all 18 keystone pairs and Deep Roots at the Arbiter. Gates: Deep Roots at most +10 per class; no pair more than +15 over the best single keystone. If Deep Roots fails, lower it within range; if a pair fails, report the options and do not retune old bosses.
 
 **18.3 Crowned Echoes.** Echo ranks for the Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter with the Warden's 1.12-per-rank growth (`echoRank: true` in `content/enemies.ts`; rank 0 unchanged); an optional per-boss rank map in the save, Warden fields untouched; `bossVictoryRanks`, `stampFutureBossRank` and `echoRanksAfter` in `persist/world.ts` split by boss (the first-warden-defeat milestone stays Warden-only); `withBossRank` in `expeditionSetup.ts`; reward ids `echo:<boss>:<rank>` in `firstClear.ts`; rewards as the Warden, Legacy up to rank 10 per boss; a rank picker with the next reward in `ExpeditionPanel.tsx`; Echo climb on these routes. Ranks reset at reincarnation like the Warden's; rewards are once per hero. Measure ranks 1-6 per boss and class at levels 70, 73 and 76. Gate: the Arbiter at level 73 wins rank 1 at a median of 35-75%, and each rank is harder than the last.
 
-**18.4 Named Echoes.** A twist per boss at rank 3 and a second at rank 5, from existing mechanics: Sundering (heavy attacks break barriers), Hastened (final-phase pressure builds faster), Vengeful (adds or strengthens a Reprisal), Withering (attacks apply Wither). Variant enemy definitions are swapped in by rank at expedition setup, with no combat change; portraits, contract kills and the Guide need a variant-to-base lookup, and victory credit is proven with a test first. Measure each twist alone, then each rank-5 pair, seeds 1-3 x 100. Gates: no class loses more than 25 points to one twist; the Cleric at rank 5 at most 85 or a recorded exception. Close with the x100 guard, browser check, portfolio brief and handoff.
+**18.4 Named Echoes** (ranks changed on 2026-12-29 to 2 and 3; see "Step 18.4 decision and measurement method"). A twist per boss at rank 3 and a second at rank 5, from existing mechanics: Sundering (heavy attacks break barriers), Hastened (final-phase pressure builds faster), Vengeful (adds or strengthens a Reprisal), Withering (attacks apply Wither). Variant enemy definitions are swapped in by rank at expedition setup, with no combat change; portraits, contract kills and the Guide need a variant-to-base lookup, and victory credit is proven with a test first. Measure each twist alone, then each rank-5 pair, seeds 1-3 x 100. Gates: no class loses more than 25 points to one twist; the Cleric at rank 5 at most 85 or a recorded exception. Close with the x100 guard, browser check, portfolio brief and handoff.
 
 **Guard.** 18.1 none; 18.2 and 18.3 every old cell at x5; 18.4 x100 once at close. Anything that needs `src/sim` combat code stops and asks first. Steps run in order. Every step: typecheck, lint, npm test, old-save load tests where saves change, a phone-width UI check and a CHANGELOG line. No nerf to the Cleric; no holding rework.
 
@@ -6719,6 +6719,25 @@ Approved: Echo rank growth Last Arbiter 1.19, Lightless Queen 1.15, Pale Regent 
 - **Harness:** `ascent`, `roots` and `crowned` keep measuring at the shared 1.12 (their Echo copies of the bosses drop `echoGrowth`), so the recorded 18.1-18.3 tables stay reproducible.
 - **Echo climb:** on a late boss's route picked on the map it climbs that boss; with any other route picked it takes the Bastion gate, as before.
 - **Saves:** `bossEchoRanks` (optional) holds each late boss's unlocked and chosen rank; reward ids `echo:<boss>:<rank>`, Legacy ids `rank:<boss>:<rank>` up to rank 10. The Warden's fields and ids are unchanged.
+
+#### Step 18.4 decision and measurement method (recorded 2026-12-29, before any 18.4 measurement)
+
+**Decision (user, "Build 18.4").** The first twist starts at Echo rank **2** and the second at rank **3** (changed from 3 and 5: with the 0.51.0 growth values rank 5 cannot be reached). The "each rank-5 pair" measurement and the Cleric gate move to rank 3. Ranks 4 and up keep both twists. The Fractured Warden has no twist.
+
+**Method (`--matrix named`, `src/harness/named.ts`; rules mode).**
+
+- **Hero:** the Assize prepared hero of the 18.3 method, at levels 73 and 76, with each boss's real Echo growth (1.36 / 1.26 / 1.15 / 1.19).
+- **Builds (fixed, not chosen again):** the 18.3 per-boss key-cell builds: Warrior Weapon Master + Unbroken, Assassin Ghost (adapted) + Death Sentence, Ranger Trailblazer (Queen: Deadeye + Trailblazer), Mage Elemental Convergence, Cleric Living Sanctuary, Spellblade Arcane Bulwark (Arbiter and Queen: Twin Edge + Spellsurge, adapted at the Queen), all with the Human branch.
+- **Rules:** the hold stack is carried wherever the fight has a Reprisal (the 18.3 principle): the Arbiter always, another boss only with a Vengeful twist. Twisted cells with a Reprisal are also recorded without it.
+- **Seeds and runs:** seeds 1-3, 100 runs per seed.
+- **"Loses points"** means the win rate at the same boss, level and rank without that twist, minus the win rate with it. No twist: the boss as released in 0.51.0.
+- **Each twist alone:** at rank 2 and at rank 3, for every class, at both levels.
+- **The pair:** both twists of a boss at rank 3, against the same rank with none.
+- **Gate, one twist:** no class loses more than 25 points to one twist, at rank 2 or 3, level 73 or 76.
+- **Gate, Cleric:** at rank 3 with both twists the Cleric wins at most 85% at level 73 (the level of the 18.3 gates), or an exception is recorded. Level 76 is recorded.
+- **Limit of the gates:** at rank 3 (and at the Arbiter already at rank 2) several classes win nearly never without any twist. A cell like that cannot show a loss, so the gate says nothing about it.
+- **Which twist goes on which boss, and how strong,** are not fixed by the plan. They are chosen by this measurement within the gates (each of the four twists on two bosses if the gates allow) and recorded here.
+- **If a gate trips** at every magnitude and assignment tried: nothing is released and the options are reported.
 
 ## 11. Offline and Session Design
 

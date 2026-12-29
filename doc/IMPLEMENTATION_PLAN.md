@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Stage 18 "The Long Echo": Step 18.4 (Named Echoes, 0.52.0): a twist per late boss at rank 3 and a second at rank 5.  
+Next step: Stage 18 "The Long Echo": Step 18.4 (Named Echoes, 0.52.0): a twist per late boss at rank 2 and a second at rank 3.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2082,7 +2082,9 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-29: built and released as 0.51.0 "Crowned Echoes". The recorded key cells reproduce on the real sim; x5 guard against 7599aae688be: 253 outputs, 0 different. x100 folded into 18.4 (GAME_DESIGN "Step 18.3 build").
 
 ### Step 18.4: Named Echoes (0.52.0)
-- Status: `todo`
+- Status: `in progress`
 - Depends on: 18.3
-- Goal: a twist per boss at rank 3 and a second at rank 5 from existing mechanics.
-- Acceptance: no class loses more than 25 points to one twist; the Cleric at rank 5 at most 85 or a recorded exception; x100 guard at close, browser check, portfolio brief, handoff.
+- Goal: a twist per boss at rank 2 and a second at rank 3 from existing mechanics (ranks changed by the user on 2026-12-29 from 3 and 5).
+- Acceptance: no class loses more than 25 points to one twist; the Cleric at rank 3 at most 85 or a recorded exception; x100 guard at close, browser check, portfolio brief, handoff.
+- Progress:
+  - 2026-12-29: user decision (twists at ranks 2 and 3) and measurement method recorded before measuring.
