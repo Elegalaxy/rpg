@@ -6610,6 +6610,104 @@ The Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter each get t
 - **Confirm (seeds 4-6):** the key cells, then ranks 1-6 at levels 70, 73 and 76 with those builds. If the ladder is too slow it is cut to fewer seeds and said so.
 - **Clearable ranks at level 76:** the highest rank whose six-class median is at least 35%; per class, the highest rank won at least 10% of the time (Auto run can retry).
 
+#### Step 18.3 per-boss growth results (measured 2026-12-29): values proposed, not approved
+
+**Nothing is built or released**; the game is unchanged.
+
+| Boss | Proposed growth | Key rank | Median, seeds 1-3 | Median, seeds 4-6 | Target (band 35-75%) |
+| --- | --- | --- | --- | --- | --- |
+| Last Arbiter | 1.19 | 1 | 52.7 | 52.3 | the existing gate: met |
+| Lightless Queen | 1.15 | 3 | 56.5 | 54.8 | proposed: met |
+| Pale Regent | 1.26 | 3 | 51.0 | 51.0 | proposed: met |
+| Sundered Sovereign | 1.36 | 3 | 51.8 | 46.3 | proposed: met |
+
+- **Rank 6** has a median of 0% for all four bosses at levels 70, 73 and 76 (proposed target below 35%: met).
+- **Free ranks: not removed.** Ranks 1 and 2 of the Sovereign and Regent, and rank 1 of the Queen, have a median of 100% (rank 2 of the Queen 95-100%). No single growth avoids this and also puts rank 3 in its band: the win rate falls from nearly 100 to nearly 0 within about one rank step. Removing free ranks would need something other than one growth per boss (for example a higher first step).
+- **Unreachable tail:** ranks 4 and up of the Sovereign and Regent, 5 and up of the Queen and 3 and up of the Arbiter are not won by the median class even at level 76. Legacy to rank 10 per boss cannot all be earned at these levels.
+
+**Key cells by class** (seeds 4-6, 100 runs per seed, level 73, at the key rank). Builds were chosen per boss on seeds 1-3; where a boss has no entry below the class uses its 18.3 Arbiter choice (Weapon Master + Unbroken, Ghost (adapted) + Death Sentence, Trailblazer, Elemental Convergence, Living Sanctuary, Arcane Bulwark).
+
+| Class | Arbiter r1 | Queen r3 | Regent r3 | Sovereign r3 |
+| --- | --- | --- | --- | --- |
+| Warrior | 35.7 | 32.3 | 9.0 | 13.3 |
+| Assassin | 69.0 | 77.3 | 99.7 | 79.3 |
+| Ranger | 84.7 | 89.3 | 93.0 | 99.7 |
+| Mage | 12.0 | 1.3 | 0.0 | 0.0 |
+| Cleric | 98.3 | 93.7 | 94.3 | 96.7 |
+| Spellblade | 25.3 | 18.3 | 2.0 | 5.0 |
+| **Median** | **52.3** | **54.8** | **51.0** | **46.3** |
+
+Other builds used: Arbiter: Spellblade Twin Edge + Spellsurge. Queen: Ranger Deadeye + Trailblazer, Spellblade Twin Edge + Spellsurge (adapted). The class spread is wide: the Mage almost never wins any key cell but the Arbiter's, and the Warrior and Spellblade rarely beat the Regent or Sovereign at rank 3.
+
+**Ladder.** Win % at ranks 1 / 2 / 3 / 4 / 5 / 6, seed 4 only, 40 runs per cell (100 where a confirm cell was reused). A 0% was carried to higher ranks and lower levels and a 100% the reverse without running them (238 cells run, 194 carried). Record only.
+
+Last Arbiter (1.19)
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 8 / 0 / 0 / 0 / 0 / 0 | 46 / 0 / 0 / 0 / 0 / 0 | 88 / 0 / 0 / 0 / 0 / 0 |
+| Assassin | 45 / 0 / 0 / 0 / 0 / 0 | 67 / 5 / 0 / 0 / 0 / 0 | 85 / 10 / 0 / 0 / 0 / 0 |
+| Ranger | 35 / 0 / 0 / 0 / 0 / 0 | 83 / 5 / 0 / 0 / 0 / 0 | 100 / 20 / 0 / 0 / 0 / 0 |
+| Mage | 3 / 0 / 0 / 0 / 0 / 0 | 10 / 0 / 0 / 0 / 0 / 0 | 48 / 0 / 0 / 0 / 0 / 0 |
+| Cleric | 85 / 0 / 0 / 0 / 0 / 0 | 98 / 8 / 0 / 0 / 0 / 0 | 100 / 30 / 0 / 0 / 0 / 0 |
+| Spellblade | 8 / 0 / 0 / 0 / 0 / 0 | 28 / 0 / 0 / 0 / 0 / 0 | 68 / 0 / 0 / 0 / 0 / 0 |
+| Median | 21.3 / 0 / 0 / 0 / 0 / 0 | 56.5 / 2.5 / 0 / 0 / 0 / 0 | 86.3 / 5 / 0 / 0 / 0 / 0 |
+
+Lightless Queen (1.15)
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 100 / 90 / 3 / 0 / 0 / 0 | 100 / 100 / 27 / 0 / 0 / 0 | 100 / 100 / 88 / 0 / 0 / 0 |
+| Assassin | 100 / 100 / 55 / 3 / 0 / 0 | 100 / 100 / 81 / 10 / 0 / 0 | 100 / 100 / 98 / 23 / 0 / 0 |
+| Ranger | 100 / 100 / 48 / 0 / 0 / 0 | 100 / 100 / 85 / 0 / 0 / 0 | 100 / 100 / 100 / 25 / 0 / 0 |
+| Mage | 100 / 30 / 0 / 0 / 0 / 0 | 100 / 90 / 0 / 0 / 0 / 0 | 100 / 98 / 13 / 0 / 0 / 0 |
+| Cleric | 100 / 100 / 85 / 3 / 0 / 0 | 100 / 100 / 92 / 15 / 0 / 0 | 100 / 100 / 100 / 35 / 0 / 0 |
+| Spellblade | 100 / 90 / 3 / 0 / 0 / 0 | 100 / 100 / 18 / 0 / 0 / 0 | 100 / 100 / 68 / 0 / 0 / 0 |
+| Median | 100 / 95 / 25 / 0 / 0 / 0 | 100 / 100 / 54 / 0 / 0 / 0 | 100 / 100 / 92.5 / 11.3 / 0 / 0 |
+
+Pale Regent (1.26)
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 7 / 0 / 0 / 0 | 100 / 100 / 48 / 0 / 0 / 0 |
+| Assassin | 100 / 100 / 95 / 0 / 0 / 0 | 100 / 100 / 99 / 0 / 0 / 0 | 100 / 100 / 100 / 0 / 0 / 0 |
+| Ranger | 100 / 100 / 63 / 0 / 0 / 0 | 100 / 100 / 89 / 0 / 0 / 0 | 100 / 100 / 100 / 0 / 0 / 0 |
+| Mage | 100 / 93 / 0 / 0 / 0 / 0 | 100 / 98 / 0 / 0 / 0 / 0 | 100 / 100 / 5 / 0 / 0 / 0 |
+| Cleric | 100 / 100 / 68 / 0 / 0 / 0 | 100 / 100 / 93 / 3 / 0 / 0 | 100 / 100 / 100 / 0 / 0 / 0 |
+| Spellblade | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 2 / 0 / 0 / 0 | 100 / 100 / 18 / 0 / 0 / 0 |
+| Median | 100 / 100 / 31.3 / 0 / 0 / 0 | 100 / 100 / 48 / 0 / 0 / 0 | 100 / 100 / 73.8 / 0 / 0 / 0 |
+
+Sundered Sovereign (1.36)
+
+| Class | Level 70 | Level 73 | Level 76 |
+| --- | --- | --- | --- |
+| Warrior | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 14 / 0 / 0 / 0 | 100 / 100 / 73 / 0 / 0 / 0 |
+| Assassin | 100 / 100 / 35 / 0 / 0 / 0 | 100 / 100 / 81 / 0 / 0 / 0 | 100 / 100 / 95 / 0 / 0 / 0 |
+| Ranger | 100 / 100 / 95 / 0 / 0 / 0 | 100 / 100 / 99 / 0 / 0 / 0 | 100 / 100 / 100 / 0 / 0 / 0 |
+| Mage | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 3 / 0 / 0 / 0 |
+| Cleric | 100 / 100 / 80 / 0 / 0 / 0 | 100 / 100 / 98 / 0 / 0 / 0 | 100 / 100 / 100 / 0 / 0 / 0 |
+| Spellblade | 100 / 100 / 0 / 0 / 0 / 0 | 100 / 100 / 3 / 0 / 0 / 0 | 100 / 100 / 43 / 0 / 0 / 0 |
+| Median | 100 / 100 / 17.5 / 0 / 0 / 0 | 100 / 100 / 47.5 / 0 / 0 / 0 | 100 / 100 / 83.7 / 0 / 0 / 0 |
+
+**Ranks clearable at level 76** (median: highest rank at 35% or more; class: highest rank won at least 10% of the time).
+
+| Boss | Median | Warrior | Assassin | Ranger | Mage | Cleric | Spellblade |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sovereign (1.36) | 3 | 3 | 3 | 3 | 2 | 3 | 3 |
+| Regent (1.26) | 3 | 3 | 3 | 3 | 2 | 3 | 3 |
+| Queen (1.15) | 3 | 3 | 4 | 4 | 3 | 4 | 3 |
+| Arbiter (1.19) | 1 | 1 | 2 | 2 | 1 | 2 | 1 |
+
+**Deviations from the method.** The build re-choice screened every full build on seed 1 with 30 runs (not seeds 1-3 with 100), and only builds that led by more than 5 points were measured with 100 runs on seeds 1-3. The ladder is one seed with 40 runs. The key cells are as recorded. The search builds and re-chosen builds gave the same medians at the proposed values for the Arbiter and Queen. The Queen's 1.14 and 1.16 were not measured (1.15 gives 56.5, 1.17 gives 23.8).
+
+**What the 18.3 build changes** (the guard scope):
+- `src/sim`: an optional per-enemy growth (say `echoGrowth`, default `ECHO_RANK_GROWTH`) in `types.ts`; `applyEchoRank` in `stats.ts` takes it; `actorFromEnemy` in `combat.ts` passes it; `assertEnemyDef` in `enemyAi.ts` checks it. No other combat rule: summons and HP barriers already read the rank stats. Rank 0 is unchanged, so the x5 guard of old cells should show no difference.
+- `src/content`: `echoRank: true` and the growth on the four bosses (snapshot update).
+- Saves (`src/persist`): the planned optional per-boss rank map (unlocked and chosen rank), Warden fields untouched, old saves load unchanged; rank reset at reincarnation; reward ids `echo:<boss>:<rank>` (and the label parsing of `echo:`); `world.ts`, `expeditionSetup.ts`, `preparation.ts`, `moments.ts` and the Legacy preview split by boss. The first-warden-defeat milestone tests the `echoRank` flag today and must test the Warden.
+- UI and text: the rank picker, Echo climb, toasts, and the places that quote 1.12 (`ExpeditionPanel.tsx`, the Guide).
+
+Each cell can be reproduced with `--matrix crowned --modes choose --bosses <boss> --ranks <r> --growth <boss>=<value> --variants <class>:<build>`.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.
