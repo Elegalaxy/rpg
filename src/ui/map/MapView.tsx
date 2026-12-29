@@ -25,6 +25,7 @@ import { Kpi, KpiRow } from '../Kit.tsx'
 import { MASTERY_HELP } from '../masteryHelp.ts'
 import { ContractTrack } from './ContractTrack.tsx'
 import { GoingIn } from './GoingIn.tsx'
+import { TwistNotes } from './TwistNotes.tsx'
 import type { GoTo } from './goingInLines.ts'
 import { MAP_HEIGHT, MAP_WIDTH, layoutFor, placeOf, type RegionLayout } from './layout.ts'
 
@@ -57,6 +58,10 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   const info = routeInfo(picked, save)
   const start = canStartRouteNow(save, picked)
   const mastery = routeMastery(hero, picked)
+  // The late boss at the end of the picked route, once the hero has seen it, and the rank they would fight it at.
+  const routeBoss = echoBossOfRoute(picked)
+  const bossRanks = hero === null || routeBoss === null ? null : echoRanksOf(hero, routeBoss)
+  const twistBoss = routeBoss !== null && bossRanks !== null && (bossRanks.rank > 0 || !info.bossHidden) ? routeBoss : null
   const lastNodeId = routes[picked]?.nodeIds[(routes[picked]?.nodeIds.length ?? 1) - 1]
   const firstClear = lastNodeId === undefined ? null : firstClearReward(lastNodeId)
   const firstClearClaimed = hero?.firstClearIds?.includes(lastNodeId ?? '') === true
@@ -298,6 +303,14 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
               {info.bossHidden ? <li className="muted-inline">Boss unseen until arrival</li> : null}
             </ul>
           </dd>
+          {twistBoss === null || bossRanks === null ? null : (
+            <>
+              <dt>Boss twists</dt>
+              <dd>
+                <TwistNotes bossId={twistBoss} rank={bossRanks.fight} label={`${bossName(twistBoss)} at Echo rank ${bossRanks.fight}`} />
+              </dd>
+            </>
+          )}
           <dt>Resources</dt>
           <dd>
             <ul className="fact-list">

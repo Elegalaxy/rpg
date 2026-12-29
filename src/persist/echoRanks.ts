@@ -1,5 +1,6 @@
 import { encounters } from '../content/encounters.ts'
 import { enemies } from '../content/enemies.ts'
+import { defIdAtRank } from '../content/twists.ts'
 import { nodes, routes } from '../content/world.ts'
 import { ECHO_RANK_GROWTH } from '../sim/constants.ts'
 
@@ -43,6 +44,11 @@ export function echoRanksOf(hero: Pick<SavedHero, 'echoRank' | 'fightRank' | 'bo
 export function withEchoRanks(hero: SavedHero, bossId: string, ranks: EchoRanks): SavedHero {
   if (bossId === WARDEN_ID) return { ...hero, echoRank: ranks.rank, fightRank: ranks.fight }
   return { ...hero, bossEchoRanks: { ...hero.bossEchoRanks, [bossId]: { rank: ranks.rank, fight: ranks.fight } } }
+}
+
+/** An Echo boss's fight entry at a rank: its twisted variant from the first twist rank on. */
+export function atEchoRank<T extends { defId: string; rank?: number }>(enemy: T, rank: number): T {
+  return { ...enemy, defId: defIdAtRank(enemy.defId, rank), rank }
 }
 
 /** The boss with Echo ranks that waits at the end of a route, or null. */

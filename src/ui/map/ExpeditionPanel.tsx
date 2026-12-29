@@ -33,6 +33,7 @@ import { bossFellText, firstClearPreview, outcomeStats, uniquePreview } from '..
 import { tutorialStep } from '../../persist/tutorial.ts'
 import { ContractTrack } from './ContractTrack.tsx'
 import { explainFirstFightRule, findFirstFightRule, type FirstFightRule } from './firstFightRule.ts'
+import { TwistNotes } from './TwistNotes.tsx'
 import { CLERIC_VOWS } from '../../sim/classes/cleric.ts'
 import { MOMENTUM_CAP, bagIsFull, hpRegenRate, lootCapacityOf, safePouch, type ExpeditionState } from '../../sim/expedition.ts'
 import { CURSES } from '../../sim/races/racialNodes.ts'
@@ -315,10 +316,15 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
           const { rank } = echoRanksOf(hero, bossId)
           const reward = (hero.firstClearIds ?? []).includes(echoRewardId(rank + 1, bossId)) ? null : echoRewardText(rank + 1)
           if (rank === 0) {
-            return reward === null ? null : (
-              <p key={bossId} data-testid={`echo-next-reward-${bossId}`}>
-                Beating the {bossName(bossId)} unlocks Echo rank 1: {reward}.
-              </p>
+            return (
+              <div key={bossId}>
+                {reward === null ? null : (
+                  <p data-testid={`echo-next-reward-${bossId}`}>
+                    Beating the {bossName(bossId)} unlocks Echo rank 1: {reward}.
+                  </p>
+                )}
+                <TwistNotes bossId={bossId} rank={0} label={`${bossName(bossId)} at higher ranks`} />
+              </div>
             )
           }
           return (
@@ -342,6 +348,7 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
                 Choose 0 to {rank}. Each rank multiplies the {bossName(bossId)}'s HP, Power, Armor, and Resistance by {echoGrowthOf(bossId)}. A victory unlocks
                 the next rank. Legacy is paid for ranks up to {CROWNED_LEGACY_RANK_CAP}.
               </Help>
+              <TwistNotes bossId={bossId} rank={Number(draft.bossRanks?.[bossId] ?? echoRanksOf(hero, bossId).fight) || 0} />
               {reward === null ? null : (
                 <p data-testid={`echo-next-reward-${bossId}`}>
                   Beating the {bossName(bossId)} at rank {rank} unlocks rank {rank + 1}: {reward}.

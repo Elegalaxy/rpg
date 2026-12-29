@@ -19,6 +19,7 @@ import {
   starvedWolf,
   thornbeast,
 } from './enemies.ts'
+import { enemyVariants } from './twists.ts'
 import { referenceHeroAtLevel, referenceHeroes, type ReferenceHero } from './heroes.ts'
 import { skills } from './skills.ts'
 import { statuses } from './statuses.ts'
@@ -523,7 +524,7 @@ export function referenceScenarioIds(): string[] {
 export const ENVENOM: NonNullable<GameDefs['envenom']> = { baseChance: 1, coefficient: 0.1, nodeCoefficient: 0.1, basicBonus: 0.1, toxicBossCapFactor: 1 }
 
 export function gameDefs(): GameDefs {
-  return { enemies: { ...enemies }, skills: { ...skills }, statuses: { ...statuses }, envenom: ENVENOM }
+  return { enemies: { ...enemies, ...enemyVariants }, skills: { ...skills }, statuses: { ...statuses }, envenom: ENVENOM }
 }
 
 function heroSetup(hero: ReferenceHero, scenario: ScenarioDef): CombatHeroSetup {

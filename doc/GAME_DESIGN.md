@@ -6739,6 +6739,94 @@ Approved: Echo rank growth Last Arbiter 1.19, Lightless Queen 1.15, Pale Regent 
 - **Which twist goes on which boss, and how strong,** are not fixed by the plan. They are chosen by this measurement within the gates (each of the four twists on two bosses if the gates allow) and recorded here.
 - **If a gate trips** at every magnitude and assignment tried: nothing is released and the options are reported.
 
+#### Step 18.4 results (measured 2026-12-29 and 30): both gates pass
+
+**Assignment and magnitudes** (chosen by this measurement):
+
+| Boss | From rank 2 | From rank 3 |
+| --- | --- | --- |
+| Sundered Sovereign | Sundering: heavy attacks of the final phase break barriers | Hastened: final-phase pressure every 2.4 s (from 3 s) |
+| Pale Regent | Hastened: every 2.4 s | Sundering: final phase |
+| Lightless Queen | Withering: heavy attacks cut healing by 40% | Hastened: every 2.7 s |
+| Last Arbiter | Vengeful: Reprisals strengthened to 120% power per 1% of its HP dealt in the wind-up, cap 350% (from 60-80%, cap 270%) | Withering: 40% |
+
+A "heavy attack" is a telegraphed skill that deals damage. Withering leaves a stronger Wither the skill already had (the Queen's Grasp is 40%). No combat code changed.
+
+**Screen** (seed 1, 30 runs, `--matrix named`), used only to choose. Vengeful on the Sovereign, Regent or Queen loses more than 25 points at every size tried (0.3/1.5, 0.9/3, 1.5/4 per 1% and cap): those fights carry no hold stack without it, and both holding and not holding cost far more than 25. So Vengeful is on the Arbiter only, and Hastened is on three bosses. Sundering of every heavy attack costs the Mage 43 to 97 points; restricted to the final phase it passes on the Sovereign and Regent, not on the Queen. Hastened at 2 s costs 40 to 53 points; Withering of 40% passes only on the Queen and the Arbiter.
+
+**Confirm** (seeds 1-3, 100 runs per seed). Win %, each cell is level 73 rank 2 / level 73 rank 3 / level 76 rank 2 / level 76 rank 3. "Both" is the pair as released at rank 3; its rank 2 numbers are not a released state.
+
+
+Sundered Sovereign
+
+| Class | No twist | Sundering alone | Hastened alone | Both |
+| --- | --- | --- | --- | --- |
+| Warrior | 100 / 20.3 / 100 / 73 | 100 / 20.3 / 100 / 73 | 100 / 6.3 / 100 / 49 | 100 / 6.3 / 100 / 49 |
+| Assassin | 100 / 83.3 / 100 / 95.3 | 100 / 83.3 / 100 / 95.3 | 100 / 76.3 / 100 / 92.3 | 100 / 76.3 / 100 / 92.3 |
+| Ranger | 100 / 99 / 100 / 100 | 100 / 99 / 100 / 100 | 100 / 93 / 100 / 98.3 | 100 / 93 / 100 / 98.3 |
+| Mage | 100 / 0 / 100 / 2.3 | 99.7 / 0 / 100 / 1.7 | 99.7 / 0 / 100 / 0.7 | 94 / 0 / 100 / 0.7 |
+| Cleric | 100 / 96.7 / 100 / 100 | 100 / 92.3 / 100 / 99 | 100 / 91 / 100 / 98.7 | 100 / 76.3 / 100 / 97.7 |
+| Spellblade | 100 / 1.7 / 100 / 37.7 | 100 / 0.7 / 100 / 24.3 | 100 / 0.3 / 100 / 13 | 100 / 0 / 100 / 5 |
+
+Pale Regent
+
+| Class | No twist | Hastened alone | Sundering alone | Both |
+| --- | --- | --- | --- | --- |
+| Warrior | 100 / 9 / 100 / 54 | 100 / 3 / 100 / 34.7 | 100 / 9 / 100 / 54 | 100 / 3 / 100 / 34.7 |
+| Assassin | 100 / 98 / 100 / 100 | 100 / 98 / 100 / 99.7 | 100 / 98 / 100 / 100 | 100 / 98 / 100 / 99.7 |
+| Ranger | 100 / 93 / 100 / 98.3 | 100 / 85 / 100 / 98.3 | 100 / 93 / 100 / 98.3 | 100 / 85 / 100 / 98.3 |
+| Mage | 98 / 1 / 99.3 / 6.7 | 89.3 / 0.3 / 97.7 / 4.7 | 91.3 / 0.3 / 99 / 2.7 | 76 / 0 / 92.3 / 2.3 |
+| Cleric | 100 / 95.3 / 100 / 99.3 | 100 / 83.3 / 100 / 98.3 | 100 / 86.7 / 100 / 98 | 100 / 73.3 / 100 / 95.3 |
+| Spellblade | 100 / 1 / 100 / 22 | 100 / 2.3 / 100 / 9 | 100 / 0.3 / 100 / 13 | 100 / 1 / 100 / 4.7 |
+
+Lightless Queen
+
+| Class | No twist | Withering alone | Hastened alone | Both |
+| --- | --- | --- | --- | --- |
+| Warrior | 100 / 27.3 / 100 / 79.7 | 99.7 / 14.3 / 100 / 57.7 | 99.7 / 17 / 100 / 62.3 | 99 / 7.7 / 100 / 39 |
+| Assassin | 100 / 85.7 / 100 / 97.3 | 100 / 79 / 100 / 96 | 100 / 85.3 / 100 / 97 | 100 / 79 / 100 / 95.7 |
+| Ranger | 100 / 91 / 100 / 98.7 | 100 / 84.7 / 100 / 96.7 | 100 / 88 / 100 / 98.7 | 100 / 82 / 100 / 96 |
+| Mage | 85 / 1.7 / 97.7 / 10.7 | 76.7 / 1 / 97.3 / 11.3 | 70.7 / 2 / 95 / 7.7 | 65 / 1 / 93.3 / 5.3 |
+| Cleric | 100 / 94 / 100 / 98.7 | 100 / 89 / 100 / 97.7 | 100 / 91.7 / 100 / 99 | 100 / 81.3 / 100 / 98.3 |
+| Spellblade | 99.7 / 24 / 100 / 70 | 99.7 / 13.3 / 100 / 58 | 98.7 / 17.7 / 100 / 58.3 | 99.3 / 9 / 100 / 44 |
+
+Last Arbiter
+
+| Class | No twist | Vengeful alone | Withering alone | Both |
+| --- | --- | --- | --- | --- |
+| Warrior | 0 / 0 / 0.7 / 0 | 0 / 0 / 0.7 / 0 | 0 / 0 / 0.3 / 0 | 0 / 0 / 0.3 / 0 |
+| Assassin | 5.3 / 0 / 18.7 / 0 | 1.3 / 0 / 10.3 / 0 | 1.7 / 0 / 5.3 / 0 | 0.7 / 0 / 2.3 / 0 |
+| Ranger | 2 / 0 / 13 / 0 | 2 / 0 / 13 / 0 | 0.7 / 0 / 7 / 0 | 0.7 / 0 / 7 / 0 |
+| Mage | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| Cleric | 7 / 0 / 29.3 / 0 | 7 / 0 / 29.3 / 0 | 0.7 / 0 / 7.3 / 0 | 0.7 / 0 / 7.3 / 0 |
+| Spellblade | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+
+**Gate, one twist (at most 25 points): passes.** Largest loss per twist, over every class, rank and level:
+
+| Boss | First twist | Second twist |
+| --- | --- | --- |
+| Sundered Sovereign | Sundering 13.3 (Spellblade, level 76, rank 3) | Hastened 24.7 (Spellblade, level 76, rank 3) |
+| Pale Regent | Hastened 19.3 (Warrior, level 76, rank 3) | Sundering 9.0 (Spellblade, level 76, rank 3) |
+| Lightless Queen | Withering 22.0 (Warrior, level 76, rank 3) | Hastened 17.3 (Warrior, level 76, rank 3) |
+| Last Arbiter | Vengeful 8.3 (Assassin, level 76, rank 2) | Withering 22.0 (Cleric, level 76, rank 2) |
+
+**Gate, Cleric at rank 3 (at most 85 at level 73): passes,** no exception needed. Level 76 is recorded and is above 85 on three bosses.
+
+| Boss | Level 73 | Level 76 |
+| --- | --- | --- |
+| Sundered Sovereign | 76.3 | 97.7 |
+| Pale Regent | 73.3 | 95.3 |
+| Lightless Queen | 81.3 | 98.3 |
+| Last Arbiter | 0.0 | 0.0 |
+
+**What the gates do not cover.**
+
+- The two twists together are not under the 25-point gate. Largest pair losses: Queen Warrior 40.7 and Spellblade 26.0, Sovereign Spellblade 32.7 (all level 76, rank 3).
+- **The Arbiter's gate says nothing:** without any twist rank 2 is won 0-29% and rank 3 never, so there is little or nothing to lose.
+- A rank 3 cell that is already 0% (the Mage on several bosses, the Warrior and Spellblade at level 73) cannot show a loss either.
+- **Vengeful barely changes anything for a hero with the hold stack** (largest loss 8 points). Without the stack the Arbiter's cells lose a few points more (Cleric, level 76, rank 2: 29.3 with the stack, 7.7 without), from win rates that are already near 0.
+- Sundering does nothing to classes without a barrier.
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

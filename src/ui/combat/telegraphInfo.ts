@@ -1,4 +1,4 @@
-import { enemies } from '../../content/enemies.ts'
+import { enemyDef } from '../../content/twists.ts'
 import { reprisalBonus } from '../../sim/combat.ts'
 import type { ActorTelegraph, EnemySkillDef } from '../../sim/types.ts'
 
@@ -8,7 +8,7 @@ export const HEAVY_COEFFICIENT = 1.5
 /** The enemy skill a telegraph belongs to, looked up on its definition. */
 export function telegraphSkill(defId: string, telegraph: ActorTelegraph): EnemySkillDef | null {
   if (telegraph.skillId === undefined) return null
-  return enemies[defId]?.skills?.find((skill) => skill.id === telegraph.skillId) ?? null
+  return enemyDef(defId)?.skills?.find((skill) => skill.id === telegraph.skillId) ?? null
 }
 
 /** True when the skill has a damage effect of at least 150% power. */

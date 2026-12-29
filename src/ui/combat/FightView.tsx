@@ -2,6 +2,7 @@ import { skills } from '../../content/skills.ts'
 import { SUPPLIES } from '../../content/supplies.ts'
 import { queueManualAction, skipReason } from '../../sim/automation.ts'
 import type { CombatState, EscapeEvent } from '../../sim/types.ts'
+import { baseEnemyId } from '../../content/twists.ts'
 import { debugLog } from '../debug.ts'
 import { Help } from '../Help.tsx'
 import { Tag } from '../Kit.tsx'
@@ -189,7 +190,7 @@ export function FightView({
           </div>
           <div className="fight-side fight-side--enemies">
             {combat.enemies.map((enemy) => (
-              <ActorCard key={enemy.id} actor={enemy} spriteId={enemy.defId} timeMs={combat.timeMs} log={combat.log} />
+              <ActorCard key={enemy.id} actor={enemy} spriteId={baseEnemyId(enemy.defId)} timeMs={combat.timeMs} log={combat.log} />
             ))}
           </div>
         </div>

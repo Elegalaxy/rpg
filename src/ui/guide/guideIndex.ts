@@ -13,6 +13,7 @@ import {
   type GuideTopicId,
 } from '../../content/guide.ts'
 import { enemies } from '../../content/enemies.ts'
+import { BOSS_TWISTS, TWIST_NAMES, TWIST_RANKS, twistEffect } from '../../content/twists.ts'
 import { FIRST_CLEAR_NODE_IDS, firstClearReward, firstClearRewardText } from '../../content/firstClear.ts'
 import { CARRY_PERCENT_BASE, STOCKPILE_PERCENTS } from '../../persist/carryOver.ts'
 import { LOADOUT_SLOT_COUNT, MAX_LOADOUT_SLOTS } from '../../sim/progression.ts'
@@ -513,6 +514,10 @@ function runFacts(): GuideFact[] {
   return [
     { label: 'Safe pouch', value: `Up to ${SAFE_POUCH_ROOM} of the rarest materials you carry, kept on defeat` },
     ...ECHO_BOSS_IDS.map((bossId) => ({ label: `Echo rank: ${bossName(bossId)}`, value: `Each rank multiplies HP, Power, Armor and Resistance by ${echoGrowthOf(bossId)}` })),
+    ...Object.entries(BOSS_TWISTS).map(([bossId, twists]) => ({
+      label: `Twists: ${bossName(bossId)}`,
+      value: twists.map((twist, index) => `From Echo rank ${TWIST_RANKS[index]}, ${TWIST_NAMES[twist.id]}: ${twistEffect(twist)}`).join(' '),
+    })),
   ]
 }
 

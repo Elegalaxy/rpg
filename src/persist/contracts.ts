@@ -2,6 +2,7 @@ import { encounters } from '../content/encounters.ts'
 import { BOARD_SIZE, MAX_ACTIVE_CONTRACTS, contractZone, rollContract, targetKey, type ContractDef } from '../content/contracts.ts'
 import { zoneGateRecord } from './remembered.ts'
 import { nodes, routes } from '../content/world.ts'
+import { baseEnemyId } from '../content/twists.ts'
 import type { ExpeditionState } from '../sim/expedition.ts'
 import { createRng, deriveSeed, nextFloat } from '../sim/rng.ts'
 
@@ -154,7 +155,7 @@ export function unitsFrom(expedition: ExpeditionState, def: ContractDef): number
       continue
     } else {
       // Summons are not encounter members, so a recorded fight counts the bodies that died. Older history falls back to the members.
-      if (entry.slain !== undefined) units += entry.slain.filter((enemyId) => enemyId === target.enemyId).length
+      if (entry.slain !== undefined) units += entry.slain.filter((enemyId) => baseEnemyId(enemyId) === target.enemyId).length
       else for (const member of encounters[entry.encounterId]?.members ?? []) if (member.enemyId === target.enemyId) units += 1
     }
   }

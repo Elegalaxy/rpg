@@ -1,8 +1,8 @@
 import { toExpeditionEncounter, encounters } from '../content/encounters.ts'
-import { enemies } from '../content/enemies.ts'
 import { itemBase } from '../content/items.ts'
 import { nodes, routeOpeningPlan, routes } from '../content/world.ts'
 import { classWebs } from '../content/webs/index.ts'
+import { baseEnemyId, enemyDef } from '../content/twists.ts'
 import {
   SUPPLY_SLOT_COUNT,
   TRAVEL_GAP_MS,
@@ -16,7 +16,7 @@ import { renaissanceActive } from '../sim/progression.ts'
 
 import { bagCapacity } from './bag.ts'
 import { packSlots } from './pack.ts'
-import { echoRanksOf } from './echoRanks.ts'
+import { atEchoRank, echoRanksOf } from './echoRanks.ts'
 import { combatRules } from './pastSetup.ts'
 import { masteryRank } from './reincarnation.ts'
 import type { SavedHero } from './save.ts'
@@ -31,11 +31,11 @@ function durabilityBySlot(hero: SavedHero): { [slot: string]: number } {
   return out
 }
 
-/** Each Echo boss in the fight gets the hero's chosen rank for it. Other enemies keep rank 0. */
+/** Each Echo boss in the fight gets the hero's chosen rank for it, as the variant that rank calls for. Other enemies keep rank 0. */
 function withBossRank(encounter: ExpeditionEncounterDef, hero: SavedHero): ExpeditionEncounterDef {
   return {
     ...encounter,
-    enemies: encounter.enemies.map((enemy) => (enemies[enemy.defId]?.echoRank === true ? { ...enemy, rank: echoRanksOf(hero, enemy.defId).fight } : enemy)),
+    enemies: encounter.enemies.map((enemy) => (enemyDef(enemy.defId)?.echoRank === true ? atEchoRank(enemy, echoRanksOf(hero, baseEnemyId(enemy.defId)).fight) : enemy)),
   }
 }
 

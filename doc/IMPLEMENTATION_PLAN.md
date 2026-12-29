@@ -2088,3 +2088,4 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
 - Acceptance: no class loses more than 25 points to one twist; the Cleric at rank 3 at most 85 or a recorded exception; x100 guard at close, browser check, portfolio brief, handoff.
 - Progress:
   - 2026-12-29: user decision (twists at ranks 2 and 3) and measurement method recorded before measuring.
+  - 2026-12-30: measured (`--matrix named`): both gates pass (GAME_DESIGN "Step 18.4 results"). Built; x100 guard against the pre-18.3 tree 7b2ad40 running before release.

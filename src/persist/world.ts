@@ -1,5 +1,6 @@
 import { encounters } from '../content/encounters.ts'
 import { enemies } from '../content/enemies.ts'
+import { baseEnemyId, defIdAtRank, enemyDef } from '../content/twists.ts'
 import type { EnemyDef } from '../sim/types.ts'
 import {
   GREYHAVEN_ID,
@@ -349,13 +350,13 @@ function fightOfHistory(expedition: ExpeditionState, entry: { index: number; enc
 
 /** The Echo boss of the fight this history entry recorded: the Warden or a late boss. */
 function bossOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
-  return fightOfHistory(expedition, entry)?.enemies.find((enemy) => enemies[enemy.defId]?.echoRank === true)
+  return fightOfHistory(expedition, entry)?.enemies.find((enemy) => enemyDef(enemy.defId)?.echoRank === true)
 }
 
 /** Whether the run won a fight against any boss, with or without Echo ranks. */
 export function bossWon(expedition: ExpeditionState): boolean {
   return expedition.history.some(
-    (entry) => entry.outcome === 'victory' && fightOfHistory(expedition, entry)?.enemies.some((enemy) => enemies[enemy.defId]?.boss === true) === true,
+    (entry) => entry.outcome === 'victory' && fightOfHistory(expedition, entry)?.enemies.some((enemy) => enemyDef(enemy.defId)?.boss === true) === true,
   )
 }
 
@@ -366,7 +367,7 @@ export function bossVictories(expedition: ExpeditionState): { bossId: string; ra
     if (entry.outcome !== 'victory') continue
     const boss = bossOfHistory(expedition, entry)
     if (boss === undefined) continue
-    wins.push({ bossId: boss.defId, rank: entry.rank ?? boss.rank ?? 0 })
+    wins.push({ bossId: baseEnemyId(boss.defId), rank: entry.rank ?? boss.rank ?? 0 })
   }
   return wins
 }
@@ -392,9 +393,12 @@ function rememberBossRanks(expedition: ExpeditionState): void {
 function stampFutureBossRank(expedition: ExpeditionState, hero: SavedHero): void {
   const stamp = (enemiesInFight: readonly { defId: string; rank?: number }[]): void => {
     for (const enemy of enemiesInFight) {
-      if (enemies[enemy.defId]?.echoRank !== true) continue
-      const { fight } = echoRanksOf(hero, enemy.defId)
-      if ((enemy.rank ?? 0) < fight) enemy.rank = fight
+      if (enemyDef(enemy.defId)?.echoRank !== true) continue
+      const { fight } = echoRanksOf(hero, baseEnemyId(enemy.defId))
+      if ((enemy.rank ?? 0) < fight) {
+        enemy.rank = fight
+        enemy.defId = defIdAtRank(enemy.defId, fight)
+      }
     }
   }
   for (const fight of expedition.draw) stamp(fight.enemies)
@@ -502,7 +506,7 @@ function isHardFight(expedition: ExpeditionState, encounterId: string): boolean 
   const fight = expedition.opening.find((def) => def.id === encounterId) ?? expedition.draw.find((def) => def.id === encounterId)
   if (fight === undefined) return false
   return fight.enemies.some((enemy) => {
-    const def = enemies[enemy.defId]
+    const def = enemyDef(enemy.defId)
     return def !== undefined && (def.elite === true || def.boss === true)
   })
 }

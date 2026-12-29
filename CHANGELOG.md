@@ -11,6 +11,8 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- New: the four late bosses gain a twist at Echo rank 2 and a second at rank 3: heavy attacks that break barriers, faster final-phase pressure, stronger Reprisals or Wither. The twists are shown before the fight and in the Guide. [18.4]
+- Fixed: the Guide no longer says the four late bosses have no Echo ranks. [18.4]
 - Tech: 0.51.0 is released; the handoff and plan record it.
 
 ## 0.51.0 · 2026-12-29 · Crowned Echoes

@@ -27,6 +27,7 @@ import { ASSIZE_FIGHT_IDS, ASSIZE_MODES, ASSIZE_TIER_IDS, formatAssizeTable, run
 import { ASCENT_BOSS_IDS, ASCENT_BUILD_IDS, ASCENT_PARTS, formatAscentTable, runAscentMatrix } from './ascent.ts'
 import { ROOTS_PARTS, formatRootsTable, runRootsMatrix } from './roots.ts'
 import { CROWNED_PARTS, formatCrownedTable, runCrownedMatrix, type CrownedGrowth } from './crowned.ts'
+import { formatNamedTable, runNamedMatrix } from './named.ts'
 import { CAPSTONE_MODES, CAPSTONE_TIER_IDS, formatCapstoneTable, runCapstoneMatrix } from './capstone.ts'
 import { LATE_IDS, formatLateTable, runLateMatrix } from './late.ts'
 import { UNIQUE_MATRIX_IDS, formatUniquesTable, runUniquesMatrix } from './uniques.ts'
@@ -334,8 +335,8 @@ function printExpedition(args: ParsedArgs): void {
 }
 
 async function printMatrix(args: ParsedArgs): Promise<void> {
-  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent' && args.matrix !== 'roots' && args.matrix !== 'crowned') {
-    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent, roots, crowned`)
+  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent' && args.matrix !== 'roots' && args.matrix !== 'crowned' && args.matrix !== 'named') {
+    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent, roots, crowned, named`)
   }
   if (args.seed === undefined) throw new CliError('missing --seed')
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
@@ -538,6 +539,22 @@ async function printMatrix(args: ParsedArgs): Promise<void> {
     const rows = await compute(() => runCrownedMatrix(seed, runs, filter))
     const elapsedMs = performance.now() - started
     process.stdout.write(formatCrownedTable(rows))
+    printTiming(rows.length * runs, elapsedMs)
+    return
+  }
+  if (args.matrix === 'named') {
+    console.log(`[sim] matrix named seed ${seed} runs ${runs}`)
+    const filter = {
+      ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
+      ...(args.bosses === undefined ? {} : { bosses: parseList('--bosses', args.bosses, ASCENT_BOSS_IDS) }),
+      ...(args.ranks === undefined ? {} : { ranks: args.ranks.split(',').map(Number) }),
+      ...(args.tiers === undefined ? {} : { levels: args.tiers.split(',').map(Number) }),
+      ...(args.variants === undefined ? {} : { twists: args.variants.split(',') }),
+    }
+    const started = performance.now()
+    const rows = await compute(() => runNamedMatrix(seed, runs, filter))
+    const elapsedMs = performance.now() - started
+    process.stdout.write(formatNamedTable(rows))
     printTiming(rows.length * runs, elapsedMs)
     return
   }

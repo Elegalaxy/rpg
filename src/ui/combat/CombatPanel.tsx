@@ -1,4 +1,5 @@
 import type { CombatState } from '../../sim/types.ts'
+import { baseEnemyId } from '../../content/twists.ts'
 
 import { ActorCard } from './ActorCard.tsx'
 import { imbueFor } from './imbueMeter.ts'
@@ -25,7 +26,7 @@ export function CombatPanel({ combat, queueError = null }: { combat: CombatState
         manualQueue={{ state: combat, queueError }}
       />
       {combat.enemies.map((enemy) => (
-        <ActorCard key={enemy.id} actor={enemy} spriteId={enemy.defId} timeMs={combat.timeMs} log={combat.log} />
+        <ActorCard key={enemy.id} actor={enemy} spriteId={baseEnemyId(enemy.defId)} timeMs={combat.timeMs} log={combat.log} />
       ))}
     </section>
   )

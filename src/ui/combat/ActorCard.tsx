@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { enemies } from '../../content/enemies.ts'
+import { TWIST_NAMES, baseEnemyId, enemyDef, twistEffect, twistsAt } from '../../content/twists.ts'
 import { skills } from '../../content/skills.ts'
 import { queueManualAction, skipReason } from '../../sim/automation.ts'
 import type {
@@ -178,8 +178,13 @@ function badgeText(badge: StatusBadge): string {
 
 /** An Echo boss's rank, shown for the whole fight. Other enemies have none. */
 function echoRankText(actor: CombatActor): string | null {
-  if (actor.side !== 'enemy' || enemies[actor.defId]?.echoRank !== true) return null
+  if (actor.side !== 'enemy' || enemyDef(actor.defId)?.echoRank !== true) return null
   return `Echo rank ${actor.rank}`
+}
+
+/** The twists this boss is being fought with: empty for every other actor. */
+function actorTwists(actor: CombatActor) {
+  return actor.side !== 'enemy' || actor.defId === baseEnemyId(actor.defId) ? [] : twistsAt(baseEnemyId(actor.defId), actor.rank)
 }
 
 function phaseLabel(actor: CombatActor): string {
@@ -526,6 +531,11 @@ export function ActorCard({ actor, spriteId, timeMs, log, equippedSkillIds, clas
           <h2 className="actor-name">{actor.name}</h2>
           {actor.alive ? null : <p className="actor-dead">Dead</p>}
           {echoRank !== null ? <p className="actor-phase">{echoRank}</p> : null}
+          {actorTwists(actor).map((twist) => (
+            <p key={twist.id} className="actor-phase actor-twist" title={twistEffect(twist)}>
+              <Tag kind="bad">{TWIST_NAMES[twist.id]}</Tag>
+            </p>
+          ))}
           {actor.boss ? <p className="actor-phase">{phaseLabel(actor)}</p> : null}
           {actor.pressureStacks > 0 ? <p className="actor-pressure">Pressure {actor.pressureStacks}</p> : null}
         </div>
