@@ -6595,6 +6595,21 @@ Last Arbiter
 
 **Options for the user (none taken).** (1) Accept the trip as a recorded exception and build 18.3 as planned. (2) Move the gate to level 70, the Arbiter's level: the seed-4 median there is 60.5 (seeds 4-6 still to confirm); this changes the gate. (3) Give each boss its own rank growth (stronger for the Sovereign and Regent; about 1.18-1.20 would put the Arbiter's rank 1 in band at 73, interpolated, not measured). This changes the planned numbers and needs `src/sim` code. (4) Keep 1.12 but cap the rewarded ranks per boss at what can be reached. (5) Defer 18.3.
 
+#### Step 18.3 decision: per-boss growth (user, 2026-12-29)
+
+The Sundered Sovereign, Pale Regent, Lightless Queen and Last Arbiter each get their own Echo rank growth instead of the shared 1.12. The Fractured Warden keeps 1.12. `src/sim` changes for this are permitted when 18.3 is built. Each value is measured before release. Nothing else about 18.3 changes (rewards stay as planned).
+
+#### Step 18.3 per-boss growth method (recorded 2026-12-29, before measuring)
+
+- **What growth means:** rank R multiplies the boss's rank-0 HP, Power, Armor and Resistance by growth^R. It is patched in harness memory (`--growth boss=value`, `createGrownCombat`); at 1.12 the patched fight is identical to the sim's own (tested, ranks 0-10).
+- **Hero, rules, seeds and runs:** as in the 18.3 method above (full build, 100 runs per seed).
+- **Targets**, on the median over the six classes of the full build at level 73:
+  - Last Arbiter: rank 1 at 35-75% (the existing gate).
+  - Sovereign, Regent, Queen (**proposed targets, not yet approved by the user**): rank 3 at 35-75% and rank 6 below 35%. "Free" means a rank whose median is 95% or more; it is reported.
+- **Search (seeds 1-3):** growth in steps of 0.01, searched with the builds 18.3 chose at the Arbiter. At the candidate value each class's best full build is chosen again for that boss at its key rank (1 for the Arbiter, 3 for the others). The proposed value is the one whose median at the key rank is closest to 55%.
+- **Confirm (seeds 4-6):** the key cells, then ranks 1-6 at levels 70, 73 and 76 with those builds. If the ladder is too slow it is cut to fewer seeds and said so.
+- **Clearable ranks at level 76:** the highest rank whose six-class median is at least 35%; per class, the highest rank won at least 10% of the time (Auto run can retry).
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

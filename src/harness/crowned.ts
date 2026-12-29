@@ -1,7 +1,8 @@
 import { HERO_CLASSES, type HeroClass } from '../sim/constants.ts'
 import { createCombat, runCombat } from '../sim/combat.ts'
 import { deriveSeed } from '../sim/rng.ts'
-import type { CombatSetup } from '../sim/types.ts'
+import type { CombatSetup, CombatState, GameDefs } from '../sim/types.ts'
+import { gameDefs } from '../content/scenarios.ts'
 
 import { ASCENT_ARBITER, ASCENT_BOSS_IDS, ascentBuildSetup, echoDefs, type AscentBoss } from './ascent.ts'
 import { HARNESS_LIMIT_MS, MAX_BATCH_RUNS } from './batch.ts'
@@ -30,6 +31,30 @@ export function crownedSetup(classId: HeroClass, build: CrownedBuild, boss: Asce
   return ascentBuildSetup(classId, build.keystones, build.human ? 'human' : null, boss, rank, level)
 }
 
+/** A rank growth per boss (Step 18.3 per-boss growth), used instead of the shared 1.12. */
+export type CrownedGrowth = Partial<Record<AscentBoss, number>>
+
+/**
+ * One fight with the boss's rank stats at `growth ^ rank`. The sim only knows 1.12, so the fight is created with the boss's Echo flag
+ * off and its HP, Power, Armor and Resistance are then multiplied in memory, rounding as `applyEchoRank` does.
+ */
+export function createGrownCombat(setup: CombatSetup, defs: GameDefs, seed: number, boss: AscentBoss, growth: number): CombatState {
+  const def = defs.enemies[boss]!
+  const state = createCombat(setup, { ...defs, enemies: { ...defs.enemies, [boss]: { ...def, echoRank: false } } }, seed)
+  for (const actor of state.enemies) {
+    if (actor.defId !== boss) continue
+    let factor = 1
+    for (let step = 0; step < actor.rank; step += 1) factor *= growth
+    actor.maxHp = actor.hp = actor.rankMaxHp = Math.round(actor.maxHp * factor)
+    actor.power = actor.rankPower = Math.round(actor.power * factor)
+    actor.armor = actor.rankArmor = Math.round(actor.armor * factor)
+    actor.resistance = actor.rankResistance = Math.round(actor.resistance * factor)
+    // The opening log (a phased boss's first phase) quotes the HP.
+    for (const event of state.log) if (event.type === 'phase' && event.actorId === actor.id) event.hp = event.maxHp = actor.maxHp
+  }
+  return state
+}
+
 /** `choose`: every build at the gate cell. `ladder`: the given builds against every boss, rank and level. */
 export const CROWNED_PARTS = ['choose', 'ladder'] as const
 export type CrownedPart = (typeof CROWNED_PARTS)[number]
@@ -46,19 +71,22 @@ export type CrownedRow = {
   hpLost: number
 }
 
-export type CrownedFilter = { classes?: readonly HeroClass[]; parts?: readonly CrownedPart[]; builds?: readonly string[]; bosses?: readonly AscentBoss[]; levels?: readonly number[] }
+export type CrownedFilter = { classes?: readonly HeroClass[]; parts?: readonly CrownedPart[]; builds?: readonly string[]; bosses?: readonly AscentBoss[]; levels?: readonly number[]; ranks?: readonly number[]; growth?: CrownedGrowth }
 
 export function runCrownedMatrix(seed: number, runs: number, filter: CrownedFilter = {}): CrownedRow[] {
   if (!Number.isInteger(runs) || runs < 1 || runs > MAX_BATCH_RUNS) throw new Error(`runs must be an integer from 1 to ${MAX_BATCH_RUNS}, received ${runs}`)
-  const defs = echoDefs()
+  const defs = echoDefs(gameDefs())
   const rows: CrownedRow[] = []
   const measure = (part: CrownedPart, classId: HeroClass, build: CrownedBuild, boss: AscentBoss, level: number, rank: number): void => {
     rows.push(matrixCell(() => {
       const setup = crownedSetup(classId, build, boss, rank, level)
       let wins = 0
       let lost = 0
+      const growth = filter.growth?.[boss]
       for (let index = 0; index < runs; index += 1) {
-        const state = runCombat(createCombat(setup, defs, deriveSeed(seed, index)), defs, HARNESS_LIMIT_MS)
+        const fightSeed = deriveSeed(seed, index)
+        const fight = growth === undefined ? createCombat(setup, defs, fightSeed) : createGrownCombat(setup, defs, fightSeed, boss, growth)
+        const state = runCombat(fight, defs, HARNESS_LIMIT_MS)
         if (state.outcome === 'victory') wins += 1
         lost += 1 - Math.max(0, state.hero.hp) / state.hero.maxHp
       }
@@ -70,11 +98,15 @@ export function runCrownedMatrix(seed: number, runs: number, filter: CrownedFilt
     if (filter.classes !== undefined && !filter.classes.includes(classId)) continue
     for (const build of crownedBuilds(classId)) {
       if (filter.builds !== undefined && !filter.builds.includes(`${classId}:${build.id}`) && !filter.builds.includes(build.id)) continue
-      if (parts.includes('choose')) measure('choose', classId, build, ASCENT_ARBITER, CROWNED_GATE_LEVEL, 1)
+      if (parts.includes('choose')) {
+        for (const boss of filter.bosses ?? [ASCENT_ARBITER]) {
+          for (const level of filter.levels ?? [CROWNED_GATE_LEVEL]) for (const rank of filter.ranks ?? [1]) measure('choose', classId, build, boss, level, rank)
+        }
+      }
       if (!parts.includes('ladder')) continue
       for (const boss of ASCENT_BOSS_IDS) {
         if (filter.bosses !== undefined && !filter.bosses.includes(boss)) continue
-        for (const level of filter.levels ?? CROWNED_LEVELS) for (const rank of CROWNED_RANKS) measure('ladder', classId, build, boss, level, rank)
+        for (const level of filter.levels ?? CROWNED_LEVELS) for (const rank of filter.ranks ?? CROWNED_RANKS) measure('ladder', classId, build, boss, level, rank)
       }
     }
   }

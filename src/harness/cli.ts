@@ -26,7 +26,7 @@ import { DEEP_FIGHT_IDS, DEEP_MODES, DEEP_TIER_IDS, formatDeepTable, runDeepMatr
 import { ASSIZE_FIGHT_IDS, ASSIZE_MODES, ASSIZE_TIER_IDS, formatAssizeTable, runAssizeMatrix } from './assize.ts'
 import { ASCENT_BOSS_IDS, ASCENT_BUILD_IDS, ASCENT_PARTS, formatAscentTable, runAscentMatrix } from './ascent.ts'
 import { ROOTS_PARTS, formatRootsTable, runRootsMatrix } from './roots.ts'
-import { CROWNED_PARTS, formatCrownedTable, runCrownedMatrix } from './crowned.ts'
+import { CROWNED_PARTS, formatCrownedTable, runCrownedMatrix, type CrownedGrowth } from './crowned.ts'
 import { CAPSTONE_MODES, CAPSTONE_TIER_IDS, formatCapstoneTable, runCapstoneMatrix } from './capstone.ts'
 import { LATE_IDS, formatLateTable, runLateMatrix } from './late.ts'
 import { UNIQUE_MATRIX_IDS, formatUniquesTable, runUniquesMatrix } from './uniques.ts'
@@ -69,6 +69,8 @@ type ParsedArgs = {
   fights?: string
   races?: string
   bosses?: string
+  ranks?: string
+  growth?: string
   variants?: string
   jobs?: string
 }
@@ -111,6 +113,8 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       name !== '--fights' &&
       name !== '--races' &&
       name !== '--bosses' &&
+      name !== '--ranks' &&
+      name !== '--growth' &&
       name !== '--variants' &&
       name !== '--jobs'
     ) {
@@ -137,11 +141,28 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     else if (name === '--fights') parsed.fights = value
     else if (name === '--races') parsed.races = value
     else if (name === '--bosses') parsed.bosses = value
+    else if (name === '--ranks') parsed.ranks = value
+    else if (name === '--growth') parsed.growth = value
     else if (name === '--variants') parsed.variants = value
     else if (name === '--jobs') parsed.jobs = value
     else parsed.matrix = value
   }
   return parsed
+}
+
+/** `boss=growth,...` for `--matrix crowned`. */
+function parseGrowth(token: string): CrownedGrowth {
+  const growth: CrownedGrowth = {}
+  for (const part of token.split(',')) {
+    const [id, value, ...rest] = part.split('=')
+    const boss = ASCENT_BOSS_IDS.find((entry) => entry === id)
+    const factor = Number(value)
+    if (boss === undefined || rest.length > 0 || !(factor >= 1)) {
+      throw new CliError(`--growth takes boss=number (at least 1) pairs, received ${JSON.stringify(part)}`)
+    }
+    growth[boss] = factor
+  }
+  return growth
 }
 
 function parseSeed(token: string): number {
@@ -510,6 +531,8 @@ async function printMatrix(args: ParsedArgs): Promise<void> {
       ...(args.variants === undefined ? {} : { builds: args.variants.split(',') }),
       ...(args.bosses === undefined ? {} : { bosses: parseList('--bosses', args.bosses, ASCENT_BOSS_IDS) }),
       ...(args.tiers === undefined ? {} : { levels: args.tiers.split(',').map(Number) }),
+      ...(args.ranks === undefined ? {} : { ranks: args.ranks.split(',').map(Number) }),
+      ...(args.growth === undefined ? {} : { growth: parseGrowth(args.growth) }),
     }
     const started = performance.now()
     const rows = await compute(() => runCrownedMatrix(seed, runs, filter))
