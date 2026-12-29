@@ -238,7 +238,7 @@ describe('Lightless Queen', () => {
     expect(encounters['lightless-queen']).toBe(queenEncounter)
     expect(queenEncounter.members).toEqual([{ enemyId: 'lightless-queen', slot: 0, level: 60 }])
     expect(lightlessQueen.boss).toBe(true)
-    expect(lightlessQueen.echoRank).toBeUndefined()
+    expect([lightlessQueen.echoRank, lightlessQueen.echoGrowth]).toEqual([true, 1.15])
     expect(lightlessQueen.timePressure).toBeUndefined()
     expect(lightlessQueen.drop).toEqual({ materialId: 'gloamsilver', baseQuantity: 15 })
     expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 70])

@@ -2,6 +2,7 @@ import { debugLog } from '../debug.ts'
 
 import { itemName } from '../../content/items.ts'
 import { supplyTable } from '../../content/supplies.ts'
+import { bossName } from '../../persist/echoRanks.ts'
 import { DEEP_POCKETS_COST, DEEP_POCKETS_ROOM } from '../../persist/bag.ts'
 import { STOCKPILE_COSTS, STOCKPILE_PERCENTS, carryOver, type CarryLine, type CarryOver } from '../../persist/carryOver.ts'
 import {
@@ -499,23 +500,30 @@ export function HeirloomPickers({
   )
 }
 
-/** One scannable line of the Legacy preview. Echo ranks collapse into a single range. */
+/** One scannable line of the Legacy preview. Each boss's Echo ranks collapse into a single range. */
 export function gainLines(preview: LegacyPreview): { amount: number; text: string }[] {
   const unpaid = preview.unpaidLevels
   const note = unpaid > 0 ? ` (${unpaid} granted ${unpaid === 1 ? 'level' : 'levels'} above ${HEAD_START_PAID_LEVEL} pay nothing)` : ''
   const lines: { amount: number; text: string }[] = [{ amount: preview.fromLevel, text: `Level and XP${note}` }]
-  const ranks = preview.bonuses.filter((bonus) => bonus.id.startsWith('rank:'))
   for (const bonus of preview.bonuses) {
     if (!bonus.id.startsWith('rank:')) lines.push({ amount: bonus.amount, text: bonus.text })
   }
-  if (ranks.length === 1) {
-    const only = ranks[0]
-    if (only !== undefined) lines.push({ amount: only.amount, text: only.text })
-  } else if (ranks.length > 1) {
-    const numbers = ranks.map((bonus) => Number(bonus.id.slice('rank:'.length))).sort((a, b) => a - b)
+  // `rank:N` is the Warden's, `rank:<boss>:N` a late boss's.
+  const groups = new Map<string, LegacyPreview['bonuses']>()
+  for (const bonus of preview.bonuses) {
+    if (!bonus.id.startsWith('rank:')) continue
+    const boss = bonus.id.slice('rank:'.length, bonus.id.lastIndexOf(':'))
+    groups.set(boss, [...(groups.get(boss) ?? []), bonus])
+  }
+  for (const [boss, ranks] of groups) {
+    if (ranks.length === 1) {
+      lines.push({ amount: ranks[0]!.amount, text: ranks[0]!.text })
+      continue
+    }
+    const numbers = ranks.map((bonus) => Number(bonus.id.slice(bonus.id.lastIndexOf(':') + 1))).sort((a, b) => a - b)
     lines.push({
       amount: ranks.reduce((sum, bonus) => sum + bonus.amount, 0),
-      text: `Echo ranks ${numbers[0]}–${numbers[numbers.length - 1]} first unlocked`,
+      text: `${boss === '' ? '' : `${bossName(boss)} `}Echo ranks ${numbers[0]}–${numbers[numbers.length - 1]} first unlocked`,
     })
   }
   return lines

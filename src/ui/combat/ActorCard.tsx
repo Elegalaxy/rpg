@@ -176,7 +176,7 @@ function badgeText(badge: StatusBadge): string {
   return text
 }
 
-/** The Fractured Warden's Echo rank, shown for the whole fight. Other enemies have none. */
+/** An Echo boss's rank, shown for the whole fight. Other enemies have none. */
 function echoRankText(actor: CombatActor): string | null {
   if (actor.side !== 'enemy' || enemies[actor.defId]?.echoRank !== true) return null
   return `Echo rank ${actor.rank}`

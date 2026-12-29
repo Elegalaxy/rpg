@@ -5,6 +5,7 @@ import { SUPPLY_SLOT_COUNT } from '../sim/expedition.ts'
 import { EFFICIENT_QUIVER_CAPACITY, NODE_EFFICIENT_QUIVER, QUIVER_CAPACITY } from '../sim/classes/ranger.ts'
 import { CURSES, NODE_UNDEAD_CURSEBOUND } from '../sim/races/racialNodes.ts'
 
+import { bossName, echoRanksOf } from './echoRanks.ts'
 import { STACK_LIMIT_REASON, limitStacks, overStacked, packSlots, stackLimit } from './pack.ts'
 import type { RosterResult } from './roster.ts'
 import { BAG_FULL_ORDERS, REPEAT_LIMITS, type AutoRunMode, type BagFullOrder, type SaveData, type SavedHero } from './save.ts'
@@ -20,6 +21,8 @@ export type PreparationDraft = {
   carryGold: string
   /** The Warden's Echo rank for a run to the Fracture Gate. */
   fightRank: string
+  /** The chosen Echo rank per late boss the hero has unlocked a rank of. Left out keeps the hero's ranks. */
+  bossRanks?: { [bossId: string]: string }
   /** One supply id per slot, or an empty string for an empty slot. As long as the hero's slots (`packSlots`): 4, or 5 or 6 with a backpack. */
   supplies: string[]
   /** Standing order while away: push on while HP is at least this whole percent of maximum. */
@@ -63,6 +66,7 @@ export function draftFor(hero: SavedHero): PreparationDraft {
     specialAmmo: String(hero.specialAmmo),
     carryGold: String(hero.carryGold),
     fightRank: String(hero.fightRank),
+    ...(hero.bossEchoRanks === undefined ? {} : { bossRanks: Object.fromEntries(Object.entries(hero.bossEchoRanks).map(([bossId, ranks]) => [bossId, String(ranks.fight)])) }),
     supplies: fitSlots(limitStacks(hero.packedSupplies, packSlots(hero)), packSlots(hero)),
     pushOnPercent: String(hero.pushOnHpPercent),
     repeatRoute: hero.repeatRoute,
@@ -228,6 +232,17 @@ export function checkPreparation(hero: SavedHero, draft: PreparationDraft): Prep
   } else {
     fightRank = rank
   }
+  let bossEchoRanks = hero.bossEchoRanks
+  for (const [bossId, typed] of Object.entries(draft.bossRanks ?? {})) {
+    const unlocked = echoRanksOf(hero, bossId).rank
+    const text = snapEchoRank(typed, unlocked).trim()
+    const chosen = Number(text)
+    if (text.length === 0 || !Number.isInteger(chosen) || chosen < 0 || chosen > unlocked) {
+      errors.push(`${bossName(bossId)} Echo rank must be a whole number from 0 to ${unlocked}.`)
+    } else if (bossEchoRanks?.[bossId] !== undefined) {
+      bossEchoRanks = { ...bossEchoRanks, [bossId]: { rank: unlocked, fight: chosen } }
+    }
+  }
   let pushOnHpPercent = hero.pushOnHpPercent
   const pushText = draft.pushOnPercent.trim()
   const push = Number(pushText)
@@ -272,6 +287,7 @@ export function checkPreparation(hero: SavedHero, draft: PreparationDraft): Prep
       specialAmmo,
       carryGold,
       fightRank,
+      ...(bossEchoRanks === undefined ? {} : { bossEchoRanks }),
       packedSupplies,
       pushOnHpPercent,
       repeatRoute: draft.repeatRoute,

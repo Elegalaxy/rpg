@@ -17,6 +17,7 @@ import {
 } from '../content/world.ts'
 import { TRAVEL_GAP_MS, bagIsFull, rescueFee, type ExpeditionState } from '../sim/expedition.ts'
 
+import { WARDEN_ID, bossName, echoBossOfRoute, echoRanksOf, isEchoClimbRoute, withEchoRanks } from './echoRanks.ts'
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
 import { packFromStash } from './preparation.ts'
@@ -294,7 +295,7 @@ export function recordProgress(save: SaveData): SaveData {
         defeated = add(defeated, def.id)
         discoveries = add(discoveries, defeatRecordId(def.id))
       }
-      if (def?.echoRank === true) account = reachMilestone(account, 'first-warden-defeat')
+      if (def?.id === WARDEN_ID) account = reachMilestone(account, 'first-warden-defeat')
     }
     if (indices.every((index) => won.has(index))) {
       cleared = add(cleared, node.id)
@@ -346,7 +347,7 @@ function fightOfHistory(expedition: ExpeditionState, entry: { index: number; enc
     : (expedition.draw.find((item) => item.id === entry.encounterId) ?? expedition.opening.find((item) => item.id === entry.encounterId))
 }
 
-/** The Echo boss (the Warden) of the fight this history entry recorded. Other bosses have no Echo ranks. */
+/** The Echo boss of the fight this history entry recorded: the Warden or a late boss. */
 function bossOfHistory(expedition: ExpeditionState, entry: { index: number; encounterId: string }) {
   return fightOfHistory(expedition, entry)?.enemies.find((enemy) => enemies[enemy.defId]?.echoRank === true)
 }
@@ -358,16 +359,21 @@ export function bossWon(expedition: ExpeditionState): boolean {
   )
 }
 
-/** The Echo rank of each boss fight the expedition won, in order. Empty when no boss fell. */
-export function bossVictoryRanks(expedition: ExpeditionState): number[] {
-  const ranks: number[] = []
+/** The Echo boss and rank of each boss fight the expedition won, in order. Empty when no boss fell. */
+export function bossVictories(expedition: ExpeditionState): { bossId: string; rank: number }[] {
+  const wins: { bossId: string; rank: number }[] = []
   for (const entry of expedition.history) {
     if (entry.outcome !== 'victory') continue
     const boss = bossOfHistory(expedition, entry)
     if (boss === undefined) continue
-    ranks.push(entry.rank ?? boss.rank ?? 0)
+    wins.push({ bossId: boss.defId, rank: entry.rank ?? boss.rank ?? 0 })
   }
-  return ranks
+  return wins
+}
+
+/** The words for one Echo boss victory. */
+export function bossFellText(win: { bossId: string; rank: number }): string {
+  return `The ${bossName(win.bossId)} fell at Echo rank ${win.rank}. Echo rank ${win.rank + 1} is unlocked.`
 }
 
 /**
@@ -383,10 +389,12 @@ function rememberBossRanks(expedition: ExpeditionState): void {
 }
 
 /** Raise bosses that have not been fought yet. A fight already in the history keeps the rank it had. */
-function stampFutureBossRank(expedition: ExpeditionState, rank: number): void {
+function stampFutureBossRank(expedition: ExpeditionState, hero: SavedHero): void {
   const stamp = (enemiesInFight: readonly { defId: string; rank?: number }[]): void => {
     for (const enemy of enemiesInFight) {
-      if (enemies[enemy.defId]?.echoRank === true && (enemy.rank ?? 0) < rank) enemy.rank = rank
+      if (enemies[enemy.defId]?.echoRank !== true) continue
+      const { fight } = echoRanksOf(hero, enemy.defId)
+      if ((enemy.rank ?? 0) < fight) enemy.rank = fight
     }
   }
   for (const fight of expedition.draw) stamp(fight.enemies)
@@ -406,11 +414,11 @@ export function climbEchoDuringRun(save: SaveData): SaveData {
   if (expedition === null || hero === null) return save
   rememberBossRanks(expedition)
   const next = echoRanksAfter(hero, expedition)
-  if (next.echoRank === hero.echoRank && next.fightRank === hero.fightRank) return save
-  stampFutureBossRank(expedition, next.fightRank)
+  if (next === hero) return save
+  stampFutureBossRank(expedition, next)
   return {
     ...save,
-    heroes: save.heroes.map((entry) => (entry.id === hero.id ? { ...entry, echoRank: next.echoRank, fightRank: next.fightRank } : entry)),
+    heroes: save.heroes.map((entry) => (entry.id === hero.id ? next : entry)),
   }
 }
 
@@ -444,33 +452,36 @@ export function beginExpedition(save: SaveData, routeId: string, seed: number, n
  * Close a finished expedition. A safe return opens the first-return slot. Secured loot, deposited
  * gold, and the carried gold of a safe return go to the hero's purse, and a defeat's debt is added, and a defeat keeps only what was already secured. The expedition is removed.
  */
-/** A victory at Echo rank R unlocks rank R + 1 and sets the next fight to it. Nothing else changes the rank. */
-function unlockedRanks(hero: SavedHero, expedition: ExpeditionState): { echoRank: number; fightRank: number } {
-  let echoRank = hero.echoRank
-  for (const rank of bossVictoryRanks(expedition)) if (rank + 1 > echoRank) echoRank = rank + 1
-  return { echoRank, fightRank: echoRank > hero.echoRank ? echoRank : hero.fightRank }
+/** A victory at Echo rank R unlocks rank R + 1 of that boss and sets its next fight to it. Nothing else changes a rank. */
+function unlockedRanks(hero: SavedHero, expedition: ExpeditionState): SavedHero {
+  let next = hero
+  for (const win of bossVictories(expedition)) {
+    if (win.rank + 1 > echoRanksOf(next, win.bossId).rank) next = withEchoRanks(next, win.bossId, { rank: win.rank + 1, fight: win.rank + 1 })
+  }
+  return next
 }
-
-/** Fracture Gate through the Fallen Bastion. Echo climb only applies to this route. */
-const BASTION_GATE_ROUTE = 'fracture-via-bastion'
 
 /**
- * Ranks after a finished run. A victory at Echo rank R still unlocks R + 1.
- * Echo climb, while Auto run is on, also sets the next Bastion-gate fight to one above the rank just beaten.
+ * The hero with the ranks a finished run gives (the same object when nothing changes). A victory at Echo rank R still unlocks R + 1.
+ * Echo climb, while Auto run is on, also sets the next fight on this route to one above the rank just beaten.
  */
-function echoRanksAfter(hero: SavedHero, expedition: ExpeditionState): { echoRank: number; fightRank: number } {
+function echoRanksAfter(hero: SavedHero, expedition: ExpeditionState): SavedHero {
   const unlocked = unlockedRanks(hero, expedition)
-  if (hero.autoRun !== true || hero.autoRunMode !== 'echo' || expedition.id !== BASTION_GATE_ROUTE) return unlocked
-  const beaten = bossVictoryRanks(expedition)
-  const highest = beaten.length === 0 ? null : Math.max(...beaten)
-  if (highest === null) return unlocked
-  return { echoRank: unlocked.echoRank, fightRank: Math.min(unlocked.echoRank, highest + 1) }
+  if (hero.autoRun !== true || hero.autoRunMode !== 'echo' || !isEchoClimbRoute(expedition.id)) return unlocked
+  const bossId = echoBossOfRoute(expedition.id)
+  if (bossId === null) return unlocked
+  const beaten = bossVictories(expedition).filter((win) => win.bossId === bossId).map((win) => win.rank)
+  if (beaten.length === 0) return unlocked
+  const ranks = echoRanksOf(unlocked, bossId)
+  const fight = Math.min(ranks.rank, Math.max(...beaten) + 1)
+  return fight === ranks.fight ? unlocked : withEchoRanks(unlocked, bossId, { rank: ranks.rank, fight })
 }
 
-/** Words for an Auto run defeat on the Bastion gate in Echo climb, or null for an ordinary defeat. */
+/** Words for an Auto run defeat by the climbed boss in Echo climb, or null for an ordinary defeat. */
 export function autoRunDefeatNote(hero: Pick<SavedHero, 'autoRunMode'>, expedition: ExpeditionState): string | null {
-  if (hero.autoRunMode === 'echo' && expedition.id === BASTION_GATE_ROUTE && expedition.bossLossThisLife) return 'the Fractured Warden won.'
-  return null
+  if (hero.autoRunMode !== 'echo' || !isEchoClimbRoute(expedition.id) || !expedition.bossLossThisLife) return null
+  const bossId = echoBossOfRoute(expedition.id)
+  return bossId === null ? null : `the ${bossName(bossId)} won.`
 }
 
 /** Safe returns on one route that make it mastered for a hero (GAME_DESIGN §11). */
@@ -537,10 +548,9 @@ export function settleExpedition(save: SaveData, now: number | null = null): Sav
   const heroes = progressed.heroes.map((hero) => {
     if (hero.id !== selectedHero(progressed)?.id) return hero
     const settledHero: SavedHero = {
-      ...hero,
+      ...echoRanksAfter(hero, expedition),
       equipment: applyDurability(hero.equipment, wornEquipment(expedition)),
       ...withXp(hero, recallXp(hero, expedition.xpEarned ?? 0)),
-      ...echoRanksAfter(hero, expedition),
       bossLossThisLife: hero.bossLossThisLife || expedition.bossLossThisLife,
       ...(expedition.outcome === 'defeat' && now !== null && expedition.recoveryMs > 0 ? { recoveryUntil: now + expedition.recoveryMs } : {}),
       routeReturns:
@@ -687,7 +697,8 @@ export type OutcomeStats = {
   gearWear: number
   /** Every equipped piece, as it will be after the wear. */
   gear: GearWear[]
-  bossRanks: number[]
+  /** The Echo bosses that fell, with the rank each was fought at. */
+  echoWins: { bossId: string; rank: number }[]
   /** A boss fell in this run: the Warden at any rank, or the Sundered Sovereign. */
   bossWon: boolean
   bossLoss: boolean
@@ -714,7 +725,7 @@ export function outcomeStats(expedition: ExpeditionState, hero: SavedHero | null
     overflow: expedition.overflow,
     gearWear: gearWearOf(expedition),
     gear: wornEquipment(expedition).map((entry) => ({ slot: entry.slot, durability: entry.durability, maxDurability: entry.maxDurability, disabled: entry.disabled })),
-    bossRanks: bossVictoryRanks(expedition),
+    echoWins: bossVictories(expedition),
     bossWon: bossWon(expedition),
     bossLoss: expedition.bossLossThisLife,
   }
@@ -725,8 +736,7 @@ export function outcomeSummary(expedition: ExpeditionState, hero: SavedHero | nu
   const victories = expedition.history.filter((entry) => entry.outcome === 'victory').length
   const retreated = expedition.history.find((entry) => entry.outcome === 'retreat')
   const lines = [`Fights won: ${victories}.`]
-  const bossRanks = bossVictoryRanks(expedition)
-  for (const rank of bossRanks) lines.push(`The Fractured Warden fell at Echo rank ${rank}. Echo rank ${rank + 1} is unlocked.`)
+  for (const win of bossVictories(expedition)) lines.push(bossFellText(win))
   if (bossWon(expedition)) lines.push('You defeated a boss this life. You can now reincarnate.')
   const earned = expedition.xpEarned ?? 0
   if (earned > 0) {

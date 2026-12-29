@@ -1,6 +1,7 @@
 import { firstClearReward, firstClearRewardText } from '../content/firstClear.ts'
 import { uniqueSourceName } from '../content/uniques.ts'
-import { echoRewardText, firstClearLabel } from './firstClear.ts'
+import { ECHO_BOSS_IDS, bossName, echoRanksOf } from './echoRanks.ts'
+import { echoRewardText, firstClearLabel, parseEchoRewardId } from './firstClear.ts'
 import { selectedHero } from './character.ts'
 import { isComplete } from './contracts.ts'
 import { bossFaced } from './reincarnation.ts'
@@ -40,14 +41,20 @@ export function momentsBetween(before: SaveData, after: SaveData): Moment[] {
     const points = now.progress.unspentAttributePoints + now.progress.unspentSkillPoints + now.progress.legacySkillPoints
     moments.push({ kind: 'level', level: now.progress.level, points })
   }
-  if (now.echoRank > was.echoRank) moments.push({ kind: 'warden', text: `The Fractured Warden fell. Echo rank ${now.echoRank} is unlocked.` })
+  for (const bossId of ECHO_BOSS_IDS) {
+    const { rank } = echoRanksOf(now, bossId)
+    if (rank > echoRanksOf(was, bossId).rank) moments.push({ kind: 'warden', text: `The ${bossName(bossId)} fell. Echo rank ${rank} is unlocked.` })
+  }
   if (bossFaced(was) === null && bossFaced(now) !== null) moments.push({ kind: 'boss', text: 'You faced a boss this life. You can now reincarnate.' })
   for (const def of uniquesGained(was, now)) moments.push({ kind: 'unique', text: `New unique item: ${def.name}, from the ${uniqueSourceName(def)}. It is in your archive.` })
   const paid = new Set(was.firstClearIds ?? [])
   for (const nodeId of now.firstClearIds ?? []) {
     const reward = paid.has(nodeId) ? null : firstClearReward(nodeId)
     if (reward !== null) moments.push({ kind: 'firstClear', text: `${reward.name}: ${firstClearRewardText(reward)}` })
-    else if (!paid.has(nodeId) && nodeId.startsWith('echo:')) moments.push({ kind: 'firstClear', text: `${firstClearLabel(nodeId, undefined)}: ${echoRewardText(Number(nodeId.slice(5)))}` })
+    else {
+      const echo = paid.has(nodeId) ? null : parseEchoRewardId(nodeId)
+      if (echo !== null) moments.push({ kind: 'firstClear', text: `${firstClearLabel(nodeId, undefined)}: ${echoRewardText(echo.rank)}` })
+    }
   }
   for (const active of now.purse.contracts) {
     const def = contractFor(now.purse, active.contractId)

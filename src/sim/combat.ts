@@ -2444,7 +2444,7 @@ function actorFromEnemy(
     elite: def.elite,
     overrides: def.overrides,
   })
-  const stats = def.echoRank === true ? applyEchoRank(derived, rank) : derived
+  const stats = def.echoRank === true ? applyEchoRank(derived, rank, def.echoGrowth) : derived
   const actionTimeMs = roundDurationMs(stats.actionTime, `${def.id} action time`)
   return {
     id: `${def.id}#${slot}`,

@@ -1817,8 +1817,10 @@ export type EnemyDef = {
   phases?: readonly BossPhaseDef[]
   /** Late enrage that stacks from `startMs` after spawn. See `TimePressureDef`. */
   timePressure?: TimePressureDef
-  /** Encounter rank R multiplies HP, Power, Armor, and Resistance by 1.12^R. */
+  /** Encounter rank R multiplies HP, Power, Armor, and Resistance by the growth^R. */
   echoRank?: boolean
+  /** The growth per Echo rank. Omitted means `ECHO_RANK_GROWTH` (1.12, the Fractured Warden). */
+  echoGrowth?: number
   /** Material dropped when an expedition fight is won. Omitted enemies drop nothing. */
   drop?: EnemyDrop
 }

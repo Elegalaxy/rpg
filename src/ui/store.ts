@@ -18,6 +18,7 @@ import { STEP_MS } from '../sim/constants.ts'
 import { savePreparation, type PreparationDraft } from '../persist/preparation.ts'
 import { autoContractsStep } from '../persist/autoContracts.ts'
 import { autoRepairStep, repairLine } from '../persist/autoRepair.ts'
+import { ECHO_BOSS_IDS, WARDEN_ID, bossName, echoBossOfRoute, echoClimbRoute, echoRanksOf, withEchoRanks } from '../persist/echoRanks.ts'
 import { autoRerunRefusal, autoRunDefeatNote, beginExpedition, canStartRoute, climbEchoDuringRun, discoverBeyondCleared, newlyDiscovered, outcomeStats, recordProgress, routeMastery, settleExpedition, shouldHold, decideHold } from '../persist/world.ts'
 import { requestEscapeNow, returnToTown, stepExpedition, type ExpeditionState } from '../sim/expedition.ts'
 import { restoreNotice, combatRules } from '../persist/pastSetup.ts'
@@ -510,12 +511,14 @@ function afterAutoRun(expedition: ExpeditionState): void {
   if (expedition.outcome !== 'returned') return
   // Rerun the same route on any route the hero can start: the normal start checks decide, and a refusal stops Auto run.
   const routeId = expedition.id
-  const rankBefore = hero.fightRank
+  const climbed = echoBossOfRoute(routeId)
+  const rankBefore = climbed === null ? null : echoRanksOf(hero, climbed).fight
   const beforeSettle = saveStatus.save
   const stats = outcomeStats(expedition, hero)
   const loot = expedition.secured.reduce((sum, stack) => sum + stack.quantity, 0)
   commitSave(settleExpedition(beforeSettle, Date.now()), 'expedition settled')
-  if (hero.autoRunMode === 'echo') debugLog('[ui]', 'echo climb', { route: routeId, before: rankBefore, after: selectedHero(saveStatus.save)?.fightRank ?? null })
+  const settledHero = selectedHero(saveStatus.save)
+  if (hero.autoRunMode === 'echo' && climbed !== null && settledHero !== null) debugLog('[ui]', 'echo climb', { route: routeId, bossId: climbed, before: rankBefore, after: echoRanksOf(settledHero, climbed).fight })
   if (expedition.outcome === 'returned') {
     const contracts = autoContractsStep(saveStatus.save, routeId)
     if (contracts.save !== saveStatus.save) commitSave(contracts.save, 'auto run contracts')
@@ -622,12 +625,19 @@ export function advanceExpedition(count: number): void {
   saveStatus = { ...saveStatus, save: recordProgress(saveStatus.save) }
   saveStatus = { ...saveStatus, save: climbEchoDuringRun(saveStatus.save) }
   const echoAfter = selectedHero(saveStatus.save)
-  if (echoBefore !== null && echoAfter !== null && echoAfter.echoRank > echoBefore.echoRank) {
-    debugLog('[ui]', 'echo rank climbed', { from: echoBefore.echoRank, to: echoAfter.echoRank, fightRank: echoAfter.fightRank })
-    pushToast(`Echo rank ${echoAfter.echoRank} unlocked.`)
-  } else if (echoBefore !== null && echoAfter !== null && echoAfter.fightRank > echoBefore.fightRank) {
-    debugLog('[ui]', 'echo fight rank climbed', { from: echoBefore.fightRank, to: echoAfter.fightRank })
-    pushToast(`The next Warden is Echo rank ${echoAfter.fightRank}.`)
+  if (echoBefore !== null && echoAfter !== null) {
+    for (const bossId of ECHO_BOSS_IDS) {
+      const was = echoRanksOf(echoBefore, bossId)
+      const now = echoRanksOf(echoAfter, bossId)
+      const whose = bossId === WARDEN_ID ? '' : `${bossName(bossId)} `
+      if (now.rank > was.rank) {
+        debugLog('[ui]', 'echo rank climbed', { bossId, from: was.rank, to: now.rank, fightRank: now.fight })
+        pushToast(`${whose}Echo rank ${now.rank} unlocked.`)
+      } else if (now.fight > was.fight) {
+        debugLog('[ui]', 'echo fight rank climbed', { bossId, from: was.fight, to: now.fight })
+        pushToast(`The next ${bossId === WARDEN_ID ? 'Warden' : bossName(bossId)} is Echo rank ${now.fight}.`)
+      }
+    }
   }
   const found = newlyDiscovered(discoveredBefore, saveStatus.save.account.discoveries)
   if (found.length > 0) {
@@ -723,14 +733,16 @@ export function canStartRouteNow(save: SaveData, routeId: string): ReturnType<ty
 
 /** Start a run on a route for the selected hero. Returns the reason it was refused, or null. */
 export function startExpeditionFromUi(routeId: string): string | null {
-  // Echo climb always takes the Bastion gate and fights the highest unlocked rank.
+  // Echo climb takes a late boss's route or the Bastion gate, and fights that boss at its highest unlocked rank.
   let save = saveStatus.save
   const climber = selectedHero(save)
   let route = routeId
   if (climber?.autoRun === true && climber.autoRunMode === 'echo') {
-    route = 'fracture-via-bastion'
-    if (climber.fightRank < climber.echoRank) {
-      save = { ...save, heroes: save.heroes.map((entry) => (entry.id === climber.id ? { ...entry, fightRank: climber.echoRank } : entry)) }
+    route = echoClimbRoute(routeId)
+    const bossId = echoBossOfRoute(route)
+    const ranks = bossId === null ? null : echoRanksOf(climber, bossId)
+    if (bossId !== null && ranks !== null && ranks.fight < ranks.rank) {
+      save = { ...save, heroes: save.heroes.map((entry) => (entry.id === climber.id ? withEchoRanks(entry, bossId, { rank: ranks.rank, fight: ranks.rank }) : entry)) }
     }
   }
   const check = canStartRouteNow(save, route)

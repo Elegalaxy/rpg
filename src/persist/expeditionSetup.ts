@@ -16,6 +16,7 @@ import { renaissanceActive } from '../sim/progression.ts'
 
 import { bagCapacity } from './bag.ts'
 import { packSlots } from './pack.ts'
+import { echoRanksOf } from './echoRanks.ts'
 import { combatRules } from './pastSetup.ts'
 import { masteryRank } from './reincarnation.ts'
 import type { SavedHero } from './save.ts'
@@ -30,11 +31,11 @@ function durabilityBySlot(hero: SavedHero): { [slot: string]: number } {
   return out
 }
 
-/** The Echo boss in the fight gets the hero's chosen rank. Other enemies, including other bosses, keep rank 0. */
-function withBossRank(encounter: ExpeditionEncounterDef, rank: number): ExpeditionEncounterDef {
+/** Each Echo boss in the fight gets the hero's chosen rank for it. Other enemies keep rank 0. */
+function withBossRank(encounter: ExpeditionEncounterDef, hero: SavedHero): ExpeditionEncounterDef {
   return {
     ...encounter,
-    enemies: encounter.enemies.map((enemy) => (enemies[enemy.defId]?.echoRank === true ? { ...enemy, rank } : enemy)),
+    enemies: encounter.enemies.map((enemy) => (enemies[enemy.defId]?.echoRank === true ? { ...enemy, rank: echoRanksOf(hero, enemy.defId).fight } : enemy)),
   }
 }
 
@@ -60,8 +61,8 @@ export function blueprintForHero(
   const rules = combatRules(hero)
   return {
     id: routeId as ExpeditionBlueprint['id'],
-    opening: routeOpeningPlan(route).map((step) => withBossRank(find(step.encounterId, step.drops), hero.fightRank)),
-    draw: drawIds.map((id) => withBossRank(find(id), hero.fightRank)),
+    opening: routeOpeningPlan(route).map((step) => withBossRank(find(step.encounterId, step.drops), hero)),
+    draw: drawIds.map((id) => withBossRank(find(id), hero)),
     travelGapMs: TRAVEL_GAP_MS,
     carriedGold: gold.carried,
     depositedGold: gold.deposited,

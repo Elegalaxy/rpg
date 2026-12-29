@@ -24,11 +24,12 @@ import { PACKS, STACK_LIMIT_REASON, packSlots } from '../../persist/pack.ts'
 import { REPEAT_LIMITS, purseOf, type SavedHero } from '../../persist/save.ts'
 import { firstClearRewardText } from '../../content/firstClear.ts'
 import { routeCleared, routeRegion, visibleRegions } from '../../persist/world.ts'
+import { CROWNED_BOSS_IDS, CROWNED_LEGACY_RANK_CAP, WARDEN_ID, bossName, echoGrowthOf, echoRanksOf } from '../../persist/echoRanks.ts'
 import { echoRewardId, echoRewardText } from '../../persist/firstClear.ts'
-import { routes } from '../../content/world.ts'
+import { nodes, routes } from '../../content/world.ts'
 import { supplyLock } from '../../persist/crafting.ts'
 import { countNames } from '../town/groupItems.ts'
-import { firstClearPreview, outcomeStats, uniquePreview } from '../../persist/world.ts'
+import { bossFellText, firstClearPreview, outcomeStats, uniquePreview } from '../../persist/world.ts'
 import { tutorialStep } from '../../persist/tutorial.ts'
 import { ContractTrack } from './ContractTrack.tsx'
 import { explainFirstFightRule, findFirstFightRule, type FirstFightRule } from './firstFightRule.ts'
@@ -107,6 +108,11 @@ function AfkSwitch({ hero, routeId }: { hero: SavedHero; routeId?: string }) {
   )
 }
 
+/** Whether the place where a late boss waits has been discovered. */
+function bossDiscovered(bossId: string, discoveries: readonly string[]): boolean {
+  return Object.values(nodes).some((node) => node.encounterIds.includes(bossId) && discoveries.includes(node.discoveryId))
+}
+
 type PrepGroup = 'every' | 'pack' | 'auto' | 'orders' | 'afk'
 
 /** A short tag: which kind of run this control belongs to. */
@@ -119,6 +125,8 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
   const repairNeed = repairAllCost(hero)
   const nextEchoRank = hero.echoRank + 1
   const nextEchoReward = (hero.firstClearIds ?? []).includes(echoRewardId(nextEchoRank)) ? null : echoRewardText(nextEchoRank)
+  // A late boss gets a picker once a rank of it is unlocked, and a reward line once its place is discovered.
+  const crowned = CROWNED_BOSS_IDS.filter((bossId) => echoRanksOf(hero, bossId).rank > 0 || bossDiscovered(bossId, status.save.account.discoveries))
   const repairGold = purseOf(status.save).gold
   const [draft, setDraft] = useState<PreparationDraft>(() => {
     const start = draftFor(hero)
@@ -292,7 +300,7 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
               />
             </label>{' '}
             <Help label="About Echo ranks">
-              Choose 0 to {hero.echoRank}. Each rank multiplies the Warden's HP, Power, Armor, and Resistance by 1.12. A victory unlocks the next rank.
+              Choose 0 to {hero.echoRank}. Each rank multiplies the Warden's HP, Power, Armor, and Resistance by {echoGrowthOf(WARDEN_ID)}. A victory unlocks the next rank.
             </Help>
             {nextEchoReward === null ? null : (
               <p data-testid="echo-next-reward">
@@ -303,6 +311,45 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
         ) : nextEchoReward === null ? null : (
           <p data-testid="echo-next-reward">Beating the Fractured Warden unlocks Echo rank 1: {nextEchoReward}.</p>
         )}
+        {crowned.map((bossId) => {
+          const { rank } = echoRanksOf(hero, bossId)
+          const reward = (hero.firstClearIds ?? []).includes(echoRewardId(rank + 1, bossId)) ? null : echoRewardText(rank + 1)
+          if (rank === 0) {
+            return reward === null ? null : (
+              <p key={bossId} data-testid={`echo-next-reward-${bossId}`}>
+                Beating the {bossName(bossId)} unlocks Echo rank 1: {reward}.
+              </p>
+            )
+          }
+          return (
+            <div key={bossId} className="controls">
+              <label>
+                {bossName(bossId)} Echo rank{' '}
+                <input
+                  aria-label={`${bossName(bossId)} Echo rank`}
+                  value={draft.bossRanks?.[bossId] ?? String(echoRanksOf(hero, bossId).fight)}
+                  inputMode="numeric"
+                  size={3}
+                  onChange={(event) => {
+                    const typed = event.target.value
+                    const snapped = snapEchoRank(typed, rank)
+                    if (snapped !== typed) debugLog('[ui]', 'echo rank snapped', { bossId, typed, snapped, max: rank })
+                    patch({ bossRanks: { ...draft.bossRanks, [bossId]: snapped } })
+                  }}
+                />
+              </label>{' '}
+              <Help label={`About ${bossName(bossId)} Echo ranks`}>
+                Choose 0 to {rank}. Each rank multiplies the {bossName(bossId)}'s HP, Power, Armor, and Resistance by {echoGrowthOf(bossId)}. A victory unlocks
+                the next rank. Legacy is paid for ranks up to {CROWNED_LEGACY_RANK_CAP}.
+              </Help>
+              {reward === null ? null : (
+                <p data-testid={`echo-next-reward-${bossId}`}>
+                  Beating the {bossName(bossId)} at rank {rank} unlocks rank {rank + 1}: {reward}.
+                </p>
+              )}
+            </div>
+          )
+        })}
       </fieldset>
       <fieldset className={groupClass('supply-pack', 'pack')}>
         {legend('pack', 'Pack for the road', `${packedTotal}/${slotCount} packed`)}
@@ -405,7 +452,7 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
             >
               <option value="repeat">Repeat the route</option>
               <option value="endless">Keep going until I retreat or fall</option>
-              <option value="echo">Climb Echo ranks through the Bastion</option>
+              <option value="echo">Climb Echo ranks</option>
             </select>
           </label>
           <Help label="About Auto run">
@@ -413,7 +460,7 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
             route, while you watch and when you leave. {AUTO_RUN_MIN}–{AUTO_RUN_MAX} total fights, empty for none; then it walks home and switches off.
             Keep going ignores the walk-home orders below (fight limit, HP floor, full bag): the hero fights on past the route's last stop until a retreat
             brings it home safely, it is defeated, or the total fight limit is reached. After a retreat the route reruns. Climb Echo ranks follows those same
-            walk-home orders. On Fracture Gate through the Bastion, a Warden win raises the next Warden by one rank, in that same run and on the next run. A loss to the Warden stops Auto run.
+            walk-home orders. It runs Fracture Gate through the Bastion, or a late boss's route if you pick it on the map. A boss win raises that boss by one rank, in that same run and on the next run. A loss to the boss stops Auto run.
           </Help>
         </div>
         <div className="controls">
@@ -460,7 +507,7 @@ function PreparationForm({ hero }: { hero: SavedHero }) {
             : draft.autoRunMode === 'endless'
               ? 'Keep going: ignores the walk-home orders below. Loot that does not fit the bag is lost.'
               : draft.autoRunMode === 'echo'
-                ? 'Climb Echo ranks: the next run is Fracture Gate through the Bastion, and the Warden is fought at your highest unlocked rank. Each win raises the next Warden by one rank, including the next fight of this run. If the Warden defeats you, Auto run stops.'
+                ? "Climb Echo ranks: the next run is Fracture Gate through the Bastion, or a late boss's route if picked, and its boss is fought at your highest unlocked rank. Each win raises that boss by one rank, including the next fight of this run. If the boss defeats you, Auto run stops."
                 : 'Repeat: the orders below walk the hero home, then the route reruns.'}
         </p>
         {draft.autoRun === true && draft.autoRunMode === 'endless' && draft.retreatPercent.trim() === '' ? (
@@ -953,7 +1000,7 @@ function Ended({ expedition, firstFight }: { expedition: ExpeditionState; firstF
   const defeated = expedition.outcome === 'defeat'
   const lootTotal = stats.secured.reduce((sum, stack) => sum + stack.quantity, 0)
   const notes: string[] = []
-  for (const rank of stats.bossRanks) notes.push(`The Fractured Warden fell at Echo rank ${rank}. Echo rank ${rank + 1} is unlocked.`)
+  for (const win of stats.echoWins) notes.push(bossFellText(win))
   if (stats.retreatedIn !== null) notes.push(`You retreated in fight ${stats.retreatedIn}. That fight gave no loot or momentum.`)
   if (defeated) notes.push(stats.defeatedIn === null ? 'You were defeated.' : `You were defeated in fight ${stats.defeatedIn}. Loot outside the safe pouch was destroyed.`)
   if (stats.gearWear > 0) notes.push(`Gear wear: -${stats.gearWear} durability on each worn piece.`)

@@ -42,7 +42,7 @@ import {
 } from '../../sim/classes/cleric.ts'
 import { CRAFT_MS, SOCKET_MIN_HERO_LEVEL, UPGRADE_MS, recipePrice } from '../../persist/crafting.ts'
 import { SAFE_POUCH_ROOM } from '../../sim/expedition.ts'
-import { ECHO_RANK_GROWTH } from '../../sim/constants.ts'
+import { ECHO_BOSS_IDS, bossName, echoGrowthOf } from '../../persist/echoRanks.ts'
 import { STILLNESS_READY } from '../../sim/races/undead.ts'
 import {
   CURSES,
@@ -512,7 +512,7 @@ function townFacts(): GuideFact[] {
 function runFacts(): GuideFact[] {
   return [
     { label: 'Safe pouch', value: `Up to ${SAFE_POUCH_ROOM} of the rarest materials you carry, kept on defeat` },
-    { label: 'Echo rank', value: `Each rank multiplies the Fractured Warden's HP, Power, Armor and Resistance by ${ECHO_RANK_GROWTH}` },
+    ...ECHO_BOSS_IDS.map((bossId) => ({ label: `Echo rank: ${bossName(bossId)}`, value: `Each rank multiplies HP, Power, Armor and Resistance by ${echoGrowthOf(bossId)}` })),
   ]
 }
 

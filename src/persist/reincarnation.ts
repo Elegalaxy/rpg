@@ -6,6 +6,7 @@ import { EQUIPMENT_SLOT_IDS, equipItem, slotsFor, type EquipmentSlotId, type Ite
 import { awardXp, createProgress, legacyFromProgress, type HeroProgress } from '../sim/progression.ts'
 import { cumulativeXpToReachLevel, type Attributes } from '../sim/stats.ts'
 
+import { CROWNED_BOSS_IDS, CROWNED_LEGACY_RANK_CAP, bossName, echoRanksOf } from './echoRanks.ts'
 import { DEEP_POCKETS_COST } from './bag.ts'
 import { wearerOf } from './equipment.ts'
 import { STOCKPILE_COSTS, carriedPurse, carryOver, type CarryOver } from './carryOver.ts'
@@ -130,6 +131,13 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   for (let rank = 1; rank <= hero.echoRank; rank += 1) {
     const milestone = isEchoMilestone(rank)
     add(`rank:${rank}`, `Echo rank ${rank}${milestone ? ' (milestone)' : ''} first unlocked`, milestone ? RANK_BONUS + RANK_MILESTONE_BONUS : RANK_BONUS)
+  }
+  for (const bossId of CROWNED_BOSS_IDS) {
+    const top = Math.min(echoRanksOf(hero, bossId).rank, CROWNED_LEGACY_RANK_CAP)
+    for (let rank = 1; rank <= top; rank += 1) {
+      const milestone = isEchoMilestone(rank)
+      add(`rank:${bossId}:${rank}`, `${bossName(bossId)} Echo rank ${rank}${milestone ? ' (milestone)' : ''} first unlocked`, milestone ? RANK_BONUS + RANK_MILESTONE_BONUS : RANK_BONUS)
+    }
   }
   return due
 }
@@ -433,8 +441,10 @@ export function reincarnate(
     return next.durability === next.maxDurability ? next : { ...next, durability: next.maxDurability }
   })
 
+  // The late bosses' Echo ranks end with the life, like the Warden's.
+  const { bossEchoRanks: _ranks, ...kept } = hero
   const renewed: SavedHero = {
-    ...hero,
+    ...kept,
     progress,
     // Step 13.37: the combat setup carries; rules for skills not relearned yet wait.
     priorityRows: setup.priorityRows,

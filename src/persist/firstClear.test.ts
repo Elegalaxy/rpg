@@ -99,7 +99,7 @@ describe('first-clear payout', () => {
 
   it('pays 1 free upgrade per Echo rank first unlocked, once, and not again after reincarnation resets the rank', () => {
     const hero3 = hero(withHero({ echoRank: 3 }))
-    expect(echoRewardsDue(hero3)).toEqual([1, 2, 3])
+    expect(echoRewardsDue(hero3).map((due) => due.rank)).toEqual([1, 2, 3])
     const paid = payFirstClears(hero3).hero
     // Ranks 1 and 2 pay 1 each; rank 3 is a milestone: 3 upgrades and 1,500 g.
     expect(paid.freeUpgrades).toBe(2 * ECHO_RANK_TOKENS + 3)
@@ -111,7 +111,7 @@ describe('first-clear payout', () => {
     const again = { ...paid, echoRank: 3 }
     expect(echoRewardsDue(again)).toEqual([])
     // Only the next new rank pays.
-    expect(echoRewardsDue({ ...paid, echoRank: 4 })).toEqual([4])
+    expect(echoRewardsDue({ ...paid, echoRank: 4 })).toEqual([{ bossId: 'fractured-warden', rank: 4 }])
   })
 
   it('milestone ranks (3, then every fifth) pay 3 free upgrades and 500 g per rank', () => {

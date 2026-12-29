@@ -9,7 +9,7 @@ import { checkPreparation, draftFor } from './preparation.ts'
 import { createHero } from './roster.ts'
 import { assertSaveData, newSave, parseSave, type SaveData } from './save.ts'
 import { bossFaced, reincarnate, reincarnationBlock } from './reincarnation.ts'
-import { bossVictoryRanks, climbEchoDuringRun, outcomeSummary, routeInfo, settleExpedition } from './world.ts'
+import { bossVictories, climbEchoDuringRun, outcomeSummary, routeInfo, settleExpedition } from './world.ts'
 
 function heroSave(echoRank = 0, fightRank = 0): SaveData {
   const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
@@ -92,7 +92,7 @@ describe('unlocking ranks and the loss flag', () => {
 
   it('a victory at rank R unlocks R + 1 and sets the next fight to it', () => {
     const rank0 = winWarden(heroSave(0, 0), 0)
-    expect(bossVictoryRanks(rank0.expedition!)).toEqual([0])
+    expect(bossVictories(rank0.expedition!)).toEqual([{ bossId: 'fractured-warden', rank: 0 }])
     const settled = settleExpedition(rank0)
     expect(hero(settled)).toMatchObject({ echoRank: 1, fightRank: 1, bossLossThisLife: false })
     expect(settled.account.milestones).toContain('first-warden-defeat')
@@ -173,7 +173,7 @@ describe('unlocking ranks and the loss flag', () => {
     const armed = { ...heroSave(6, 6), heroes: heroSave(6, 6).heroes.map((entry) => ({ ...entry, autoRun: true, autoRunMode: 'echo' as const })) }
     const onlyDraw = startExpedition(hero(armed), 'fracture-via-bastion', 1)
     onlyDraw.history = [{ index: onlyDraw.opening.length, encounterId: 'fractured-warden', seed: 1, outcome: 'victory', durationMs: 1 }]
-    expect(bossVictoryRanks(onlyDraw)).toEqual([6])
+    expect(bossVictories(onlyDraw)).toEqual([{ bossId: 'fractured-warden', rank: 6 }])
     expect(hero(settleExpedition({ ...armed, expedition: { ...onlyDraw, outcome: 'returned' } }))).toMatchObject({ echoRank: 7, fightRank: 7 })
 
     const live = startExpedition(hero(armed), 'fracture-via-bastion', 1)

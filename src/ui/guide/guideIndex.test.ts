@@ -139,9 +139,10 @@ describe('searchGuide', () => {
     expect(fact('First clear: The Whispering Gallery')).toBe('2010 g · 1 free upgrade · +2 Legacy')
     expect(fact('First clear: The Oathless Foundry')).toBe('2040 g · 1 free upgrade · +2 Legacy')
     expect(fact('First clear: The High Bench')).toBe('2100 g · 1 free upgrade')
-    expect(topic.facts).toHaveLength(23)
+    expect(topic.facts).toHaveLength(27)
     expect(fact('Safe pouch')).toMatch(/kept on defeat/)
-    expect(fact('Echo rank')).toMatch(/Fractured Warden/)
+    expect(fact('Echo rank: Fractured Warden')).toMatch(/by 1\.12$/)
+    expect(fact('Echo rank: Sundered Sovereign')).toMatch(/by 1\.36$/)
   })
 
   it('reads the reincarnation numbers from the constants (Step 13.31)', () => {

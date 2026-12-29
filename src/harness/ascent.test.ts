@@ -41,10 +41,12 @@ describe('ascent matrix (Step 18.1)', () => {
     const patched = echoDefs()
     const base = ascentBuilds('warrior')[0]!
     for (const boss of ASCENT_BOSS_IDS) {
-      expect(gameDefs().enemies[boss]!.echoRank).toBeUndefined()
+      // The game's own boss has its own growth; the patched copy stays at the measured 1.12.
+      const growth = gameDefs().enemies[boss]!.echoGrowth!
+      expect(patched.enemies[boss]!.echoGrowth).toBeUndefined()
       const hp = (rank: number) => createCombat(ascentSetup('warrior', base, boss, rank), patched, 1).enemies[0]!.maxHp
       expect(hp(6) / hp(0)).toBeCloseTo(1.12 ** 6, 2)
-      expect(createCombat(ascentSetup('warrior', base, boss, 6), gameDefs(), 1).enemies[0]!.maxHp).toBe(hp(0))
+      expect(createCombat(ascentSetup('warrior', base, boss, 6), gameDefs(), 1).enemies[0]!.maxHp / hp(0)).toBeCloseTo(growth ** 6, 1)
     }
   })
 })

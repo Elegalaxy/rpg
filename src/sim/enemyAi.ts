@@ -397,6 +397,9 @@ export function assertEnemyDef(value: unknown): asserts value is EnemyDef {
   if (value.echoRank !== undefined && typeof value.echoRank !== 'boolean') {
     throw new Error(`enemy ${id} echo rank must be a boolean, received ${describeValue(value.echoRank)}`)
   }
+  if (value.echoGrowth !== undefined && (typeof value.echoGrowth !== 'number' || !Number.isFinite(value.echoGrowth) || value.echoGrowth < 1)) {
+    throw new Error(`enemy ${id} echo growth must be a number of at least 1, received ${describeValue(value.echoGrowth)}`)
+  }
   const hasPhases = traits.includes(BOSS_PHASES_TRAIT)
   if (value.phases !== undefined) assertBossPhases(value.phases, id)
   if (hasPhases && (value.phases === undefined || !Array.isArray(value.phases) || value.phases.length === 0)) {

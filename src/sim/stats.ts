@@ -821,16 +821,16 @@ export function deriveEnemyStats(input: EnemyStatInput): EnemyDerivedStats {
 }
 
 /**
- * Multiply already-rounded rank-0 HP, Power, Armor, and Resistance by 1.12^R.
+ * Multiply already-rounded rank-0 HP, Power, Armor, and Resistance by growth^R (1.12 unless the enemy sets its own).
  * Rank 0 returns the same stats. Other stats, including XP, stay as they are.
  */
-export function applyEchoRank(stats: EnemyDerivedStats, rank: number): EnemyDerivedStats {
+export function applyEchoRank(stats: EnemyDerivedStats, rank: number, growth: number = ECHO_RANK_GROWTH): EnemyDerivedStats {
   if (typeof rank !== 'number' || !Number.isInteger(rank) || rank < 0) {
     throw new Error(`echo rank must be an integer of at least 0, received ${describeValue(rank)}`)
   }
   if (rank === 0) return stats
   let factor = 1
-  for (let step = 0; step < rank; step += 1) factor *= ECHO_RANK_GROWTH
+  for (let step = 0; step < rank; step += 1) factor *= growth
   return {
     ...stats,
     maxHp: Math.round(stats.maxHp * factor),

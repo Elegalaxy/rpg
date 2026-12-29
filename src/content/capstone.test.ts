@@ -40,7 +40,7 @@ describe('Sundered Sovereign', () => {
     expect(enemies['sundered-sovereign']).toBe(sunderedSovereign)
     expect(encounters['sundered-sovereign']).toBe(sovereignEncounter)
     expect(sunderedSovereign.boss).toBe(true)
-    expect(sunderedSovereign.echoRank).toBeUndefined()
+    expect([sunderedSovereign.echoRank, sunderedSovereign.echoGrowth]).toEqual([true, 1.36])
     expect(sunderedSovereign.timePressure).toBeUndefined()
     expect(sunderedSovereign.drop).toEqual({ materialId: 'bloodstone', baseQuantity: 12 })
     expect(toExpeditionEncounter(sovereignEncounter).enemies[0]).toMatchObject({ gold: 120, materialId: 'bloodstone', baseQuantity: 12 })

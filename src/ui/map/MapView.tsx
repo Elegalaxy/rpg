@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { bossName, echoBossOfRoute, echoClimbRoute, echoRanksOf, isEchoClimbRoute } from '../../persist/echoRanks.ts'
 import { selectedHero } from '../../persist/character.ts'
 import {
   markerPosition,
@@ -49,9 +50,10 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
   // The tab the player picked. Null follows the chosen route, or the running expedition.
   const [tab, setTab] = useState<string | null>(null)
   const expedition = save.expedition
-  // Echo climb ignores the route picked on the map and takes the Bastion gate at the highest unlocked rank.
+  // Echo climb keeps a picked late-boss route and otherwise takes the Bastion gate, at the highest unlocked rank.
   const echoClimb = hero?.autoRun === true && hero.autoRunMode === 'echo'
-  const picked = echoClimb ? 'fracture-via-bastion' : routeId
+  const picked = echoClimb ? echoClimbRoute(routeId) : routeId
+  const climbBoss = echoClimb ? echoBossOfRoute(picked) : null
   const info = routeInfo(picked, save)
   const start = canStartRouteNow(save, picked)
   const mastery = routeMastery(hero, picked)
@@ -218,7 +220,7 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
           if (group.length === 0) return null
           const routeLabels = group.map((route) => (
             <label key={route.id}>
-              <input type="radio" name="rpg-route" checked={picked === route.id} disabled={echoClimb && route.id !== 'fracture-via-bastion'} onChange={() => { setRouteId(route.id); setTab(null) }} />
+              <input type="radio" name="rpg-route" checked={picked === route.id} disabled={echoClimb && !isEchoClimbRoute(route.id)} onChange={() => { setRouteId(route.id); setTab(null) }} />
               {route.name}
             </label>
           ))
@@ -236,7 +238,11 @@ export function MapView({ onGo }: { onGo?: (to: GoTo) => void }) {
             {showLocked ? 'Hide' : 'Show'} {hiddenRoutes} locked {hiddenRoutes === 1 ? 'route' : 'routes'}
           </button>
         ) : null}
-        {echoClimb ? <p className="muted">Echo climb runs Fracture Gate through the Bastion and fights the Warden at Echo rank {hero?.echoRank ?? 0}.</p> : null}
+        {hero !== null && climbBoss !== null ? (
+          <p className="muted" data-testid="echo-climb-note">
+            Echo climb fights the {bossName(climbBoss)} at Echo rank {echoRanksOf(hero, climbBoss).rank}. It runs Fracture Gate through the Bastion, or a late boss's route if you pick one.
+          </p>
+        ) : null}
       </fieldset>
       <div aria-label="Route info">
         {expedition !== null ? <h3>{info.route.name}</h3> : null}

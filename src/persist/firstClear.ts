@@ -1,5 +1,6 @@
 import { FIRST_CLEAR_NODE_IDS, firstClearReward, type FirstClearReward } from '../content/firstClear.ts'
 import { uniqueDef } from '../sim/uniques.ts'
+import { CROWNED_BOSS_IDS, WARDEN_ID, bossName, echoRanksOf } from './echoRanks.ts'
 import type { SavedHero } from './save.ts'
 
 /**
@@ -47,23 +48,35 @@ export function echoRewardText(rank: number): string {
   return reward.gold > 0 ? `${upgrades} and ${reward.gold.toLocaleString('en-US')} g` : upgrades
 }
 
-/** The id recorded in `firstClearIds` once Echo rank `rank` has paid its reward. */
-export function echoRewardId(rank: number): string {
-  return `echo:${rank}`
+/** The id recorded in `firstClearIds` once Echo rank `rank` of a boss has paid its reward. The Warden keeps the old `echo:<rank>`. */
+export function echoRewardId(rank: number, bossId: string = WARDEN_ID): string {
+  return bossId === WARDEN_ID ? `echo:${rank}` : `echo:${bossId}:${rank}`
 }
 
-/** The Echo ranks 1 to the hero's `echoRank` whose reward has not been paid yet. */
-export function echoRewardsDue(hero: SavedHero): number[] {
+/** The boss and rank of an Echo reward id, or null for any other id. */
+export function parseEchoRewardId(id: string): { bossId: string; rank: number } | null {
+  if (!id.startsWith('echo:')) return null
+  const parts = id.slice('echo:'.length).split(':')
+  return parts.length === 1 ? { bossId: WARDEN_ID, rank: Number(parts[0]) } : { bossId: parts[0]!, rank: Number(parts[1]) }
+}
+
+/** Every Echo rank up to the hero's unlocked rank of each boss whose reward has not been paid yet, the Warden first. */
+export function echoRewardsDue(hero: SavedHero): { bossId: string; rank: number }[] {
   const paid = hero.firstClearIds ?? []
-  const ranks: number[] = []
-  for (let rank = 1; rank <= hero.echoRank; rank += 1) if (!paid.includes(echoRewardId(rank))) ranks.push(rank)
-  return ranks
+  const due: { bossId: string; rank: number }[] = []
+  for (const bossId of [WARDEN_ID, ...CROWNED_BOSS_IDS]) {
+    for (let rank = 1; rank <= echoRanksOf(hero, bossId).rank; rank += 1) if (!paid.includes(echoRewardId(rank, bossId))) due.push({ bossId, rank })
+  }
+  return due
 }
 
-/** The name a paid id shows in reports: the node name, "Echo rank N", or a unique item's name. */
+/** The name a paid id shows in reports: the node name, "Echo rank N" (with the boss for a late boss), or a unique item's name. */
 export function firstClearLabel(id: string, nodeName: string | undefined): string {
   if (id.startsWith('unique:')) return uniqueDef(id.slice('unique:'.length))?.name ?? id
-  return id.startsWith('echo:') ? `Echo rank ${id.slice(5)}${isEchoMilestone(Number(id.slice(5))) ? ' (milestone)' : ''}` : (nodeName ?? id)
+  const echo = parseEchoRewardId(id)
+  if (echo === null) return nodeName ?? id
+  const boss = echo.bossId === WARDEN_ID ? '' : `${bossName(echo.bossId)} `
+  return `${boss}Echo rank ${echo.rank}${isEchoMilestone(echo.rank) ? ' (milestone)' : ''}`
 }
 
 /** Pay everything due into the hero's purse and free upgrades, and record it. The same hero object when nothing is due. */
@@ -79,7 +92,7 @@ export function payFirstClears(hero: SavedHero): { hero: SavedHero; paid: FirstC
     if (reward.materialId !== null) materials[reward.materialId] = (materials[reward.materialId] ?? 0) + reward.quantity
     tokens += reward.tokens
   }
-  for (const rank of echoDue) {
+  for (const { rank } of echoDue) {
     const reward = echoReward(rank)
     tokens += reward.tokens
     gold += reward.gold
@@ -89,7 +102,7 @@ export function payFirstClears(hero: SavedHero): { hero: SavedHero; paid: FirstC
       ...hero,
       purse: { ...hero.purse, gold, materials },
       freeUpgrades: tokens,
-      firstClearIds: [...(hero.firstClearIds ?? []), ...due.map((reward) => reward.nodeId), ...echoDue.map(echoRewardId)],
+      firstClearIds: [...(hero.firstClearIds ?? []), ...due.map((reward) => reward.nodeId), ...echoDue.map((due) => echoRewardId(due.rank, due.bossId))],
     },
     paid: due,
   }

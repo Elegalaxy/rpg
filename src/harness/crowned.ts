@@ -35,7 +35,7 @@ export function crownedSetup(classId: HeroClass, build: CrownedBuild, boss: Asce
 export type CrownedGrowth = Partial<Record<AscentBoss, number>>
 
 /**
- * One fight with the boss's rank stats at `growth ^ rank`. The sim only knows 1.12, so the fight is created with the boss's Echo flag
+ * One fight with the boss's rank stats at `growth ^ rank`, to try values the content does not have. The fight is created with the boss's Echo flag
  * off and its HP, Power, Armor and Resistance are then multiplied in memory, rounding as `applyEchoRank` does.
  */
 export function createGrownCombat(setup: CombatSetup, defs: GameDefs, seed: number, boss: AscentBoss, growth: number): CombatState {

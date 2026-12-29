@@ -9,7 +9,7 @@ import { blueprintForHero, startExpedition } from './expeditionSetup.ts'
 import { bonusesDue, bossFaced, reincarnate, reincarnationBlock, SOVEREIGN_BONUS } from './reincarnation.ts'
 import { createHero } from './roster.ts'
 import { assertSaveData, newSave, parseSave, type SaveData, type SavedHero } from './save.ts'
-import { bossVictoryRanks, canStartRoute, nodeStatus, outcomeStats, outcomeSummary, recordProgress, routeInfo, settleExpedition } from './world.ts'
+import { bossVictories, canStartRoute, nodeStatus, outcomeStats, outcomeSummary, recordProgress, routeInfo, settleExpedition } from './world.ts'
 
 const BREACH = 'frontier-breach'
 
@@ -74,9 +74,9 @@ describe('the Frontier Breach', () => {
     expect(next.account.discoveries).toContain('node:frontier-breach')
   })
 
-  it('gives the Sovereign no Echo rank', () => {
+  it('does not give the Sovereign the Warden rank', () => {
     const blueprint = blueprintForHero(hero(heroSave({ echoRank: 4, fightRank: 3 })), BREACH)
-    expect(blueprint.opening.at(-1)?.enemies[0]?.rank).toBeUndefined()
+    expect(blueprint.opening.at(-1)?.enemies[0]?.rank).toBe(0)
   })
 
   it('counts a win as the boss faced this life and pays the first clear and the Legacy bonus once', () => {
@@ -84,7 +84,7 @@ describe('the Frontier Breach', () => {
     const without = wonRun(save, ALL_FIGHTS - 1)
     expect(bossFaced(hero(settleExpedition(without)))).toBeNull()
     const run = wonRun(save, ALL_FIGHTS)
-    expect(bossVictoryRanks(run.expedition!)).toEqual([])
+    expect(bossVictories(run.expedition!)).toEqual([{ bossId: 'sundered-sovereign', rank: 0 }])
     expect(outcomeStats(run.expedition!).bossWon).toBe(true)
     expect(outcomeStats(without.expedition!).bossWon).toBe(false)
     expect(outcomeSummary(run.expedition!).lines).toContain('You defeated a boss this life. You can now reincarnate.')

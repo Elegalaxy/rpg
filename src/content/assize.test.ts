@@ -294,7 +294,7 @@ describe('Last Arbiter', () => {
     expect(encounters['last-arbiter']).toBe(arbiterEncounter)
     expect(arbiterEncounter.members).toEqual([{ enemyId: 'last-arbiter', slot: 0, level: 70 }])
     expect(lastArbiter.boss).toBe(true)
-    expect(lastArbiter.echoRank).toBeUndefined()
+    expect([lastArbiter.echoRank, lastArbiter.echoGrowth]).toEqual([true, 1.19])
     expect(lastArbiter.timePressure).toBeUndefined()
     expect(lastArbiter.drop).toEqual({ materialId: 'tollbrass', baseQuantity: 15 })
     expect([bladeEcho.levelMin, bladeEcho.levelMax]).toEqual([20, 70])

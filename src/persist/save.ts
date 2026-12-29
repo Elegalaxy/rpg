@@ -5,6 +5,7 @@ import { statuses } from '../content/statuses.ts'
 import { HERO_CLASSES, type HeroClass } from '../sim/constants.ts'
 import { contracts as contractTable, type ContractDef } from '../content/contracts.ts'
 import { supplyTable } from '../content/supplies.ts'
+import { CROWNED_BOSS_IDS } from './echoRanks.ts'
 import { applyHeroUpdates } from './heroUpdates.ts'
 import { EQUIPMENT_SLOT_IDS, ITEM_MODIFIERS, MAX_ITEM_MODIFIERS, MODIFIER_RANK_MAX, MODIFIER_TEMPER_MAX, rankable, STARTING_MODIFIER_RECIPES, type Equipment, type EquipmentSlotId, type ItemInstance } from '../sim/economy.ts'
 import { SUPPLY_STACK_LIMIT, assertExpedition, type ExpeditionState } from '../sim/expedition.ts'
@@ -322,6 +323,8 @@ export type SavedHero = {
   echoRank: number
   /** The Echo rank to fight on the next run to the Fracture Gate. At most `echoRank`. */
   fightRank: number
+  /** Echo ranks of the four late bosses (Step 18.3): unlocked and chosen rank per boss id. Absent means all 0. Cleared by reincarnation. */
+  bossEchoRanks?: { [bossId: string]: { rank: number; fight: number } }
   /** A boss defeated this hero this life. Reincarnation needs it, and reincarnation clears it. */
   bossLossThisLife: boolean
   /** The crafted backpack (Step 13.22): 5 slots (Satchel) or 6 (Field Pack). Absent means none, 4 slots. Kept through reincarnation. */
@@ -681,6 +684,17 @@ function assertHero(value: unknown, index: number): asserts value is SavedHero {
   whole(value.echoRank, `${label} Echo rank`)
   whole(value.fightRank, `${label} fight rank`)
   check(value.fightRank <= value.echoRank, `${label} fight rank is above the Echo rank it has unlocked`)
+  if (value.bossEchoRanks !== undefined) {
+    check(isRecord(value.bossEchoRanks), `${label} boss Echo ranks must be an object`)
+    for (const [bossId, ranks] of Object.entries(value.bossEchoRanks as Record<string, unknown>)) {
+      check(CROWNED_BOSS_IDS.includes(bossId), `${label} has Echo ranks for unknown boss '${bossId}'`)
+      check(isRecord(ranks), `${label} ${bossId} Echo ranks must be an object`)
+      const { rank, fight } = ranks as { rank: unknown; fight: unknown }
+      whole(rank, `${label} ${bossId} Echo rank`)
+      whole(fight, `${label} ${bossId} fight rank`)
+      check((fight as number) <= (rank as number), `${label} ${bossId} fight rank is above the Echo rank it has unlocked`)
+    }
+  }
   check(typeof value.bossLossThisLife === 'boolean', `${label} boss loss must be true or false`)
   check(isRecord(value.equipment), `${label} equipment must be an object`)
   for (const slot of EQUIPMENT_SLOT_IDS) {

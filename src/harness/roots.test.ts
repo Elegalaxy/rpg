@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { gameDefs } from '../content/scenarios.ts'
 import { createCombat } from '../sim/combat.ts'
 import { HERO_CLASSES } from '../sim/constants.ts'
 
@@ -10,10 +9,12 @@ import { ROOTS_PAIR, ROOTS_SINGLE, deepBuilds, pairBuilds, rootSpends, rootsSetu
 describe('roots matrix (Step 18.2)', () => {
   it('every build starts a fight at Echo rank 1', () => {
     const defs = echoDefs()
+    // The same Arbiter with its Echo flag off, so rank 1 changes nothing.
+    const flat = { ...defs, enemies: { ...defs.enemies, 'last-arbiter': { ...defs.enemies['last-arbiter']!, echoRank: false } } }
     for (const classId of HERO_CLASSES) {
       for (const build of [...pairBuilds(classId), ...deepBuilds(classId)]) {
         const state = createCombat(rootsSetup(classId, build), defs, 1)
-        expect(state.enemies[0]!.maxHp, `${classId} ${build.id}`).toBeGreaterThan(createCombat(rootsSetup(classId, build), gameDefs(), 1).enemies[0]!.maxHp)
+        expect(state.enemies[0]!.maxHp, `${classId} ${build.id}`).toBeGreaterThan(createCombat(rootsSetup(classId, build), flat, 1).enemies[0]!.maxHp)
       }
       const pairs = pairBuilds(classId).filter((build) => build.human && build.keystones.length === 2)
       expect(new Set(pairs.map((build) => build.keystones.map((choice) => choice.id).join())).size).toBe(3)

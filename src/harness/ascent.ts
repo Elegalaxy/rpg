@@ -162,10 +162,13 @@ function bossEnemies(boss: AscentBoss): CombatSetup['enemies'] {
   return fights.find((fight) => fight.id === boss)!.enemies
 }
 
-/** The defs with the Echo rank flag set on the four late bosses. The shared content is not touched. */
+/** The defs with the Echo rank flag set on the four late bosses at the shared 1.12 growth, as Steps 18.1-18.3 measured them. The shared content is not touched. */
 export function echoDefs(defs: GameDefs = gameDefs()): GameDefs {
   const enemies = { ...defs.enemies }
-  for (const id of ASCENT_BOSS_IDS) enemies[id] = { ...enemies[id]!, echoRank: true }
+  for (const id of ASCENT_BOSS_IDS) {
+    const { echoGrowth: _growth, ...def } = enemies[id]!
+    enemies[id] = { ...def, echoRank: true }
+  }
   return { ...defs, enemies }
 }
 

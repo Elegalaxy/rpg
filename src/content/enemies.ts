@@ -1416,6 +1416,8 @@ export const sunderedSovereign: EnemyDef = {
   level: 40,
   archetype: 'standard',
   boss: true,
+  echoRank: true,
+  echoGrowth: 1.36,
   school: 'physical',
   filler: { school: 'physical', coefficient: 1 },
   overrides: {
@@ -1973,6 +1975,8 @@ export const paleRegent: EnemyDef = {
   level: 50,
   archetype: 'standard',
   boss: true,
+  echoRank: true,
+  echoGrowth: 1.26,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
@@ -2552,6 +2556,8 @@ export const lightlessQueen: EnemyDef = {
   level: 60,
   archetype: 'standard',
   boss: true,
+  echoRank: true,
+  echoGrowth: 1.15,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
@@ -3099,6 +3105,8 @@ export const lastArbiter: EnemyDef = {
   level: 70,
   archetype: 'standard',
   boss: true,
+  echoRank: true,
+  echoGrowth: 1.19,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
   overrides: {
