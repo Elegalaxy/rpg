@@ -6827,6 +6827,13 @@ Last Arbiter
 - **Vengeful barely changes anything for a hero with the hold stack** (largest loss 8 points). Without the stack the Arbiter's cells lose a few points more (Cleric, level 76, rank 2: 29.3 with the stack, 7.7 without), from win rates that are already near 0.
 - Sundering does nothing to classes without a barrier.
 
+#### Step 18.4 release (2026-12-31): 0.52.0 "Named Echoes"
+
+- **x100 guard:** the pre-18.3 tree 7b2ad40 against e3d2d11 (18.3 and 18.4 together): 254 outputs compared, 0 different, 0 missing (`matrix-crowned` and `matrix-named` are newer than the baseline and were not run). This closes the x100 that 18.3 left open. Baseline: `guard-baselines/7b2ad4023283-x100`.
+- **Checked in the app** at desktop and phone width: the Map route info and the preparation show each boss's twists and the rank they start at, the fight card names the active twists under the Echo rank with the base portrait, and the Guide lists them.
+- **Saves:** unchanged in shape. A run already under way keeps the untwisted boss until a rank climbs in it or the run ends.
+- Stage 18 is complete (Deep Roots stays deferred).
+
 ## 11. Offline and Session Design
 
 - Target rhythm: 5-15 minute strategic check-ins around longer automated expeditions.

@@ -1,12 +1,12 @@
 # Project Handoff State
 
-- **Last Updated By:** Claude Code (2026-12-29, 0.51.0 "Crowned Echoes" released)
-- **Current Goal:** Stage 18 "The Long Echo": deepen the endgame. 18.1-18.3 are done; 18.4 (Named Echoes, 0.52.0) is next.
+- **Last Updated By:** Claude Code (2026-12-31, 0.52.0 "Named Echoes" released)
+- **Current Goal:** Stage 18 "The Long Echo" is complete. No next stage is planned.
 - **Recent Changes & Files Touched:**
-  - Echo ranks for the Sovereign, Regent, Queen and Arbiter: `echoRank`/`echoGrowth` in `content/enemies.ts`; optional `echoGrowth` in `sim/types.ts`, `stats.ts`, `combat.ts`, `enemyAi.ts`.
-  - Saves and flow: new `persist/echoRanks.ts`; `bossEchoRanks` in `save.ts`; `world.ts`, `firstClear.ts`, `expeditionSetup.ts`, `preparation.ts`, `moments.ts`, `reincarnation.ts`.
-  - UI: `ExpeditionPanel.tsx` pickers, `MapView.tsx` Echo climb, `store.ts` toasts, Legacy preview, Guide.
-- **User decisions (2026-12-29):** growth Arbiter 1.19, Queen 1.15, Regent 1.26, Sovereign 1.36, Warden 1.12; accepted: low ranks near free, rank 6 effectively unreachable, large class gap; x100 for 18.3 folded into 18.4.
-- **Active Decisions / Constraints:** 18.4 is 0.52.0 with an x100 guard at close; anything needing `src/sim` combat code: stop and ask. No Cleric nerf, no holding rework. Never remove `// admin code`. One commit per part, pushed to `origin/main`, with a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot (line endings only): restore it. Guard baseline x5 in the main checkout's `guard-baselines/`.
-- **Risks / follow-ups:** the Mage almost never wins a late boss above rank 1; a hero who pushes on past a boss climbs several ranks in one run (same as the Warden); late win rates are far above the recorded ones (18.1); Grand Grimoire loses almost every boss fight in the harness; the hidden-pane browser check drove the game through `store.ts`.
-- **Exact Next Step:** Step 18.4: record the twists and measurement method in GAME_DESIGN before measuring.
+  - Boss twists: new `content/twists.ts` (variants `<boss>~r2`/`~r3`, `baseEnemyId`, `enemyDef`); swapped in by `persist/expeditionSetup.ts` and `world.ts`; no `src/sim` change.
+  - UI: new `ui/map/TwistNotes.tsx` (Map route info, preparation), twist names on the fight card, Guide facts.
+  - Harness: `--matrix named` (`harness/named.ts`).
+- **As released:** Sovereign: Sundering (rank 2), Hastened (rank 3). Regent: Hastened, Sundering. Queen: Withering, Hastened. Arbiter: Vengeful, Withering. Both gates passed; x100 guard 254 outputs, 0 different (7b2ad40 to e3d2d11).
+- **Active Decisions / Constraints:** anything needing `src/sim` combat code: stop and ask. No Cleric nerf, no holding rework. Never remove `// admin code`. One commit per part, pushed to `origin/main`, with a `CHANGELOG.md` line under `## Unreleased`. `npm test` rewrites the scenarios snapshot (line endings only): restore it. Guard baselines are in the main checkout's `guard-baselines/` (newest: 7b2ad4023283 x100).
+- **Risks / follow-ups:** the Arbiter above rank 1 is nearly never won, so its twists barely matter; Vengeful does almost nothing to a hero holding blows; two twists together can cost over 25 points (Queen Warrior -41 at level 76 rank 3); the Mage almost never wins a late boss above rank 1; a hero who pushes on past a boss climbs several ranks in one run; late win rates are far above the recorded ones (18.1); Grand Grimoire loses almost every boss fight in the harness; Deep Roots deferred.
+- **Exact Next Step:** ask the user what comes after Stage 18.
