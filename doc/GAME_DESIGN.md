@@ -4174,6 +4174,14 @@ It passes. The Warrior sits exactly at the lower limit (4 under) and the Spellbl
 
 **Mender gate** (seeds 4-6 x 100, final values, hero level 39): passes. On `wards-deep`, front / menders first: Warrior 35 / 100, Assassin 67 / 82, Ranger 28 / 54, Spellblade 28 / 78 (four classes gain 8 or more). Recorded, not gated: at level 73 the Mage does better at the Porter with no target rule (82%) than with menders first (58%); every other class needs menders first to win at all.
 
+#### Step 19.1 as built (released 2027-01-01 as 0.53.0)
+
+- Region `evertend`, node and route `linden-wards`, gate `last-arbiter` from this life or an earlier one. The Last Arbiter joined the remembered bosses, and the start-up discovery pass finds the Wards for a save that beat him before this release. No save version change.
+- Heartresin as recorded: crafts 130-140%, upgrades +10 up to 140%, sells 20, not buyable, binds temper 5, pays for sockets and rank III. Salvage contract 5-10 at level 72 paying tollbrass. First clear 2,190 gold, 15 heartresin and a free upgrade; Legacy +2 for the zone, +3 for the Porter.
+- "Menders first": a rows template for every class, one blank skill slot with the target set to lowest Armor. Like every rows template it replaces the chain being edited (after asking), so the player adds the other rules back.
+- XP multiplier 2.8, about 37 regular fights per level.
+- **Guard:** x5 compare against 7599aae688be: 253 outputs, 0 different (`matrix-roots`, `matrix-crowned`, `matrix-named`, `matrix-evertend` and the `linden-wards` expeditions are newer than the baseline and were not run). No x100.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

@@ -11,10 +11,13 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: 0.53.0 is released; the handoff and plan record it.
+
+## 0.53.0 · 2027-01-01 · The Evertend
+
 - New: a fifth region, the Evertend, opens to a hero who has beaten the Last Arbiter in any life. Its first place, the Linden Wards (levels 70-73), has three new enemies and the elite Lampless Porter. [19.1]
 - New: Ward Sisters heal and shield their patients from behind them, so who you strike first matters; the Menders first rule template aims a rule at them. [19.1]
 - New: heartresin, the best crafting material yet: crafts at 130-140% quality, upgrades add 10 points up to 140%, and it sells for 20 gold but cannot be bought. [19.1]
-- Tech: 0.52.0 is released; the handoff and plan record it.
 - Balance: Echo climb now raises a boss by at most one Echo rank per run; the higher rank is fought from the next run. [18.5]
 
 ## 0.52.0 · 2026-12-31 · Named Echoes
