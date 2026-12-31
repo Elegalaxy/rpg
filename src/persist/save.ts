@@ -83,7 +83,7 @@ export type CraftJob =
       /** Held here while the job runs, like an upgrade's item. */
       item: ItemInstance
       slot?: EquipmentSlotId
-      /** The rare material (riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver or tollbrass) that paid for it. */
+      /** The rare material (riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, tollbrass or heartresin) that paid for it. */
       materialId: string
       remainingMs: number
       seedIndex: number

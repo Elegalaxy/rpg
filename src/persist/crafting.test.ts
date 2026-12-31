@@ -468,7 +468,7 @@ describe('riftglass', () => {
     expect(qualityRange('riftglass', 5)?.low).toBeCloseTo(1.07, 10)
     expect(qualityRange('riftglass', 10)?.low).toBeCloseTo(1.12, 10)
     expect(qualityRange('riftglass', 10)?.high).toBe(1.12)
-    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver', 'tollbrass'])
+    expect(Object.keys(MATERIAL_QUALITY)).toEqual(['scrap', 'hide', 'shard', 'witherbark', 'oathsteel', 'riftglass', 'duskiron', 'cinderite', 'bloodstone', 'rimesteel', 'gloamsilver', 'tollbrass', 'heartresin'])
   })
 
   it('adds 3 upgrade points up to 112%, while other materials keep 110% and never lower quality', () => {
@@ -483,7 +483,7 @@ describe('riftglass', () => {
   })
 
   it('lists every material in the pick-a-material message, from the table', () => {
-    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, or tollbrass.')
+    expect(pickMaterialText()).toBe('Pick scrap, hide, shard, witherbark, oathsteel, riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, tollbrass, or heartresin.')
     const save = stocked()
     expect(craftCheck(save, hero(save), { ...bow, materialId: 'iron' })).toBe(pickMaterialText())
     expect(upgradeCheckText(save)).toBe(pickMaterialText())
@@ -630,7 +630,7 @@ describe('bloodstone', () => {
 
   it('opens sockets and names every rare material in the reason', () => {
     expect(SOCKET_MATERIALS).toContain('bloodstone')
-    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver or tollbrass')
+    expect(rareMaterialsText()).toBe('riftglass, duskiron, cinderite, bloodstone, rimesteel, gloamsilver, tollbrass or heartresin')
   })
 
   it('a hero with none sees it as 0 and cannot craft', () => {

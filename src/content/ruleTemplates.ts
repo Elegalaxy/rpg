@@ -1,4 +1,5 @@
 import type { HeroClass } from '../sim/constants.ts'
+import type { TargetPriority } from '../sim/types.ts'
 
 /**
  * Starter scaffolds for the rule editor (GAME_DESIGN §7, "Rule chain view and templates"). Plain data only.
@@ -24,6 +25,8 @@ export type TemplateRow = {
   /** Shown when the slot is blank, or when the hero does not have the skill. */
   hint: string
   condition?: TemplateCondition
+  /** Who the rule aims at. Omitted: the current target. */
+  targetPriority?: TargetPriority
 }
 
 export type TemplateSituation = 'damage' | 'defense' | 'crowd' | 'boss'
@@ -307,6 +310,18 @@ export const ruleTemplates: readonly RuleTemplate[] = [
     rows: [{ skillId: null, hint: 'Choose something that protects or restores you, or delete this rule to only wait.' }],
     unlock: 'telegraph',
     unlockHint: UNLOCK_HINTS.telegraph,
+  },
+  {
+    id: 'any-menders-first',
+    name: 'Menders first',
+    classId: 'any',
+    kind: 'rows',
+    situation: 'crowd',
+    summary: 'Aim an attack at the enemy with the lowest Armor. Menders are lightly armoured, so it reaches them behind their patients.',
+    tradeOff: 'Only this rule changes target: basic attacks and your other rules still hit the front enemy.',
+    rows: [{ skillId: null, hint: 'Choose an attack. For magical attacks, change the target to lowest Resistance.', targetPriority: 'lowestArmor' }],
+    unlock: 'open',
+    unlockHint: UNLOCK_HINTS.open,
   },
   {
     id: 'any-boss-turn',

@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest'
+
+import { nodes, regionOf, routes } from '../content/world.ts'
+
+import { selectedHero } from './character.ts'
+import { startExpedition } from './expeditionSetup.ts'
+import { bonusesDue, reincarnate } from './reincarnation.ts'
+import { createHero } from './roster.ts'
+import { newSave, parseSave, serializeSave, type SaveData } from './save.ts'
+import { canStartRoute, discoverBeyondCleared, nodeStatus, visibleRegions } from './world.ts'
+
+function heroSave(): SaveData {
+  const made = createHero(newSave(), { name: 'Ash', race: 'human', classId: 'warrior' })
+  if (!made.ok) throw new Error(made.reason)
+  return made.save
+}
+
+function hero(save: SaveData) {
+  const found = selectedHero(save)
+  if (found === null) throw new Error('no hero')
+  return found
+}
+
+function withHero(save: SaveData, patch: Partial<ReturnType<typeof hero>>): SaveData {
+  return { ...save, heroes: save.heroes.map((entry, index) => (index === 0 ? { ...entry, ...patch } : entry)) }
+}
+
+/** Save, read back as the game does on start, and run the start-up discovery pass. */
+function load(save: SaveData): SaveData {
+  const result = parseSave(serializeSave(save))
+  if (!result.ok) throw new Error('save did not load')
+  return discoverBeyondCleared(result.data)
+}
+
+const wards = nodes['linden-wards']!
+
+describe('Linden Wards', () => {
+  it('is hidden from a save that never beat the Last Arbiter', () => {
+    const save = load(heroSave())
+    expect(save.account.discoveries).not.toContain('node:linden-wards')
+    expect(visibleRegions(save).map((region) => region.id)).not.toContain('evertend')
+  })
+
+  it('is found by clearing the High Bench', () => {
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], clearedNodeIds: ['high-bench'] }))
+    expect(regionOf('linden-wards')?.name).toBe('The Evertend')
+    expect(visibleRegions(save).map((region) => region.id)).toContain('evertend')
+    expect(nodeStatus(wards, save, hero(save))).toEqual({ state: 'discovered', reason: null })
+    expect(canStartRoute(save, 'linden-wards').ok).toBe(true)
+  })
+
+  it('is found by a save whose hero beat the Arbiter in an earlier life, before the Wards existed', () => {
+    // The shape an older build left: the victory is only in the claimed bonuses.
+    const old = withHero(heroSave(), { lives: 1, claimedBonuses: ['boss:last-arbiter'], rememberedEnemyIds: ['quiet-advocate'] })
+    const save = load(old)
+    expect(hero(save).rememberedEnemyIds).toContain('last-arbiter')
+    expect(save.account.discoveries).toContain('node:linden-wards')
+    expect(canStartRoute(save, 'linden-wards').ok).toBe(true)
+  })
+
+  it('stays open after reincarnating', () => {
+    const beaten = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], bossLossThisLife: true }))
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(wards, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+  })
+
+  it('runs Greyhaven, the Road and the Wards with the Porter last, dropping heartresin', () => {
+    expect(routes['linden-wards']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'linden-wards'])
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'] }))
+    const started = startExpedition(hero(save), 'linden-wards', 1)
+    expect(started.opening.at(-1)?.id).toBe('lampless-porter')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('heartresin')
+  })
+
+  it('pays +3 for the first Porter defeat and +2 for the first clear', () => {
+    const due = bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter'], firstClearIds: ['linden-wards'] })))
+    expect(due.find((bonus) => bonus.id === 'elite:lampless-porter')).toMatchObject({ amount: 3, text: 'First defeat of the Lampless Porter' })
+    expect(due.find((bonus) => bonus.id === 'zone:linden-wards')).toMatchObject({ amount: 2, text: 'First clear of the Linden Wards' })
+  })
+})

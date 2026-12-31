@@ -5,6 +5,7 @@ import type { EnemyDef } from '../sim/types.ts'
 import {
   GREYHAVEN_ID,
   LEG_TRAVEL_MS,
+  LINDEN_WARDS_NODE,
   bossRevealed,
   gateBlock,
   legs,
@@ -319,7 +320,8 @@ export function recordProgress(save: SaveData): SaveData {
 
 /**
  * Discover every place beyond a node that any hero has cleared. A save from before a new region opened
- * (the Sunless Stair beyond the Rime Throne) finds it without clearing the old node again. Only adds.
+ * (the Sunless Stair beyond the Rime Throne) finds it without clearing the old node again. A hero who beat the Last
+ * Arbiter in an earlier life has no cleared Bench, so the remembered victory discovers the Linden Wards too. Only adds.
  */
 export function discoverBeyondCleared(save: SaveData): SaveData {
   const cleared = new Set(save.heroes.flatMap((hero) => hero.clearedNodeIds))
@@ -328,6 +330,9 @@ export function discoverBeyondCleared(save: SaveData): SaveData {
     if (leg.travelOnly === true || !cleared.has(leg.from)) continue
     const next = nodes[leg.to]
     if (next !== undefined) discoveries = add(discoveries, next.discoveryId)
+  }
+  if (save.heroes.some((hero) => zoneGateRecord(hero).defeatedEnemyIds.includes('last-arbiter'))) {
+    discoveries = add(discoveries, nodes[LINDEN_WARDS_NODE]!.discoveryId)
   }
   return discoveries === save.account.discoveries ? save : { ...save, account: { ...save.account, discoveries } }
 }

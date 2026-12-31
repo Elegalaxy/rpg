@@ -20,12 +20,12 @@ import {
 } from './world.ts'
 
 describe('Fractured Frontier content', () => {
-  it('has the twenty-two decided nodes and no others', () => {
-    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'first-wound', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'high-bench', 'marrow-warrens', 'mirelight-grotto', 'oathless-foundry', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'tollgate-steps', 'whispering-gallery', 'withered-grove'])
+  it('has the twenty-three decided nodes and no others', () => {
+    expect(Object.keys(nodes).sort()).toEqual(['bloodthorn-barrens', 'cinder-scar', 'drowned-causeway', 'fallen-bastion', 'first-wound', 'fracture-gate', 'frontier-breach', 'frostfall-pass', 'greyhaven', 'hailstone-barrow', 'high-bench', 'linden-wards', 'marrow-warrens', 'mirelight-grotto', 'oathless-foundry', 'rift-hollows', 'rime-throne', 'shiverglass-mere', 'splintered-road', 'sunless-stair', 'tollgate-steps', 'whispering-gallery', 'withered-grove'])
     for (const [id, node] of Object.entries(nodes)) expect(node.id).toBe(id)
     expect(nodes[GREYHAVEN_ID]?.kind).toBe('town')
     expect(nodes[FRACTURE_GATE_NODE]?.kind).toBe('fracture')
-    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(22)
+    expect(new Set(Object.values(nodes).map((node) => node.discoveryId)).size).toBe(23)
   })
 
   it('resolves every reference: legs, routes, encounters, enemies, and materials', () => {
@@ -46,9 +46,9 @@ describe('Fractured Frontier content', () => {
     for (const node of Object.values(nodes)) {
       if (node.resource === undefined) continue
       expect(dropped.has(node.resource.materialId), node.resource.id).toBe(true)
-      expect(node.resource.quantity).toBe(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'sunless-stair', 'tollgate-steps'].includes(node.id) ? 3 : 4)
+      expect(node.resource.quantity).toBe(['drowned-causeway', 'rift-hollows', 'cinder-scar', 'bloodthorn-barrens', 'frostfall-pass', 'sunless-stair', 'tollgate-steps', 'linden-wards'].includes(node.id) ? 3 : 4)
     }
-    expect(Object.values(nodes).filter((node) => node.resource !== undefined)).toHaveLength(10)
+    expect(Object.values(nodes).filter((node) => node.resource !== undefined)).toHaveLength(11)
   })
 
   it('walks each route over real legs, and matches the expedition ids', () => {
@@ -251,7 +251,7 @@ describe('Bloodthorn Barrens', () => {
       ['splintered-road', true],
       ['frontier-breach', false],
     ])
-    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto', 'marrow-warrens', 'tollgate-steps', 'whispering-gallery', 'oathless-foundry'])
+    expect(legs.filter((leg) => leg.travelOnly === true).map((leg) => leg.to)).toEqual([FROSTFALL_PASS_NODE, 'shiverglass-mere', 'hailstone-barrow', 'sunless-stair', 'mirelight-grotto', 'marrow-warrens', 'tollgate-steps', 'whispering-gallery', 'oathless-foundry', 'linden-wards'])
   })
 
   it('puts the Shiverglass Mere behind the Rimefang Alpha, with no resource and its own route', () => {
@@ -300,7 +300,7 @@ describe('Bloodthorn Barrens', () => {
   })
 
   it('assigns every node to exactly one region, and the Pass to the Pale Reach', () => {
-    expect(regions.map((region) => region.id)).toEqual(['fractured-frontier', 'pale-reach', 'gloamdeep', 'brass-assize'])
+    expect(regions.map((region) => region.id)).toEqual(['fractured-frontier', 'pale-reach', 'gloamdeep', 'brass-assize', 'evertend'])
     const assigned = regions.flatMap((region) => region.nodeIds)
     expect([...assigned].sort()).toEqual(Object.keys(nodes).sort())
     expect(regionOf(FROSTFALL_PASS_NODE)?.name).toBe('The Pale Reach')

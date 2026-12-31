@@ -88,6 +88,7 @@ export const TOLLGATE_STEPS_NODE = 'tollgate-steps'
 export const WHISPERING_GALLERY_NODE = 'whispering-gallery'
 export const OATHLESS_FOUNDRY_NODE = 'oathless-foundry'
 export const HIGH_BENCH_NODE = 'high-bench'
+export const LINDEN_WARDS_NODE = 'linden-wards'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -299,6 +300,18 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     bossRevealedOn: 'arrival',
     discoveryId: 'node:high-bench',
   },
+  [LINDEN_WARDS_NODE]: {
+    id: LINDEN_WARDS_NODE,
+    name: 'The Linden Wards',
+    kind: 'zone',
+    levels: { min: 70, max: 73 },
+    encounterIds: ['orderly', 'patient-pair', 'wards-mixed', 'lampless-porter'],
+    drawEncounterIds: ['wards-mixed', 'wards-deep', 'patient-pair'],
+    resource: { id: 'resin-tap', name: 'Resin Tap', materialId: 'heartresin', quantity: 3 },
+    eliteEnemyId: 'lampless-porter',
+    gate: { defeatedEnemyIds: ['last-arbiter'] },
+    discoveryId: 'node:linden-wards',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -378,6 +391,9 @@ export const legs: readonly Leg[] = [
   // Step 17.4: the Bench is found by clearing the Gallery or the Foundry (both legs are drawn and discover).
   { from: WHISPERING_GALLERY_NODE, to: HIGH_BENCH_NODE, travelMs: LEG_TRAVEL_MS },
   { from: OATHLESS_FOUNDRY_NODE, to: HIGH_BENCH_NODE, travelMs: LEG_TRAVEL_MS },
+  // The Evertend (Step 19.1). Walked from the Road, found by beating the Last Arbiter at the Bench.
+  { from: SPLINTERED_ROAD_NODE, to: LINDEN_WARDS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: HIGH_BENCH_NODE, to: LINDEN_WARDS_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -507,12 +523,18 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'High Bench through the Foundry',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, OATHLESS_FOUNDRY_NODE, HIGH_BENCH_NODE],
   },
+  'linden-wards': {
+    id: 'linden-wards',
+    name: 'Road to the Linden Wards',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, LINDEN_WARDS_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
 export const PALE_REACH_REGION_ID = 'pale-reach'
 export const GLOAMDEEP_REGION_ID = 'gloamdeep'
 export const BRASS_ASSIZE_REGION_ID = 'brass-assize'
+export const EVERTEND_REGION_ID = 'evertend'
 
 /** The map regions in display order. Every node except Greyhaven and the Road (the Reach's portal) belongs to one. */
 export const regions: readonly Region[] = [
@@ -535,6 +557,7 @@ export const regions: readonly Region[] = [
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
   { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
   { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE, WHISPERING_GALLERY_NODE, OATHLESS_FOUNDRY_NODE, HIGH_BENCH_NODE] },
+  { id: EVERTEND_REGION_ID, name: 'The Evertend', nodeIds: [LINDEN_WARDS_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

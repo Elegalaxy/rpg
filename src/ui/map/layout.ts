@@ -85,6 +85,19 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
       'first-wound': { x: 400, y: 60, label: 'From the First Wound' },
     },
   },
+  evertend: {
+    // Painted by tools/paint-evertend-map.mjs; its features sit at the positions below.
+    art: 'map/evertend.png',
+    positions: {
+      'linden-wards': { x: 270, y: 110 },
+    },
+    labelAbove: new Set<string>(),
+    portals: {
+      greyhaven: DEEP_FROM_GREYHAVEN,
+      'splintered-road': DEEP_FROM_GREYHAVEN,
+      'high-bench': { x: 400, y: 60, label: 'From the High Bench' },
+    },
+  },
 }
 
 /** The layout for a region id, falling back to the Frontier's. */

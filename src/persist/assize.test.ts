@@ -208,13 +208,14 @@ describe('High Bench', () => {
     }
   })
 
-  it('pays +60 Legacy once for the first Arbiter defeat, with no zone credit, and does not remember him', () => {
+  it('pays +60 Legacy once for the first Arbiter defeat, with no zone credit, and remembers him', () => {
     expect(ARBITER_BONUS).toBe(60)
     const beaten = withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], firstClearIds: ['high-bench'] })
     const due = bonusesDue(hero(beaten))
     expect(due.find((bonus) => bonus.id === 'boss:last-arbiter')).toMatchObject({ amount: 60, text: 'First defeat of the Last Arbiter' })
     expect(due.some((bonus) => bonus.id === 'zone:high-bench')).toBe(false)
-    expect(REMEMBERED_BOSS_IDS).not.toContain('last-arbiter')
+    // Remembered from Step 19.1: the Linden Wards gate reads a victory from any life.
+    expect(REMEMBERED_BOSS_IDS).toContain('last-arbiter')
     expect(bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'], claimedBonuses: ['boss:last-arbiter'] })))).toEqual([])
   })
 

@@ -65,7 +65,7 @@ export function applyTemplate(hero: SavedHero, template: RuleTemplate, stacks: r
     return {
       skillId: has ? row.skillId! : '',
       conditions: row.condition === undefined ? [] : [conditionDraft(row.condition)],
-      targetPriority: '',
+      targetPriority: row.targetPriority ?? '',
       kept: [],
     }
   })
