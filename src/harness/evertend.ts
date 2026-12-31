@@ -14,10 +14,10 @@ import { matrixCell } from './shard.ts'
 import type { WardenTier } from './warden.ts'
 
 /**
- * The full build in the Evertend (Step 19.1 onwards, GAME_DESIGN "Fifth region: The Evertend"). The Assize prepared gear at quality
- * 1.36 with an item level equal to any hero level, 12 nodes, one keystone and the Human branch, no hold stack. Two rule sets on the
- * same hero: `menders` (every striking rule targets the lowest Armor, or Resistance for the Cleric and Mage) and `front` (no rule
- * names a target). Measurements only.
+ * The Evertend heroes (Step 19.1 onwards, GAME_DESIGN "Fifth region: The Evertend"). The Assize prepared gear at quality 1.36 with an
+ * item level equal to any hero level and no hold stack; by default 12 nodes and no keystone, with any full build available by id. Two
+ * rule sets on the same hero: `menders` (every striking rule targets the lowest Armor, or Resistance for the Cleric and Mage) and
+ * `front` (no rule names a target). Measurements only.
  */
 
 export const EVERTEND_QUALITY = 1.36
@@ -28,15 +28,8 @@ export type EvertendFight = (typeof EVERTEND_FIGHT_IDS)[number]
 export const EVERTEND_RULES = ['menders', 'front'] as const
 export type EvertendRules = (typeof EVERTEND_RULES)[number]
 
-/** The full build of each class as seeds 1-3 chose it for the Porter (Step 19.1 record). */
-export const EVERTEND_BUILDS: { readonly [classId in HeroClass]: string } = {
-  warrior: 'unbroken+human',
-  assassin: 'ghost~adapted+human',
-  ranger: 'trailblazer+human',
-  mage: 'elemental-convergence+human',
-  cleric: 'sacred-balance~adapted+human',
-  spellblade: 'arcane-bulwark+human',
-}
+/** The test hero of the level gates: the reference hero with 12 nodes, no keystone and no racial branch (Step 19.1 decision). */
+export const EVERTEND_BUILD = 'base'
 
 /** The hero level of a fight: the highest level among its members. */
 export function fightLevel(fight: EvertendFight): number {
@@ -53,12 +46,12 @@ export function evertendRows(classId: HeroClass, rows: readonly PriorityRow[], r
   return untargeted.map((row) => (holds.has(row) ? row : { ...row, targetPriority: targetOf(classId) }))
 }
 
-/** The class's full builds: each keystone, with and without its adapted rules, on the Human branch. */
+/** The class's full builds (record only): each keystone, with and without its adapted rules, on the Human branch. */
 export function evertendBuilds(classId: HeroClass): AscentBuild[] {
   return ascentBuilds(classId).filter((build) => build.race === 'human' && build.keystone !== null)
 }
 
-export function evertendSetup(classId: HeroClass, fight: EvertendFight, level: number, rules: EvertendRules, buildId: string = EVERTEND_BUILDS[classId]): CombatSetup {
+export function evertendSetup(classId: HeroClass, fight: EvertendFight, level: number, rules: EvertendRules, buildId: string = EVERTEND_BUILD): CombatSetup {
   const build = ascentBuilds(classId).find((entry) => entry.id === buildId)
   if (build === undefined) throw new Error(`unknown build '${buildId}' for the ${classId}`)
   const prepared = ASSIZE_TIERS.find((entry) => entry.id === 'prepared')!
@@ -142,7 +135,7 @@ export function runEvertendMatrix(seed: number, runs: number, filter: EvertendFi
       for (const level of filter.levels ?? [fightLevel(fight)]) {
         for (const rules of EVERTEND_RULES) {
           if (filter.rules !== undefined && !filter.rules.includes(rules)) continue
-          const build = EVERTEND_BUILDS[classId]
+          const build = EVERTEND_BUILD
           rows.push(matrixCell(() => ({ classId, fight, rules, level, build, ...measureEvertend(evertendSetup(classId, fight, level, rules), seed, runs) })))
         }
       }

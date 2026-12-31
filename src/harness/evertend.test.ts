@@ -2,11 +2,15 @@ import { describe, expect, it } from 'vitest'
 
 import { HERO_CLASSES } from '../sim/constants.ts'
 
-import { EVERTEND_BUILDS, evertendBuilds, evertendSetup, runEvertendMatrix } from './evertend.ts'
+import { EVERTEND_BUILD, evertendSetup, runEvertendMatrix } from './evertend.ts'
 
 describe('evertend harness', () => {
-  it('uses a listed full build for every class', () => {
-    for (const classId of HERO_CLASSES) expect(evertendBuilds(classId).map((build) => build.id)).toContain(EVERTEND_BUILDS[classId])
+  it('measures with the 12-node hero: no keystone and no racial branch', () => {
+    for (const classId of HERO_CLASSES) {
+      const nodes = evertendSetup(classId, 'wards-mixed', 72, 'menders').hero.allocatedNodeIds ?? []
+      expect(EVERTEND_BUILD).toBe('base')
+      expect(nodes, classId).toHaveLength(12)
+    }
   })
 
   it('targets the low defence only with the menders rules', () => {

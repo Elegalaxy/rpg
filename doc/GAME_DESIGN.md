@@ -4107,6 +4107,31 @@ Round 3 fails twice: the median 70 is below 72-74, and the Warrior (59) is 11 le
 2. Keep the full build and widen the elite ranges to about 11x HP and 2.3x Power (estimated by interpolation, not measured), and accept the Warrior as a recorded exception.
 3. Keep the ranges and the full build and lower the target to the fight level - 3, again with a Warrior exception.
 
+#### Step 19.1 decision: twelve-node hero (user, 2027-01-01, "Twelve-node hero")
+
+The Evertend level-to-clear gates are read with a test hero of **12 reference nodes, no keystone and no racial branch** (option 1 above; the hero of the earlier regions' prepared tiers), in place of the full build. Gear, supplies and rules are as in the 19.1 harness record. With no keystone there is no build to choose. The band is unchanged: median 72-74 at the Porter, every class within 4 of the median, the Cleric recorded only. **Told consequence:** a full build clears the Porter a few levels early (in screening, median 70).
+
+The Wards take the round 3 values, all inside the recorded ranges: Porter 14,630 HP and 162 Power; Stretcher Blow 3.2, 2.0 s wind-up, 8% to interrupt, dodge share 0.5; 3 Ward Sisters called at 70% HP; Suture 15% every 6 s; Linen Wrap 3x every 8 s; Sister Armor and Resistance 0.6x. The confirm run (seeds 1-3 record, seeds 4-6 x 100 gate) and the mender gate are measured again with this hero and these values. If either fails, stop; nothing is loosened.
+
+#### Step 19.1 confirm run with the twelve-node hero (measured 2027-01-01): the level gate FAILED again, 0.53.0 not released
+
+**Level to clear at the Porter, menders first.** The band is a median of 72-74 with every class within 4 of the median.
+
+| Seeds | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric |
+|---|---|---|---|---|---|---|---|
+| 4-6 x 100 (gate) | 69 | 77 | 77 | 73 | 77 | **77** | 72 |
+| 1-3 x 100 (record) | 69 | 77 | 77 | 73 | 77 | 77 | 72 |
+
+It fails twice: the median 77 is 3 above the band, and the Warrior is 8 below the median. The option screen that suggested a median of 74 was seed 1 x 20 and was wrong: at levels 73-76 the Assassin's, Ranger's and Spellblade's win rates sit between 3% and 47% and rise slowly (seed 1 x 30), so a small screen can cross 50% by chance. The values were not tuned further.
+
+**Mender gate: passes.** Twelve-node hero, round 3 values, seeds 4-6 x 100, at one hero level, 39, on `wards-deep` (front / menders first): Warrior 35 / 100, Assassin 67 / 82, Ranger 28 / 54, Spellblade 28 / 78. Four classes gain 8 or more. As before, at the region's own levels the regular fights are won 100% either way.
+
+**Options for the user** (none measured; no gate was loosened):
+
+1. Allow one more tuning round that lowers the Porter inside the recorded ranges toward a median of 73. The risk is the spread: the Warrior must come within 4 of the median. Recommended: at the start values the screen's spread was already 4-5.
+2. Keep these values and accept the Porter at a median of 77 with a Warrior exception.
+3. Change the band (for example, the fight level + 4, or a wider class spread).
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

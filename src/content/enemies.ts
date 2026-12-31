@@ -3204,12 +3204,12 @@ const suture: EnemySkillDef = {
   name: 'Suture',
   coefficient: 0,
   school: 'magical',
-  cooldownSeconds: 8,
+  cooldownSeconds: 6,
   tag: 'mend',
   tags: ['healing'],
   canCrit: false,
   allyTarget: 'woundedLowestHpPercent',
-  effects: [{ kind: 'heal', maxHpFraction: 0.08, healingCoefficient: 0 }],
+  effects: [{ kind: 'heal', maxHpFraction: 0.15, healingCoefficient: 0 }],
 }
 
 const linenWrap: EnemySkillDef = {
@@ -3217,12 +3217,12 @@ const linenWrap: EnemySkillDef = {
   name: 'Linen Wrap',
   coefficient: 0,
   school: 'magical',
-  cooldownSeconds: 10,
+  cooldownSeconds: 8,
   tag: 'ward',
   tags: ['defense'],
   canCrit: false,
   allyTarget: 'lowestBarrier',
-  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1.5, durationSeconds: 8 }],
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 3, durationSeconds: 8 }],
 }
 
 const lampSpark: EnemySkillDef = {
@@ -3247,7 +3247,7 @@ export const wardSister: EnemyDef = {
   archetype: 'support',
   school: 'magical',
   filler: { school: 'magical' },
-  overrides: { armorMultiplier: 0.4, resistanceMultiplier: 0.4, xpMultiplier: 2.8 },
+  overrides: { armorMultiplier: 0.6, resistanceMultiplier: 0.6, xpMultiplier: 2.8 },
   skills: [suture, linenWrap, lampSpark],
   drop: { materialId: 'heartresin', baseQuantity: 3 },
 }
@@ -3255,16 +3255,16 @@ export const wardSister: EnemyDef = {
 const stretcherBlow: EnemySkillDef = {
   id: 'stretcher-blow',
   name: 'Stretcher Blow',
-  coefficient: 2.8,
+  coefficient: 3.2,
   school: 'physical',
   cooldownSeconds: 7,
   tag: 'stretcher',
   tags: ['physical', 'attack'],
   canCrit: false,
-  telegraphMs: 3000,
-  interruptMaxHpFraction: 0.06,
-  dodgedDamageFraction: 0.4,
-  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
+  telegraphMs: 2000,
+  interruptMaxHpFraction: 0.08,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 3.2 }],
 }
 
 const summonWardSisters: EnemySkillDef = {
@@ -3278,16 +3278,17 @@ const summonWardSisters: EnemySkillDef = {
   tags: ['summon'],
   canCrit: false,
   trigger: 'hp',
-  hpFraction: 0.5,
+  hpFraction: 0.7,
   effects: [
+    { kind: 'summon', enemyId: 'ward-sister', level: 73 },
     { kind: 'summon', enemyId: 'ward-sister', level: 73 },
     { kind: 'summon', enemyId: 'ward-sister', level: 73 },
   ],
 }
 
 /**
- * Level 73 standard elite, the Linden Wards (Step 19.1). Stretcher Blow is a telegraphed heavy that can be interrupted. At 50% HP he rings
- * for 2 level-73 Ward Sisters, so the hero must choose who to kill first. Late enrage. Drops 12 heartresin.
+ * Level 73 standard elite, the Linden Wards (Step 19.1). Stretcher Blow is a telegraphed heavy that can be interrupted. At 70% HP he rings
+ * for 3 level-73 Ward Sisters, so the hero must choose who to kill first. Late enrage. Drops 12 heartresin.
  */
 export const lamplessPorter: EnemyDef = {
   id: 'lampless-porter',
@@ -3297,7 +3298,7 @@ export const lamplessPorter: EnemyDef = {
   elite: true,
   school: 'physical',
   filler: { school: 'physical', coefficient: 0.7 },
-  overrides: { maxHp: 12320, power: 154, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 14630, power: 162, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(180_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [stretcherBlow, summonWardSisters],
