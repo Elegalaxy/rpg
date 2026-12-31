@@ -3138,6 +3138,172 @@ export const lastArbiter: EnemyDef = {
   drop: { materialId: 'tollbrass', baseQuantity: 15 },
 }
 
+const clutch: EnemySkillDef = {
+  id: 'clutch',
+  name: 'Clutch',
+  coefficient: 1.4,
+  school: 'physical',
+  cooldownSeconds: 6,
+  tag: 'clutch',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 1.4 }],
+}
+
+/**
+ * Levels 70-73, the Linden Wards (Step 19.1). The patient the menders keep alive: it regenerates and stands in front. Drops 4 heartresin.
+ * Numbers in GAME_DESIGN "Fifth region: The Evertend".
+ */
+export const lindenPatient: EnemyDef = {
+  id: 'linden-patient',
+  name: 'Linden Patient',
+  level: 70,
+  levelMin: 70,
+  levelMax: 73,
+  archetype: 'standard',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { armorMultiplier: 1.2, resistanceMultiplier: 1.2, xpMultiplier: 2.8 },
+  traitIds: [REGENERATION_TRAIT],
+  skills: [clutch],
+  drop: { materialId: 'heartresin', baseQuantity: 4 },
+}
+
+const restraint: EnemySkillDef = {
+  id: 'restraint',
+  name: 'Restraint',
+  coefficient: 2.4,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2200,
+  tag: 'restraint',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'reset-straps', name: 'Reset Straps', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.4 }],
+}
+
+/** Levels 70-73, the Linden Wards (Step 19.1). Burst: Restraint is followed by a recovery. Drops 3 heartresin. */
+export const nightOrderly: EnemyDef = {
+  id: 'night-orderly',
+  name: 'Night Orderly',
+  level: 70,
+  levelMin: 70,
+  levelMax: 73,
+  archetype: 'burst',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { xpMultiplier: 2.8 },
+  skills: [restraint],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+/** The Hollow Channeler's mend, stronger and more often. */
+const suture: EnemySkillDef = {
+  id: 'suture',
+  name: 'Suture',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 8,
+  tag: 'mend',
+  tags: ['healing'],
+  canCrit: false,
+  allyTarget: 'woundedLowestHpPercent',
+  effects: [{ kind: 'heal', maxHpFraction: 0.08, healingCoefficient: 0 }],
+}
+
+const linenWrap: EnemySkillDef = {
+  id: 'linen-wrap',
+  name: 'Linen Wrap',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1.5, durationSeconds: 8 }],
+}
+
+const lampSpark: EnemySkillDef = {
+  id: 'lamp-spark',
+  name: 'Lamp Spark',
+  coefficient: 0.8,
+  school: 'magical',
+  cooldownSeconds: 0,
+  tag: 'lamp-spark',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 0.8 }],
+}
+
+/** Levels 70-73, the Linden Wards (Step 19.1). The mender: heals and shields its patients; low Armor and Resistance. Drops 3 heartresin. */
+export const wardSister: EnemyDef = {
+  id: 'ward-sister',
+  name: 'Ward Sister',
+  level: 70,
+  levelMin: 70,
+  levelMax: 73,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.4, resistanceMultiplier: 0.4, xpMultiplier: 2.8 },
+  skills: [suture, linenWrap, lampSpark],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+const stretcherBlow: EnemySkillDef = {
+  id: 'stretcher-blow',
+  name: 'Stretcher Blow',
+  coefficient: 2.8,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'stretcher',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 3000,
+  interruptMaxHpFraction: 0.06,
+  dodgedDamageFraction: 0.4,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.8 }],
+}
+
+const summonWardSisters: EnemySkillDef = {
+  id: 'summon-ward-sisters',
+  name: 'Ring for the Sisters',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-sisters',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.5,
+  effects: [
+    { kind: 'summon', enemyId: 'ward-sister', level: 73 },
+    { kind: 'summon', enemyId: 'ward-sister', level: 73 },
+  ],
+}
+
+/**
+ * Level 73 standard elite, the Linden Wards (Step 19.1). Stretcher Blow is a telegraphed heavy that can be interrupted. At 50% HP he rings
+ * for 2 level-73 Ward Sisters, so the hero must choose who to kill first. Late enrage. Drops 12 heartresin.
+ */
+export const lamplessPorter: EnemyDef = {
+  id: 'lampless-porter',
+  name: 'Lampless Porter',
+  level: 73,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 12320, power: 154, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(180_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [stretcherBlow, summonWardSisters],
+  drop: { materialId: 'heartresin', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3204,4 +3370,8 @@ export const enemies: { [id: string]: EnemyDef } = {
   [nailcaster.id]: nailcaster,
   [foundryHeadsman.id]: foundryHeadsman,
   [lastArbiter.id]: lastArbiter,
+  [lindenPatient.id]: lindenPatient,
+  [nightOrderly.id]: nightOrderly,
+  [wardSister.id]: wardSister,
+  [lamplessPorter.id]: lamplessPorter,
 }

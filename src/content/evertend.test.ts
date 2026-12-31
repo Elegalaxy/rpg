@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+
+import { xpFromEnemies } from '../sim/progression.ts'
+import { deriveEnemyStats } from '../sim/stats.ts'
+
+import { encounters, wardsMixed } from './encounters.ts'
+import { enemies, lamplessPorter, lindenPatient, nightOrderly, wardSister } from './enemies.ts'
+import { referenceHeroAtLevel } from './heroes.ts'
+
+const ALL = [lindenPatient, nightOrderly, wardSister, lamplessPorter]
+
+describe('Linden Wards enemies', () => {
+  it('registers the four enemies with heartresin drops', () => {
+    for (const def of ALL) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('heartresin')
+    }
+    expect(lamplessPorter.elite).toBe(true)
+  })
+
+  it('has no Bleed, Poison or Wither', () => {
+    for (const def of ALL) {
+      for (const skill of def.skills ?? []) {
+        for (const effect of skill.effects) {
+          if (effect.kind === 'applyStatus') expect(['bleed', 'poison', 'wither'], `${def.id} ${skill.id}`).not.toContain(effect.statusId)
+        }
+      }
+    }
+  })
+
+  it('gives the mender the lowest Armor and Resistance, and never the front slot', () => {
+    const stats = (id: string) => {
+      const def = enemies[id]!
+      return deriveEnemyStats({ level: 73, archetype: def.archetype, elite: def.elite, overrides: def.overrides })
+    }
+    for (const other of ['linden-patient', 'night-orderly', 'lampless-porter']) {
+      expect(stats('ward-sister').armor).toBeLessThan(stats(other).armor)
+      expect(stats('ward-sister').resistance).toBeLessThan(stats(other).resistance)
+    }
+    for (const id of ['orderly', 'patient-pair', 'wards-mixed', 'wards-deep', 'lampless-porter']) {
+      expect(encounters[id]!.members.find((member) => member.slot === 0)?.enemyId, id).not.toBe('ward-sister')
+    }
+  })
+
+  it('pays about 35-45 wards-mixed fights per level at level 72', () => {
+    const level = 72
+    const hero = referenceHeroAtLevel('warrior', level)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      wardsMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = Math.round(50 * level ** 1.5) / xp
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})

@@ -719,6 +719,51 @@ export const arbiterEncounter: EncounterDef = {
   members: [{ enemyId: 'last-arbiter', slot: 0, level: 70 }],
 }
 
+/** One level-70 Night Orderly. */
+export const orderlyEncounter: EncounterDef = {
+  id: 'orderly',
+  name: 'Night Orderly',
+  members: [{ enemyId: 'night-orderly', slot: 0, level: 70 }],
+}
+
+/** Two level-71 Linden Patients. */
+export const patientPair: EncounterDef = {
+  id: 'patient-pair',
+  name: 'Linden Patient Pair',
+  members: [
+    { enemyId: 'linden-patient', slot: 0, level: 71 },
+    { enemyId: 'linden-patient', slot: 1, level: 71 },
+  ],
+}
+
+/** A level-72 Linden Patient with a Ward Sister behind it. */
+export const wardsMixed: EncounterDef = {
+  id: 'wards-mixed',
+  name: 'Linden Wards Mixed',
+  members: [
+    { enemyId: 'linden-patient', slot: 0, level: 72 },
+    { enemyId: 'ward-sister', slot: 1, level: 72 },
+  ],
+}
+
+/** Level-73 Night Orderly and Linden Patient with a Ward Sister behind them. */
+export const wardsDeep: EncounterDef = {
+  id: 'wards-deep',
+  name: 'Linden Wards Deep',
+  members: [
+    { enemyId: 'night-orderly', slot: 0, level: 73 },
+    { enemyId: 'linden-patient', slot: 1, level: 73 },
+    { enemyId: 'ward-sister', slot: 2, level: 73 },
+  ],
+}
+
+/** The Linden Wards elite, level 73. */
+export const porterEncounter: EncounterDef = {
+  id: 'lampless-porter',
+  name: 'Lampless Porter',
+  members: [{ enemyId: 'lampless-porter', slot: 0, level: 73 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -793,6 +838,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [foundryMixed.id]: foundryMixed,
   [foundryDeep.id]: foundryDeep,
   [headsmanEncounter.id]: headsmanEncounter,
+  [orderlyEncounter.id]: orderlyEncounter,
+  [patientPair.id]: patientPair,
+  [wardsMixed.id]: wardsMixed,
+  [wardsDeep.id]: wardsDeep,
+  [porterEncounter.id]: porterEncounter,
   [arbiterEncounter.id]: arbiterEncounter,
 }
 

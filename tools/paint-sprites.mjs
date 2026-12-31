@@ -506,6 +506,10 @@ export const SPRITES = {
   nailcaster: () => figure({ body: [96, 70, 58], skin: [178, 134, 104], head: 'bare', eye: [255, 160, 70], weapon: 'nails', extra: ['sash'], trim: [70, 70, 80], width: 15 }),
   'foundry-headsman': () => figure({ body: [84, 52, 48], metal: [134, 120, 112], trim: [224, 136, 56], head: 'hood', eye: [255, 140, 50], glow: [244, 110, 36], weapon: 'axe', extra: ['aura', 'pauldrons', 'collar', 'cracks'], width: 21 }),
   'last-arbiter': () => figure({ body: [126, 46, 48], metal: BRASS, trim: [232, 198, 96], head: 'mask', eye: [255, 240, 170], glow: [250, 204, 90], weapon: 'gavel', extra: ['halo', 'wig', 'pauldrons', 'crown', 'emblem'], width: 20 }),
+  'linden-patient': () => figure({ body: [112, 120, 88], skin: [178, 164, 132], head: 'wrapped', eye: [196, 232, 120], weapon: 'claws', extra: ['thorns', 'tatters'], trim: [96, 128, 62], width: 18 }),
+  'night-orderly': () => figure({ body: [66, 74, 72], skin: [170, 140, 118], trim: [122, 104, 70], head: 'bare', eye: [255, 190, 90], weapon: 'chains', extra: ['sash', 'collar'], width: 19 }),
+  'ward-sister': () => figure({ body: [198, 196, 180], trim: [88, 136, 96], head: 'hood', eye: [150, 244, 170], weapon: 'lantern', glow: [130, 230, 150], extra: ['sash', 'collar'], width: 14 }),
+  'lampless-porter': () => figure({ body: [78, 82, 66], metal: [120, 112, 88], trim: [128, 150, 76], head: 'mask', eye: [210, 240, 130], glow: [150, 196, 84], weapon: 'halberd', extra: ['aura', 'pauldrons', 'thorns', 'collar'], width: 21 }),
 }
 
 function paint(id, index) {

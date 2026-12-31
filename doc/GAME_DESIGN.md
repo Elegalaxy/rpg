@@ -4075,6 +4075,38 @@ No Bleed, Poison or Wither in the Wards.
 
 **"Menders first" rule template.** A rows template for every class: one blank skill slot with target "lowest Armor" and a hint naming the other target rule. Open from the start.
 
+#### Step 19.1 results (measured 2026-12-31 to 2027-01-01): the level gate FAILED, 0.53.0 not released
+
+The Wards enemies, encounters and `--matrix evertend` are in the code at their start values; no node, route or material leads to them, so no player can reach them. The only change from the recorded start values is the XP multiplier, 2.8 instead of 3.4 (inside its range): 3.4 gave 30 `wards-mixed` fights per level, 2.8 gives 37. XP does not change a fight.
+
+**Level to clear at the Lampless Porter (menders first), three tuning rounds.** Target 73 (median 72-74, every class within 4 of the median, the Cleric recorded only). Rounds 1 and 2 are screens (seed 1 x 20, the 18.1 builds); round 3 chose builds on seeds 1-3 x 30 and read the gate on seeds 4-6 x 100. "55" is the lowest level the search tried.
+
+| Round | Porter values | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric |
+|---|---|---|---|---|---|---|---|---|
+| Start | 12,320 HP, 154 Power | 55 | 55 | 55 | 56 | 58 | 55 | 55 |
+| 1 | 14,630 HP (9.5x), 162 Power (2.0x) | 55 | 55 | 59 | 59 | 61 | 59 | 56 |
+| 2 | every lever at the edge of its range: Blow 3.2, 2.0 s, 8%, dodge 0.5; 3 Sisters at 70%; Suture 15% every 6 s; Linen Wrap 3x every 8 s | 59 | 69 | 69 | 68 | 72 | 69 | 65 |
+| 3 | round 2 and Sister Armor and Resistance 0.6x | 59 | 70 | 70 | 68 | 70 | **70** | 61 |
+
+Round 3 fails twice: the median 70 is below 72-74, and the Warrior (59) is 11 levels under the median. Builds chosen: Warrior Unbroken, Assassin Ghost (adapted), Ranger Trailblazer, Mage Elemental Convergence, Cleric Sacred Balance (adapted), Spellblade Arcane Bulwark. **Cause.** The ranges were set from the earlier regions' elites, which were measured against 12 nodes and no keystone; the full build of these gates is far stronger.
+
+**Mender gate: passes on the start values** (seeds 4-6 x 100, front / menders first, win %). At one hero level, 32, on `wards-deep`, three classes gain 8 or more from a 20-80 baseline: Warrior 37 / 97, Spellblade 41 / 52, Assassin 44 / 53. The Ranger loses there (45 / 26) and the Mage (78 / 74). Elsewhere: at level 26 on `wards-mixed`, Warrior 51 / 100 and Ranger 44 / 70; at level 24, Mage 74 / 95 and Spellblade 51 / 100. **Limit:** at the region's own levels the regular fights are won 100% either way, so no regular cell qualifies; at the Porter the front-target hero wins 0% and the menders-first hero 100% for the Warrior, Cleric and Spellblade (levels 55-73), a baseline outside 20-80.
+
+**Option screens** (seed 1 x 20, not accepted values; Warrior / Assassin / Ranger / Mage / Spellblade):
+
+| Screen | Level to clear | Median |
+|---|---|---|
+| Hero with 12 nodes, no keystone, no race branch; start values | 56 / 55 / 64 / 60 / 62 | 60 |
+| Same hero; round 3 values | 72 / 74 / 77 / 73 / 76 | 74 |
+| Full build; round 3 with 20,000 HP (13x), 210 Power (2.6x) | 74 / 81 / 79 / 80 / 85 | 80 |
+| Full build; round 3 with 26,000 HP (17x), 260 Power (3.2x) | 81 / 89 / 88 / 96 / 96 | 89 |
+
+**Options for the user** (no gate was loosened):
+
+1. Read the gates with the hero of the earlier regions (12 nodes, no keystone). The round 3 values meet the target in screening (median 74, spread 72-77), inside the recorded ranges. Recommended: it needs a confirm run only, and a full build then clears the Porter a few levels early.
+2. Keep the full build and widen the elite ranges to about 11x HP and 2.3x Power (estimated by interpolation, not measured), and accept the Warrior as a recorded exception.
+3. Keep the ranges and the full build and lower the target to the fight level - 3, again with a Warrior exception.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

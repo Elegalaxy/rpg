@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: Step 19.1 (Stage 19 "The Evertend").  
+Next step: Step 19.1 is blocked: the user chooses an option (GAME_DESIGN "Step 19.1 results").  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2102,13 +2102,14 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
 Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by the user on 2026-12-31 with all defaults. No `src/sim` combat code; if it proves necessary, stop and ask. x5 guard per step, no x100 at region close while combat code is untouched. Steps run in order; each needs typecheck, lint, npm test, old-save load tests, a desktop and phone-width check and a CHANGELOG line.
 
 ### Step 19.1: Linden Wards (0.53.0 "The Evertend")
-- Status: `in progress`
+- Status: `blocked` (level-to-clear gate failed after three rounds; 0.53.0 not released)
 - Depends on: Stage 18
 - Goal: region map, Linden Wards, three enemies, the Lampless Porter, heartresin, the "Menders first" rule template.
 - Order: docs, enemies and encounters, harness, audit and tune (mender gate before map art and UI), open the place, Guide, guard, browser check, release.
 - Acceptance: the mender gate and the level-to-clear gate at the Porter; old saves load; x5 guard of every old cell.
 - Progress:
   - 2026-12-31: design record written before code or measurement.
+  - 2027-01-01: enemies, encounters and `--matrix evertend` built (unreachable). Mender gate passes; the Porter clears at a median of level 70 against 72-74 and the Warrior at 59 (GAME_DESIGN "Step 19.1 results"). Waiting for the user to choose an option.
 
 ### Step 19.2: Stillwater Cisterns (0.54.0)
 - Status: `not started`

@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: a fifth region is in progress; its first enemies and test harness are in the code but cannot be reached yet. [19.1]
 - Tech: 0.52.0 is released; the handoff and plan record it.
 - Balance: Echo climb now raises a boss by at most one Echo rank per run; the higher rank is fought from the next run. [18.5]
 

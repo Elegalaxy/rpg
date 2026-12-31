@@ -28,6 +28,7 @@ import { ASCENT_BOSS_IDS, ASCENT_BUILD_IDS, ASCENT_PARTS, formatAscentTable, run
 import { ROOTS_PARTS, formatRootsTable, runRootsMatrix } from './roots.ts'
 import { CROWNED_PARTS, formatCrownedTable, runCrownedMatrix, type CrownedGrowth } from './crowned.ts'
 import { formatNamedTable, runNamedMatrix } from './named.ts'
+import { EVERTEND_FIGHT_IDS, EVERTEND_RULES, formatEvertendTable, runEvertendMatrix } from './evertend.ts'
 import { CAPSTONE_MODES, CAPSTONE_TIER_IDS, formatCapstoneTable, runCapstoneMatrix } from './capstone.ts'
 import { LATE_IDS, formatLateTable, runLateMatrix } from './late.ts'
 import { UNIQUE_MATRIX_IDS, formatUniquesTable, runUniquesMatrix } from './uniques.ts'
@@ -73,6 +74,7 @@ type ParsedArgs = {
   ranks?: string
   growth?: string
   variants?: string
+  levels?: string
   jobs?: string
 }
 
@@ -116,6 +118,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
       name !== '--bosses' &&
       name !== '--ranks' &&
       name !== '--growth' &&
+      name !== '--levels' &&
       name !== '--variants' &&
       name !== '--jobs'
     ) {
@@ -144,6 +147,7 @@ function parseArgs(argv: readonly string[]): ParsedArgs {
     else if (name === '--bosses') parsed.bosses = value
     else if (name === '--ranks') parsed.ranks = value
     else if (name === '--growth') parsed.growth = value
+    else if (name === '--levels') parsed.levels = value
     else if (name === '--variants') parsed.variants = value
     else if (name === '--jobs') parsed.jobs = value
     else parsed.matrix = value
@@ -335,8 +339,8 @@ function printExpedition(args: ParsedArgs): void {
 }
 
 async function printMatrix(args: ParsedArgs): Promise<void> {
-  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent' && args.matrix !== 'roots' && args.matrix !== 'crowned' && args.matrix !== 'named') {
-    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent, roots, crowned, named`)
+  if (args.matrix !== 'reference' && args.matrix !== 'combos' && args.matrix !== 'built' && args.matrix !== 'telegraph' && args.matrix !== 'warden' && args.matrix !== 'causeway' && args.matrix !== 'hollows' && args.matrix !== 'cinder' && args.matrix !== 'barrens' && args.matrix !== 'elites' && args.matrix !== 'pack' && args.matrix !== 'slots' && args.matrix !== 'modded' && args.matrix !== 'free' && args.matrix !== 'toxic' && args.matrix !== 'late' && args.matrix !== 'uniques' && args.matrix !== 'capstone' && args.matrix !== 'races' && args.matrix !== 'reach' && args.matrix !== 'deep' && args.matrix !== 'assize' && args.matrix !== 'ascent' && args.matrix !== 'roots' && args.matrix !== 'crowned' && args.matrix !== 'named' && args.matrix !== 'evertend') {
+    throw new CliError(`unknown matrix '${args.matrix ?? ''}'\nvalid matrices: reference, combos, built, telegraph, warden, causeway, hollows, cinder, barrens, elites, pack, slots, modded, free, toxic, late, uniques, capstone, races, reach, deep, assize, ascent, roots, crowned, named, evertend`)
   }
   if (args.seed === undefined) throw new CliError('missing --seed')
   if (args.runs === undefined) throw new CliError('matrix requires --runs')
@@ -480,6 +484,22 @@ async function printMatrix(args: ParsedArgs): Promise<void> {
     printTiming(rows.length * runs, elapsedMs)
     return
   }
+  if (args.matrix === 'evertend') {
+    console.log(`[sim] matrix evertend seed ${seed} runs ${runs}`)
+    const filter = {
+      ...(args.classes === undefined ? {} : { classes: parseList('--classes', args.classes, HERO_CLASSES) }),
+      ...(args.fights === undefined ? {} : { fights: parseList('--fights', args.fights, EVERTEND_FIGHT_IDS) }),
+      ...(args.modes === undefined ? {} : { rules: parseList('--modes', args.modes, EVERTEND_RULES) }),
+      ...(args.levels === undefined ? {} : { levels: args.levels.split(',').map(Number) }),
+    }
+    const started = performance.now()
+    const rows = await compute(() => runEvertendMatrix(seed, runs, filter))
+    const elapsedMs = performance.now() - started
+    process.stdout.write(formatEvertendTable(rows))
+    printTiming(rows.length * runs, elapsedMs)
+    return
+  }
+
   if (args.matrix === 'assize') {
     console.log(`[sim] matrix assize seed ${seed} runs ${runs}`)
     const filter = {
