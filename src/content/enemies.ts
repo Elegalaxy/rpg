@@ -3262,7 +3262,7 @@ const stretcherBlow: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   telegraphMs: 2000,
-  interruptMaxHpFraction: 0.08,
+  interruptMaxHpFraction: 0.05,
   dodgedDamageFraction: 0.5,
   effects: [{ kind: 'damage', school: 'physical', coefficient: 3.2 }],
 }

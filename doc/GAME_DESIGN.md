@@ -4132,6 +4132,48 @@ It fails twice: the median 77 is 3 above the band, and the Warrior is 8 below th
 2. Keep these values and accept the Porter at a median of 77 with a Warrior exception.
 3. Change the band (for example, the fight level + 4, or a wider class spread).
 
+#### Step 19.1 decision: one more tuning round (user, 2027-01-01, "One more round")
+
+One extra tuning round beyond the three-round stop rule. It weakens the Lampless Porter, and if needed its Sisters, **within the recorded ranges**, toward a median level to clear of 73. The hero (12 nodes, no keystone) and the gate are unchanged: median 72-74, every class within 4 of the median, the Cleric recorded only, read on seeds 4-6 x 100. No Warrior exception is accepted and no range is left.
+
+Method, recorded before this round's results: a round is one set of final values confirmed once. The search may try several candidates, each on at least seeds 1-3 x 100 per hero level (no 20-run screens). First each lever is moved alone to the weak end of its range, to find which spread is reachable. If no in-range set brings the Warrior within 4 of the median, the round stops and nothing is released. The mender gate is measured again at the final values.
+
+#### Step 19.1 extra round results (measured 2027-01-01): both gates PASS
+
+**Search** (level to clear at the Porter, menders first, seeds 1-3 x 100). One lever at a time at the weak end of its range, from the confirm-run values:
+
+| Lever | Warrior | Assassin | Ranger | Mage | Spellblade |
+|---|---|---|---|---|---|
+| Confirm-run values | 69 | 77 | 77 | 73 | 77 |
+| Porter 10,780 HP | 64 | 70 | 73 | 70 | 74 |
+| Porter 146 Power | 64 | 75 | 74 | 68 | 74 |
+| Blow 2.4 | 60 | 74 | 73 | 64 | 72 |
+| Dodge share 0.3 | 69 | 77 | 74 | 73 | 77 |
+| Wind-up 3.5 s and interrupt 4% | 60 | 57 | 65 | 64 | 66 |
+| 1 Sister | 60 | 67 | 70 | 70 | 71 |
+| Sisters called at 40% HP | 73 | 79 | 79 | 75 | 80 |
+| Suture 5% every 10 s | 65 | 74 | 74 | 71 | 75 |
+| Linen Wrap 0.5x every 12 s | 68 | 77 | 76 | 72 | 77 |
+| Sister Armor and Resistance 0.3x | 68 | 77 | 76 | 72 | 77 |
+| Interrupt 4% | 68 | 69 | 73 | 72 | 75 |
+| Interrupt 4.5% | 69 | 71 | 74 | 72 | 76 |
+| **Interrupt 5%** | **69** | **73** | **74** | **72** | **76** |
+
+**What drives the Warrior gap.** The Stretcher Blow interrupt threshold. The Warrior's level to clear hardly moves between 4% and 8% (68-69), while the Assassin's moves from 69 to 77: at 8% the other classes, the Assassin most, often fail to stop the Blow until they out-level the Porter. Most other levers lower the Warrior as much as the rest or more.
+
+**Final values.** One change from the confirm run: Stretcher Blow needs 5% of the Porter's maximum HP to interrupt, in place of 8% (range 4-8%). Everything else is unchanged.
+
+**Level to clear** (target 73: median 72-74, every class within 4 of the median, the Cleric recorded only):
+
+| Seeds | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric |
+|---|---|---|---|---|---|---|---|
+| 4-6 x 100 (gate) | 69 | 73 | 74 | 72 | 76 | **73** | 72 |
+| 1-3 x 100 (search) | 69 | 73 | 74 | 72 | 76 | 73 | not run |
+
+It passes. The Warrior sits exactly at the lower limit (4 under) and the Spellblade 3 over.
+
+**Mender gate** (seeds 4-6 x 100, final values, hero level 39): passes. On `wards-deep`, front / menders first: Warrior 35 / 100, Assassin 67 / 82, Ranger 28 / 54, Spellblade 28 / 78 (four classes gain 8 or more). Recorded, not gated: at level 73 the Mage does better at the Porter with no target rule (82%) than with menders first (58%); every other class needs menders first to win at all.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
