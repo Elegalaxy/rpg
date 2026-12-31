@@ -2090,3 +2090,10 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
   - 2026-12-29: user decision (twists at ranks 2 and 3) and measurement method recorded before measuring.
   - 2026-12-30: measured (`--matrix named`): both gates pass (GAME_DESIGN "Step 18.4 results"). Built; x100 guard against the pre-18.3 tree 7b2ad40 running before release.
   - 2026-12-31: released as 0.52.0. x100 guard 254 outputs, 0 different; browser check at desktop and phone width. Stage 18 is complete.
+
+### Step 18.5: Echo climb cap
+- Status: `done`
+- Depends on: 18.3
+- Goal: one run climbs at most one Echo rank per boss (GAME_DESIGN "Step 18.5 cap").
+- Progress:
+  - 2026-12-31: a win no longer raises the fights still ahead in the same run; tests, guide and screen text updated.

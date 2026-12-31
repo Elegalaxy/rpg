@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - Tech: 0.52.0 is released; the handoff and plan record it.
+- Balance: Echo climb now raises a boss by at most one Echo rank per run; the higher rank is fought from the next run. [18.5]
 
 ## 0.52.0 · 2026-12-31 · Named Echoes
 

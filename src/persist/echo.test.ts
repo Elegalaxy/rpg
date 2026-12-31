@@ -169,7 +169,7 @@ describe('unlocking ranks and the loss flag', () => {
     expect(hero(settleExpedition({ ...armed, expedition: retreated }))).toMatchObject({ echoRank: 5, fightRank: 1 })
   })
 
-  it('counts a Warden won after the opening list, and raises the next Warden in that run', () => {
+  it('counts a Warden won after the opening list, and leaves later Wardens in that run at their rank', () => {
     const armed = { ...heroSave(6, 6), heroes: heroSave(6, 6).heroes.map((entry) => ({ ...entry, autoRun: true, autoRunMode: 'echo' as const })) }
     const onlyDraw = startExpedition(hero(armed), 'fracture-via-bastion', 1)
     onlyDraw.history = [{ index: onlyDraw.opening.length, encounterId: 'fractured-warden', seed: 1, outcome: 'victory', durationMs: 1 }]
@@ -183,14 +183,14 @@ describe('unlocking ranks and the loss flag', () => {
     const climbed = climbEchoDuringRun({ ...armed, expedition: live })
     expect(hero(climbed)).toMatchObject({ echoRank: 7, fightRank: 7 })
     expect(live.opening[at]!.enemies[0]!.rank).toBe(6)
-    expect(live.draw[0]!.enemies[0]).toMatchObject({ defId: 'fractured-warden', rank: 7 })
+    expect(live.draw[0]!.enemies[0]!.rank).toBe(6)
     expect(hero(climbEchoDuringRun(climbed))).toMatchObject({ echoRank: 7, fightRank: 7 })
 
+    // A second win in the same run is at the old rank, so it unlocks nothing more.
     live.history.push({ index: live.opening.length, encounterId: 'fractured-warden', seed: 2, outcome: 'victory', durationMs: 1 })
     const again = climbEchoDuringRun(climbed)
-    expect(hero(again)).toMatchObject({ echoRank: 8, fightRank: 8 })
-    expect(live.history.map((entry) => entry.rank)).toEqual([6, 7])
-    expect(live.draw[0]!.enemies[0]!.rank).toBe(8)
+    expect(hero(again)).toMatchObject({ echoRank: 7, fightRank: 7 })
+    expect(live.history.map((entry) => entry.rank)).toEqual([6, 6])
   })
 
   it('does not raise the next Warden while repeating a rank the hero has already unlocked', () => {

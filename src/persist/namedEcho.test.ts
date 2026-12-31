@@ -93,14 +93,15 @@ describe('victory credit for twisted bosses', () => {
     expect(bossDefId(loaded.data)).toBe('pale-regent~r3')
   })
 
-  it('swaps in the variant when a rank climbs during the run', () => {
+  it('keeps the fights ahead in a run unchanged when a rank climbs', () => {
     const save = won(heroSave({ autoRun: true, autoRunMode: 'endless', bossEchoRanks: { 'pale-regent': { rank: 1, fight: 1 } } }), 'pale-regent')
     const run = save.expedition!
     run.draw = [structuredClone(run.opening.at(-1)!)]
     run.outcome = 'ongoing'
     run.encounterIndex = run.opening.length
     const climbed = climbEchoDuringRun(save)
-    expect(climbed.expedition!.draw[0]!.enemies[0]).toMatchObject({ defId: 'pale-regent~r2', rank: 2 })
+    expect(climbed.expedition!.draw[0]!.enemies[0]).toMatchObject({ defId: 'pale-regent' })
+    expect(climbed.heroes[0]!.bossEchoRanks?.['pale-regent']).toEqual({ rank: 2, fight: 2 })
     // The fight already won keeps what it was fought as.
     expect(bossDefId(climbed)).toBe('pale-regent')
   })

@@ -1,6 +1,6 @@
 import { encounters } from '../content/encounters.ts'
 import { enemies } from '../content/enemies.ts'
-import { baseEnemyId, defIdAtRank, enemyDef } from '../content/twists.ts'
+import { baseEnemyId, enemyDef } from '../content/twists.ts'
 import type { EnemyDef } from '../sim/types.ts'
 import {
   GREYHAVEN_ID,
@@ -389,27 +389,8 @@ function rememberBossRanks(expedition: ExpeditionState): void {
   }
 }
 
-/** Raise bosses that have not been fought yet. A fight already in the history keeps the rank it had. */
-function stampFutureBossRank(expedition: ExpeditionState, hero: SavedHero): void {
-  const stamp = (enemiesInFight: readonly { defId: string; rank?: number }[]): void => {
-    for (const enemy of enemiesInFight) {
-      if (enemyDef(enemy.defId)?.echoRank !== true) continue
-      const { fight } = echoRanksOf(hero, baseEnemyId(enemy.defId))
-      if ((enemy.rank ?? 0) < fight) {
-        enemy.rank = fight
-        enemy.defId = defIdAtRank(enemy.defId, fight)
-      }
-    }
-  }
-  for (const fight of expedition.draw) stamp(fight.enemies)
-  for (let index = expedition.encounterIndex; index < expedition.opening.length; index += 1) {
-    const fight = expedition.opening[index]
-    if (fight !== undefined) stamp(fight.enemies)
-  }
-}
-
 /**
- * After a boss victory, unlock the next Echo rank and point the next unfought boss at the next fight rank.
+ * After a boss victory, unlock the next Echo rank. Fights still ahead in this run keep their rank, so one run climbs at most one.
  * Safe to call again: a win is remembered at the rank it was fought, so a later call does not climb twice.
  */
 export function climbEchoDuringRun(save: SaveData): SaveData {
@@ -419,7 +400,6 @@ export function climbEchoDuringRun(save: SaveData): SaveData {
   rememberBossRanks(expedition)
   const next = echoRanksAfter(hero, expedition)
   if (next === hero) return save
-  stampFutureBossRank(expedition, next)
   return {
     ...save,
     heroes: save.heroes.map((entry) => (entry.id === hero.id ? next : entry)),
@@ -467,7 +447,7 @@ function unlockedRanks(hero: SavedHero, expedition: ExpeditionState): SavedHero 
 
 /**
  * The hero with the ranks a finished run gives (the same object when nothing changes). A victory at Echo rank R still unlocks R + 1.
- * Echo climb, while Auto run is on, also sets the next fight on this route to one above the rank just beaten.
+ * Echo climb, while Auto run is on, also sets the next run of this route to one above the rank just beaten.
  */
 function echoRanksAfter(hero: SavedHero, expedition: ExpeditionState): SavedHero {
   const unlocked = unlockedRanks(hero, expedition)
