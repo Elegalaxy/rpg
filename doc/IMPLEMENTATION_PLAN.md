@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2026-10-24  
-Next step: none planned. Stage 18 "The Long Echo" is complete (0.52.0); Deep Roots is deferred for redesign and the next stage needs a decision.  
+Next step: Step 19.1 (Stage 19 "The Evertend").  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2097,3 +2097,27 @@ Deepen the endgame instead of adding a region. Numbers, gates, measurement metho
 - Goal: one run climbs at most one Echo rank per boss (GAME_DESIGN "Step 18.5 cap").
 - Progress:
   - 2026-12-31: a win no longer raises the fights still ahead in the same run; tests, guide and screen text updated.
+
+### Stage 19: The Evertend
+Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by the user on 2026-12-31 with all defaults. No `src/sim` combat code; if it proves necessary, stop and ask. x5 guard per step, no x100 at region close while combat code is untouched. Steps run in order; each needs typecheck, lint, npm test, old-save load tests, a desktop and phone-width check and a CHANGELOG line.
+
+### Step 19.1: Linden Wards (0.53.0 "The Evertend")
+- Status: `in progress`
+- Depends on: Stage 18
+- Goal: region map, Linden Wards, three enemies, the Lampless Porter, heartresin, the "Menders first" rule template.
+- Order: docs, enemies and encounters, harness, audit and tune (mender gate before map art and UI), open the place, Guide, guard, browser check, release.
+- Acceptance: the mender gate and the level-to-clear gate at the Porter; old saves load; x5 guard of every old cell.
+- Progress:
+  - 2026-12-31: design record written before code or measurement.
+
+### Step 19.2: Stillwater Cisterns (0.54.0)
+- Status: `not started`
+
+### Step 19.3: Suture Orchard (0.55.0)
+- Status: `not started`
+
+### Step 19.4: The Last Bedside (0.56.0)
+- Status: `not started`
+
+### Step 19.5: Evertend uniques (0.57.0)
+- Status: `not started`

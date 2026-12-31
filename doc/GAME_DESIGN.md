@@ -4031,6 +4031,50 @@ Options for the user:
 
 **Decision (2026-12-28, user chose "Accept and release", option 1).** Both cells are accepted as recorded exceptions: `arbiter-assize3` Ranger +10.3 (G3 bound +10) and `sovereign-seal-sig` Spellblade +14.3 (G4 bound +12). The round 2 values ship unchanged as 0.48.0. The gates themselves are not loosened.
 
+### Fifth region: The Evertend (Steps 19.1-19.5)
+
+Stage 19, approved by the user on 2026-12-31 ("Approve, build 19.1", all defaults) and recorded before any code or measurement. Levels 70-79. An overgrown hospice valley whose caretakers let nothing die. The new decision is **who to kill first**: menders heal and shield their patients, so a hero that hits whoever stands in front fights them all for longer. Menders have low Armor and low Resistance, so the existing "lowest Armor" and "lowest Resistance" target rules find them. No combat code: only lists and tables under `src/sim` (route ids, material rarity in `expedition.ts`, `uniques.ts`). If combat code proves necessary, stop and ask.
+
+| Step | Release | Content |
+|---|---|---|
+| 19.1 | 0.53.0 "The Evertend" | Region map, Linden Wards (70-73), 3 enemies, elite Lampless Porter, heartresin, "Menders first" rule template |
+| 19.2 | 0.54.0 | Stillwater Cisterns (magical branch, 73-76), 2 enemies, elite Cistern Almoner |
+| 19.3 | 0.55.0 | Suture Orchard (physical, 74-77), 2 enemies, elite Graft Surgeon |
+| 19.4 | 0.56.0 | The Last Bedside (78-79), three-phase boss Matron Everwake who calls menders, +70 Legacy |
+| 19.5 | 0.57.0 | Four uniques (head, hands, accessory, feet) |
+
+**Shared numbers.** Heartresin is grade 10: crafts at 130-140%, upgrades add 10 points up to 140%, sells for 20, not buyable, temper stays 5 (it can pay for sockets and rank III). Elites have 7-9.5x the standard enemy's HP and 1.8-2.0x its Power. The boss (19.4) has 11x HP and 1.5x Power. Mends start from the Hollow Channeler's (6% of maximum HP every 10 s). About 40 regular fights per level. The region opens to a hero who has beaten the Last Arbiter in any life. Measurement sets the final values within the recorded ranges.
+
+**Gates (every step).** The test hero is the full build: 12 reference nodes, the best single keystone and the Human branch. Builds are chosen on seeds 1-3; gates are read on seeds 4-6, 100 runs per seed.
+
+- **Level to clear:** the lowest hero level at which a class wins 50%. The median over the classes is within 1 level of the target (the fight level for an elite, the fight level + 1 for the boss), and every class is within 4 levels of the median. The Cleric is recorded only.
+- **Mender gate (19.1):** "Menders first" gains at least 8 points of win rate for 3 classes, counting only cells whose baseline is 20-80%. If fewer than 3 classes qualify, change the hero level and remeasure.
+- **Uniques (19.5):** each lowers the level to clear by at most 1, all four together by at most 2.
+- **Stop rule:** at most three tuning rounds. If a gate still fails, do not release; report the options. No gate is loosened.
+
+**Guard.** x5 compare of every old cell; the Evertend cells are saved as a new baseline. No x100 at region close while combat code is untouched (user approved 2026-12-31).
+
+#### Step 19.1 design record (Linden Wards, recorded 2026-12-31 before any code or measurement)
+
+**World.** Region `evertend` "The Evertend". Node `linden-wards` (zone, levels 70-73, "Linden Wards"), resource "Resin Tap" (3 heartresin), gate: Last Arbiter, this life or an earlier one (the Arbiter joins the remembered bosses; the node is also discovered for a save whose hero has beaten him). Route `linden-wards` "Road to the Linden Wards". Legs, 20 s: Road to Wards (walked, `travelOnly`), High Bench to Wards (drawn and discovering). Elite Legacy +3, zone Legacy +2, salvage contract 5-10 heartresin at level 72 paying tollbrass.
+
+**Encounters.** `orderly` (Night Orderly, L70), `patient-pair` (two Linden Patients, L71), `wards-mixed` (Patient and Ward Sister, L72), `wards-deep` (Orderly, Patient and Sister, L73), `lampless-porter` (L73). Fixed fights: `orderly`, `patient-pair`, `wards-mixed`, `lampless-porter`; draws: `wards-mixed`, `wards-deep`, `patient-pair`. The Sister always stands behind the others, so a hero with no target rule reaches her last.
+
+**Enemies (start values and ranges).** XP multiplier 3.4 shared (range 2.8-4.2).
+
+| Enemy | Role | Start values | Range |
+|---|---|---|---|
+| Linden Patient | Standard, physical, regenerates | 1.2x Armor and Resistance; Clutch 1.4 every 6 s | HP 0.8-2x, Power 0.8-1.4x, Armor and Resistance 1.0-1.5x |
+| Night Orderly | Burst, physical | Restraint 2.4, 2.2 s wind-up, then 2 s recovery | heavy 2.0-3.0 |
+| Ward Sister (mender) | Support, magical | 0.4x Armor and Resistance; Suture heals 8% of maximum HP every 8 s; Linen Wrap barrier 1.5x Power every 10 s; Lamp Spark | heal 5-15% every 6-10 s; barrier 0.5-3x every 8-12 s; Armor and Resistance 0.3-0.6x |
+| Lampless Porter | Elite L73 (standard 1,540 HP, 81 Power); Stretcher Blow (interruptible heavy); calls 2 Ward Sisters at 50% HP; enrage 180 s; drops 12 heartresin | 12,320 HP (8x), 154 Power (1.9x); Blow 2.8, 3.0 s, 6% | HP 10,780-14,630; Power 146-162; heavy 2.4-3.2, 2.0-3.5 s, 4-8%, dodge share 0.3-0.5; calls 1-3 Sisters at 40-70% |
+
+No Bleed, Poison or Wither in the Wards.
+
+**Harness (`--matrix evertend`).** The full build at any hero level, gear item level equal to the hero level, quality 1.36 (tollbrass), Ironbound on hands and feet, 3 Healing Draughts and a Ward Charm, no hold stack (no Reprisal here). Two rule sets on the same hero: **menders first** (every damaging rule targets the lowest Armor; the Cleric and Mage the lowest Resistance) and **front** (no rule names a target, so the hero hits the first enemy). The player's rule editor has no overall target, so basic attacks and fallbacks hit the front enemy in both. The mender gate compares the two on `wards-mixed`, `wards-deep` and `lampless-porter`; a class's gain is the mean over its qualifying cells; the Cleric is recorded only. The level to clear is measured at the Porter with menders first. Builds: per class, the keystone (with the recorded 18.1 adapted rules where one exists) with the lowest level to clear the Porter on seeds 1-3, ties to the higher win rate at that level.
+
+**"Menders first" rule template.** A rows template for every class: one blank skill slot with target "lowest Armor" and a hint naming the other target rule. Open from the start.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
