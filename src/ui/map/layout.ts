@@ -90,6 +90,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     art: 'map/evertend.png',
     positions: {
       'linden-wards': { x: 270, y: 110 },
+      'stillwater-cisterns': { x: 140, y: 208 },
     },
     labelAbove: new Set<string>(),
     portals: {

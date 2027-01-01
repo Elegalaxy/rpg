@@ -4256,6 +4256,14 @@ The Cisterns enemies, encounters and harness cells are in the code at the start 
 
 **Guard.** x5 compare of the pushed tree b4f6b20 against 6080e35dc91a: 262 outputs, 0 different, 0 missing (the new Cisterns cells are appended to `matrix-evertend`). No new baseline is saved while the Cisterns values wait for a decision. No x100.
 
+#### Step 19.2 decision: option 1 (2027-01-01): both gates pass, released as 0.54.0
+
+The user chose option 1. It replaces these values of the design record above: Draught heals 15% every 6 s (was 6% / 10 s), Still Veil is 3x every 8 s (was 1.5x / 10 s), Drowning Alms is 2.4 Magical (was 3.2) and **breaks barriers** (`breaksBarrier`), and the Almoner has 14,400 HP (was 15,200). Everything else is unchanged; no combat code.
+
+- **Level to clear the Almoner** (seeds 4-6 x 100, applied values): Warrior 77, Assassin 72, Ranger 74, Mage 75, Spellblade 79, median 75. Cleric 72 (recorded only). **Passes.**
+- **Mender gate** (`cistern-mixed`, level 28, front / menders): Warrior 24 / 99, Ranger 65 / 91, Spellblade 56 / 100. **Passes** (3 classes). `cistern-deep` is lost by every class at that level.
+
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

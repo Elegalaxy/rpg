@@ -89,6 +89,7 @@ export const WHISPERING_GALLERY_NODE = 'whispering-gallery'
 export const OATHLESS_FOUNDRY_NODE = 'oathless-foundry'
 export const HIGH_BENCH_NODE = 'high-bench'
 export const LINDEN_WARDS_NODE = 'linden-wards'
+export const STILLWATER_CISTERNS_NODE = 'stillwater-cisterns'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -312,6 +313,17 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['last-arbiter'] },
     discoveryId: 'node:linden-wards',
   },
+  [STILLWATER_CISTERNS_NODE]: {
+    id: STILLWATER_CISTERNS_NODE,
+    name: 'The Stillwater Cisterns',
+    kind: 'zone',
+    levels: { min: 73, max: 76 },
+    encounterIds: ['sleeper', 'sleeper-pair', 'cistern-mixed', 'cistern-almoner'],
+    drawEncounterIds: ['cistern-mixed', 'cistern-deep', 'sleeper-pair'],
+    eliteEnemyId: 'cistern-almoner',
+    gate: { defeatedEnemyIds: ['lampless-porter'] },
+    discoveryId: 'node:stillwater-cisterns',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -394,6 +406,9 @@ export const legs: readonly Leg[] = [
   // The Evertend (Step 19.1). Walked from the Road, found by beating the Last Arbiter at the Bench.
   { from: SPLINTERED_ROAD_NODE, to: LINDEN_WARDS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: HIGH_BENCH_NODE, to: LINDEN_WARDS_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 19.2: the Cisterns are walked from the Road and found by clearing the Wards.
+  { from: SPLINTERED_ROAD_NODE, to: STILLWATER_CISTERNS_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
+  { from: LINDEN_WARDS_NODE, to: STILLWATER_CISTERNS_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -528,6 +543,11 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Linden Wards',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, LINDEN_WARDS_NODE],
   },
+  'stillwater-cisterns': {
+    id: 'stillwater-cisterns',
+    name: 'Road to the Stillwater Cisterns',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, STILLWATER_CISTERNS_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -557,7 +577,7 @@ export const regions: readonly Region[] = [
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
   { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
   { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE, WHISPERING_GALLERY_NODE, OATHLESS_FOUNDRY_NODE, HIGH_BENCH_NODE] },
-  { id: EVERTEND_REGION_ID, name: 'The Evertend', nodeIds: [LINDEN_WARDS_NODE] },
+  { id: EVERTEND_REGION_ID, name: 'The Evertend', nodeIds: [LINDEN_WARDS_NODE, STILLWATER_CISTERNS_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

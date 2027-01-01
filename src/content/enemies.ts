@@ -3334,18 +3334,18 @@ export const cisternSleeper: EnemyDef = {
   drop: { materialId: 'heartresin', baseQuantity: 3 },
 }
 
-/** The Hollow Channeler's mend. */
+/** A stronger, faster mend than the Hollow Channeler's (Step 19.2 option 1). */
 const draught: EnemySkillDef = {
   id: 'draught',
   name: 'Draught',
   coefficient: 0,
   school: 'magical',
-  cooldownSeconds: 10,
+  cooldownSeconds: 6,
   tag: 'mend',
   tags: ['healing'],
   canCrit: false,
   allyTarget: 'woundedLowestHpPercent',
-  effects: [{ kind: 'heal', maxHpFraction: 0.06, healingCoefficient: 0 }],
+  effects: [{ kind: 'heal', maxHpFraction: 0.15, healingCoefficient: 0 }],
 }
 
 const stillVeil: EnemySkillDef = {
@@ -3353,12 +3353,12 @@ const stillVeil: EnemySkillDef = {
   name: 'Still Veil',
   coefficient: 0,
   school: 'magical',
-  cooldownSeconds: 10,
+  cooldownSeconds: 8,
   tag: 'ward',
   tags: ['defense'],
   canCrit: false,
   allyTarget: 'lowestBarrier',
-  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1.5, durationSeconds: 8 }],
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 3, durationSeconds: 8 }],
 }
 
 const coldSplash: EnemySkillDef = {
@@ -3391,7 +3391,7 @@ export const fontCupbearer: EnemyDef = {
 const drowningAlms: EnemySkillDef = {
   id: 'drowning-alms',
   name: 'Drowning Alms',
-  coefficient: 3.2,
+  coefficient: 2.4,
   school: 'magical',
   cooldownSeconds: 7,
   tag: 'alms',
@@ -3400,7 +3400,8 @@ const drowningAlms: EnemySkillDef = {
   telegraphMs: 2000,
   interruptMaxHpFraction: 0.05,
   dodgedDamageFraction: 0.5,
-  effects: [{ kind: 'damage', school: 'magical', coefficient: 3.2 }],
+  breaksBarrier: true,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.4 }],
 }
 
 const openTheFont: EnemySkillDef = {
@@ -3423,7 +3424,7 @@ const openTheFont: EnemySkillDef = {
 }
 
 /**
- * Level 76 standard elite, the Stillwater Cisterns (Step 19.2). Drowning Alms is a telegraphed heavy that can be interrupted. At 70% HP
+ * Level 76 standard elite, the Stillwater Cisterns (Step 19.2). Drowning Alms is a telegraphed heavy that can be interrupted and that breaks barriers. At 70% HP
  * the font opens: a level-76 Cistern Sleeper and 2 Font Cupbearers, so the hero must choose who to kill first. Late enrage.
  * Drops 12 heartresin.
  */
@@ -3435,7 +3436,7 @@ export const cisternAlmoner: EnemyDef = {
   elite: true,
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
-  overrides: { maxHp: 15200, power: 168, consistency: 25, actionTime: 2.2 },
+  overrides: { maxHp: 14400, power: 168, consistency: 25, actionTime: 2.2 },
   timePressure: eliteEnrage(180_000),
   traitIds: [HP_SUMMON_TRAIT],
   skills: [drowningAlms, openTheFont],

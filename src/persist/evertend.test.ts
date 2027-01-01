@@ -79,3 +79,40 @@ describe('Linden Wards', () => {
     expect(due.find((bonus) => bonus.id === 'zone:linden-wards')).toMatchObject({ amount: 2, text: 'First clear of the Linden Wards' })
   })
 })
+
+const cisterns = nodes['stillwater-cisterns']!
+
+describe('Stillwater Cisterns', () => {
+  it('stays hidden until the Wards are cleared', () => {
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'] }))
+    expect(save.account.discoveries).not.toContain('node:stillwater-cisterns')
+    expect(canStartRoute(save, 'stillwater-cisterns').ok).toBe(false)
+  })
+
+  it('is found by a save that cleared the Wards before the Cisterns existed', () => {
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter', 'lampless-porter'], clearedNodeIds: ['linden-wards'] }))
+    expect(nodeStatus(cisterns, save, hero(save))).toEqual({ state: 'discovered', reason: null })
+    expect(canStartRoute(save, 'stillwater-cisterns').ok).toBe(true)
+  })
+
+  it('stays open after reincarnating', () => {
+    const beaten = load(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter'], clearedNodeIds: ['linden-wards'], bossLossThisLife: true }))
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(cisterns, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+  })
+
+  it('runs Greyhaven, the Road and the Cisterns with the Almoner last, dropping heartresin', () => {
+    expect(routes['stillwater-cisterns']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'stillwater-cisterns'])
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter'], clearedNodeIds: ['linden-wards'] }))
+    const started = startExpedition(hero(save), 'stillwater-cisterns', 1)
+    expect(started.opening.at(-1)?.id).toBe('cistern-almoner')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('heartresin')
+  })
+
+  it('pays +3 for the first Almoner defeat and +2 for the first clear', () => {
+    const due = bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['cistern-almoner'], firstClearIds: ['stillwater-cisterns'] })))
+    expect(due.find((bonus) => bonus.id === 'elite:cistern-almoner')).toMatchObject({ amount: 3, text: 'First defeat of the Cistern Almoner' })
+    expect(due.find((bonus) => bonus.id === 'zone:stillwater-cisterns')).toMatchObject({ amount: 2, text: 'First clear of the Stillwater Cisterns' })
+  })
+})

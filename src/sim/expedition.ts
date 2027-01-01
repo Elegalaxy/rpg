@@ -146,6 +146,7 @@ export const EXPEDITION_IDS = [
   'bench-via-gallery',
   'bench-via-foundry',
   'linden-wards',
+  'stillwater-cisterns',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 

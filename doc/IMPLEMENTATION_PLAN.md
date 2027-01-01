@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2027-01-01  
-Next step: the user chooses an option for Step 19.2 (GAME_DESIGN "Step 19.2 results").  
+Next step: Step 19.3, Suture Orchard.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2116,7 +2116,7 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-01: region opened and 0.53.0 released; x5 guard 253 outputs, 0 different; checked in the app on desktop and phone width.
 
 ### Step 19.2: Stillwater Cisterns (0.54.0)
-- Status: `blocked` (level and mender gates failed; waiting for the user)
+- Status: `done`
 - Depends on: 19.1
 - Goal: the magical branch off the Linden Wards (73-76): Cistern Sleeper, Font Cupbearer and the elite Cistern Almoner (GAME_DESIGN "Step 19.2 design record").
 - Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
@@ -2124,6 +2124,7 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
 - Progress:
   - 2027-01-01: design record written before code or measurement.
   - 2027-01-01: enemies, encounters and harness cells built (unreachable). Three rounds: the Mage clears the Almoner at 68-69 against a median of 75-77, and menders first does not help at the start values (GAME_DESIGN "Step 19.2 results"). Not released; waiting for the user to choose an option.
+  - 2027-01-01: user chose option 1 (Drowning Alms breaks barriers, stronger mends, Alms 2.4, HP 14,400). Both gates pass; released as 0.54.0 "Stillwater Cisterns".
 
 ### Step 19.3: Suture Orchard (0.55.0)
 - Status: `not started`
