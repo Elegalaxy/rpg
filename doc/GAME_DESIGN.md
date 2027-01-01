@@ -4263,6 +4263,36 @@ The user chose option 1. It replaces these values of the design record above: Dr
 - **Level to clear the Almoner** (seeds 4-6 x 100, applied values): Warrior 77, Assassin 72, Ranger 74, Mage 75, Spellblade 79, median 75. Cleric 72 (recorded only). **Passes.**
 - **Mender gate** (`cistern-mixed`, level 28, front / menders): Warrior 24 / 99, Ranger 65 / 91, Spellblade 56 / 100. **Passes** (3 classes). `cistern-deep` is lost by every class at that level.
 
+#### Step 19.3 design record (Suture Orchard, recorded 2027-01-02 before any code or measurement)
+
+Approved by the user ("Build 19.3"). The rules of "Fifth region: The Evertend" apply unchanged: no combat code, no new mechanic. Where the shared numbers give no value, the 19.1 and 19.2 values are copied.
+
+**World.** Node `suture-orchard` (zone, levels 74-77, "The Suture Orchard", physical), no resource. Gate: Lampless Porter defeated (as the Cisterns). Legs, 20 s: Road to Orchard (walked, `travelOnly`), Wards to Orchard (drawn and discovering, so a save that cleared the Wards finds it). Route `suture-orchard` "Road to the Suture Orchard": Greyhaven, Splintered Road, Orchard. The Orchard joins the Legacy zones (+2), the Surgeon the elites (+3) and the remembered victories. Map position on the painted orchard.
+
+**Encounters.** `pruner` (Orchard Pruner, L74), `pruner-pair` (two Pruners, L75), `orchard-mixed` (Pruner and Graft Tender, L76), `orchard-deep` (two Pruners and a Tender, L77), `graft-surgeon` (L77). Fixed fights: `pruner`, `pruner-pair`, `orchard-mixed`, `graft-surgeon`; draws: `orchard-mixed`, `orchard-deep`, `pruner-pair`. The Tender always stands last.
+
+**Enemies (start values and ranges).** XP multiplier 2.8 shared (range 2.8-4.2), about 40 `orchard-mixed` fights per level at hero level 76 (band 35-45). Drops 3, 3 and 12 heartresin. No Bleed, Poison or Wither.
+
+| Enemy | Role | Start values | Range |
+|---|---|---|---|
+| Orchard Pruner `orchard-pruner` | Threat: burst, physical, levels 74-77 | 1.2x HP, 1.6x Power of the level's standard enemy; Shearing Cut 2.6, 2.2 s wind-up, 10 s cooldown, then 2 s recovery (Evasion -20) | HP 0.8-2.0x; Power 1.0-2.4x; heavy 2.0-3.4; Shearing Cut may break barriers |
+| Graft Tender `graft-tender` (mender and protector) | Support, physical, levels 74-77 | 0.6x Armor and Resistance; Splice heals 15% of maximum HP every 6 s; Bark Binding barrier 3x Power every 8 s; Twine Lash 0.8 | heal 5-15% every 6-10 s; barrier 0.5-3x every 8-12 s; Armor and Resistance 0.3-0.7x |
+| Graft Surgeon `graft-surgeon` | Elite L77 (standard 1,620 HP, 85 Power), physical, consistency 25, action time 2.2 s, filler 70%, enrage 180 s; Amputate (interruptible heavy, 7 s cooldown, cannot crit, **breaks barriers**); calls 2 Tenders and 1 Pruner at 70% HP | 14,400 HP (8.9x), 165 Power (1.94x); Amputate 2.6, 2.0 s, 5% to interrupt, dodge share 0.5; Armor and Resistance as a standard elite | HP 11,340-15,390; Power 153-170; heavy 2.0-3.4, 2.0-3.5 s, 4-8%, dodge share 0.3-0.6, breaking barriers on or off; calls 1-3 Tenders and 0-2 Pruners at 40-70%; Armor 0.7-1.4x and Resistance 0.7-1.4x of a standard elite's; filler 50-90%; action time 1.8-2.6 s |
+
+The levers that move one class against the others are recorded up front (the lesson of 19.2): Amputate's barrier break (classes that live on a barrier), the interrupt threshold (classes that deal damage slowly), the Surgeon's Armor (the four physical classes) and Resistance (the Mage and Cleric).
+
+**Regular fights.** The Wards and Cisterns regular fights are won 100% at their own levels and cost 1-35% of HP (measured again before this step). The Orchard's are meant to be more demanding, through the Pruner's Power and HP inside the range above. Design aim, not a gate: at its own level `orchard-deep` with menders first costs about 40-70% of HP and is still won at least 90% of the time. Shipped zones are not retuned.
+
+**Harness (`--matrix evertend`).** The same matrix and hero as 19.1 and 19.2, with the five Orchard fights added after the Cisterns fights.
+
+**Gates.**
+
+- **Level to clear at the Graft Surgeon** (menders first): the fight level is **77**, the top of the node's band and the elite's own level. The median over the classes is 76-78 and every class is within 4 levels of the median. The Cleric is recorded only. Read on seeds 4-6 x 100; the search uses seeds 1-3 x 100.
+- **Mender gate:** as 19.2, on an Orchard fight.
+- **Stop rule:** at most three tuning rounds (a round is one set of values confirmed on the gate seeds). If a gate still fails, do not release; report the options. No gate is loosened and no range is left.
+
+**Guard.** x5 compare of every old cell against 7820a9c4af29: identical apart from timing lines and new `matrix-evertend` rows. Then a new baseline. No x100.
+
 
 ### Events
 

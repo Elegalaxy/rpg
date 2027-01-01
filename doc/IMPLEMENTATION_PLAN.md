@@ -2127,7 +2127,13 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-01: user chose option 1 (Drowning Alms breaks barriers, stronger mends, Alms 2.4, HP 14,400). Both gates pass; released as 0.54.0 "Stillwater Cisterns".
 
 ### Step 19.3: Suture Orchard (0.55.0)
-- Status: `not started`
+- Status: `in progress`
+- Depends on: 19.1
+- Goal: the physical branch off the Linden Wards (74-77): Orchard Pruner, Graft Tender and the elite Graft Surgeon (GAME_DESIGN "Step 19.3 design record").
+- Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
+- Acceptance: the level-to-clear gate at the Surgeon and the mender gate on an Orchard fight; old saves load; x5 guard of every old cell against 7820a9c4af29.
+- Progress:
+  - 2027-01-02: design record written before code or measurement.
 
 ### Step 19.4: The Last Bedside (0.56.0)
 - Status: `not started`
