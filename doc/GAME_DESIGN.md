@@ -4182,6 +4182,36 @@ It passes. The Warrior sits exactly at the lower limit (4 under) and the Spellbl
 - XP multiplier 2.8, about 37 regular fights per level.
 - **Guard:** x5 compare against 7599aae688be: 253 outputs, 0 different (`matrix-roots`, `matrix-crowned`, `matrix-named`, `matrix-evertend` and the `linden-wards` expeditions are newer than the baseline and were not run). No x100.
 
+#### Step 19.2 design record (Stillwater Cisterns, recorded 2027-01-01 before any code or measurement)
+
+Approved by the user on 2027-01-01 ("Build 19.2"). The rules of "Fifth region: The Evertend" apply unchanged: no combat code, no new mechanic. Where the shared numbers give no value, the 19.1 values or the Whispering Gallery branch (Step 17.2) are copied.
+
+**World.** Node `stillwater-cisterns` (zone, levels 73-76, "The Stillwater Cisterns", magical), no resource. Gate: Lampless Porter defeated (already remembered across lives). Legs, 20 s: Road to Cisterns (walked, `travelOnly`), Wards to Cisterns (drawn and discovering, so a save that cleared the Wards finds it). Route `stillwater-cisterns` "Road to the Stillwater Cisterns": Greyhaven, Splintered Road, Cisterns. The Cisterns join the Legacy zones (+2), the Almoner the elites (+3) and the remembered victories (for the 19.4 gate). Map position on the painted cisterns.
+
+**Encounters.** `sleeper` (Cistern Sleeper, L73), `sleeper-pair` (two Sleepers, L74), `cistern-mixed` (Sleeper and Font Cupbearer, L75), `cistern-deep` (two Sleepers and a Cupbearer, L76), `cistern-almoner` (L76). Fixed fights: `sleeper`, `sleeper-pair`, `cistern-mixed`, `cistern-almoner`; draws: `cistern-mixed`, `cistern-deep`, `sleeper-pair`. The Cupbearer always stands last. The new choice against the Wards: the Sleeper is the one that hurts, the Cupbearer the one that keeps it standing.
+
+**Enemies (start values and ranges).** XP multiplier 2.8 shared (range 2.8-4.2), about 40 `cistern-mixed` fights per level at hero level 75 (band 35-45). Drops 3, 3 and 12 heartresin.
+
+| Enemy | Role | Start values | Range |
+|---|---|---|---|
+| Cistern Sleeper `cistern-sleeper` | Burst, magical, levels 73-76 | Drowned Breath 2.4 Magical, 2.2 s wind-up, 10 s cooldown, then 2 s recovery (Evasion -20) | heavy 2.0-3.0 |
+| Font Cupbearer `font-cupbearer` (mender) | Support, magical, levels 73-76 | 0.6x Armor and Resistance; Draught heals 6% of maximum HP every 10 s (the Hollow Channeler's); Still Veil barrier 1.5x Power every 10 s; Cold Splash 0.8 Magical | heal 5-15% every 6-10 s; barrier 0.5-3x every 8-12 s; Armor and Resistance 0.3-0.6x |
+| Cistern Almoner `cistern-almoner` | Elite L76 (standard 1,600 HP, 84 Power), magical, consistency 25, action time 2.2 s, filler 70% Magical, enrage 180 s; Drowning Alms (interruptible heavy, 7 s cooldown, cannot crit); calls 2 Cupbearers and 1 Sleeper at 70% HP | 15,200 HP (9.5x), 168 Power (2.0x); Alms 3.2 Magical, 2.0 s, 5% to interrupt, dodge share 0.5 | HP 11,200-15,200; Power 151-168; heavy 2.4-3.2, 2.0-3.5 s, 4-8%, dodge share 0.3-0.5; calls 1-3 Cupbearers and 0-1 Sleeper at 40-70% |
+
+The elite starts at the Porter's final ratios. No Bleed, Poison or Wither.
+
+**Harness (`--matrix evertend`).** The same matrix and hero as 19.1 (12 reference nodes, no keystone, no racial branch; Assize prepared gear at quality 1.36 and item level equal to hero level; no hold stack; `menders` and `front` rules), with the five Cisterns fights added after the Wards fights. No build to choose.
+
+**Gates.**
+
+- **Level to clear at the Cistern Almoner** (menders first): the fight level is **76**, the top of the node's band and the elite's own level, as the Porter (73) was read at the top of 70-73. The median over the classes is 75-77 and every class is within 4 levels of the median. The Cleric is recorded only. Read on seeds 4-6 x 100; the search uses seeds 1-3 x 100.
+- **Mender gate:** "Menders first" gains at least 8 points of win rate over `front` for 3 classes on a Cisterns fight, counting only cells whose baseline is 20-80%, at one hero level, seeds 4-6 x 100. If fewer than 3 classes qualify, change the hero level and remeasure. The Cleric is recorded only.
+- **Stop rule:** at most three tuning rounds (a round is one set of values confirmed on the gate seeds). If a gate still fails, do not release; report the options. No gate is loosened and no range is left.
+
+**Method (lessons of 19.1).** No search on fewer than seeds 1-3 x 100 per hero level. First each lever alone to the weak end of its range, the interrupt threshold early, and the Warrior's distance from the median checked before anything else is tuned.
+
+**Guard.** x5 compare of every old cell against 6080e35dc91a: identical. Then a new baseline with the Cisterns cells. No x100.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

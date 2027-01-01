@@ -2116,7 +2116,13 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-01: region opened and 0.53.0 released; x5 guard 253 outputs, 0 different; checked in the app on desktop and phone width.
 
 ### Step 19.2: Stillwater Cisterns (0.54.0)
-- Status: `not started`
+- Status: `in progress`
+- Depends on: 19.1
+- Goal: the magical branch off the Linden Wards (73-76): Cistern Sleeper, Font Cupbearer and the elite Cistern Almoner (GAME_DESIGN "Step 19.2 design record").
+- Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
+- Acceptance: the level-to-clear gate at the Almoner and the mender gate on a Cisterns fight; old saves load; x5 guard of every old cell against 6080e35dc91a.
+- Progress:
+  - 2027-01-01: design record written before code or measurement.
 
 ### Step 19.3: Suture Orchard (0.55.0)
 - Status: `not started`
