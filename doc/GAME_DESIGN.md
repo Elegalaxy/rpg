@@ -4254,6 +4254,8 @@ The Cisterns enemies, encounters and harness cells are in the code at the start 
 2. **Record a Mage exception**, with the same mends and Alms 2.6 (all inside the ranges): Warrior 79, Assassin 75, Ranger 75, Mage 63, Spellblade 76, median 75. The other four pass; the Mage clears the Almoner 12 levels under the median. The mender gate passes.
 3. **Change the level gate** (for example, allow one class further from the median), keeping the values of option 2.
 
+**Guard.** x5 compare of the pushed tree b4f6b20 against 6080e35dc91a: 262 outputs, 0 different, 0 missing (the new Cisterns cells are appended to `matrix-evertend`). No new baseline is saved while the Cisterns values wait for a decision. No x100.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
