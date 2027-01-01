@@ -4212,6 +4212,48 @@ The elite starts at the Porter's final ratios. No Bleed, Poison or Wither.
 
 **Guard.** x5 compare of every old cell against 6080e35dc91a: identical. Then a new baseline with the Cisterns cells. No x100.
 
+#### Step 19.2 results (measured 2027-01-01): the level gate and the mender gate FAILED, 0.54.0 not released
+
+The Cisterns enemies, encounters and harness cells are in the code at the start values; no node, route or material leads to them. All runs: menders first, 12-node hero, 100 runs per seed, level to clear at the Cistern Almoner (W / A / R / M / S). Band: median 75-77, every class within 4 of the median, the Cleric recorded only.
+
+**Lever search** (seeds 1-3), each lever alone from the start values:
+
+| Lever | Warrior | Assassin | Ranger | Mage | Spellblade |
+|---|---|---|---|---|---|
+| Start values | 79 | 75 | 77 | 68 | 78 |
+| Interrupt 4% / 8% | 79 / 79 | 72 / 77 | 76 / 79 | 67 / 68 | 78 / 79 |
+| HP 11,200 | 77 | 68 | 74 | 63 | 74 |
+| Power 151 | 77 | 73 | 74 | 63 | 75 |
+| Alms 2.4 | 77 | 72 | 74 | 61 | 74 |
+| Dodge share 0.3 | 79 | 75 | 75 | 68 | 78 |
+| Alms wind-up 3.5 s | 75 | 60 | 70 | 62 | 72 |
+| 1 Cupbearer called | 78 | 67 | 73 | 65 | 75 |
+| No Sleeper called | 76 | 65 | 73 | 65 | 74 |
+| Call at 40% HP | 81 | 75 | 78 | 68 | 79 |
+| Draught 10% every 10 s | 79 | 75 | 77 | 68 | 79 |
+| Draught 15% every 6 s | 80 | 76 | 79 | 68 | 81 |
+| Still Veil 3x every 8 s | 79 | 75 | 77 | 68 | 79 |
+| 3 Cupbearers called | 82 | 78 | 81 | 68 | 82 |
+| Drowned Breath 3.0 | 79 | 75 | 77 | 68 | 79 |
+
+**Rounds** (gate seeds 4-6):
+
+| Round | Values | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Start values | 79 | 75 | 77 | 68 | 78 | 77 | 69 |
+| 2 | Every lever that hurts the Mage at its strong end (Draught 15% / 6 s, Veil 3x / 8 s, 3 Cupbearers, Breath 3.0, interrupt 8%) | 83 | 85 | 84 | 69 | 85 | 84 | 76 |
+| 3 | Strong mends (Draught 15% / 6 s, Veil 3x / 8 s) | 81 | 76 | 79 | 68 | 81 | 79 | not run |
+
+**Cause.** The Mage cannot be moved inside the ranges. Its level to clear is set by the Almoner's HP, Power and Alms, which already start at the top of their ranges; no mend, summon or Sleeper lever moves it above 69, and every lever that weakens the Almoner lowers it as much as the others. The median must be 75-77, so the Mage would need 71-73.
+
+**Mender gate** (seeds 4-6, front / menders first, win %). Start values: **fails**. On `cistern-deep` menders first loses at every level tried (level 36: Warrior 53 / 12, Assassin 89 / 35, Ranger 81 / 24, Mage 100 / 98, Spellblade 66 / 17), so the Sleeper is the better first kill; `cistern-mixed` is won 100% from level 30 and at level 27 no class gains. With the round 3 mends it **passes** on `cistern-mixed` at level 28: Warrior 24 / 99, Ranger 65 / 91, Spellblade 56 / 100 (Assassin 100 / 98, Mage 100 / 100). The region's fights are won 100% either way, as in the Wards.
+
+**Options for the user** (measured on seeds 4-6; none applied, no gate loosened):
+
+1. **Drowning Alms breaks barriers** (the existing `breaksBarrier` flag, no new combat code, but not in the recorded design), with Draught 15% every 6 s, Still Veil 3x every 8 s, Alms 2.4 and Almoner HP 14,400: Warrior 77, Assassin 72, Ranger 74, Mage 75, Spellblade 79, median 75. **Both gates pass.** Recommended.
+2. **Record a Mage exception**, with the same mends and Alms 2.6 (all inside the ranges): Warrior 79, Assassin 75, Ranger 75, Mage 63, Spellblade 76, median 75. The other four pass; the Mage clears the Almoner 12 levels under the median. The mender gate passes.
+3. **Change the level gate** (for example, allow one class further from the median), keeping the values of option 2.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
