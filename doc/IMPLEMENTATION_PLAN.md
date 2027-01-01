@@ -2134,6 +2134,7 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
 - Acceptance: the level-to-clear gate at the Surgeon and the mender gate on an Orchard fight; old saves load; x5 guard of every old cell against 7820a9c4af29.
 - Progress:
   - 2027-01-02: design record written before code or measurement.
+  - 2027-01-02: enemies, encounters and harness cells built. Both gates pass in the first round: Surgeon median level 77 (every class within 4), mender gate at level 43 (GAME_DESIGN "Step 19.3 results").
 
 ### Step 19.4: The Last Bedside (0.56.0)
 - Status: `not started`

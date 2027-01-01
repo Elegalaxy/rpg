@@ -3467,7 +3467,7 @@ export const orchardPruner: EnemyDef = {
   archetype: 'burst',
   school: 'physical',
   filler: { school: 'physical' },
-  overrides: { hpMultiplier: 1.2, powerMultiplier: 1.6, xpMultiplier: 2.8 },
+  overrides: { hpMultiplier: 1.6, powerMultiplier: 2, xpMultiplier: 2.8 },
   skills: [shearingCut],
   drop: { materialId: 'heartresin', baseQuantity: 3 },
 }
@@ -3535,9 +3535,8 @@ const amputate: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   telegraphMs: 2000,
-  interruptMaxHpFraction: 0.05,
+  interruptMaxHpFraction: 0.04,
   dodgedDamageFraction: 0.5,
-  breaksBarrier: true,
   effects: [{ kind: 'damage', school: 'physical', coefficient: 2.6 }],
 }
 
@@ -3552,7 +3551,7 @@ const callTheGraftings: EnemySkillDef = {
   tags: ['summon'],
   canCrit: false,
   trigger: 'hp',
-  hpFraction: 0.7,
+  hpFraction: 0.4,
   effects: [
     { kind: 'summon', enemyId: 'orchard-pruner', level: 77 },
     { kind: 'summon', enemyId: 'graft-tender', level: 77 },
@@ -3561,8 +3560,7 @@ const callTheGraftings: EnemySkillDef = {
 }
 
 /**
- * Level 77 standard elite, the Suture Orchard (Step 19.3). Amputate is a telegraphed heavy that can be interrupted and that breaks
- * barriers. At 70% HP he calls a level-77 Orchard Pruner and 2 Graft Tenders, so the hero must choose who to kill first. Late enrage.
+ * Level 77 standard elite, the Suture Orchard (Step 19.3). Amputate is a telegraphed heavy that can be interrupted. At 40% HP he calls a level-77 Orchard Pruner and 2 Graft Tenders, so the hero must choose who to kill first. Late enrage.
  * Drops 12 heartresin.
  */
 export const graftSurgeon: EnemyDef = {

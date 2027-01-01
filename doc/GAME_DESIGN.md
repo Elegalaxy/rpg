@@ -4293,6 +4293,48 @@ The levers that move one class against the others are recorded up front (the les
 
 **Guard.** x5 compare of every old cell against 7820a9c4af29: identical apart from timing lines and new `matrix-evertend` rows. Then a new baseline. No x100.
 
+#### Step 19.3 results (measured 2027-01-02): both gates PASS in the first round
+
+All runs: menders first, 12-node hero, 100 runs per seed, level to clear at the Graft Surgeon (W / A / R / M / S). Band: median 76-78, every class within 4 of the median, the Cleric recorded only.
+
+**Search** (seeds 1-3). At the start values: 70 / 76 / 77 / 89 / 82 (Cleric 74). The Pruner was then raised to 1.6x HP and 2.0x Power for the regular fights, and each lever moved alone from there:
+
+| Lever | Warrior | Assassin | Ranger | Mage | Spellblade |
+|---|---|---|---|---|---|
+| Start values, Pruner raised | 72 | 78 | 80 | 93 | 84 |
+| Amputate does not break barriers | 72 | 78 | 80 | 77 | 79 |
+| Interrupt 4% / 8% | 72 / 72 | 76 / 80 | 79 / 81 | 89 / 95 | 81 / 86 |
+| Armor 0.7x / 1.4x | 71 / 73 | 77 / 80 | 79 / 81 | 93 / 93 | 83 / 86 |
+| Resistance 0.7x / 1.4x | 72 / 72 | 78 / 78 | 80 / 80 | 90 / 96 | 83 / 85 |
+| HP 11,340 | 68 | 74 | 77 | 88 | 80 |
+| Power 153 | 70 | 77 | 78 | 91 | 81 |
+| Amputate 2.0 / 3.4 | 69 / 75 | 77 / 79 | 77 / 82 | 90 / 95 | 80 / 90 |
+| Dodge share 0.3 | 72 | 78 | 79 | 93 | 84 |
+| Wind-up 3.5 s | 67 | 68 | 73 | 83 | 77 |
+| 1 Tender / no Pruner called | 67 / 61 | 71 / 67 | 74 / 72 | 90 / 87 | 79 / 75 |
+| Call at 40% HP | 74 | 79 | 81 | 94 | 85 |
+| Filler 50% | 70 | 78 | 80 | 93 | 85 |
+| Action time 1.8 / 2.6 s | 75 / 66 | 81 / 75 | 83 / 76 | 96 / 91 | 88 / 82 |
+
+Three combinations with no barrier break and a 4% interrupt were then compared: alone 72 / 76 / 79 / 77 / 78 (Warrior 5 under the median), with Armor 1.2x 72 / 77 / 79 / 77 / 79, and with the call at 40% HP 73 / 77 / 81 / 77 / 79, which fits the band.
+
+**Cause of the Mage's first result.** Breaking barriers was a lever for the Mage in the wrong direction here: at the start values the Mage needed level 89, twelve over the target.
+
+**Applied values** (all inside the recorded ranges). Pruner 1.6x HP and 2.0x Power (start 1.2x and 1.6x). Amputate does not break barriers and needs 4% of maximum HP to interrupt (start 5%). The Surgeon calls his help at 40% HP (start 70%). Everything else is as recorded.
+
+**Level to clear the Graft Surgeon** (target 77):
+
+| Seeds | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric |
+|---|---|---|---|---|---|---|---|
+| 4-6 x 100 (gate) | 73 | 77 | 81 | 77 | 79 | **77** | 76 |
+| 1-3 x 100 (search) | 73 | 77 | 81 | 77 | 79 | 77 | not run |
+
+**Passes**, with the Warrior and the Ranger exactly at the limits (4 under and 4 over).
+
+**Mender gate** (`orchard-mixed`, hero level 43, seeds 4-6 x 100, front / menders first): Warrior 30 / 100, Ranger 74 / 99, Spellblade 21 / 99. **Passes** (3 classes; Assassin 100 / 100, Mage 96 / 99, Cleric 0 / 100). `orchard-deep` is lost by every class below about level 45.
+
+**Regular fights at their own levels** (seeds 4-6 x 100): all are still won 100% with either rule set, so the kill order only matters far below them, as in the Wards and Cisterns. They cost more HP than before (draughts included, menders first): `pruner` 2-23%, `pruner-pair` 28-46%, `orchard-mixed` 8-35%, `orchard-deep` 39-45%, against 1-35% for the Wards and Cisterns. At the Surgeon at level 77 a front-target hero wins 0-21% and a menders-first hero 16-100%.
+
 
 ### Events
 
