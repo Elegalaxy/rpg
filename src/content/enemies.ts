@@ -3443,6 +3443,143 @@ export const cisternAlmoner: EnemyDef = {
   drop: { materialId: 'heartresin', baseQuantity: 12 },
 }
 
+const shearingCut: EnemySkillDef = {
+  id: 'shearing-cut',
+  name: 'Shearing Cut',
+  coefficient: 2.6,
+  school: 'physical',
+  cooldownSeconds: 10,
+  telegraphMs: 2200,
+  tag: 'shearing-cut',
+  tags: ['physical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'free-the-blade', name: 'Free the Blade', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.6 }],
+}
+
+/** Levels 74-77, the Suture Orchard (Step 19.3). The threat: Shearing Cut is followed by a recovery. Drops 3 heartresin. */
+export const orchardPruner: EnemyDef = {
+  id: 'orchard-pruner',
+  name: 'Orchard Pruner',
+  level: 74,
+  levelMin: 74,
+  levelMax: 77,
+  archetype: 'burst',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { hpMultiplier: 1.2, powerMultiplier: 1.6, xpMultiplier: 2.8 },
+  skills: [shearingCut],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+const splice: EnemySkillDef = {
+  id: 'splice',
+  name: 'Splice',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 6,
+  tag: 'mend',
+  tags: ['healing'],
+  canCrit: false,
+  allyTarget: 'woundedLowestHpPercent',
+  effects: [{ kind: 'heal', maxHpFraction: 0.15, healingCoefficient: 0 }],
+}
+
+const barkBinding: EnemySkillDef = {
+  id: 'bark-binding',
+  name: 'Bark Binding',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 8,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 3, durationSeconds: 8 }],
+}
+
+const twineLash: EnemySkillDef = {
+  id: 'twine-lash',
+  name: 'Twine Lash',
+  coefficient: 0.8,
+  school: 'physical',
+  cooldownSeconds: 0,
+  tag: 'twine-lash',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 0.8 }],
+}
+
+/** Levels 74-77, the Suture Orchard (Step 19.3). The mender and protector: heals and shields the pruners; low Armor and Resistance. Drops 3 heartresin. */
+export const graftTender: EnemyDef = {
+  id: 'graft-tender',
+  name: 'Graft Tender',
+  level: 74,
+  levelMin: 74,
+  levelMax: 77,
+  archetype: 'support',
+  school: 'physical',
+  filler: { school: 'physical' },
+  overrides: { armorMultiplier: 0.6, resistanceMultiplier: 0.6, xpMultiplier: 2.8 },
+  skills: [splice, barkBinding, twineLash],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+const amputate: EnemySkillDef = {
+  id: 'amputate',
+  name: 'Amputate',
+  coefficient: 2.6,
+  school: 'physical',
+  cooldownSeconds: 7,
+  tag: 'amputate',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  telegraphMs: 2000,
+  interruptMaxHpFraction: 0.05,
+  dodgedDamageFraction: 0.5,
+  breaksBarrier: true,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.6 }],
+}
+
+const callTheGraftings: EnemySkillDef = {
+  id: 'call-the-graftings',
+  name: 'Call the Graftings',
+  coefficient: 0,
+  school: 'physical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-graftings',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.7,
+  effects: [
+    { kind: 'summon', enemyId: 'orchard-pruner', level: 77 },
+    { kind: 'summon', enemyId: 'graft-tender', level: 77 },
+    { kind: 'summon', enemyId: 'graft-tender', level: 77 },
+  ],
+}
+
+/**
+ * Level 77 standard elite, the Suture Orchard (Step 19.3). Amputate is a telegraphed heavy that can be interrupted and that breaks
+ * barriers. At 70% HP he calls a level-77 Orchard Pruner and 2 Graft Tenders, so the hero must choose who to kill first. Late enrage.
+ * Drops 12 heartresin.
+ */
+export const graftSurgeon: EnemyDef = {
+  id: 'graft-surgeon',
+  name: 'Graft Surgeon',
+  level: 77,
+  archetype: 'standard',
+  elite: true,
+  school: 'physical',
+  filler: { school: 'physical', coefficient: 0.7 },
+  overrides: { maxHp: 14400, power: 165, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(180_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [amputate, callTheGraftings],
+  drop: { materialId: 'heartresin', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3516,4 +3653,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [cisternSleeper.id]: cisternSleeper,
   [fontCupbearer.id]: fontCupbearer,
   [cisternAlmoner.id]: cisternAlmoner,
+  [orchardPruner.id]: orchardPruner,
+  [graftTender.id]: graftTender,
+  [graftSurgeon.id]: graftSurgeon,
 }

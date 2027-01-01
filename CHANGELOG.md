@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: the Suture Orchard enemies and harness cells are in the code; no player can reach them yet. [19.3]
 - Tech: the Suture Orchard design is recorded before it is built. [19.3]
 - Tech: 0.54.0 is released; the handoff and plan record it.
 - Improved: the map now says when an enemy’s wind-up attack breaks barriers, so you know before you set out. [19.2]

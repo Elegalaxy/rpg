@@ -512,6 +512,9 @@ export const SPRITES = {
   'cistern-sleeper': () => figure({ body: [76, 104, 112], skin: [150, 176, 180], trim: [96, 140, 150], head: 'bare', eye: [170, 230, 240], weapon: 'claws', extra: ['tatters'], width: 19 }),
   'font-cupbearer': () => figure({ body: [176, 190, 196], trim: [72, 128, 144], head: 'hood', eye: [140, 220, 236], weapon: 'staff', glow: [120, 200, 220], extra: ['sash', 'collar'], width: 14 }),
   'cistern-almoner': () => figure({ body: [48, 78, 92], metal: [110, 130, 136], trim: [196, 172, 96], head: 'mask', eye: [180, 236, 250], glow: [96, 180, 210], weapon: 'staff', extra: ['aura', 'pauldrons', 'collar', 'sash'], width: 21 }),
+  'orchard-pruner': () => figure({ body: [106, 86, 58], skin: [176, 150, 120], trim: [150, 66, 52], head: 'wrapped', eye: [255, 170, 110], weapon: 'claws', extra: ['thorns', 'sash'], width: 19 }),
+  'graft-tender': () => figure({ body: [128, 142, 100], trim: [168, 122, 72], head: 'hood', eye: [206, 240, 140], weapon: 'staff', glow: [170, 214, 110], extra: ['sash', 'collar', 'tatters'], width: 14 }),
+  'graft-surgeon': () => figure({ body: [122, 60, 52], metal: [132, 124, 116], trim: [202, 182, 120], head: 'mask', eye: [255, 196, 120], glow: [214, 110, 76], weapon: 'halberd', extra: ['aura', 'pauldrons', 'collar', 'sash', 'thorns'], width: 21 }),
   'lampless-porter': () => figure({ body: [78, 82, 66], metal: [120, 112, 88], trim: [128, 150, 76], head: 'mask', eye: [210, 240, 130], glow: [150, 196, 84], weapon: 'halberd', extra: ['aura', 'pauldrons', 'thorns', 'collar'], width: 21 }),
 }
 

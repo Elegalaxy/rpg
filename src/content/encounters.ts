@@ -809,6 +809,51 @@ export const almonerEncounter: EncounterDef = {
   members: [{ enemyId: 'cistern-almoner', slot: 0, level: 76 }],
 }
 
+/** One level-74 Orchard Pruner. */
+export const prunerEncounter: EncounterDef = {
+  id: 'pruner',
+  name: 'Orchard Pruner',
+  members: [{ enemyId: 'orchard-pruner', slot: 0, level: 74 }],
+}
+
+/** Two level-75 Orchard Pruners. */
+export const prunerPair: EncounterDef = {
+  id: 'pruner-pair',
+  name: 'Orchard Pruner Pair',
+  members: [
+    { enemyId: 'orchard-pruner', slot: 0, level: 75 },
+    { enemyId: 'orchard-pruner', slot: 1, level: 75 },
+  ],
+}
+
+/** A level-76 Orchard Pruner with a Graft Tender behind it. */
+export const orchardMixed: EncounterDef = {
+  id: 'orchard-mixed',
+  name: 'Orchard Mixed',
+  members: [
+    { enemyId: 'orchard-pruner', slot: 0, level: 76 },
+    { enemyId: 'graft-tender', slot: 1, level: 76 },
+  ],
+}
+
+/** Two level-77 Orchard Pruners with a Graft Tender behind them. */
+export const orchardDeep: EncounterDef = {
+  id: 'orchard-deep',
+  name: 'Orchard Deep',
+  members: [
+    { enemyId: 'orchard-pruner', slot: 0, level: 77 },
+    { enemyId: 'orchard-pruner', slot: 1, level: 77 },
+    { enemyId: 'graft-tender', slot: 2, level: 77 },
+  ],
+}
+
+/** The Suture Orchard elite, level 77. */
+export const surgeonEncounter: EncounterDef = {
+  id: 'graft-surgeon',
+  name: 'Graft Surgeon',
+  members: [{ enemyId: 'graft-surgeon', slot: 0, level: 77 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -893,6 +938,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [cisternMixed.id]: cisternMixed,
   [cisternDeep.id]: cisternDeep,
   [almonerEncounter.id]: almonerEncounter,
+  [prunerEncounter.id]: prunerEncounter,
+  [prunerPair.id]: prunerPair,
+  [orchardMixed.id]: orchardMixed,
+  [orchardDeep.id]: orchardDeep,
+  [surgeonEncounter.id]: surgeonEncounter,
   [arbiterEncounter.id]: arbiterEncounter,
 }
 
