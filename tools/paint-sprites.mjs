@@ -509,6 +509,9 @@ export const SPRITES = {
   'linden-patient': () => figure({ body: [112, 120, 88], skin: [178, 164, 132], head: 'wrapped', eye: [196, 232, 120], weapon: 'claws', extra: ['thorns', 'tatters'], trim: [96, 128, 62], width: 18 }),
   'night-orderly': () => figure({ body: [66, 74, 72], skin: [170, 140, 118], trim: [122, 104, 70], head: 'bare', eye: [255, 190, 90], weapon: 'chains', extra: ['sash', 'collar'], width: 19 }),
   'ward-sister': () => figure({ body: [198, 196, 180], trim: [88, 136, 96], head: 'hood', eye: [150, 244, 170], weapon: 'lantern', glow: [130, 230, 150], extra: ['sash', 'collar'], width: 14 }),
+  'cistern-sleeper': () => figure({ body: [76, 104, 112], skin: [150, 176, 180], trim: [96, 140, 150], head: 'bare', eye: [170, 230, 240], weapon: 'claws', extra: ['tatters'], width: 19 }),
+  'font-cupbearer': () => figure({ body: [176, 190, 196], trim: [72, 128, 144], head: 'hood', eye: [140, 220, 236], weapon: 'staff', glow: [120, 200, 220], extra: ['sash', 'collar'], width: 14 }),
+  'cistern-almoner': () => figure({ body: [48, 78, 92], metal: [110, 130, 136], trim: [196, 172, 96], head: 'mask', eye: [180, 236, 250], glow: [96, 180, 210], weapon: 'staff', extra: ['aura', 'pauldrons', 'collar', 'sash'], width: 21 }),
   'lampless-porter': () => figure({ body: [78, 82, 66], metal: [120, 112, 88], trim: [128, 150, 76], head: 'mask', eye: [210, 240, 130], glow: [150, 196, 84], weapon: 'halberd', extra: ['aura', 'pauldrons', 'thorns', 'collar'], width: 21 }),
 }
 

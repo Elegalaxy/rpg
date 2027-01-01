@@ -11,6 +11,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: the next Evertend place is in progress; its enemies and test harness are in the code but cannot be reached yet. [19.2]
 - Tech: 0.53.0 is released; the handoff and plan record it.
 
 ## 0.53.0 · 2027-01-01 · The Evertend

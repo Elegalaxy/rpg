@@ -3305,6 +3305,143 @@ export const lamplessPorter: EnemyDef = {
   drop: { materialId: 'heartresin', baseQuantity: 12 },
 }
 
+const drownedBreath: EnemySkillDef = {
+  id: 'drowned-breath',
+  name: 'Drowned Breath',
+  coefficient: 2.4,
+  school: 'magical',
+  cooldownSeconds: 10,
+  telegraphMs: 2200,
+  tag: 'drowned-breath',
+  tags: ['magical', 'attack'],
+  canCrit: true,
+  forcedRecovery: { id: 'gasp', name: 'Gasp', durationMs: 2000, evasion: -20 },
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.4 }],
+}
+
+/** Levels 73-76, the Stillwater Cisterns (Step 19.2). Burst: Drowned Breath is followed by a recovery. Drops 3 heartresin. */
+export const cisternSleeper: EnemyDef = {
+  id: 'cistern-sleeper',
+  name: 'Cistern Sleeper',
+  level: 73,
+  levelMin: 73,
+  levelMax: 76,
+  archetype: 'burst',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { xpMultiplier: 2.8 },
+  skills: [drownedBreath],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+/** The Hollow Channeler's mend. */
+const draught: EnemySkillDef = {
+  id: 'draught',
+  name: 'Draught',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'mend',
+  tags: ['healing'],
+  canCrit: false,
+  allyTarget: 'woundedLowestHpPercent',
+  effects: [{ kind: 'heal', maxHpFraction: 0.06, healingCoefficient: 0 }],
+}
+
+const stillVeil: EnemySkillDef = {
+  id: 'still-veil',
+  name: 'Still Veil',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1.5, durationSeconds: 8 }],
+}
+
+const coldSplash: EnemySkillDef = {
+  id: 'cold-splash',
+  name: 'Cold Splash',
+  coefficient: 0.8,
+  school: 'magical',
+  cooldownSeconds: 0,
+  tag: 'cold-splash',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 0.8 }],
+}
+
+/** Levels 73-76, the Stillwater Cisterns (Step 19.2). The mender: heals and shields the sleepers; low Armor and Resistance. Drops 3 heartresin. */
+export const fontCupbearer: EnemyDef = {
+  id: 'font-cupbearer',
+  name: 'Font Cupbearer',
+  level: 73,
+  levelMin: 73,
+  levelMax: 76,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.6, resistanceMultiplier: 0.6, xpMultiplier: 2.8 },
+  skills: [draught, stillVeil, coldSplash],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+const drowningAlms: EnemySkillDef = {
+  id: 'drowning-alms',
+  name: 'Drowning Alms',
+  coefficient: 3.2,
+  school: 'magical',
+  cooldownSeconds: 7,
+  tag: 'alms',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  telegraphMs: 2000,
+  interruptMaxHpFraction: 0.05,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 3.2 }],
+}
+
+const openTheFont: EnemySkillDef = {
+  id: 'open-the-font',
+  name: 'Open the Font',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 0,
+  telegraphMs: 2000,
+  tag: 'summon-cupbearers',
+  tags: ['summon'],
+  canCrit: false,
+  trigger: 'hp',
+  hpFraction: 0.7,
+  effects: [
+    { kind: 'summon', enemyId: 'cistern-sleeper', level: 76 },
+    { kind: 'summon', enemyId: 'font-cupbearer', level: 76 },
+    { kind: 'summon', enemyId: 'font-cupbearer', level: 76 },
+  ],
+}
+
+/**
+ * Level 76 standard elite, the Stillwater Cisterns (Step 19.2). Drowning Alms is a telegraphed heavy that can be interrupted. At 70% HP
+ * the font opens: a level-76 Cistern Sleeper and 2 Font Cupbearers, so the hero must choose who to kill first. Late enrage.
+ * Drops 12 heartresin.
+ */
+export const cisternAlmoner: EnemyDef = {
+  id: 'cistern-almoner',
+  name: 'Cistern Almoner',
+  level: 76,
+  archetype: 'standard',
+  elite: true,
+  school: 'magical',
+  filler: { school: 'magical', coefficient: 0.7 },
+  overrides: { maxHp: 15200, power: 168, consistency: 25, actionTime: 2.2 },
+  timePressure: eliteEnrage(180_000),
+  traitIds: [HP_SUMMON_TRAIT],
+  skills: [drowningAlms, openTheFont],
+  drop: { materialId: 'heartresin', baseQuantity: 12 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3375,4 +3512,7 @@ export const enemies: { [id: string]: EnemyDef } = {
   [nightOrderly.id]: nightOrderly,
   [wardSister.id]: wardSister,
   [lamplessPorter.id]: lamplessPorter,
+  [cisternSleeper.id]: cisternSleeper,
+  [fontCupbearer.id]: fontCupbearer,
+  [cisternAlmoner.id]: cisternAlmoner,
 }

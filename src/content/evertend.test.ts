@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 
-import { encounters, wardsMixed } from './encounters.ts'
-import { enemies, lamplessPorter, lindenPatient, nightOrderly, wardSister } from './enemies.ts'
+import { cisternMixed, encounters, wardsMixed } from './encounters.ts'
+import { cisternAlmoner, cisternSleeper, enemies, fontCupbearer, lamplessPorter, lindenPatient, nightOrderly, wardSister } from './enemies.ts'
 import { referenceHeroAtLevel } from './heroes.ts'
 
 const ALL = [lindenPatient, nightOrderly, wardSister, lamplessPorter]
@@ -49,6 +49,49 @@ describe('Linden Wards enemies', () => {
       level,
       hero.attributes.spirit,
       wardsMixed.members.map((member) => {
+        const def = enemies[member.enemyId]!
+        return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
+      }),
+    )
+    const fights = Math.round(50 * level ** 1.5) / xp
+    expect(fights).toBeGreaterThanOrEqual(35)
+    expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Stillwater Cisterns enemies', () => {
+  const CISTERNS = [cisternSleeper, fontCupbearer, cisternAlmoner]
+  const stats = (id: string) => {
+    const def = enemies[id]!
+    return deriveEnemyStats({ level: 76, archetype: def.archetype, elite: def.elite, overrides: def.overrides })
+  }
+
+  it('registers the three enemies with heartresin drops and no Bleed, Poison or Wither', () => {
+    for (const def of CISTERNS) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('heartresin')
+      for (const skill of def.skills ?? []) expect(skill.effects.some((effect) => effect.kind === 'applyStatus'), skill.id).toBe(false)
+    }
+    expect(cisternAlmoner.elite).toBe(true)
+  })
+
+  it('gives the mender the lowest Armor and Resistance, and never the front slot', () => {
+    for (const other of ['cistern-sleeper', 'cistern-almoner']) {
+      expect(stats('font-cupbearer').armor).toBeLessThan(stats(other).armor)
+      expect(stats('font-cupbearer').resistance).toBeLessThan(stats(other).resistance)
+    }
+    for (const id of ['sleeper', 'sleeper-pair', 'cistern-mixed', 'cistern-deep', 'cistern-almoner']) {
+      expect(encounters[id]!.members.find((member) => member.slot === 0)?.enemyId, id).not.toBe('font-cupbearer')
+    }
+  })
+
+  it('pays about 35-45 cistern-mixed fights per level at level 75', () => {
+    const level = 75
+    const hero = referenceHeroAtLevel('warrior', level)
+    const xp = xpFromEnemies(
+      level,
+      hero.attributes.spirit,
+      cisternMixed.members.map((member) => {
         const def = enemies[member.enemyId]!
         return { xp: deriveEnemyStats({ level: member.level, archetype: def.archetype, elite: def.elite, overrides: def.overrides }).xp, level: member.level, summon: false }
       }),

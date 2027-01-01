@@ -764,6 +764,51 @@ export const porterEncounter: EncounterDef = {
   members: [{ enemyId: 'lampless-porter', slot: 0, level: 73 }],
 }
 
+/** One level-73 Cistern Sleeper. */
+export const sleeperEncounter: EncounterDef = {
+  id: 'sleeper',
+  name: 'Cistern Sleeper',
+  members: [{ enemyId: 'cistern-sleeper', slot: 0, level: 73 }],
+}
+
+/** Two level-74 Cistern Sleepers. */
+export const sleeperPair: EncounterDef = {
+  id: 'sleeper-pair',
+  name: 'Cistern Sleeper Pair',
+  members: [
+    { enemyId: 'cistern-sleeper', slot: 0, level: 74 },
+    { enemyId: 'cistern-sleeper', slot: 1, level: 74 },
+  ],
+}
+
+/** A level-75 Cistern Sleeper with a Font Cupbearer behind it. */
+export const cisternMixed: EncounterDef = {
+  id: 'cistern-mixed',
+  name: 'Cisterns Mixed',
+  members: [
+    { enemyId: 'cistern-sleeper', slot: 0, level: 75 },
+    { enemyId: 'font-cupbearer', slot: 1, level: 75 },
+  ],
+}
+
+/** Two level-76 Cistern Sleepers with a Font Cupbearer behind them. */
+export const cisternDeep: EncounterDef = {
+  id: 'cistern-deep',
+  name: 'Cisterns Deep',
+  members: [
+    { enemyId: 'cistern-sleeper', slot: 0, level: 76 },
+    { enemyId: 'cistern-sleeper', slot: 1, level: 76 },
+    { enemyId: 'font-cupbearer', slot: 2, level: 76 },
+  ],
+}
+
+/** The Stillwater Cisterns elite, level 76. */
+export const almonerEncounter: EncounterDef = {
+  id: 'cistern-almoner',
+  name: 'Cistern Almoner',
+  members: [{ enemyId: 'cistern-almoner', slot: 0, level: 76 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -843,6 +888,11 @@ export const encounters: { [id: string]: EncounterDef } = {
   [wardsMixed.id]: wardsMixed,
   [wardsDeep.id]: wardsDeep,
   [porterEncounter.id]: porterEncounter,
+  [sleeperEncounter.id]: sleeperEncounter,
+  [sleeperPair.id]: sleeperPair,
+  [cisternMixed.id]: cisternMixed,
+  [cisternDeep.id]: cisternDeep,
+  [almonerEncounter.id]: almonerEncounter,
   [arbiterEncounter.id]: arbiterEncounter,
 }
 

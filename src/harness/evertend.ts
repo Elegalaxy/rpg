@@ -22,7 +22,7 @@ import type { WardenTier } from './warden.ts'
 
 export const EVERTEND_QUALITY = 1.36
 
-export const EVERTEND_FIGHT_IDS = ['orderly', 'patient-pair', 'wards-mixed', 'wards-deep', 'lampless-porter'] as const
+export const EVERTEND_FIGHT_IDS = ['orderly', 'patient-pair', 'wards-mixed', 'wards-deep', 'lampless-porter', 'sleeper', 'sleeper-pair', 'cistern-mixed', 'cistern-deep', 'cistern-almoner'] as const
 export type EvertendFight = (typeof EVERTEND_FIGHT_IDS)[number]
 
 export const EVERTEND_RULES = ['menders', 'front'] as const
@@ -64,7 +64,7 @@ export function evertendSetup(classId: HeroClass, fight: EvertendFight, level: n
   if (build.keystone !== null) {
     hero = { ...hero, allocatedNodeIds: [...(hero.allocatedNodeIds ?? []), build.keystone] }
     if (build.adapted) hero = ASCENT_ADAPTED[build.keystone]!(hero)
-    // A route to the Wards has more than five fights, so momentum is at its cap.
+    // A route into the Evertend has more than five fights, so momentum is at its cap.
     if (build.keystone === 'ranger-trailblazer') hero = { ...hero, expeditionMomentum: 5 }
   }
   if (build.race !== null) hero = overlayRace({ ...base, hero }, build.race, classId, 'branch').hero
@@ -124,7 +124,7 @@ export type EvertendFilter = {
   levels?: readonly number[]
 }
 
-/** Every class against every Linden Wards fight with both rule sets. */
+/** Every class against every Evertend fight with both rule sets. */
 export function runEvertendMatrix(seed: number, runs: number, filter: EvertendFilter = {}): EvertendRow[] {
   if (!Number.isInteger(runs) || runs < 1 || runs > MAX_BATCH_RUNS) throw new Error(`runs must be an integer from 1 to ${MAX_BATCH_RUNS}, received ${runs}`)
   const rows: EvertendRow[] = []
