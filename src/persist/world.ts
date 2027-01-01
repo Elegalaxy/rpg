@@ -107,7 +107,9 @@ export function enemyFactLine(def: EnemyDef): string | null {
     if (skill.trigger !== undefined && skill.trigger !== 'action') continue
     if (!skill.effects.some((effect) => effect.kind === 'damage' && effect.coefficient > 0)) continue
     const seconds = Number((skill.telegraphMs / 1000).toFixed(1))
-    parts.push(`${skill.name} · ${seconds} s wind-up${skill.interruptMaxHpFraction !== undefined ? ' · can be interrupted' : ''}`)
+    const interrupt = skill.interruptMaxHpFraction !== undefined ? ' · can be interrupted' : ''
+    const breaks = skill.breaksBarrier === true ? ' · breaks barriers' : ''
+    parts.push(`${skill.name} · ${seconds} s wind-up${interrupt}${breaks}`)
   }
   return parts.length === 0 ? null : parts.join('; ')
 }

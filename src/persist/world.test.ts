@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { enemies } from '../content/enemies.ts'
 import { gameDefs } from '../content/scenarios.ts'
 import { nodes, routes } from '../content/world.ts'
 import { stepExpedition, type ExpeditionState } from '../sim/expedition.ts'
@@ -9,6 +10,7 @@ import { startExpedition } from './expeditionSetup.ts'
 import { createHero } from './roster.ts'
 import { assertSaveData, newSave, type SaveData, purseOf } from './save.ts'
 import {
+  enemyFactLine,
   canStartRoute,
   discoverBeyondCleared,
   fightNodeIds,
@@ -131,6 +133,12 @@ describe('route info', () => {
     for (const fact of routeInfo('fracture-via-grove', save).enemyFacts) {
       expect(routeInfo('fracture-via-grove', save).enemyNames).toContain(fact.name)
     }
+  })
+})
+
+describe('enemy fact lines', () => {
+  it('says when a wind-up attack breaks barriers', () => {
+    expect(enemyFactLine(enemies['cistern-almoner']!)).toBe('Drowning Alms · 2 s wind-up · can be interrupted · breaks barriers')
   })
 })
 

@@ -12,6 +12,7 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 ## Unreleased
 
 - Tech: 0.54.0 is released; the handoff and plan record it.
+- Improved: the map now says when an enemy’s wind-up attack breaks barriers, so you know before you set out. [19.2]
 
 ## 0.54.0 · 2027-01-01 · Stillwater Cisterns
 
