@@ -91,6 +91,7 @@ export const REGION_LAYOUTS: { readonly [regionId: string]: RegionLayout } = {
     positions: {
       'linden-wards': { x: 270, y: 110 },
       'stillwater-cisterns': { x: 140, y: 208 },
+      'suture-orchard': { x: 400, y: 208 },
     },
     labelAbove: new Set<string>(),
     portals: {

@@ -139,6 +139,7 @@ describe('route info', () => {
 describe('enemy fact lines', () => {
   it('says when a wind-up attack breaks barriers', () => {
     expect(enemyFactLine(enemies['cistern-almoner']!)).toBe('Drowning Alms · 2 s wind-up · can be interrupted · breaks barriers')
+    expect(enemyFactLine(enemies['graft-surgeon']!)).toBe('Amputate · 2 s wind-up · can be interrupted')
   })
 })
 

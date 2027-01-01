@@ -19,6 +19,7 @@ export const ELITE_ENEMY_IDS: readonly string[] = [
   'foundry-headsman',
   'lampless-porter',
   'cistern-almoner',
+  'graft-surgeon',
 ]
 
 /**

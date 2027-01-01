@@ -116,3 +116,40 @@ describe('Stillwater Cisterns', () => {
     expect(due.find((bonus) => bonus.id === 'zone:stillwater-cisterns')).toMatchObject({ amount: 2, text: 'First clear of the Stillwater Cisterns' })
   })
 })
+
+const orchard = nodes['suture-orchard']!
+
+describe('Suture Orchard', () => {
+  it('stays hidden until the Wards are cleared', () => {
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter'] }))
+    expect(save.account.discoveries).not.toContain('node:suture-orchard')
+    expect(canStartRoute(save, 'suture-orchard').ok).toBe(false)
+  })
+
+  it('is found by a save that cleared the Wards before the Orchard existed', () => {
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['last-arbiter', 'lampless-porter'], clearedNodeIds: ['linden-wards'] }))
+    expect(nodeStatus(orchard, save, hero(save))).toEqual({ state: 'discovered', reason: null })
+    expect(canStartRoute(save, 'suture-orchard').ok).toBe(true)
+  })
+
+  it('stays open after reincarnating', () => {
+    const beaten = load(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter'], clearedNodeIds: ['linden-wards'], bossLossThisLife: true }))
+    const result = reincarnate(beaten, 'hero-1', null)
+    if (!result.ok) throw new Error(result.reason)
+    expect(nodeStatus(orchard, result.save, hero(result.save))).toEqual({ state: 'discovered', reason: null, remembered: true })
+  })
+
+  it('runs Greyhaven, the Road and the Orchard with the Surgeon last, dropping heartresin', () => {
+    expect(routes['suture-orchard']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'suture-orchard'])
+    const save = load(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter'], clearedNodeIds: ['linden-wards'] }))
+    const started = startExpedition(hero(save), 'suture-orchard', 1)
+    expect(started.opening.at(-1)?.id).toBe('graft-surgeon')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('heartresin')
+  })
+
+  it('pays +3 for the first Surgeon defeat and +2 for the first clear', () => {
+    const due = bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['graft-surgeon'], firstClearIds: ['suture-orchard'] })))
+    expect(due.find((bonus) => bonus.id === 'elite:graft-surgeon')).toMatchObject({ amount: 3, text: 'First defeat of the Graft Surgeon' })
+    expect(due.find((bonus) => bonus.id === 'zone:suture-orchard')).toMatchObject({ amount: 2, text: 'First clear of the Suture Orchard' })
+  })
+})

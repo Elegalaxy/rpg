@@ -11,9 +11,12 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
-- Tech: the Suture Orchard values pass both gates. [19.3]
-- Tech: the Suture Orchard enemies and harness cells are in the code; no player can reach them yet. [19.3]
-- Tech: the Suture Orchard design is recorded before it is built. [19.3]
+- Tech: 0.55.0 is released; the handoff and plan record it.
+
+## 0.55.0 · 2027-01-02 · Suture Orchard
+
+- New: the Suture Orchard (levels 74-77) lies beside the Linden Wards, open to a hero who has beaten the Lampless Porter in any life, with Orchard Pruners that hit hard and Graft Tenders that keep them standing. Its ordinary fights are tougher than the rest of the valley’s. [19.3]
+- New: the elite Graft Surgeon: interrupt or dodge his Amputate, and be ready when he calls help below 40% HP. [19.3]
 - Tech: 0.54.0 is released; the handoff and plan record it.
 - Improved: the map now says when an enemy’s wind-up attack breaks barriers, so you know before you set out. [19.2]
 

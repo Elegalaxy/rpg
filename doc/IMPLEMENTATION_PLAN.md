@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2027-01-01  
-Next step: Step 19.3, Suture Orchard.  
+Next step: Step 19.4, The Last Bedside.  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2127,7 +2127,7 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-01: user chose option 1 (Drowning Alms breaks barriers, stronger mends, Alms 2.4, HP 14,400). Both gates pass; released as 0.54.0 "Stillwater Cisterns".
 
 ### Step 19.3: Suture Orchard (0.55.0)
-- Status: `in progress`
+- Status: `done` (released 2027-01-02 as 0.55.0)
 - Depends on: 19.1
 - Goal: the physical branch off the Linden Wards (74-77): Orchard Pruner, Graft Tender and the elite Graft Surgeon (GAME_DESIGN "Step 19.3 design record").
 - Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
@@ -2135,6 +2135,7 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
 - Progress:
   - 2027-01-02: design record written before code or measurement.
   - 2027-01-02: enemies, encounters and harness cells built. Both gates pass in the first round: Surgeon median level 77 (every class within 4), mender gate at level 43 (GAME_DESIGN "Step 19.3 results").
+  - 2027-01-02: place opened and 0.55.0 "Suture Orchard" released.
 
 ### Step 19.4: The Last Bedside (0.56.0)
 - Status: `not started`
