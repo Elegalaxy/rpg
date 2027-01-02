@@ -2,7 +2,7 @@
 
 Status: living plan, Step 0.1 verified  
 Last updated: 2027-01-01  
-Next step: Step 19.4, The Last Bedside.  
+Next step: Step 19.4, The Last Bedside (waiting for the user's choice on the mender gate).  
 Design source of truth: [GAME_DESIGN.md](GAME_DESIGN.md). Section numbers below (for example §7) refer to that document.  
 Portfolio brief: [docs/ideas/incremental-rpg.md](../../docs/ideas/incremental-rpg.md)
 
@@ -2138,13 +2138,14 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-02: place opened and 0.55.0 "Suture Orchard" released.
 
 ### Step 19.4: The Last Bedside (0.56.0)
-- Status: `todo` (design recorded)
+- Status: `blocked` (mender gate; waiting for the user's choice)
 - Depends on: 19.2, 19.3
 - Goal: the capstone: the Last Bedside (78-79), a three-phase Matron Everwake who calls Night Nurses, +70 Legacy (GAME_DESIGN "Step 19.4 design record").
 - Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
 - Acceptance: the level-to-clear gate (median 79-81) and the mender gate at the Matron; old saves load; x5 guard of every old cell against c1f4fe061246.
 - Progress:
   - 2027-01-02: design record written before code or measurement.
+  - 2027-01-02: enemies, encounter and harness cell built (unreachable). Level gate passes in round 2 (median 80); the mender gate cannot pass inside the ranges (GAME_DESIGN "Step 19.4 results"). Not released; the opening and the round 2 values are on the local branch `bedside-held`.
 
 ### Step 19.5: Evertend uniques (0.57.0)
 - Status: `not started`

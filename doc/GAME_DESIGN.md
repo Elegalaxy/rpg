@@ -4399,6 +4399,50 @@ No Bleed, Poison or Wither. Her XP is the level default.
 
 **Guard.** x5 compare of every old cell against c1f4fe061246: identical apart from timing lines and new `matrix-evertend` rows. Then a new baseline. No x100.
 
+#### Step 19.4 results (measured 2027-01-02): the level gate passes, the mender gate FAILED, 0.56.0 not released
+
+The Matron, the Night Nurse, the encounter and the harness cell are in the code at the start values; no node or route leads to them. All runs: 12-node hero, 100 runs per seed, level to clear at Matron Everwake (W / A / R / M / S). Band: median 79-81, every class within 4 of the median, the Cleric recorded only.
+
+**Lever search** (menders first, seeds 1-3), each lever alone from the start values (86 / 73 / 75 / 78 / 85):
+
+| Lever | Warrior | Assassin | Ranger | Mage | Spellblade |
+|---|---|---|---|---|---|
+| Sleep Now / Bitter Dose breaks barriers | 86 / 86 | 73 / 73 | 75 / 75 | 84 / 85 | 87 / 88 |
+| Sleep Now interrupt 4% / 8% | 85 / 86 | 70 / 74 | 74 / 77 | 78 / 79 | 85 / - |
+| Armor 0.7x / 2.0x | 86 / 87 | 67 / 75 | 73 / 77 | 78 / 78 | 87 / 86 |
+| Resistance 0.4x / 1.5x | 86 / 86 | 73 / 73 | 75 / 75 | 76 / - | 84 / 86 |
+| HP 7x | 77 | 62 | 68 | - | 76 |
+| Power 1.1x | 78 | 67 | 70 | 71 | 77 |
+| 1 Night Nurse per call | 78 | 66 | 69 | 74 | 77 |
+
+A dash means not run. Phase pressure falls mostly on the Warrior and the Mage (a later phase 3 or slower stacks clears sooner).
+
+**Rounds** (menders first, gate seeds 4-6):
+
+| Round | Values (changes from the start values) | Warrior | Assassin | Ranger | Mage | Spellblade | Median | Cleric | Level gate |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | HP 20,000, Power 120, Armor 2.0x, both interrupts 8%, Bitter Dose 2.6, calls 3 then 1 | 86 | 80 | 79 | 77 | 84 | 80 | not run | fails (Warrior) |
+| 2 | Round 1 and HP 22,000, Sleep Now 2.6 and breaking barriers, phase 3 at 20% | 82 | 80 | 76 | 80 | 84 | **80** | 73 | **passes** (seeds 1-3: 82 / 80 / 77 / 80 / 84) |
+
+**Mender gate at the round 2 values: fails** (seeds 4-6, front / menders first, win %). No hero level puts three classes' `front` win rate inside 20-80:
+
+| Level | Warrior | Assassin | Ranger | Mage | Spellblade |
+|---|---|---|---|---|---|
+| 84 | 0 / 86 | 0 / 98 | 0 / 100 | 83 / 90 | 0 / 50 |
+| 95 | 0 / 100 | 31 / 100 | 0 / 100 | 100 / 100 | 0 / 100 |
+| 112 | 0 / - | - | 74 / - | - | 0 / - |
+| 124 | 6 / - | - | 100 / - | - | 0 / - |
+
+The lowest level at which `front` clears (seeds 1-3): Mage 79, Assassin 97, Ranger 111, Warrior 130, Spellblade over 130. A `front` hero leaves the nurses mending the Matron until it far out-levels her, and by a different amount for each class.
+
+**Why the ranges cannot close it.** The nurses' mend is what spreads the classes. With them at the weak ends of their ranges (mend 3% every 10 s, barrier 0.5x every 12 s, 1 per call, HP 0.6x, defenses 0.3x) `front` clears at Warrior 88, Assassin 76, Ranger 79, Mage 75, Spellblade 87: closer, but the Warrior stays 6-9 levels above the Ranger under every boss lever tried (HP 7x-15x, Power 1.1x-2.3x, Armor 0.7x). The Assassin, Ranger and Mage then sit together, but only the first two gain: in the retuned candidates the Mage clears at about the same level with either rule set. No third confirm round was run: the search found no set that could pass it.
+
+**Options for the user** (no gate was loosened; none is applied on `main`; the round 2 values and the opening of the place are kept on the local branch `bedside-held`):
+
+1. **Accept round 2 and record the mender gate as not applicable to the Matron.** The level gate passes as it stands. The mender choice is decisive here, not marginal: at level 84 four of the five classes win 0% with no target rule and 50-100% with Menders first. Recommended.
+2. **Restate the mender gate for a boss** as the level to clear: Menders first clears at least 8 levels sooner than `front` for 3 classes. Round 2 meets it (Warrior 82 against 130, Assassin 80 against 97, Ranger 77 against 111).
+3. **Give the gate its 20-80 window per class** (each class at its own hero level). Needs one measurement run.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
