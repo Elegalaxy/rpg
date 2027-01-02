@@ -4443,6 +4443,8 @@ The lowest level at which `front` clears (seeds 1-3): Mage 79, Assassin 97, Rang
 2. **Restate the mender gate for a boss** as the level to clear: Menders first clears at least 8 levels sooner than `front` for 3 classes. Round 2 meets it (Warrior 82 against 130, Assassin 80 against 97, Ranger 77 against 111).
 3. **Give the gate its 20-80 window per class** (each class at its own hero level). Needs one measurement run.
 
+**Guard.** x5 compare of the pushed tree 9d5dd43 against c1f4fe061246: 272 outputs, 0 different, 0 missing (12 new Matron rows in `matrix-evertend`). No x100.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.
