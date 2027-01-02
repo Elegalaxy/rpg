@@ -4,7 +4,7 @@ import { nodes, regionOf, routes } from '../content/world.ts'
 
 import { selectedHero } from './character.ts'
 import { startExpedition } from './expeditionSetup.ts'
-import { bonusesDue, reincarnate } from './reincarnation.ts'
+import { bonusesDue, bossFaced, reincarnate } from './reincarnation.ts'
 import { createHero } from './roster.ts'
 import { newSave, parseSave, serializeSave, type SaveData } from './save.ts'
 import { canStartRoute, discoverBeyondCleared, nodeStatus, visibleRegions } from './world.ts'
@@ -151,5 +151,41 @@ describe('Suture Orchard', () => {
     const due = bonusesDue(hero(withHero(heroSave(), { defeatedEnemyIds: ['graft-surgeon'], firstClearIds: ['suture-orchard'] })))
     expect(due.find((bonus) => bonus.id === 'elite:graft-surgeon')).toMatchObject({ amount: 3, text: 'First defeat of the Graft Surgeon' })
     expect(due.find((bonus) => bonus.id === 'zone:suture-orchard')).toMatchObject({ amount: 2, text: 'First clear of the Suture Orchard' })
+  })
+})
+
+const bedside = nodes['last-bedside']!
+
+describe('Last Bedside', () => {
+  const both = { defeatedEnemyIds: ['lampless-porter', 'cistern-almoner', 'graft-surgeon'], clearedNodeIds: ['linden-wards', 'stillwater-cisterns', 'suture-orchard'] }
+
+  it('needs both branch elites this life', () => {
+    const one = load(withHero(heroSave(), { defeatedEnemyIds: ['lampless-porter', 'cistern-almoner'], clearedNodeIds: ['linden-wards', 'stillwater-cisterns'] }))
+    expect(canStartRoute(one, 'bedside-via-cisterns').ok).toBe(false)
+    const remembered = load(withHero(heroSave(), { rememberedEnemyIds: ['cistern-almoner', 'graft-surgeon'], clearedNodeIds: ['stillwater-cisterns', 'suture-orchard'] }))
+    expect(canStartRoute(remembered, 'bedside-via-orchard').ok).toBe(false)
+  })
+
+  it('is found by a save that cleared both branches before the Bedside existed', () => {
+    const save = load(withHero(heroSave(), both))
+    expect(save.account.discoveries).toContain('node:last-bedside')
+    expect(nodeStatus(bedside, save, hero(save))).toEqual({ state: 'discovered', reason: null })
+    expect(canStartRoute(save, 'bedside-via-cisterns').ok).toBe(true)
+    expect(canStartRoute(save, 'bedside-via-orchard').ok).toBe(true)
+  })
+
+  it('runs through either branch with the Matron last, dropping heartresin', () => {
+    expect(routes['bedside-via-cisterns']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'stillwater-cisterns', 'last-bedside'])
+    expect(routes['bedside-via-orchard']!.nodeIds).toEqual(['greyhaven', 'splintered-road', 'suture-orchard', 'last-bedside'])
+    const save = load(withHero(heroSave(), both))
+    const started = startExpedition(hero(save), 'bedside-via-orchard', 1)
+    expect(started.opening.at(-1)?.id).toBe('matron-everwake')
+    expect(started.opening.at(-1)?.enemies[0]?.materialId).toBe('heartresin')
+  })
+
+  it('pays +70 for the first defeat of the Matron, which counts as facing a boss', () => {
+    const beaten = hero(withHero(heroSave(), { defeatedEnemyIds: ['matron-everwake'] }))
+    expect(bonusesDue(beaten).find((bonus) => bonus.id === 'boss:matron-everwake')).toMatchObject({ amount: 70, text: 'First defeat of Matron Everwake' })
+    expect(bossFaced(beaten)).toBe('won')
   })
 })

@@ -4399,7 +4399,7 @@ No Bleed, Poison or Wither. Her XP is the level default.
 
 **Guard.** x5 compare of every old cell against c1f4fe061246: identical apart from timing lines and new `matrix-evertend` rows. Then a new baseline. No x100.
 
-#### Step 19.4 results (measured 2027-01-02): the level gate passes, the mender gate FAILED, 0.56.0 not released
+#### Step 19.4 results (measured 2027-01-02): the level gate passes; the first mender gate failed and was restated
 
 The Matron, the Night Nurse, the encounter and the harness cell are in the code at the start values; no node or route leads to them. All runs: 12-node hero, 100 runs per seed, level to clear at Matron Everwake (W / A / R / M / S). Band: median 79-81, every class within 4 of the median, the Cleric recorded only.
 
@@ -4442,6 +4442,18 @@ The lowest level at which `front` clears (seeds 1-3): Mage 79, Assassin 97, Rang
 1. **Accept round 2 and record the mender gate as not applicable to the Matron.** The level gate passes as it stands. The mender choice is decisive here, not marginal: at level 84 four of the five classes win 0% with no target rule and 50-100% with Menders first. Recommended.
 2. **Restate the mender gate for a boss** as the level to clear: Menders first clears at least 8 levels sooner than `front` for 3 classes. Round 2 meets it (Warrior 82 against 130, Assassin 80 against 97, Ranger 77 against 111).
 3. **Give the gate its 20-80 window per class** (each class at its own hero level). Needs one measurement run.
+
+**Decision (2027-01-02, the user: "Restate as levels").** For a boss that calls menders, the mender gate is: **Menders first clears at least 8 levels sooner than `front` for 3 classes** (level to clear as above, seeds 4-6 x 100; the Cleric recorded only). The 8 was chosen after the results were seen. It replaces the 20-80 win-rate form for the Matron only; regular and elite mender gates are unchanged. Measured on seeds 4-6 x 100 at the round 2 values (`front` searched up to level 130):
+
+| Class | Menders first | `front` | Gain |
+|---|---|---|---|
+| Warrior | 82 | 130 | 48 |
+| Assassin | 80 | 97 | 17 |
+| Ranger | 76 | 111 | 35 |
+| Mage | 80 | 79 | -1 |
+| Spellblade | 84 | over 130 | over 46 |
+
+**Passes** (4 classes). The Mage gains nothing from the target rule at this boss. 0.56.0 is released with the round 2 values.
 
 **Guard.** x5 compare of the pushed tree 9d5dd43 against c1f4fe061246: 272 outputs, 0 different, 0 missing (12 new Matron rows in `matrix-evertend`). No x100.
 

@@ -30,6 +30,8 @@ export const REGENT_BONUS = 40
 export const QUEEN_BONUS = 50
 /** Legacy for the first defeat of the Last Arbiter, the Brass Assize capstone boss (Step 17.4; range 50-70). */
 export const ARBITER_BONUS = 60
+/** Legacy for the first defeat of Matron Everwake, the Evertend capstone boss (Step 19.4; range 60-80). */
+export const EVERWAKE_BONUS = 70
 export const RANK_BONUS = 5
 /** Extra Legacy for a milestone Echo rank (Step 13.53), on top of `RANK_BONUS`. */
 export const RANK_MILESTONE_BONUS = 10
@@ -127,6 +129,7 @@ export function bonusesDue(hero: SavedHero): Bonus[] {
   if (reached('pale-regent')) add('boss:pale-regent', 'First defeat of the Pale Regent', REGENT_BONUS)
   if (reached('lightless-queen')) add('boss:lightless-queen', 'First defeat of the Lightless Queen', QUEEN_BONUS)
   if (reached('last-arbiter')) add('boss:last-arbiter', 'First defeat of the Last Arbiter', ARBITER_BONUS)
+  if (reached('matron-everwake')) add('boss:matron-everwake', 'First defeat of Matron Everwake', EVERWAKE_BONUS)
   for (const nodeId of LEGACY_ZONES) {
     // Reads firstClearIds (paid on a safe return), not clearedNodeIds, so a defeated run cannot bank it early.
     if ((hero.firstClearIds ?? []).includes(nodeId)) add(`zone:${nodeId}`, `First clear of the ${(nodes[nodeId]?.name ?? nodeId).replace(/^The /, '')}`, ZONE_CLEAR_BONUS)
@@ -165,12 +168,12 @@ export type BossFaced = 'lost' | 'won' | 'both' | null
 
 /**
  * How the hero has faced a boss this life (Step 13.27, 14.7). A loss to either boss sets `bossLossThisLife`. A
- * Fractured Warden victory raises `echoRank` above 0, and a Sundered Sovereign, Pale Regent, Lightless Queen or Last Arbiter victory is in this life's
- * defeated enemies (reincarnation resets all three), so no extra saved field is needed.
+ * Fractured Warden victory raises `echoRank` above 0, and a Sundered Sovereign, Pale Regent, Lightless Queen, Last Arbiter or Matron Everwake victory is in this life's
+ * defeated enemies (reincarnation resets them all), so no extra saved field is needed.
  */
 export function bossFaced(hero: Pick<SavedHero, 'bossLossThisLife' | 'echoRank' | 'defeatedEnemyIds'>): BossFaced {
   const lost = hero.bossLossThisLife
-  const won = hero.echoRank > 0 || hero.defeatedEnemyIds.includes('sundered-sovereign') || hero.defeatedEnemyIds.includes('pale-regent') || hero.defeatedEnemyIds.includes('lightless-queen') || hero.defeatedEnemyIds.includes('last-arbiter')
+  const won = hero.echoRank > 0 || hero.defeatedEnemyIds.includes('sundered-sovereign') || hero.defeatedEnemyIds.includes('pale-regent') || hero.defeatedEnemyIds.includes('lightless-queen') || hero.defeatedEnemyIds.includes('last-arbiter') || hero.defeatedEnemyIds.includes('matron-everwake')
   return lost && won ? 'both' : lost ? 'lost' : won ? 'won' : null
 }
 
@@ -179,7 +182,7 @@ export function reincarnationBlock(save: SaveData, hero: SavedHero): string | nu
   if (save.expedition !== null) return 'Finish the expedition first.'
   if ((hero.training?.queue.length ?? 0) > 0) return 'Wait for the Trainer: drills are queued or running. They finish first.'
   if (hero.purse.craftQueue.length > 0) return 'Wait for the crafters: jobs are queued or running. They finish first.'
-  if (bossFaced(hero) === null) return 'Face a boss first. Reincarnation opens after you lose to or defeat the Fractured Warden, the Sundered Sovereign, the Pale Regent, the Lightless Queen or the Last Arbiter this life.'
+  if (bossFaced(hero) === null) return 'Face a boss first. Reincarnation opens after you lose to or defeat the Fractured Warden, the Sundered Sovereign, the Pale Regent, the Lightless Queen, the Last Arbiter or Matron Everwake this life.'
   return null
 }
 

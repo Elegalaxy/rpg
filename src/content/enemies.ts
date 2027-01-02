@@ -3623,16 +3623,17 @@ export const nightNurse: EnemyDef = {
 const sleepNow: EnemySkillDef = {
   id: 'sleep-now',
   name: 'Sleep Now',
-  coefficient: 2.8,
+  coefficient: 2.6,
   school: 'magical',
   cooldownSeconds: 8,
   telegraphMs: 2200,
   tag: 'sleep-now',
   tags: ['magical', 'attack'],
   canCrit: false,
-  interruptMaxHpFraction: 0.05,
+  interruptMaxHpFraction: 0.08,
   dodgedDamageFraction: 0.5,
-  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.8 }],
+  breaksBarrier: true,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.6 }],
 }
 
 const drawnCurtains: EnemySkillDef = {
@@ -3651,7 +3652,7 @@ const drawnCurtains: EnemySkillDef = {
 const bitterDose: EnemySkillDef = {
   id: 'bitter-dose',
   name: 'Bitter Dose',
-  coefficient: 2.2,
+  coefficient: 2.6,
   school: 'physical',
   cooldownSeconds: 7,
   telegraphMs: 2500,
@@ -3659,9 +3660,9 @@ const bitterDose: EnemySkillDef = {
   tags: ['physical', 'attack'],
   canCrit: false,
   phases: [2, 3],
-  interruptMaxHpFraction: 0.05,
+  interruptMaxHpFraction: 0.08,
   dodgedDamageFraction: 0.5,
-  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.6 }],
 }
 
 /** The Matron's call on entering phase 2 or 3: Night Nurses at level 79. */
@@ -3681,8 +3682,8 @@ function nurseCall(id: string, name: string, phase: number, count: number): Enem
   }
 }
 
-const nightWatchCall = nurseCall('call-the-night-watch', 'Call the Night Watch', 2, 2)
-const longVigilCall = nurseCall('call-the-long-vigil', 'Call the Long Vigil', 3, 2)
+const nightWatchCall = nurseCall('call-the-night-watch', 'Call the Night Watch', 2, 3)
+const longVigilCall = nurseCall('call-the-long-vigil', 'Call the Long Vigil', 3, 1)
 
 /**
  * Level 79 Evertend boss (Step 19.4), without Echo ranks. Sleep Now and, from phase 2, Bitter Dose are telegraphed heavies that can be
@@ -3698,9 +3699,9 @@ export const matronEverwake: EnemyDef = {
   school: 'magical',
   filler: { school: 'magical', coefficient: 0.7 },
   overrides: {
-    maxHp: 18260,
-    power: 131,
-    armorMultiplier: 1.5,
+    maxHp: 22000,
+    power: 120,
+    armorMultiplier: 2.0,
     resistanceMultiplier: 0.75,
     accuracy: 60,
     evasion: 35,
@@ -3714,7 +3715,7 @@ export const matronEverwake: EnemyDef = {
     {
       phase: 3,
       name: 'The Long Vigil',
-      atOrBelowHpFraction: 0.3,
+      atOrBelowHpFraction: 0.2,
       pressureIntervalMs: 3000,
       pressureMaxStacks: 10,
       pressurePower: 1.1,

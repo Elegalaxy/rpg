@@ -169,7 +169,7 @@ describe('Last Bedside enemies', () => {
 
   it('calls Night Nurses on entering phases 2 and 3', () => {
     const calls = (matronEverwake.skills ?? []).filter((skill) => skill.trigger === 'phase')
-    expect(calls.map((skill) => [skill.phase, skill.effects.length])).toEqual([[2, 2], [3, 2]])
+    expect(calls.map((skill) => [skill.phase, skill.effects.length])).toEqual([[2, 3], [3, 1]])
     for (const skill of calls) for (const effect of skill.effects) expect(effect).toMatchObject({ kind: 'summon', enemyId: 'night-nurse', level: 79 })
   })
 

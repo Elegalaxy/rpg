@@ -11,6 +11,12 @@ Design numbers live in `doc/GAME_DESIGN.md` and step status in `doc/IMPLEMENTATI
 
 ## Unreleased
 
+- Tech: 0.56.0 is released; the handoff and plan record it.
+
+## 0.56.0 · 2027-01-02 · The Last Bedside
+
+- New: the Last Bedside (levels 78-79), the end of the Evertend, open once the Cistern Almoner and the Graft Surgeon are beaten in the current life. Reach it by the Cisterns or by the Orchard. [19.4]
+- New: the boss Matron Everwake, who calls Night Nurses to mend and shield her. Beating her for the first time pays 70 Legacy. [19.4]
 - Tech: 0.55.0 is released; the handoff and plan record it.
 
 ## 0.55.0 · 2027-01-02 · Suture Orchard

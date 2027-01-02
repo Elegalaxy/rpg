@@ -91,6 +91,7 @@ export const HIGH_BENCH_NODE = 'high-bench'
 export const LINDEN_WARDS_NODE = 'linden-wards'
 export const STILLWATER_CISTERNS_NODE = 'stillwater-cisterns'
 export const SUTURE_ORCHARD_NODE = 'suture-orchard'
+export const LAST_BEDSIDE_NODE = 'last-bedside'
 
 export const nodes: { readonly [id: string]: WorldNode } = {
   [GREYHAVEN_ID]: {
@@ -336,6 +337,16 @@ export const nodes: { readonly [id: string]: WorldNode } = {
     gate: { defeatedEnemyIds: ['lampless-porter'] },
     discoveryId: 'node:suture-orchard',
   },
+  [LAST_BEDSIDE_NODE]: {
+    id: LAST_BEDSIDE_NODE,
+    name: 'The Last Bedside',
+    kind: 'fracture',
+    levels: { min: 78, max: 79 },
+    encounterIds: ['matron-everwake'],
+    gate: { defeatedEnemyIds: ['cistern-almoner', 'graft-surgeon'] },
+    bossRevealedOn: 'arrival',
+    discoveryId: 'node:last-bedside',
+  },
   [FRACTURE_GATE_NODE]: {
     id: FRACTURE_GATE_NODE,
     name: 'Fracture Gate',
@@ -424,6 +435,9 @@ export const legs: readonly Leg[] = [
   // Step 19.3: the Orchard is walked from the Road and found by clearing the Wards.
   { from: SPLINTERED_ROAD_NODE, to: SUTURE_ORCHARD_NODE, travelMs: LEG_TRAVEL_MS, travelOnly: true },
   { from: LINDEN_WARDS_NODE, to: SUTURE_ORCHARD_NODE, travelMs: LEG_TRAVEL_MS },
+  // Step 19.4: the Last Bedside lies past both branches.
+  { from: STILLWATER_CISTERNS_NODE, to: LAST_BEDSIDE_NODE, travelMs: LEG_TRAVEL_MS },
+  { from: SUTURE_ORCHARD_NODE, to: LAST_BEDSIDE_NODE, travelMs: LEG_TRAVEL_MS },
 ]
 
 /** Route ids match the expedition ids the simulation accepts. */
@@ -568,6 +582,16 @@ export const routes: { readonly [id: string]: Route } = {
     name: 'Road to the Suture Orchard',
     nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, SUTURE_ORCHARD_NODE],
   },
+  'bedside-via-cisterns': {
+    id: 'bedside-via-cisterns',
+    name: 'Last Bedside through the Cisterns',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, STILLWATER_CISTERNS_NODE, LAST_BEDSIDE_NODE],
+  },
+  'bedside-via-orchard': {
+    id: 'bedside-via-orchard',
+    name: 'Last Bedside through the Orchard',
+    nodeIds: [GREYHAVEN_ID, SPLINTERED_ROAD_NODE, SUTURE_ORCHARD_NODE, LAST_BEDSIDE_NODE],
+  },
 }
 
 export const FRONTIER_REGION_ID = 'fractured-frontier'
@@ -597,7 +621,7 @@ export const regions: readonly Region[] = [
   { id: PALE_REACH_REGION_ID, name: 'The Pale Reach', nodeIds: [FROSTFALL_PASS_NODE, SHIVERGLASS_MERE_NODE, HAILSTONE_BARROW_NODE, RIME_THRONE_NODE] },
   { id: GLOAMDEEP_REGION_ID, name: 'The Gloamdeep', nodeIds: [SUNLESS_STAIR_NODE, MIRELIGHT_GROTTO_NODE, MARROW_WARRENS_NODE, FIRST_WOUND_NODE] },
   { id: BRASS_ASSIZE_REGION_ID, name: 'The Brass Assize', nodeIds: [TOLLGATE_STEPS_NODE, WHISPERING_GALLERY_NODE, OATHLESS_FOUNDRY_NODE, HIGH_BENCH_NODE] },
-  { id: EVERTEND_REGION_ID, name: 'The Evertend', nodeIds: [LINDEN_WARDS_NODE, STILLWATER_CISTERNS_NODE, SUTURE_ORCHARD_NODE] },
+  { id: EVERTEND_REGION_ID, name: 'The Evertend', nodeIds: [LINDEN_WARDS_NODE, STILLWATER_CISTERNS_NODE, SUTURE_ORCHARD_NODE, LAST_BEDSIDE_NODE] },
 ]
 
 /** The region a node belongs to, or undefined for an unknown id. */

@@ -148,6 +148,8 @@ export const EXPEDITION_IDS = [
   'linden-wards',
   'stillwater-cisterns',
   'suture-orchard',
+  'bedside-via-cisterns',
+  'bedside-via-orchard',
 ] as const
 export type ExpeditionId = (typeof EXPEDITION_IDS)[number]
 
