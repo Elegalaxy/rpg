@@ -4335,6 +4335,10 @@ Three combinations with no barrier break and a 4% interrupt were then compared: 
 
 **Regular fights at their own levels** (seeds 4-6 x 100): all are still won 100% with either rule set, so the kill order only matters far below them, as in the Wards and Cisterns. They cost more HP than before (draughts included, menders first): `pruner` 2-23%, `pruner-pair` 28-46%, `orchard-mixed` 8-35%, `orchard-deep` 39-45%, against 1-35% for the Wards and Cisterns. At the Surgeon at level 77 a front-target hero wins 0-21% and a menders-first hero 16-100%.
 
+**As built** (released 2027-01-02 as 0.55.0). Node and route `suture-orchard`, first clear 2,310 gold and a free upgrade, Legacy +2 for the zone and +3 for the Surgeon. No save version change.
+
+**Guard.** x5 compare of the release tree c1f4fe0 against 7820a9c4af29: 267 outputs, 0 different, 0 missing (the five Orchard expeditions are newer than the baseline; 60 new rows in `matrix-evertend`). A new baseline is recorded for c1f4fe0. No x100.
+
 
 ### Events
 
