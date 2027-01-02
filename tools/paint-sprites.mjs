@@ -515,6 +515,8 @@ export const SPRITES = {
   'orchard-pruner': () => figure({ body: [106, 86, 58], skin: [176, 150, 120], trim: [150, 66, 52], head: 'wrapped', eye: [255, 170, 110], weapon: 'claws', extra: ['thorns', 'sash'], width: 19 }),
   'graft-tender': () => figure({ body: [128, 142, 100], trim: [168, 122, 72], head: 'hood', eye: [206, 240, 140], weapon: 'staff', glow: [170, 214, 110], extra: ['sash', 'collar', 'tatters'], width: 14 }),
   'graft-surgeon': () => figure({ body: [122, 60, 52], metal: [132, 124, 116], trim: [202, 182, 120], head: 'mask', eye: [255, 196, 120], glow: [214, 110, 76], weapon: 'halberd', extra: ['aura', 'pauldrons', 'collar', 'sash', 'thorns'], width: 21 }),
+  'night-nurse': () => figure({ body: [150, 156, 170], trim: [96, 92, 136], head: 'hood', eye: [200, 190, 255], weapon: 'lantern', glow: [166, 150, 236], extra: ['sash', 'collar'], width: 14 }),
+  'matron-everwake': () => figure({ body: [62, 58, 92], metal: [150, 146, 130], trim: [214, 208, 178], head: 'mask', eye: [255, 238, 176], glow: [190, 170, 250], weapon: 'lantern', extra: ['halo', 'collar', 'sash', 'pauldrons', 'crown'], width: 21 }),
   'lampless-porter': () => figure({ body: [78, 82, 66], metal: [120, 112, 88], trim: [128, 150, 76], head: 'mask', eye: [210, 240, 130], glow: [150, 196, 84], weapon: 'halberd', extra: ['aura', 'pauldrons', 'thorns', 'collar'], width: 21 }),
 }
 

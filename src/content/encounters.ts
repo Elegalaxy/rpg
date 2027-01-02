@@ -854,6 +854,13 @@ export const surgeonEncounter: EncounterDef = {
   members: [{ enemyId: 'graft-surgeon', slot: 0, level: 77 }],
 }
 
+/** The Last Bedside boss, level 79. */
+export const matronEncounter: EncounterDef = {
+  id: 'matron-everwake',
+  name: 'Matron Everwake',
+  members: [{ enemyId: 'matron-everwake', slot: 0, level: 79 }],
+}
+
 export const encounters: { [id: string]: EncounterDef } = {
   [shardlingPair.id]: shardlingPair,
   [wolfPair.id]: wolfPair,
@@ -943,6 +950,7 @@ export const encounters: { [id: string]: EncounterDef } = {
   [orchardMixed.id]: orchardMixed,
   [orchardDeep.id]: orchardDeep,
   [surgeonEncounter.id]: surgeonEncounter,
+  [matronEncounter.id]: matronEncounter,
   [arbiterEncounter.id]: arbiterEncounter,
 }
 

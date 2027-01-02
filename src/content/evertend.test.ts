@@ -4,7 +4,7 @@ import { xpFromEnemies } from '../sim/progression.ts'
 import { deriveEnemyStats } from '../sim/stats.ts'
 
 import { cisternMixed, encounters, orchardMixed, wardsMixed } from './encounters.ts'
-import { cisternAlmoner, cisternSleeper, enemies, fontCupbearer, graftSurgeon, graftTender, lamplessPorter, lindenPatient, nightOrderly, orchardPruner, wardSister } from './enemies.ts'
+import { cisternAlmoner, cisternSleeper, enemies, fontCupbearer, graftSurgeon, graftTender, lamplessPorter, lindenPatient, matronEverwake, nightNurse, nightOrderly, orchardPruner, wardSister } from './enemies.ts'
 import { referenceHeroAtLevel } from './heroes.ts'
 
 const ALL = [lindenPatient, nightOrderly, wardSister, lamplessPorter]
@@ -142,5 +142,39 @@ describe('Suture Orchard enemies', () => {
     const fights = Math.round(50 * level ** 1.5) / xp
     expect(fights).toBeGreaterThanOrEqual(35)
     expect(fights).toBeLessThanOrEqual(45)
+  })
+})
+
+describe('Last Bedside enemies', () => {
+  const stats = (id: string) => {
+    const def = enemies[id]!
+    return deriveEnemyStats({ level: 79, archetype: def.archetype, elite: def.elite, overrides: def.overrides })
+  }
+
+  it('registers the Matron and her nurse with heartresin drops and no statuses', () => {
+    for (const def of [matronEverwake, nightNurse]) {
+      expect(enemies[def.id]).toBe(def)
+      expect(def.drop?.materialId).toBe('heartresin')
+      for (const skill of def.skills ?? []) expect(skill.effects.some((effect) => effect.kind === 'applyStatus'), skill.id).toBe(false)
+    }
+    expect(matronEverwake.boss).toBe(true)
+    expect(matronEverwake.echoRank).toBeUndefined()
+  })
+
+  it('stands alone at level 79 and has phase pressure as her only enrage', () => {
+    expect(encounters['matron-everwake']!.members).toEqual([{ enemyId: 'matron-everwake', slot: 0, level: 79 }])
+    expect(matronEverwake.timePressure).toBeUndefined()
+    expect(matronEverwake.phases?.filter((phase) => phase.pressureIntervalMs !== undefined).map((phase) => phase.phase)).toEqual([3])
+  })
+
+  it('calls Night Nurses on entering phases 2 and 3', () => {
+    const calls = (matronEverwake.skills ?? []).filter((skill) => skill.trigger === 'phase')
+    expect(calls.map((skill) => [skill.phase, skill.effects.length])).toEqual([[2, 2], [3, 2]])
+    for (const skill of calls) for (const effect of skill.effects) expect(effect).toMatchObject({ kind: 'summon', enemyId: 'night-nurse', level: 79 })
+  })
+
+  it('gives the nurse lower Armor and Resistance than the Matron', () => {
+    expect(stats('night-nurse').armor).toBeLessThan(stats('matron-everwake').armor)
+    expect(stats('night-nurse').resistance).toBeLessThan(stats('matron-everwake').resistance)
   })
 })

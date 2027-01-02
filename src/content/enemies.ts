@@ -3578,6 +3578,154 @@ export const graftSurgeon: EnemyDef = {
   drop: { materialId: 'heartresin', baseQuantity: 12 },
 }
 
+const nightSuture: EnemySkillDef = {
+  id: 'night-suture',
+  name: 'Suture',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'mend',
+  tags: ['healing'],
+  canCrit: false,
+  allyTarget: 'woundedLowestHpPercent',
+  effects: [{ kind: 'heal', maxHpFraction: 0.06, healingCoefficient: 0 }],
+}
+
+const nightLinen: EnemySkillDef = {
+  id: 'night-linen',
+  name: 'Linen Wrap',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'ward',
+  tags: ['defense'],
+  canCrit: false,
+  allyTarget: 'lowestBarrier',
+  effects: [{ kind: 'barrier', source: 'magical', coefficient: 1.5, durationSeconds: 8 }],
+}
+
+/**
+ * Level 79, the Last Bedside (Step 19.4). The Matron's mender, only ever summoned: the Ward Sister's kit with the shared starting mend,
+ * because a mend is a share of the patient's maximum HP and the Matron's is large. Low Armor and Resistance. Drops 3 heartresin.
+ */
+export const nightNurse: EnemyDef = {
+  id: 'night-nurse',
+  name: 'Night Nurse',
+  level: 79,
+  archetype: 'support',
+  school: 'magical',
+  filler: { school: 'magical' },
+  overrides: { armorMultiplier: 0.6, resistanceMultiplier: 0.6 },
+  skills: [nightSuture, nightLinen, lampSpark],
+  drop: { materialId: 'heartresin', baseQuantity: 3 },
+}
+
+const sleepNow: EnemySkillDef = {
+  id: 'sleep-now',
+  name: 'Sleep Now',
+  coefficient: 2.8,
+  school: 'magical',
+  cooldownSeconds: 8,
+  telegraphMs: 2200,
+  tag: 'sleep-now',
+  tags: ['magical', 'attack'],
+  canCrit: false,
+  interruptMaxHpFraction: 0.05,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'magical', coefficient: 2.8 }],
+}
+
+const drawnCurtains: EnemySkillDef = {
+  id: 'drawn-curtains',
+  name: 'Drawn Curtains',
+  coefficient: 0,
+  school: 'magical',
+  cooldownSeconds: 10,
+  tag: 'drawn-curtains',
+  tags: ['defense'],
+  canCrit: false,
+  phases: [1],
+  effects: [{ kind: 'defenseBonus', multiplier: 1.5, durationSeconds: 4 }],
+}
+
+const bitterDose: EnemySkillDef = {
+  id: 'bitter-dose',
+  name: 'Bitter Dose',
+  coefficient: 2.2,
+  school: 'physical',
+  cooldownSeconds: 7,
+  telegraphMs: 2500,
+  tag: 'bitter-dose',
+  tags: ['physical', 'attack'],
+  canCrit: false,
+  phases: [2, 3],
+  interruptMaxHpFraction: 0.05,
+  dodgedDamageFraction: 0.5,
+  effects: [{ kind: 'damage', school: 'physical', coefficient: 2.2 }],
+}
+
+/** The Matron's call on entering phase 2 or 3: Night Nurses at level 79. */
+function nurseCall(id: string, name: string, phase: number, count: number): EnemySkillDef {
+  return {
+    id,
+    name,
+    coefficient: 0,
+    school: 'magical',
+    cooldownSeconds: 0,
+    tag: 'summon-nurses',
+    tags: ['summon'],
+    canCrit: false,
+    trigger: 'phase',
+    phase,
+    effects: Array.from({ length: count }, () => ({ kind: 'summon' as const, enemyId: 'night-nurse', level: 79 })),
+  }
+}
+
+const nightWatchCall = nurseCall('call-the-night-watch', 'Call the Night Watch', 2, 2)
+const longVigilCall = nurseCall('call-the-long-vigil', 'Call the Long Vigil', 3, 2)
+
+/**
+ * Level 79 Evertend boss (Step 19.4), without Echo ranks. Sleep Now and, from phase 2, Bitter Dose are telegraphed heavies that can be
+ * interrupted. Phase 1 has a defense mantle, phases 2 and 3 call Night Nurses on entry, and phase 3's pressure is her only enrage.
+ * Drops 15 heartresin. Numbers in GAME_DESIGN "Step 19.4 design record".
+ */
+export const matronEverwake: EnemyDef = {
+  id: 'matron-everwake',
+  name: 'Matron Everwake',
+  level: 79,
+  archetype: 'standard',
+  boss: true,
+  school: 'magical',
+  filler: { school: 'magical', coefficient: 0.7 },
+  overrides: {
+    maxHp: 18260,
+    power: 131,
+    armorMultiplier: 1.5,
+    resistanceMultiplier: 0.75,
+    accuracy: 60,
+    evasion: 35,
+    consistency: 50,
+    actionTime: 2.2,
+  },
+  traitIds: [BOSS_PHASES_TRAIT],
+  phases: [
+    { phase: 1, name: 'The Rounds' },
+    { phase: 2, name: 'The Night Watch', atOrBelowHpFraction: 0.65 },
+    {
+      phase: 3,
+      name: 'The Long Vigil',
+      atOrBelowHpFraction: 0.3,
+      pressureIntervalMs: 3000,
+      pressureMaxStacks: 10,
+      pressurePower: 1.1,
+      pressureDefense: 0.95,
+      pressureActionSpeed: 1.05,
+    },
+  ],
+  skills: [sleepNow, drawnCurtains, bitterDose, nightWatchCall, longVigilCall],
+  drop: { materialId: 'heartresin', baseQuantity: 15 },
+}
+
 export const enemies: { [id: string]: EnemyDef } = {
   [standardDummy.id]: standardDummy,
   [fractureShardling.id]: fractureShardling,
@@ -3654,4 +3802,6 @@ export const enemies: { [id: string]: EnemyDef } = {
   [orchardPruner.id]: orchardPruner,
   [graftTender.id]: graftTender,
   [graftSurgeon.id]: graftSurgeon,
+  [nightNurse.id]: nightNurse,
+  [matronEverwake.id]: matronEverwake,
 }

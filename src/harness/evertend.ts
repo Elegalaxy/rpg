@@ -22,7 +22,7 @@ import type { WardenTier } from './warden.ts'
 
 export const EVERTEND_QUALITY = 1.36
 
-export const EVERTEND_FIGHT_IDS = ['orderly', 'patient-pair', 'wards-mixed', 'wards-deep', 'lampless-porter', 'sleeper', 'sleeper-pair', 'cistern-mixed', 'cistern-deep', 'cistern-almoner', 'pruner', 'pruner-pair', 'orchard-mixed', 'orchard-deep', 'graft-surgeon'] as const
+export const EVERTEND_FIGHT_IDS = ['orderly', 'patient-pair', 'wards-mixed', 'wards-deep', 'lampless-porter', 'sleeper', 'sleeper-pair', 'cistern-mixed', 'cistern-deep', 'cistern-almoner', 'pruner', 'pruner-pair', 'orchard-mixed', 'orchard-deep', 'graft-surgeon', 'matron-everwake'] as const
 export type EvertendFight = (typeof EVERTEND_FIGHT_IDS)[number]
 
 export const EVERTEND_RULES = ['menders', 'front'] as const
