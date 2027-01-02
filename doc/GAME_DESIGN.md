@@ -4340,6 +4340,65 @@ Three combinations with no barrier break and a 4% interrupt were then compared: 
 **Guard.** x5 compare of the release tree c1f4fe0 against 7820a9c4af29: 267 outputs, 0 different, 0 missing (the five Orchard expeditions are newer than the baseline; 60 new rows in `matrix-evertend`). A new baseline is recorded for c1f4fe0. No x100.
 
 
+#### Step 19.4 design record (The Last Bedside and Matron Everwake, recorded 2027-01-02 before any code or measurement)
+
+Approved by the user ("Build 19.4"). The rules of "Fifth region: The Evertend" apply unchanged: no combat code, no new mechanic, existing trait ids only. The closest analogue for a capstone is the High Bench and the Last Arbiter (Step 17.4); its values are copied where the Evertend gives none.
+
+**World.** Node `last-bedside` (kind `fracture`, levels 78-79, "The Last Bedside"), no resource. Fixed fight `matron-everwake`, no draws, no elite, `bossRevealedOn: 'arrival'`. Gate: `defeatedEnemyIds: ['cistern-almoner', 'graft-surgeon']`; a fracture gate reads this life only (Stage 19 plan: "the Bedside needs both branch elites this life"). Legs, 20 s, drawn and discovering: Cisterns to Bedside, Orchard to Bedside. Routes `bedside-via-cisterns` "Last Bedside through the Cisterns" and `bedside-via-orchard` "Last Bedside through the Orchard", appended to `EXPEDITION_IDS`. The node joins `evertend`; no zone credit. First clear from the table (gold and 1 free upgrade, no material). Map position below the two branches.
+
+**Rewards and Legacy.** `EVERWAKE_BONUS = 70` (range 60-80), `boss:matron-everwake`, paid once. She joins `bossFaced` and the `reincarnationBlock` text. She is not remembered (no gate reads her), has **no Echo ranks and no twists** (the Stage 19 plan lists Echo ranks as optional later), and drops 15 heartresin. Her unique is Step 19.5's. No save version change.
+
+**Boss: Matron Everwake** (`matron-everwake`, level 79, standard archetype, boss, school magical, filler 70% Magical, `BOSS_PHASES_TRAIT`). Phase pressure is her only enrage. Standard L79 values: 1,660 HP, 87 Power.
+
+| Number | Start | Range |
+|---|---|---|
+| Max HP | 11x (18,260) | 7x-15x |
+| Power | 1.5x (131) | 1.1x-2.4x |
+| Armor multiplier | 1.5x | 0.7x-2.0x |
+| Resistance multiplier | 0.75x | 0.4x-1.5x |
+| Accuracy / Evasion / Consistency | 60 / 35 / 50 | fixed |
+| Action time / filler | 2.2 s / 70% | 1.8-2.6 s / 50-90% |
+| Heavy "Sleep Now" (every phase): Magical, no status, cannot crit, 8 s cooldown | 2.8 | 2.0-3.4 |
+| Sleep Now telegraph / interrupt (share of max HP) | 2.2 s / 5% | 2.0-3.5 s / 4-8% |
+| Sleep Now breaks barriers | off | on or off |
+| Heavy "Bitter Dose" (phases 2 and 3): Physical, no status, cannot crit, 7 s cooldown | 2.2 | 1.6-2.6 |
+| Bitter Dose telegraph / interrupt | 2.5 s / 5% | 2.0-3.5 s / 4-8% |
+| Bitter Dose breaks barriers | off | on or off |
+| `dodgedDamageFraction` (both heavies, one shared value) | 0.5 | 0.3-0.5 |
+| Phase 1 The Rounds (100-65%): mantle, defense x1.5 for 4 s, 10 s cooldown (a copy of the Arbiter's) | as stated | fixed |
+| Phase 2 The Night Watch: threshold; Night Nurses called on entry | 65%; 2 | 50-75%; 1-3 |
+| Phase 3 The Long Vigil: threshold; Night Nurses called on entry | 30%; 2 | 20-45%; 1-3 |
+| Phase 3 pressure interval / max stacks | 3 s / 10 | 2-4 s / 6-10 |
+| Pressure Power / defense / action speed per stack | 1.1 / 0.95 / 1.05 | fixed |
+| Drop | 15 heartresin | fixed |
+
+No Bleed, Poison or Wither. Her XP is the level default.
+
+**Her menders: Night Nurse** (`night-nurse`, level 79, support, magical, summoned only, drops 3 heartresin). A mend is a share of the *target's* maximum HP, so the regional menders' 15% every 6 s, set for regular enemies, would give back about 2,700 HP per mend to the Matron. Her menders are therefore their own definition with the shared starting mend (the Hollow Channeler's), which can be tuned without moving a shipped fight. Linen Wrap and Lamp Spark are the Ward Sister's kit.
+
+| Number | Start | Range |
+|---|---|---|
+| Suture heal (share of maximum HP) / cooldown | 6% / 10 s | 3-15% / 6-10 s |
+| Linen Wrap barrier (x Power) / cooldown | 1.5x / 10 s | 0.5-3x / 8-12 s |
+| HP (multiplier of the support value, 1,245) | 1.0x | 0.6x-2.0x |
+| Armor and Resistance | 0.6x | 0.3-0.7x |
+
+**Levers that move one class against the others** (the lessons of 19.2 and 19.3, recorded up front): each heavy's barrier break (classes that live on a barrier: `breaksBarrier` moved the Mage by 16 levels at the Surgeon and fixed the Almoner), each interrupt threshold (classes that deal damage slowly), the Matron's Armor (the four physical classes) and Resistance (the Mage and Cleric). The Warrior and the Ranger sat at the band limits at the Surgeon.
+
+**Encounter** `matron-everwake`: Matron Everwake, level 79, slot 0.
+
+**Harness (`--matrix evertend`).** The same matrix and hero as 19.1-19.3 (12 reference nodes, no keystone, no racial branch; Assize prepared gear at quality 1.36 and item level equal to hero level; no hold stack; `menders` and `front` rules), with `matron-everwake` added after the Orchard fights. `--expedition bedside-via-cisterns` and `bedside-via-orchard` are run once the routes open.
+
+**Gates** (the Evertend's two, applied to the boss).
+
+- **Level to clear Matron Everwake** (menders first): the target is her level + 1, **80**. The median over the five classes is 79-81 and every class is within 4 levels of the median. The Cleric is recorded only. Read on seeds 4-6 x 100; the search uses seeds 1-3 x 100.
+- **Mender gate:** "Menders first" gains at least 8 points of win rate over `front` for 3 classes on this fight, counting only cells whose baseline is 20-80%, at one hero level, seeds 4-6 x 100. If fewer than 3 classes qualify, change the hero level and remeasure. The Cleric is recorded only.
+- **Stop rule:** at most three tuning rounds (a round is one set of values confirmed on the gate seeds). If a gate still fails, do not release; report the options. No gate is loosened and no range is left.
+
+**Method.** At least seeds 1-3 x 100 per hero level. First each lever alone from the start values, the barrier breaks and the interrupt thresholds early.
+
+**Guard.** x5 compare of every old cell against c1f4fe061246: identical apart from timing lines and new `matrix-evertend` rows. Then a new baseline. No x100.
+
 ### Events
 
 - An event must be completed manually at least once before automation can be enabled for it.

@@ -2138,7 +2138,13 @@ Region 5, levels 70-79 (GAME_DESIGN "Fifth region: The Evertend"). Approved by t
   - 2027-01-02: place opened and 0.55.0 "Suture Orchard" released.
 
 ### Step 19.4: The Last Bedside (0.56.0)
-- Status: `not started`
+- Status: `todo` (design recorded)
+- Depends on: 19.2, 19.3
+- Goal: the capstone: the Last Bedside (78-79), a three-phase Matron Everwake who calls Night Nurses, +70 Legacy (GAME_DESIGN "Step 19.4 design record").
+- Order: docs, enemies and encounters, harness cells, audit and tune, open the place, Guide, guard, browser check, release.
+- Acceptance: the level-to-clear gate (median 79-81) and the mender gate at the Matron; old saves load; x5 guard of every old cell against c1f4fe061246.
+- Progress:
+  - 2027-01-02: design record written before code or measurement.
 
 ### Step 19.5: Evertend uniques (0.57.0)
 - Status: `not started`
